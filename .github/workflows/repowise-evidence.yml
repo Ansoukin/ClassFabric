@@ -1,0 +1,62 @@
+name: Repowise evidence
+
+on:
+  push:
+    branches: [V2.2-Mikhail]
+  workflow_dispatch:
+
+jobs:
+  evidence:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build
+        run: dotnet build ClassIsland.Desktop/ClassIsland.Desktop.csproj -c Release --nologo
+
+      - name: Measure
+        shell: pwsh
+        run: |
+          dotnet tool install --global dotnet-trace
+          $bin = Get-ChildItem "ClassIsland.Desktop/bin/Release" -Directory | Select-Object -First 1
+          $exe = Get-ChildItem "$($bin.FullName)/*.exe" | Sort-Object Length -Descending | Select-Object -First 1
+          if (-not $exe) {
+            Write-Output "::warning::Repowise: no app executable under ClassIsland.Desktop/bin/Release"
+            exit 0
+          }
+          dotnet-trace collect --format speedscope --duration 00:00:30 -o app.speedscope.json -- $exe.FullName
+          Get-Process -ErrorAction SilentlyContinue |
+            Where-Object Path -eq $exe.FullName |
+            Stop-Process -Force -ErrorAction SilentlyContinue
+
+      # 上传步骤移植自 docs.repowise.dev/hosted/runtime-evidence.md：
+      # OIDC 令牌签名（无密钥入库），缺文件或被拒只记 warning，不让 CI 变红。
+      - name: Upload runtime evidence to Repowise
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          EVIDENCE: "*.speedscope.json"
+          WORKLOAD: "classisland-app-30s"
+          CLASS: "entry_point"
+          VALUE_KIND: "cpu"
+        run: |
+          shopt -s globstar nullglob
+          files=()
+          for pattern in $EVIDENCE; do for f in $pattern; do [ -f "$f" ] && files+=(-F "evidence=@$f"); done; done
+          if [ ${#files[@]} -eq 0 ]; then echo "::warning::Repowise: no evidence file found at: $EVIDENCE"; exit 0; fi
+          if [ -n "$VALUE_KIND" ]; then files+=(-F "value_kind=$VALUE_KIND"); fi
+          token=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=repowise" | jq -r '.value // empty')
+          curl -sS --fail-with-body --max-time 120 -H "Authorization: Bearer $token" "${files[@]}" \
+            -F "repository=$GITHUB_REPOSITORY" -F "commit=$GITHUB_SHA" \
+            -F "workload=$WORKLOAD" -F "class=$CLASS" -F "environment=windows-ci" \
+            -F "checkout_root=$GITHUB_WORKSPACE" \
+            https://api.repowise.dev/ci/evidence \
+            || echo "::warning::Repowise: evidence upload failed; see the message above."
