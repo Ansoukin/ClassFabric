@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using ClassIsland.Models.Update;
 using ClassIsland.Services;
 using ClassIsland.Services.AppUpdating;
 using ClassIsland.Services.AppUpdating.Sources;
@@ -45,6 +47,11 @@ public partial class UpdateSettingsPageViewModel(ILogger<UpdateSettingsPage> log
         }
     }
 
-    [ObservableProperty] private string _changeLogDocument = "";
     [ObservableProperty] private string _newVersionChangeLogDocument = "";
+
+    /// <summary>结构化更新日志面板的当前版本文档（ChangelogParser 产物）。</summary>
+    [ObservableProperty] private ChangeLogDocument? _changelogPanelDocument;
+
+    /// <summary>面板版本列表（ChangeLogs/index.json 反序列化，按新到旧排序）。</summary>
+    [ObservableProperty] private List<ChangelogVersionInfo> _changelogVersions = [];
 }

@@ -25,7 +25,9 @@ public class DrawerHost : ContentControl
 {
     private static readonly TimeSpan AnimationDuration = TimeSpan.FromMilliseconds(250);
     private static readonly TimeSpan DrawerContentLoadDelay = TimeSpan.FromMilliseconds(16);
-    private static readonly TimeSpan DrawerLoadingIndicatorDelay = TimeSpan.FromMilliseconds(100);
+    // 加载环淡入延迟：数据就绪通常在一帧内完成，环还没来得及显形就被内容替换——
+    // 用户看到的是内容直接出现；只有真慢的宿主（>320ms）才会见到环。
+    private static readonly TimeSpan DrawerLoadingIndicatorDelay = TimeSpan.FromMilliseconds(320);
     private static readonly Easing AnimationEasing = Easing.Parse("0,0 0,1");
 
     public static readonly StyledProperty<object?> DrawerContentProperty = AvaloniaProperty.Register<DrawerHost, object?>(

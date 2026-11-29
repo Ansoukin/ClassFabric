@@ -37,6 +37,7 @@
                             <Grid>
                                 <ContentPresenter x:Name="PART_DrawerContentPresenter"
                                                   ContentTemplate="{TemplateBinding DrawerContentTemplate}"/>
+                                <!-- 加载占位默认透明：命中即显内容，加载环仅在宿主显式激活时出现（shimmer 骨架时代） -->
                                 <Grid x:Name="PART_DrawerLoadingIndicatorHost"
                                       Width="48"
                                       Height="48"

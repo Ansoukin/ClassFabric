@@ -1,0 +1,238 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:models="clr-namespace:ClassIsland.Models.Update"
+             xmlns:fa="using:FluentAvalonia.UI.Controls"
+             xmlns:ci="http://classisland.tech/schemas/xaml/core"
+             xmlns:settingPages="clr-namespace:ClassIsland.Views.SettingPages"
+             mc:Ignorable="d" d:DesignWidth="640" d:DesignHeight="800"
+             x:Class="ClassIsland.Views.SettingPages.ChangelogPanel"
+             d:DataContext="{d:DesignInstance settingPages:ChangelogPanel}">
+    <!-- 结构化更新日志面板：数据侧为 ChangeLogParser 产出的强类型文档。
+         版本导航只保留左侧栏（GM 指令删掉顶部胶囊条）；宿主窗口宽度不足 1069 时
+         侧栏随抽屉变窄自然压缩，不再切换形态。
+         图标约定：品牌与功能图标用 Lucide（GitHub/newspaper/calendar/x），
+         条目 kind 用 Fluent System Icons（火箭/虫/火花/扳手语义在分节标题上）。 -->
+    <Border x:Name="RootBorder" Width="640"
+            Background="{DynamicResource SolidBackgroundFillColorBaseBrush}"
+            BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+            BorderThickness="1,0,0,0">
+        <Grid RowDefinitions="Auto,*,Auto">
+            <!-- 面板头 -->
+            <Border Grid.Row="0" Padding="20,14,12,14"
+                    BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}"
+                    BorderThickness="0,0,0,1">
+                <Grid ColumnDefinitions="Auto,Auto,*,Auto" VerticalAlignment="Center">
+                    <ci:LucideIcon Grid.Column="0" Glyph="&#xE34C;" FontSize="18"
+                                   VerticalAlignment="Center" Margin="0,0,10,0"
+                                   Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                    <TextBlock Grid.Column="1" Text="更新日志" FontSize="17.5" FontWeight="SemiBold"
+                               VerticalAlignment="Center"/>
+                    <Button x:Name="ButtonClose" Grid.Column="3" Click="ButtonClose_OnClick"
+                            VerticalAlignment="Center" Background="Transparent" BorderThickness="0"
+                            Padding="6" Cursor="Hand">
+                        <ci:LucideIcon Glyph="&#xE1B2;" FontSize="13"
+                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    </Button>
+                </Grid>
+            </Border>
+            <!-- 正文：左侧版本列表 + 右侧文档流 -->
+            <Grid x:Name="ContentGrid" Grid.Row="1" ColumnDefinitions="Auto,*">
+                <ListBox x:Name="VersionRail" Grid.Column="0" Width="200" Margin="10,12,0,10"
+                         ItemsSource="{Binding Versions, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                         SelectionChanged="VersionList_OnSelectionChanged"
+                         BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}"
+                         BorderThickness="0,0,1,0" Background="Transparent"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Spacing="3">
+                                <!-- 徽章只在版本号右侧出现一次；当前版本行加 accent 竖条提示选中语义 -->
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <TextBlock Text="{Binding Version}" FontSize="13" FontWeight="Medium"
+                                               VerticalAlignment="Center"
+                                               TextTrimming="CharacterEllipsis"/>
+                                    <Border Background="{DynamicResource AccentFillColorDefaultBrush}"
+                                            CornerRadius="3" Padding="5,1.5"
+                                            VerticalAlignment="Center"
+                                            IsVisible="{Binding IsCurrent}">
+                                        <TextBlock Text="当前版本" FontSize="10"
+                                                   VerticalAlignment="Center"
+                                                   Foreground="{DynamicResource TextFillColorInverseBrush}"/>
+                                    </Border>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Spacing="4">
+                                    <ci:LucideIcon Glyph="&#xE067;" FontSize="11"
+                                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                    <TextBlock Text="{Binding Date}" FontSize="11.5"
+                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <ScrollViewer Grid.Column="1" x:Name="ContentScroll">
+                    <StackPanel Margin="24,16,26,20" Spacing="16">
+                        <!-- 版本标题与导语 -->
+                        <StackPanel Spacing="6" Classes="doc-head">
+                            <TextBlock Text="{Binding Document.Version, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                       FontSize="21" FontWeight="Medium" TextWrapping="Wrap"/>
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <ci:LucideIcon Glyph="&#xE067;" FontSize="12"
+                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                <TextBlock FontSize="12.5"
+                                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                           Text="{Binding Document.Date, RelativeSource={RelativeSource AncestorType=UserControl}, StringFormat='{}{0:yyyy年M月d日}'}"/>
+                                <TextBlock FontSize="12.5"
+                                           Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                                           IsVisible="{Binding Document.Author, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                           Text="{Binding Document.Author, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+                                <Border Background="{DynamicResource ControlFillColorDefaultBrush}"
+                                        CornerRadius="4" Padding="6,1"
+                                        IsVisible="{Binding Document.Tag, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                                    <TextBlock Text="{Binding Document.Tag, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                               FontSize="11"
+                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                </Border>
+                            </StackPanel>
+                            <TextBlock Text="{Binding Document.Lead, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                       FontSize="13" TextWrapping="Wrap"
+                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                       LineHeight="21"/>
+                        </StackPanel>
+                        <!-- 通知块 -->
+                        <ItemsControl ItemsSource="{Binding Document.Notices, RelativeSource={RelativeSource AncestorType=UserControl}}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type models:ChangeLogNotice}">
+                                    <StackPanel Spacing="6" Margin="0,0,0,4">
+                                        <fa:FAInfoBar IsOpen="True" IsClosable="False" IsIconVisible="True"
+                                                    Severity="{Binding Kind, Converter={x:Static settingPages:ChangelogPanel.NoticeKindToSeverityConverter}}"
+                                                    Message="{Binding Text}">
+                                            <fa:FAInfoBar.Styles>
+                                                <Style Selector="fa|FAInfoBar">
+                                                    <Setter Property="CornerRadius" Value="6"/>
+                                                    <Setter Property="FontSize" Value="12.5"/>
+                                                </Style>
+                                            </fa:FAInfoBar.Styles>
+                                        </fa:FAInfoBar>
+                                        <ItemsControl ItemsSource="{Binding Links}" Margin="6,0,0,0"
+                                                      Classes="changelog-links"
+                                                      ItemTemplate="{StaticResource ChangeLogLinkTemplate}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <!-- 分节 -->
+                        <ItemsControl ItemsSource="{Binding Document.Sections, RelativeSource={RelativeSource AncestorType=UserControl}}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type models:ChangeLogSection}">
+                                    <StackPanel Spacing="8" Margin="0,2,0,8">
+                                        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                            <ci:FluentIcon Glyph="{Binding Title, Converter={x:Static settingPages:ChangelogPanel.SectionGlyphConverter}}"
+                                                           FontSize="15" VerticalAlignment="Center"
+                                                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                            <TextBlock Text="{Binding Title}" FontSize="16.5" FontWeight="SemiBold"
+                                                       VerticalAlignment="Center"/>
+                                            <Border Background="{DynamicResource ControlFillColorDefaultBrush}"
+                                                    CornerRadius="10" Padding="7,1.5" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Items.Count}" FontSize="11.5"
+                                                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                            </Border>
+                                        </StackPanel>
+                                        <ItemsControl ItemsSource="{Binding Items}"
+                                                      ItemTemplate="{StaticResource ChangeLogItemTemplate}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <!-- 每篇日志自己的页脚：GitHub 完整发布说明（GM 指令从底部通栏移入） -->
+                        <Separator Margin="0,6,0,2"/>
+                        <Button Classes="changelog-footer-link" Click="ButtonGitHub_OnClick" Cursor="Hand"
+                                HorizontalAlignment="Left" Background="Transparent" BorderThickness="0" Padding="0">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <ci:LucideIcon Glyph="&#xE0EA;" FontSize="13"
+                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                <TextBlock Text="在 GitHub 查看完整发布说明" FontSize="12.5"
+                                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                <ci:LucideIcon Glyph="&#xE0BD;" FontSize="11"
+                                               Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+    </Border>
+    <!-- 条目与链接模板：类型化 DataTemplate 走显式 x:Key（Avalonia 12 隐式路径编译不过） -->
+    <UserControl.Resources>
+        <DataTemplate x:Key="ChangeLogItemTemplate" DataType="{x:Type models:ChangeLogItem}">
+            <Grid ColumnDefinitions="Auto,*" Margin="0,0,0,9">
+                <ci:FluentIcon Grid.Column="0"
+                               Glyph="{Binding Kind, Converter={x:Static settingPages:ChangelogPanel.ItemKindToGlyphConverter}}"
+                               FontSize="14" VerticalAlignment="Top" Margin="0,1,10,0"
+                               Foreground="{Binding Kind, Converter={x:Static settingPages:ChangelogPanel.ItemKindToBrushConverter}}"/>
+                <StackPanel Grid.Column="1" Spacing="4">
+                    <TextBlock Text="{Binding Text}" TextWrapping="Wrap" FontSize="13" LineHeight="20"
+                               FontWeight="{Binding IsHeader, Converter={x:Static settingPages:ChangelogPanel.IsHeaderToFontWeightConverter}}"
+                               Margin="{Binding IsHeader, Converter={x:Static settingPages:ChangelogPanel.IsHeaderToMarginConverter}}"/>
+                    <StackPanel Orientation="Horizontal" Spacing="5" IsVisible="{Binding !IsHeader}">
+                        <Border Background="{DynamicResource ControlFillColorDefaultBrush}"
+                                CornerRadius="4" Padding="5,1"
+                                IsVisible="{Binding Domain, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                            <TextBlock Text="{Binding Domain}" FontSize="11"
+                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                        </Border>
+                        <ItemsControl ItemsSource="{Binding Links}" Classes="changelog-links"
+                                      ItemTemplate="{StaticResource ChangeLogLinkTemplate}"/>
+                        <Border Background="{DynamicResource ControlFillColorDefaultBrush}"
+                                CornerRadius="4" Padding="5,1"
+                                IsVisible="{Binding IsUpstream}">
+                            <TextBlock Text="上游" FontSize="11"
+                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                        </Border>
+                    </StackPanel>
+                    <TextBlock Text="{Binding AuthorDisplay}" FontSize="11.5"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                               IsVisible="{Binding AuthorDisplay, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+        <DataTemplate x:Key="ChangeLogLinkTemplate" DataType="{x:Type models:ChangeLogLink}">
+            <Button Classes="changelog-link-badge" Click="ButtonLink_OnClick" Tag="{Binding Url}" Cursor="Hand"
+                    Background="{DynamicResource ControlFillColorDefaultBrush}" BorderThickness="0"
+                    CornerRadius="4" Padding="6,1.5">
+                <TextBlock Text="{Binding Text}" FontSize="11.5"
+                           FontFamily="Cascadia Code,Consolas,Courier New,monospace"
+                           Foreground="{DynamicResource AccentFillColorDefaultBrush}"/>
+            </Button>
+        </DataTemplate>
+    </UserControl.Resources>
+    <UserControl.Styles>
+        <!-- 链接徽章行与悬停反馈 -->
+        <Style Selector="ItemsControl.changelog-links">
+            <Setter Property="ItemsPanel">
+                <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal"/>
+                </ItemsPanelTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="Button.changelog-link-badge">
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.08"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.changelog-link-badge:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}"/>
+        </Style>
+        <Style Selector="Button.changelog-footer-link:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+        <Style Selector="ListBox#VersionRail ListBoxItem">
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="10,6"/>
+        </Style>
+    </UserControl.Styles>
+</UserControl>

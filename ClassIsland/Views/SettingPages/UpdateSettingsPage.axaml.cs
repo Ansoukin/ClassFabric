@@ -1,6 +1,10 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Net.Mime;
+using System.Text.Json;
+using System.Threading.Tasks;
 using Avalonia.Data.Converters;
 using Avalonia.Interactivity;
 using Avalonia.Platform;
@@ -10,9 +14,11 @@ using ClassIsland.Core.Extensions;
 using ClassIsland.Core.Attributes;
 using ClassIsland.Core.Enums.SettingsWindow;
 using ClassIsland.Enums.AppUpdating;
+using ClassIsland.Models.Update;
 using ClassIsland.Services.AppUpdating;
 using ClassIsland.Services.AppUpdating.Sources;
 using ClassIsland.Shared;
+using Microsoft.Extensions.Logging;
 using ClassIsland.Shared.Enums;
 using ClassIsland.ViewModels.SettingsPages;
 using ClassIsland.Assets.Localization.SettingsPage.Update;
@@ -132,7 +138,7 @@ public partial class UpdateSettingsPage : SettingsPageBase
     {
         ViewModel.NewVersionChangeLogDocument =
             ViewModel.SettingsService.Settings.LastUpdateStatus != UpdateStatus.UpToDate
-                ? ViewModel.UpdateService.DistributionInfo.ChangeLog
+                ? CleanChangeLog(ViewModel.UpdateService.DistributionInfo.ChangeLog)
                 : "";
     }
 
@@ -142,6 +148,8 @@ public partial class UpdateSettingsPage : SettingsPageBase
         UpdateChannelInfo();
         AlignSelectedUpdateChannel();
         UpdateNewVersionChangeLog();
+        // 后台预热更新日志索引与最新版正文，打开抽屉即可直达内容（骨架屏只兜首次极端情况）
+        _ = EnsureChangelogIndexLoadedAsync();
         _updateSettingsObserver ??= ViewModel.SettingsService.Settings
             .ObservableForProperty(x => x.SelectedUpdateChannelV3)
             .Subscribe(_ => UpdateChannelInfo());
@@ -202,9 +210,106 @@ public partial class UpdateSettingsPage : SettingsPageBase
 
     private async void ButtonShowChangeLogs_OnClick(object? sender, RoutedEventArgs e)
     {
-ViewModel.ChangeLogDocument = await AssetLoader.ReadAllTextAsync(
-            new Uri("avares://ClassIsland/Assets/Documents/ChangeLog.md"));
+        // 页面 Loaded 已预热索引（Control_OnLoaded），此处正文通常秒就绪；
+        // 极端情况（冷启动直点）兜底骨架屏：先开抽屉再异步补正文。
+        if (ViewModel.ChangelogPanelDocument == null)
+        {
+            ViewModel.ChangelogPanelDocument = ChangeLogDocument.Skeleton;
+        }
         OpenDrawer("ChangeLogDrawer");
+        if (ViewModel.ChangelogPanelDocument == ChangeLogDocument.Skeleton)
+        {
+            await EnsureChangelogIndexLoadedAsync();
+        }
+    }
+
+    private string? _currentLoadedChangelogFile;
+
+    /// <summary>
+    /// 读 ChangeLogs 版本索引（首次），并预载最新版本正文。
+    /// 各版本正文按需加载：打开面板只载当前版本，切版本再读对应文件。
+    /// </summary>
+    private async Task EnsureChangelogIndexLoadedAsync()
+    {
+        if (ViewModel.ChangelogVersions.Count > 0)
+        {
+            return;
+        }
+
+        var indexJson = await AssetLoader.ReadAllTextAsync(
+            new Uri("avares://ClassIsland/Assets/Documents/ChangeLogs/index.json"));
+        var options = new JsonSerializerOptions
+        {
+            PropertyNameCaseInsensitive = true,
+            ReadCommentHandling = JsonCommentHandling.Skip
+        };
+        ViewModel.ChangelogVersions =
+            JsonSerializer.Deserialize<ChangelogIndex>(indexJson, options)?.Entries ?? [];
+        // 「当前版本」徽章：与运行时版本号一致的条目高亮（AppVersion=2.1.1.4 这类四段号直接对上）
+        var runningVersion = AppBase.AppVersion;
+        foreach (var entry in ViewModel.ChangelogVersions)
+        {
+            entry.IsCurrent = entry.Version == runningVersion;
+        }
+        await LoadChangelogVersionAsync(ViewModel.ChangelogVersions.FirstOrDefault()?.File ?? "");
+    }
+
+    private async void ChangelogPanel_OnVersionSelected(object? sender, string file)
+    {
+        if (file == _currentLoadedChangelogFile)
+        {
+            return;
+        }
+
+        await LoadChangelogVersionAsync(file);
+    }
+
+    private async Task LoadChangelogVersionAsync(string file)
+    {
+        if (string.IsNullOrWhiteSpace(file))
+        {
+            return;
+        }
+
+        try
+        {
+            var raw = await AssetLoader.ReadAllTextAsync(
+                new Uri($"avares://ClassIsland/Assets/Documents/ChangeLogs/{file}"));
+            var doc = ChangeLogParser.Parse(raw);
+            // 正源 Markdown 不携带发布日期与发布者，从索引条目回填版本头展示所需字段
+            var entry = ViewModel.ChangelogVersions.FirstOrDefault(v => v.File == file);
+            if (entry != null)
+            {
+                doc.Tag = entry.Tag;
+                doc.Lead = doc.Lead.Length > 0 ? doc.Lead : entry.Lead;
+                doc.Author = entry.Author;
+                if (DateTime.TryParse(entry.Date, out var parsedDate))
+                {
+                    doc.Date = parsedDate;
+                }
+            }
+            ViewModel.ChangelogPanelDocument = doc;
+            _currentLoadedChangelogFile = file;
+        }
+        catch (Exception ex)
+        {
+            ViewModel.Logger.LogError(ex, "加载更新日志版本 {File} 失败", file);
+        }
+    }
+
+    private void ChangelogPanel_OnRequestClose(object? sender, EventArgs e)
+    {
+        CloseDrawer();
+    }
+
+    /// <summary>
+    /// 更新日志与插件 README 走同一条 Markdig 清洗管线：GitHub 通知块剥标记（[!caution]
+    /// 一类原文会直接漏到渲染层）、裸 URL 链接化、徽章图抽离、空行归一。
+    /// 抽屉与新版本 Tab 只渲染正文，抽走的横幅与徽章不在此展示。
+    /// </summary>
+    private static string CleanChangeLog(string raw)
+    {
+        return ClassIsland.Services.MarketReadmeProcessor.Process(raw, null, null).BodyMarkdown;
     }
 
     private async void MenuItemDownloadOnly_OnClick(object? sender, RoutedEventArgs e)

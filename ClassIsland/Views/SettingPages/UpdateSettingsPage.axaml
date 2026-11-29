@@ -63,16 +63,11 @@
                 </ListBox.ItemTemplate>
             </ListBox>
         </Grid>
-        <Grid x:Key="ChangeLogDrawer" Width="500">
-            <mdxaml:MarkdownScrollViewer
-                Engine="{x:Static helpers:MarkdownConvertHelper.Engine}"
-                Margin="12"
-                Markdown="{Binding ViewModel.ChangeLogDocument}">
-                <mdxaml:MarkdownScrollViewer.Styles>
-                    <StyleInclude Source="avares://ClassIsland.Core/Themes/RichTextStyles.axaml" />
-                </mdxaml:MarkdownScrollViewer.Styles>
-            </mdxaml:MarkdownScrollViewer>
-        </Grid>
+        <settingPages:ChangelogPanel x:Key="ChangeLogDrawer" x:Shared="False"
+                                     Document="{Binding ViewModel.ChangelogPanelDocument}"
+                                     Versions="{Binding ViewModel.ChangelogVersions}"
+                                     RequestClose="ChangelogPanel_OnRequestClose"
+                                     VersionSelected="ChangelogPanel_OnVersionSelected"/>
     </ci:SettingsPageBase.Resources>
     <ScrollViewer>
         <StackPanel Classes="settings-container animated-intro" Spacing="6">
