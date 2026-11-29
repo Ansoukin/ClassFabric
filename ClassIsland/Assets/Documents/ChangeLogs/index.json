@@ -1,0 +1,44 @@
+{
+  "entries": [
+    {
+      "version": "2.1.1.4",
+      "tag": "Developer Preview 4",
+      "date": "2026-11-03",
+      "file": "2.1.1.4.md",
+      "lead": "这是 ClassFabric 2.2 “MikHail（米哈伊尔）”的第四个开发者预览版本，包含自上个版本以来的多项功能更新与问题修复。部分功能仍在开发中，尚未完成。开发者预览版本可能存在不稳定或功能不完整的情况，建议在测试环境中使用。",
+      "author": "github-actions[bot]"
+    },
+    {
+      "version": "2.1.1.3",
+      "tag": "Developer Preview 3",
+      "date": "2026-10-02",
+      "file": "2.1.1.3.md",
+      "lead": "这是 ClassFabric 2.2 “MikHail（米哈伊尔）”的第三个开发者预览版本，带来多语言界面、课表编辑器视觉增强与多项上游同步改进。开发者预览版本可能仍存在不稳定或功能不完整的情况，建议在测试环境中使用。",
+      "author": "github-actions[bot]"
+    },
+    {
+      "version": "2.1.1.2",
+      "tag": "Developer Preview 2",
+      "date": "2026-09-13",
+      "file": "2.1.1.2.md",
+      "lead": "这是 ClassFabric 2.2 “MikHail（米哈伊尔）”的第二个开发者预览版本，主要用于验证 GitHub Releases 自动更新链路的端到端可用性。本版本为临时验证版本，验证完成后可能被移除或替换。不建议使用该版本，请使用最新开发者预览版本 2.1.1.3！",
+      "author": "github-actions[bot]"
+    },
+    {
+      "version": "2.1.1.1",
+      "tag": "Developer Preview 1",
+      "date": "2026-09-10",
+      "file": "2.1.1.1.md",
+      "lead": "这是 ClassFabric 2.2 “MikHail（米哈伊尔）”的首个开发者预览版本。在此版本中，我们正式将项目重命名为 ClassFabric，新增了 ClassIsland 插件兼容层，并修复了档案编辑器中的一个问题。不建议在任何环境使用，请使用版本号不小于 2.1.1.3 的版本！",
+      "author": "github-actions[bot]"
+    },
+    {
+      "version": "2.1.0.1",
+      "tag": "2.1.0.1",
+      "date": "2026-09-08",
+      "file": "2.1.0.1.md",
+      "lead": "这是 ClassFabric 的首个公开发布版本。在本版本中，全新的岛式竖版课表与竖条上下课提醒现已可用。",
+      "author": "github-actions[bot]"
+    }
+  ]
+}
