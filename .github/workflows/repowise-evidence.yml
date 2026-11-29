@@ -13,11 +13,14 @@ jobs:
       id-token: write
     steps:
       # 版本号由 SimpleGitInfoGenerator 从 git 标签生成（根 AssemblyInfo.cs 的 GitInfo.Tag），
-      # 浅克隆无标签会把 git 报错文本当版本号，CS7034——必须完整历史+标签
+      # 浅克隆无标签会把 git 报错文本当版本号，CS7034——必须完整历史+标签。
+      # ClassIsland.csproj 经 ProjectReference 引用 vendors/EdgeTtsSharp 子模块（Edge_tts_sharp/
+      # eVoice 及其传递依赖 WebSocketSharp-netstandard 都来自它），不拉子模块则整链 CS0246。
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
           fetch-tags: true
+          submodules: recursive
 
       - uses: actions/setup-dotnet@v4
         with:
