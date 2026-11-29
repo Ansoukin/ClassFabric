@@ -12,7 +12,12 @@ jobs:
       contents: read
       id-token: write
     steps:
+      # 版本号由 SimpleGitInfoGenerator 从 git 标签生成（根 AssemblyInfo.cs 的 GitInfo.Tag），
+      # 浅克隆无标签会把 git 报错文本当版本号，CS7034——必须完整历史+标签
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
 
       - uses: actions/setup-dotnet@v4
         with:
