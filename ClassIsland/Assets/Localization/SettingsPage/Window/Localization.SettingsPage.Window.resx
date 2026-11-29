@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -282,7 +282,7 @@
     <comment>窗口设置-RippleEffectHeader</comment>
   </data>
   <data name="RippleEffectDescription" xml:space="preserve">
-    <value>提醒播放时在主界面所在显示器播放一圈涟漪扩散动画。官方提醒特效开启时自动让位，避免双重特效。</value>
+    <value>提醒播放时在主界面所在显示器播放一圈涟漪扩散动画。默认提醒特效开启时自动让位，避免双重特效。</value>
     <comment>窗口设置-RippleEffectDescription</comment>
   </data>
   <data name="RippleEffectFpsContent" xml:space="preserve">
@@ -318,7 +318,7 @@
     <comment>窗口设置-RippleEffectManualOverrideContent</comment>
   </data>
   <data name="RippleEffectManualOverrideDescription" xml:space="preserve">
-    <value>选择官方特效风格时，额外叠加播放涟漪特效。</value>
+    <value>选择默认特效风格时，额外叠加播放涟漪特效。</value>
     <comment>窗口设置-RippleEffectManualOverrideDescription</comment>
   </data>
 </root>

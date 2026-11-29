@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -282,7 +282,7 @@
     <comment>窗口设置-RippleEffectHeader</comment>
   </data>
   <data name="RippleEffectDescription" xml:space="preserve">
-    <value>Plays a ripple animation across the monitor of the main window when a notification starts. It steps aside automatically when official notification effects are on, to avoid double effects.</value>
+    <value>Plays a ripple animation across the monitor of the main window when a notification starts. It steps aside automatically when default notification effects are on, to avoid double effects.</value>
     <comment>窗口设置-RippleEffectDescription</comment>
   </data>
   <data name="RippleEffectFpsContent" xml:space="preserve">
@@ -318,7 +318,7 @@
     <comment>窗口设置-RippleEffectManualOverrideContent</comment>
   </data>
   <data name="RippleEffectManualOverrideDescription" xml:space="preserve">
-    <value>Plays the ripple in addition when the official effect style is selected.</value>
+    <value>Plays the ripple in addition when the default effect style is selected.</value>
     <comment>窗口设置-RippleEffectManualOverrideDescription</comment>
   </data>
 </root>

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -246,11 +246,11 @@
     <comment>提醒设置-EffectStyleContent</comment>
   </data>
   <data name="EffectStyleDescription" xml:space="preserve">
-    <value>選擇提醒特效的實現方式。漣漪特效由 FancyAnima 以 CPU 渲染提供，占用更低；官方特效為默認選項。</value>
+    <value>選擇提醒特效的實現方式。漣漪特效由 FancyAnima 以 CPU 渲染提供，占用更低；默認特效為默認選項。</value>
     <comment>提醒设置-EffectStyleDescription</comment>
   </data>
   <data name="EffectStyleOfficialOption" xml:space="preserve">
-    <value>官方特效（默認）</value>
+    <value>默認特效（默認）</value>
     <comment>提醒设置-EffectStyleOfficialOption</comment>
   </data>
   <data name="EffectStyleRippleOption" xml:space="preserve">

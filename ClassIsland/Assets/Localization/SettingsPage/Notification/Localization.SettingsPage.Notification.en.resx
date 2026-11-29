@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -246,11 +246,11 @@
     <comment>提醒设置-EffectStyleContent</comment>
   </data>
   <data name="EffectStyleDescription" xml:space="preserve">
-    <value>Choose how notification effects are rendered. The ripple effect is provided by FancyAnima with CPU rendering for lower overhead; official effects are the default.</value>
+    <value>Choose how notification effects are rendered. The ripple effect is provided by FancyAnima with CPU rendering for lower overhead; default effects are the default.</value>
     <comment>提醒设置-EffectStyleDescription</comment>
   </data>
   <data name="EffectStyleOfficialOption" xml:space="preserve">
-    <value>Official effects (default)</value>
+    <value>Default effects (default)</value>
     <comment>提醒设置-EffectStyleOfficialOption</comment>
   </data>
   <data name="EffectStyleRippleOption" xml:space="preserve">
