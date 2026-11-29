@@ -104,6 +104,18 @@ public partial class PluginsSettingsPageViewModel : ObservableRecipient
         }
     }
 
+    /// <summary>
+    /// 给全部内置插件补展示图标。内置插件列表卡片要在未点选时就显示真实图标，
+    /// 不能等用户点进详情才补；市场索引就绪前后各调一次即可全覆盖。
+    /// </summary>
+    internal void RefreshBuiltInMarketResources()
+    {
+        foreach (var info in EmbeddedPluginRegistry.BuiltInPlugins)
+        {
+            ApplyBuiltInMarketResources(info);
+        }
+    }
+
     /// <summary>README 没有图片时轮播整体隐藏；有图时供绑定判断。</summary>
     public bool HasGalleryImages => GalleryImages.Count > 0;
 

@@ -109,7 +109,25 @@ public class PluginInfo : ObservableRecipient, IMarketplaceItemInfo
     /// <summary>
     /// 图标真实路径
     /// </summary>
-    public string RealIconPath { get; set; } = "";
+    /// <remarks>
+    /// 内置插件的展示图标取自市场索引，补齐时机晚于列表首次渲染，
+    /// 所以这里必须发属性变更通知，列表卡片绑定才能跟着刷新。
+    /// </remarks>
+    public string RealIconPath
+    {
+        get => _realIconPath;
+        set
+        {
+            if (_realIconPath == value)
+            {
+                return;
+            }
+            _realIconPath = value;
+            OnPropertyChanged();
+        }
+    }
+
+    private string _realIconPath = "";
 
     /// <summary>
     /// 插件加载时错误

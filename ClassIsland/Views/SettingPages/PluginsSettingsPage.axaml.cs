@@ -719,6 +719,8 @@ public partial class PluginsSettingsPage : SettingsPageBase
     private void PluginsSettingsPage_OnLoaded(object sender, RoutedEventArgs e)
     {
         ViewModel.Activate();
+        // 市场索引已就绪（本地缓存命中）时，进入页面立刻把内置插件列表图标补齐
+        ViewModel.RefreshBuiltInMarketResources();
         ViewModel.PropertyChanged += ViewModelOnPropertyChanged;
         ViewModel.PluginMarketService.RestartRequested += OnPluginMarketServiceOnRestartRequested;
         ((INotifyCollectionChanged)ViewModel.PluginMarketService.MergedPlugins).CollectionChanged += MergedPluginsOnCollectionChanged;
@@ -741,10 +743,6 @@ public partial class PluginsSettingsPage : SettingsPageBase
 
     private void MergedPluginsOnCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {
-        if (ViewModel.SelectedDetailPlugin is not { IsBuiltIn: true })
-        {
-            return;
-        }
         if (Interlocked.Exchange(ref _builtinDetailRetryPending, 1) == 1)
         {
             return;
@@ -752,8 +750,9 @@ public partial class PluginsSettingsPage : SettingsPageBase
         Dispatcher.UIThread.Post(() =>
         {
             _builtinDetailRetryPending = 0;
-            // 市场索引可能晚于详情打开才就绪（首次启动后台下载、手动刷新等），
-            // 就绪后在这里把内置插件的图标与 README 自动补上。
+            // 市场索引可能晚于页面加载才就绪（首次启动后台下载、手动刷新等），
+            // 就绪后在这里把内置插件列表图标与当前详情的资源自动补上。
+            ViewModel.RefreshBuiltInMarketResources();
             if (ViewModel.SelectedDetailPlugin is { IsBuiltIn: true } info)
             {
                 ViewModel.ApplyBuiltInMarketResources(info);
