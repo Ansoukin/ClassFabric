@@ -1,6 +1,14 @@
 {
   "entries": [
     {
+      "version": "2.1.1.5",
+      "tag": "Developer Preview 5",
+      "date": "2026-11-30",
+      "file": "2.1.1.5.md",
+      "lead": "这是 ClassFabric 2.2 “MikHail（米哈伊尔）”的第五个开发者预览版本，包含自上个版本以来的多项功能更新与问题修复。部分功能仍在开发中，尚未完成。开发者预览版本可能存在不稳定或功能不完整的情况，建议在测试环境中使用。",
+      "author": "github-actions[bot]"
+    },
+    {
       "version": "2.1.1.4",
       "tag": "Developer Preview 4",
       "date": "2026-11-03",
