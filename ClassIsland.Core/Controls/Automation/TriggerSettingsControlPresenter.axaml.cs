@@ -28,6 +28,7 @@ public partial class TriggerSettingsControlPresenter : UserControl
         set => SetValue(IdProperty, value);
     }
 
+
     public TriggerSettingsControlPresenter()
     {
         InitializeComponent();
@@ -45,7 +46,8 @@ public partial class TriggerSettingsControlPresenter : UserControl
 
 
         var settings = Settings.Settings;
-        RootContentPresenter.Content = TriggerSettingsControlBase.GetInstance(Settings.AssociatedTriggerInfo, ref settings);
+        var control = TriggerSettingsControlBase.GetInstance(Settings.AssociatedTriggerInfo, ref settings);
         Settings.Settings = settings;
+        RootContentPresenter.Content = control;
     }
 }

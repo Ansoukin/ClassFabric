@@ -13,7 +13,7 @@ using TimeCrontab;
 namespace ClassIsland.Services.Automation.Triggers;
 
 [AutomationCategory("课程与时间")]
-[TriggerInfo("classisland.cron", "cron", "\ue125")]
+[TriggerInfo("classisland.cron", "定时触发", "\ue125")]
 public class CronTrigger : TriggerBase<CronTriggerSettings>
 {
     // Task.Delay 的正常调度误差在毫秒级；超过该容差视为应用内时间发生过跳变
@@ -26,6 +26,22 @@ public class CronTrigger : TriggerBase<CronTriggerSettings>
 
     ILogger<CronTrigger> Logger { get; } = App.GetService<ILogger<CronTrigger>>();
     IExactTimeService ExactTimeService { get; } = App.GetService<IExactTimeService>();
+
+    /// <summary>
+    /// 按段数选择解析格式：6 段按"秒在前"解释，7 段再带年份，其余走默认五段式。
+    /// 触发器与设置面板共用同一入口，保证校验与实际触发行为一致。
+    /// </summary>
+    public static Crontab ParseCron(string expression)
+    {
+        var text = expression.Trim();
+        var format = text.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length switch
+        {
+            6 => CronStringFormat.WithSeconds,
+            7 => CronStringFormat.WithSecondsAndYears,
+            _ => CronStringFormat.Default
+        };
+        return Crontab.Parse(text, format);
+    }
 
     public override void Loaded()
     {
@@ -81,14 +97,14 @@ public class CronTrigger : TriggerBase<CronTriggerSettings>
 
         try
         {
-            _crontab = Crontab.Parse(Settings.CronExpression);
+            _crontab = ParseCron(Settings.CronExpression);
 
             var now = ExactTimeService.GetCurrentLocalDateTime();
             Logger.LogInformation("cron 表达式解析成功，下次触发时间：{}", _crontab.GetNextOccurrence(now).ToLongTimeString());
             _stopCancellationTokenSource = new CancellationTokenSource();
             Task.Factory.StartNew(CronWorker, TaskCreationOptions.LongRunning);
         }
-        catch (TimeCrontabException ex)
+        catch (Exception ex)
         {
             Logger.LogWarning(ex, "cron 表达式解析失败：");
         }

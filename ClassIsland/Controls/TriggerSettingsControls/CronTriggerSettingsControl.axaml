@@ -1,4 +1,4 @@
-﻿<ci:TriggerSettingsControlBase x:Class="ClassIsland.Controls.TriggerSettingsControls.CronTriggerSettingsControl"
+<ci:TriggerSettingsControlBase x:Class="ClassIsland.Controls.TriggerSettingsControls.CronTriggerSettingsControl"
                                x:TypeArguments="triggers:CronTriggerSettings"
       xmlns="https://github.com/avaloniaui"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -6,12 +6,330 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:local="clr-namespace:ClassIsland.Controls.TriggerSettingsControls"
       xmlns:ci="http://classisland.tech/schemas/xaml/core"
+      xmlns:controls="clr-namespace:ClassIsland.Controls.TriggerSettingsControls"
       xmlns:triggers="clr-namespace:ClassIsland.Models.Automation.Triggers"
       mc:Ignorable="d"
       d:DesignHeight="450" d:DesignWidth="800"
       >
 
-    <Grid DataContext="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=local:CronTriggerSettingsControl}}">
-        <TextBox Text="{Binding Settings.CronExpression}"/>
-    </Grid>
+    <UserControl.Styles>
+        <Style Selector="TextBlock.hint">
+            <Setter Property="Opacity" Value="0.6"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <!--  无效态标题：红字大字，比正常标题略小。  -->
+        <Style Selector="TextBlock.invalid">
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}"/>
+        </Style>
+        <!--  告示盒：提示行 + 可选按钮行，警告黄底。  -->
+        <Style Selector="Border.info">
+            <Setter Property="Padding" Value="12 8"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Background" Value="{DynamicResource InfoBarWarningSeverityBackgroundBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource InfoBarBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style Selector="Border.info > StackPanel > TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <!--  逐段解释卡片：默认走主题控件底色与描边；错误段叠加 Classes.bad 红色调（跟随主题深浅色）。  -->
+        <Style Selector="Border.part">
+            <Setter Property="Margin" Value="0 0 4 0"/>
+            <Setter Property="Padding" Value="4"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style Selector="Border.part.bad">
+            <Setter Property="Background" Value="{DynamicResource SystemFillColorCriticalBackgroundBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource SystemFillColorCriticalBrush}"/>
+        </Style>
+        <Style Selector="Border.part > StackPanel > TextBlock">
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <Style Selector="TextBlock.partLabel">
+            <Setter Property="Opacity" Value="0.6"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+    </UserControl.Styles>
+
+    <!--  根节点把 DataContext 指向控件自身：宿主数据模板会把触发器数据项作为继承
+          DataContext 传入，不覆盖则 ViewModel.* 路径解析不到导致绑定整体失效。  -->
+    <StackPanel DataContext="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=local:CronTriggerSettingsControl}}"
+                Spacing="6">
+
+        <!--  摘要按钮：已由 code-behind 填进宿主头部槽位（与删除/下拉同行）。
+              若宿主槽位缺失（理论不发生），此内联按钮兜底显示。  -->
+        <Button x:Name="InlineSummaryButton"
+                Theme="{StaticResource TransparentButton}"
+                Click="Expand_OnClick"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                IsVisible="{Binding ViewModel.HeaderFallbackVisible}">
+            <StackPanel Orientation="Horizontal">
+                <ci:IconText Glyph="{ci:FI ClockRegular}"
+                             Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
+                <TextBlock Text="{Binding ViewModel.Summary}"
+                           Margin="7 0 0 0"
+                           Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
+            </StackPanel>
+        </Button>
+
+        <!--  展开面板：卡片底、边框、12px 内距，左缘与外层卡片边框对齐。  -->
+        <Border IsVisible="{Binding ViewModel.IsExpanded}"
+                Padding="12"
+                CornerRadius="4"
+                Margin="0 6 0 4"
+                Background="{DynamicResource ComboBoxBackground}"
+                BorderBrush="{DynamicResource ComboBoxBorderBrush}"
+                BorderThickness="1"
+                HorizontalAlignment="Stretch">
+            <StackPanel Spacing="6">
+
+                <TextBlock Text="{Binding ViewModel.Headline}" FontSize="18" FontWeight="Bold" TextWrapping="Wrap"/>
+                <!--  无效态：红色大字报原因，其下说明现在靠什么跑。  -->
+                <TextBlock Classes="invalid"
+                           Text="{Binding ViewModel.InvalidHeadline}"
+                           IsVisible="{Binding ViewModel.HasInvalidHeadline}"/>
+                <TextBlock Classes="hint"
+                           Text="{Binding ViewModel.NextText}"
+                           IsVisible="{Binding ViewModel.HasNextText}"/>
+                <TextBlock Classes="hint"
+                           Text="{Binding ViewModel.InvalidHint}"
+                           IsVisible="{Binding ViewModel.HasInvalidHint}"/>
+
+                <TabStrip Theme="{StaticResource TabStripStyle}"
+                          Classes="compact"
+                          HorizontalAlignment="Stretch"
+                          IsVisible="{Binding !ViewModel.IsManual}"
+                          SelectedIndex="{Binding ViewModel.Mode}">
+                    <TabStrip.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="5"/>
+                        </ItemsPanelTemplate>
+                    </TabStrip.ItemsPanel>
+                    <TabStripItem>
+                        <ci:AnimatedIconButton Glyph="{ci:FI TimerRegular}" Text="分钟"
+                                               Classes="display-role" IsKeepingExpanded="True"/>
+                    </TabStripItem>
+                    <TabStripItem>
+                        <ci:AnimatedIconButton Glyph="{ci:FI ClockRegular}" Text="每小时"
+                                               Classes="display-role" IsKeepingExpanded="True"/>
+                    </TabStripItem>
+                    <TabStripItem>
+                        <ci:AnimatedIconButton Glyph="{ci:FI CalendarDayRegular}" Text="每天"
+                                               Classes="display-role" IsKeepingExpanded="True"/>
+                    </TabStripItem>
+                    <TabStripItem>
+                        <ci:AnimatedIconButton Glyph="{ci:FI CalendarLtrRegular}" Text="每周"
+                                               Classes="display-role" IsKeepingExpanded="True"/>
+                    </TabStripItem>
+                    <TabStripItem>
+                        <ci:AnimatedIconButton Glyph="{ci:FI CalendarStarRegular}" Text="每年"
+                                               Classes="display-role" IsKeepingExpanded="True"/>
+                    </TabStripItem>
+                </TabStrip>
+
+                <StackPanel IsVisible="{Binding ViewModel.ShowMinute}" Spacing="6">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="每" VerticalAlignment="Center"/>
+                        <NumericUpDown Width="130" Minimum="1" Maximum="59" FormatString="0"
+                                       Value="{Binding ViewModel.Interval}"/>
+                        <TextBlock Text="分钟触发一次" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <ListBox Theme="{StaticResource ChipListBoxTheme}"
+                             ItemsSource="{Binding ViewModel.MinutePresets}"
+                             SelectedItem="{Binding ViewModel.MinutePreset}"
+                             HorizontalAlignment="Left">
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel Orientation="Horizontal"/>
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Label}" HorizontalAlignment="Center"/>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <TextBlock Classes="hint"
+                               IsVisible="{Binding ViewModel.IsUneven}"
+                               Text="{Binding ViewModel.MinuteResetsWarning}"/>
+                </StackPanel>
+
+                <StackPanel IsVisible="{Binding ViewModel.ShowHour}" Spacing="6">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="每小时的第" VerticalAlignment="Center"/>
+                        <NumericUpDown Width="130" Minimum="0" Maximum="59" FormatString="0"
+                                       Value="{Binding ViewModel.MinuteOfHour}"/>
+                        <TextBlock Text="分钟触发" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <ListBox Theme="{StaticResource ChipListBoxTheme}"
+                             ItemsSource="{Binding ViewModel.HourPresets}"
+                             SelectedItem="{Binding ViewModel.HourPreset}"
+                             HorizontalAlignment="Left">
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel Orientation="Horizontal"/>
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Label}" HorizontalAlignment="Center"/>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
+
+                <StackPanel IsVisible="{Binding ViewModel.ShowWeek}" Spacing="6">
+                    <TextBlock Text="当今天是："/>
+                    <ListBox Theme="{StaticResource ChipListBoxTheme}"
+                             ItemsSource="{Binding ViewModel.WeekDays}"
+                             SelectionMode="Multiple,Toggle"
+                             Selection="{Binding ViewModel.DaySelection}"
+                             HorizontalAlignment="Left">
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel Orientation="Horizontal"/>
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Label}" HorizontalAlignment="Center"/>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Classes="hint" Text="快速选择" VerticalAlignment="Center"/>
+                        <Button Theme="{StaticResource TransparentButton}" Content="工作日" Tag="12345" Click="Days_OnClick"/>
+                        <Button Theme="{StaticResource TransparentButton}" Content="周末" Tag="60" Click="Days_OnClick"/>
+                        <Button Theme="{StaticResource TransparentButton}" Content="每天" Tag="1234560" Click="Days_OnClick"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel IsVisible="{Binding ViewModel.ShowYear}" Spacing="6">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="日期" VerticalAlignment="Center"/>
+                        <controls:DateFieldControl Month="{Binding ViewModel.MonthIndex, Mode=TwoWay}"
+                                                   Day="{Binding ViewModel.DayIndex, Mode=TwoWay}"/>
+                        <TextBlock Text="每年重复" Opacity="0.6" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock Classes="hint"
+                               IsVisible="{Binding ViewModel.IsLeapDay}"
+                               Text="2 月 29 日只在闰年出现，大约每 4 年触发一次。"/>
+                </StackPanel>
+
+                <StackPanel IsVisible="{Binding ViewModel.ShowTime}" Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="时间" VerticalAlignment="Center"/>
+                    <controls:TimeFieldControl Time="{Binding ViewModel.Time}"/>
+                </StackPanel>
+
+                <StackPanel IsVisible="{Binding ViewModel.IsManual}" Spacing="6">
+                    <TextBlock Text="Cron 表达式"/>
+                    <TextBox FontFamily="Consolas" Text="{Binding ViewModel.Draft}"/>
+                    <ItemsControl ItemsSource="{Binding ViewModel.ManualParts}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="5"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Classes="part" Classes.bad="{Binding IsBad}">
+                                    <StackPanel Spacing="1">
+                                        <TextBlock Classes="partLabel" Text="{Binding Label}" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="{Binding Raw}" FontFamily="Consolas" HorizontalAlignment="Center"/>
+                                        <TextBlock Classes="partLabel" Text="{Binding Meaning}"
+                                                   HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <!--  日与周都写了具体值：两者是"且"关系，快捷模板表达不了这种组合。  -->
+                    <Border Classes="info" IsVisible="{Binding ViewModel.HasDayWeekBoth}">
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="日和周需要同时满足。例如 13 日 + 周五，只在 13 日恰好是周五时触发。"/>
+                        </StackPanel>
+                    </Border>
+                    <!--  确认框：快捷配置无法表示当前草稿时，在告示盒内给两个出口。  -->
+                    <Border Classes="info" IsVisible="{Binding ViewModel.PendingReplace}">
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="{Binding ViewModel.PendingReplaceText}"/>
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <Button Content="保留表达式" Click="Keep_OnClick"/>
+                                <Button Content="改用快捷配置" Click="Replace_OnClick"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <Separator Margin="0 4"/>
+                <StackPanel Orientation="Horizontal" Spacing="7">
+                    <ci:IconText Glyph="{ci:FI ClockRegular}" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding ViewModel.PreviewTitle}" VerticalAlignment="Center"/>
+                </StackPanel>
+                <ItemsControl ItemsSource="{Binding ViewModel.Next}" IsVisible="{Binding ViewModel.HasPreview}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="3"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Margin="0 0 4 0" Padding="5 8" CornerRadius="4"
+                                    Background="{DynamicResource ComboBoxBackground}"
+                                    BorderBrush="{Binding IsFirst, Converter={x:Static local:CronTriggerSettingsControl.OccBorder}}"
+                                    BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Date}" FontSize="12" Opacity="0.6"/>
+                                    <TextBlock Text="{Binding Time}" FontSize="16" FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding Relative}" FontSize="12" Opacity="0.6"/>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock Classes="hint"
+                           IsVisible="{Binding !ViewModel.HasPreview}"
+                           Text="暂无可预览的触发时间"/>
+
+                <Separator Margin="0 4"/>
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="4">
+                        <Button Theme="{StaticResource TransparentButton}" Click="Manual_OnClick">
+                            <ci:IconText Glyph="{Binding ViewModel.ManualToggleIcon}"
+                                         Text="{Binding ViewModel.ManualText}"
+                                         Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
+                        </Button>
+                        <Button Theme="{StaticResource TransparentButton}"
+                                Content="撤销替换"
+                                IsVisible="{Binding ViewModel.CanUndo}"
+                                Click="Undo_OnClick"/>
+                        <Button Theme="{StaticResource TransparentButton}"
+                                Content="还原修改"
+                                IsVisible="{Binding ViewModel.CanRevertDirty}"
+                                Click="Revert_OnClick"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2"
+                                IsVisible="{Binding !ViewModel.IsManual}">
+                        <TextBlock Text="{Binding ViewModel.Expression}"
+                                   FontFamily="Consolas" Opacity="0.545"
+                                   VerticalAlignment="Center"/>
+                        <Button Theme="{StaticResource TransparentButton}" Click="Copy_OnClick"
+                                ToolTip.Tip="复制表达式">
+                            <ci:IconText Glyph="{ci:FI CopyRegular}"
+                                         Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </StackPanel>
 </ci:TriggerSettingsControlBase>

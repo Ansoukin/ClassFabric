@@ -17,6 +17,7 @@ public abstract class TriggerSettingsControlBase : UserControl, INotifyPropertyC
 {
     [NotNull] internal object? SettingsInternal { get; set; }
 
+
     /// <summary>
     /// 从设置对象获取控件实例。
     /// </summary>
@@ -81,4 +82,5 @@ public abstract class TriggerSettingsControlBase<T> : TriggerSettingsControlBase
     /// 当前控件的设置
     /// </summary>
     public T Settings => (SettingsInternal as T)!;
+
 }

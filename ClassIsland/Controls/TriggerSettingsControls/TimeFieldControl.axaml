@@ -1,0 +1,30 @@
+<UserControl x:Class="ClassIsland.Controls.TriggerSettingsControls.TimeFieldControl"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:system="clr-namespace:System;assembly=System.Runtime">
+    <!--  时间字段：FluentAvalonia TimePicker（滚轮浮层，与档案编辑时间点控件同源）+ 常用时刻胶囊。  -->
+    <StackPanel Orientation="Horizontal" Spacing="8">
+        <TimePicker x:Name="Picker"
+                    Width="128"
+                    UseSeconds="False"
+                    SelectedTime="{Binding Time, RelativeSource={RelativeSource AncestorType=UserControl}, Mode=TwoWay}">
+            <TimePicker.Resources>
+                <system:Double x:Key="TimePickerThemeMinWidth">128</system:Double>
+            </TimePicker.Resources>
+        </TimePicker>
+        <ListBox Theme="{StaticResource ChipListBoxTheme}"
+                 x:Name="PresetList"
+                 HorizontalAlignment="Left"
+                 SelectionChanged="PresetList_OnSelectionChanged">
+            <ListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel Orientation="Horizontal"/>
+                </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <ListBoxItem Content="07:30"/>
+            <ListBoxItem Content="08:00"/>
+            <ListBoxItem Content="12:00"/>
+            <ListBoxItem Content="18:00"/>
+        </ListBox>
+    </StackPanel>
+</UserControl>

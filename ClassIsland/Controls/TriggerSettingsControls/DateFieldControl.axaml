@@ -1,0 +1,8 @@
+<UserControl x:Class="ClassIsland.Controls.TriggerSettingsControls.DateFieldControl"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!--  日期字段：CalendarDatePicker（日历浮层）选择月日。  -->
+    <CalendarDatePicker x:Name="Picker"
+                        Width="150"
+                        SelectedDate="{Binding DateValue, RelativeSource={RelativeSource AncestorType=UserControl}, Mode=TwoWay}"/>
+</UserControl>
