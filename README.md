@@ -15,6 +15,8 @@
 ![.NET 版本](https://img.shields.io/badge/.NET-10-512bd4?style=flat-square)
 ![GitHub Repo size](https://img.shields.io/github/repo-size/Ansoukin/ClassFabric?style=flat-square&color=3cb371)
 [![GitHub Repo Languages](https://img.shields.io/github/languages/top/Ansoukin/ClassFabric?style=flat-square)](https://github.com/Ansoukin/ClassFabric/search?l=c%23)
+[![翻译](https://img.shields.io/badge/翻译-Weblate-%232ccce3?style=flat-square&logo=weblate)](https://hosted.weblate.org/engage/classfabric/)
+[![翻译进度](https://hosted.weblate.org/widget/classfabric/svg-badge.svg)](https://hosted.weblate.org/engage/classfabric/)
 
 ClassFabric 是一款适用于班级多媒体屏幕的课表信息显示工具，在 Windows 设备上即可呈现课表、提醒、天气等信息。<br/>
 名字中的 “Fabric” 取自 Minecraft 模组加载器 Fabric，寓意把社区与个人的功能连接在一起。
@@ -180,6 +182,18 @@ ClassFabric 与部分会修改窗口材质的窗口美化工具（如 Mica For E
 
 项目结构可以参考 [DeepWiki](https://deepwiki.com/Ansoukin/ClassFabric)。 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/Ansoukin/ClassFabric)
 
+## 翻译
+
+ClassFabric 的界面翻译通过 [Weblate](https://hosted.weblate.org/engage/classfabric/) 进行，简体中文为源语言，欢迎参与英文与繁体中文的翻译。
+
+[![翻译进度](https://hosted.weblate.org/widget/classfabric/multi-blue.svg)](https://hosted.weblate.org/engage/classfabric/)
+
+[![Main 翻译进度](https://hosted.weblate.org/widget/classfabric/main/open-graph.png)](https://hosted.weblate.org/engage/classfabric/main/)
+
+- **参与翻译**：访问 [Weblate 项目页](https://hosted.weblate.org/projects/classfabric/)，选择组件即可在线翻译
+- **翻译内容**：当前覆盖主界面（Main），其余资源组将逐步接入
+- 译文与源码一同保存在本仓库 `ClassIsland/Assets/Localization/` 下，随版本发布
+
 ## 致谢
 
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
@@ -278,6 +292,8 @@ ClassFabric 与部分会修改窗口材质的窗口美化工具（如 Mica For E
 本项目使用了[这些第三方库和框架](./doc/Dependencies.md)。
 
 感谢 [JetBrains](https://www.jetbrains.com.cn/) 为本项目的开发人员提供的[开源开发许可证](https://www.jetbrains.com.cn/community/opensource/)。
+
+感谢 [Weblate](https://weblate.org/) 提供的免费翻译平台。
 
 更详细的致谢信息请在[【应用设置】->【关于 ClassFabric】](classisland://app/settings/about)界面中查看。
 
