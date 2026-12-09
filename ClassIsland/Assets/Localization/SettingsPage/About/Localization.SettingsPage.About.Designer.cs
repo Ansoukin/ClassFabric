@@ -554,5 +554,230 @@ namespace ClassIsland.Assets.Localization.SettingsPage.About {
                 return ResourceManager.GetString("ViewInBrowser", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   查找类似 帮助与反馈 的本地化字符串。
+        /// </summary>
+        public static string HelpHeader {
+            get {
+                return ResourceManager.GetString("HelpHeader", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 诊断信息 的本地化字符串。
+        /// </summary>
+        public static string DiagnosticInfoTitle {
+            get {
+                return ResourceManager.GetString("DiagnosticInfoTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 反馈问题时附上它，能更快找到原因。 的本地化字符串。
+        /// </summary>
+        public static string DiagnosticInfoHint {
+            get {
+                return ResourceManager.GetString("DiagnosticInfoHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 查看 的本地化字符串。
+        /// </summary>
+        public static string ViewAction {
+            get {
+                return ResourceManager.GetString("ViewAction", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 感谢第三方库的作者和每一位贡献成员 的本地化字符串。
+        /// </summary>
+        public static string AcknowledgementsHint {
+            get {
+                return ResourceManager.GetString("AcknowledgementsHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 本应用使用了  的本地化字符串。
+        /// </summary>
+        public static string ThirdPartyLibsCountPrefix {
+            get {
+                return ResourceManager.GetString("ThirdPartyLibsCountPrefix", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似  个第三方组件 的本地化字符串。
+        /// </summary>
+        public static string ThirdPartyLibsCountSuffix {
+            get {
+                return ResourceManager.GetString("ThirdPartyLibsCountSuffix", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 灵感来源 的本地化字符串。
+        /// </summary>
+        public static string CreditRoleInspiredBy {
+            get {
+                return ResourceManager.GetString("CreditRoleInspiredBy", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 界面主题与部分控件 的本地化字符串。
+        /// </summary>
+        public static string CreditRoleTheme {
+            get {
+                return ResourceManager.GetString("CreditRoleTheme", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 应用字体 的本地化字符串。
+        /// </summary>
+        public static string CreditRoleFont {
+            get {
+                return ResourceManager.GetString("CreditRoleFont", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 默认天气数据 的本地化字符串。
+        /// </summary>
+        public static string CreditRoleWeather {
+            get {
+                return ResourceManager.GetString("CreditRoleWeather", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 服务器资源 的本地化字符串。
+        /// </summary>
+        public static string CreditRoleServer {
+            get {
+                return ResourceManager.GetString("CreditRoleServer", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 TTS、遥测等服务资源 的本地化字符串。
+        /// </summary>
+        public static string CreditRoleServices {
+            get {
+                return ResourceManager.GetString("CreditRoleServices", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 特别感谢 的本地化字符串。
+        /// </summary>
+        public static string CreditRoleSpecialThanks {
+            get {
+                return ResourceManager.GetString("CreditRoleSpecialThanks", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 应用测试 的本地化字符串。
+        /// </summary>
+        public static string CreditRoleTesting {
+            get {
+                return ResourceManager.GetString("CreditRoleTesting", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 HarmonyOS Sans（华为） 的本地化字符串。
+        /// </summary>
+        public static string CreditBodyFont {
+            get {
+                return ResourceManager.GetString("CreditBodyFont", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 小米天气 的本地化字符串。
+        /// </summary>
+        public static string CreditBodyWeather {
+            get {
+                return ResourceManager.GetString("CreditBodyWeather", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 开源与隐私 的本地化字符串。
+        /// </summary>
+        public static string LegalHeader {
+            get {
+                return ResourceManager.GetString("LegalHeader", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 了解 ClassFabric 如何处理你的数据 的本地化字符串。
+        /// </summary>
+        public static string PrivacyPolicyHint {
+            get {
+                return ResourceManager.GetString("PrivacyPolicyHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 点一下，听听回声。 的本地化字符串。
+        /// </summary>
+        public static string EchoIdle {
+            get {
+                return ResourceManager.GetString("EchoIdle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 版本 的本地化字符串。
+        /// </summary>
+        public static string VersionLabel {
+            get {
+                return ResourceManager.GetString("VersionLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 适用于班级多媒体屏幕的课表信息显示工具 的本地化字符串。
+        /// </summary>
+        public static string AboutSlogan {
+            get {
+                return ResourceManager.GetString("AboutSlogan", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 复制版本信息 的本地化字符串。
+        /// </summary>
+        public static string CopyVersionTooltip {
+            get {
+                return ResourceManager.GetString("CopyVersionTooltip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 已复制版本信息 的本地化字符串。
+        /// </summary>
+        public static string CopyVersionSuccessToast {
+            get {
+                return ResourceManager.GetString("CopyVersionSuccessToast", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 搜索 的本地化字符串。
+        /// </summary>
+        public static string SearchPlaceholder {
+            get {
+                return ResourceManager.GetString("SearchPlaceholder", resourceCulture);
+            }
+        }
     }
 }

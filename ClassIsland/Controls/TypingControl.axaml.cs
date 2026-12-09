@@ -1,5 +1,6 @@
-using System;
+﻿using System;
 using System.Reactive.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
@@ -19,7 +20,11 @@ public partial class TypingControl : UserControl
     public string DisplayingText
     {
         get => _displayingText;
-        set => SetAndRaise(DisplayingTextProperty, ref _displayingText, value);
+        set
+        {
+            SetAndRaise(DisplayingTextProperty, ref _displayingText, value);
+            if (TextRun != null) TextRun.Text = value;
+        }
     }
 
     private string _text;
@@ -41,7 +46,12 @@ public partial class TypingControl : UserControl
     public bool IsBusy
     {
         get => _isBusy;
-        set => SetAndRaise(IsBusyProperty, ref _isBusy, value);
+        set
+        {
+            SetAndRaise(IsBusyProperty, ref _isBusy, value);
+            if (Caret != null) { Caret.Height = textBlock.FontSize; }
+            if (Caret != null) { Caret.IsVisible = value; }
+        }
     }
 
     private int _displayingIndex;
@@ -67,6 +77,12 @@ public partial class TypingControl : UserControl
     }
 
     private bool _isFirstUpdate = true;
+    private CancellationTokenSource? _typingCts;
+
+    // 短句保持原来的逐字节奏；长句把总时长压在 2.2 秒内，按时钟节拍一次多出几个字。
+    private const int CharDelayMs = 40;
+    private const int MaxTypingMs = 2200;
+    private const int LongTickMs = 30;
 
     public TypingControl()
     {
@@ -74,24 +90,49 @@ public partial class TypingControl : UserControl
         InitializeComponent();
     }
 
+    /// <summary>
+    /// 立即显示完整文本并结束打字动画（用户在打字过程中再次点击时调用）。
+    /// </summary>
+    public void Complete()
+    {
+        _typingCts?.Cancel();
+    }
+
     private async void UpdateText()
     {
-        // TODO: 动画
+        _typingCts?.Cancel();
+        var cts = _typingCts = new CancellationTokenSource();
+        var text = Text ?? "";
         IsBusy = true;
         if (!_isFirstUpdate)
         {
-            DisplayingText = "";
-            await Task.Delay(TimeSpan.FromMilliseconds(150));
-            for (int i = 0; i < Text.Length; i++)
+            try
             {
-                DisplayingText = Text[..i] + ((i / 10) % 2 == 0 ? "_" : "");
-                await Task.Delay(TimeSpan.FromMilliseconds(40));
+                DisplayingText = "";
+                await Task.Delay(TimeSpan.FromMilliseconds(150), cts.Token);
+                var fast = text.Length * CharDelayMs > MaxTypingMs;
+                var tick = fast ? LongTickMs : CharDelayMs;
+                var step = fast ? (int)Math.Ceiling(text.Length / (MaxTypingMs / (double)LongTickMs)) : 1;
+                for (var i = 0; i < text.Length; i += step)
+                {
+                    DisplayingText = text[..i];
+                    await Task.Delay(TimeSpan.FromMilliseconds(tick), cts.Token);
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                // 被跳过：直接落到下面显示完整文本
             }
         }
 
-        _isFirstUpdate = false;
+        if (_typingCts != cts)
+        {
+            // 期间文本又换了，由新的那次负责收尾
+            return;
+        }
 
-        DisplayingText = Text;  
+        _isFirstUpdate = false;
+        DisplayingText = text;
         IsBusy = false;
     }
 }

@@ -337,4 +337,104 @@
     <value>在浏览器查看</value>
     <comment>对话框"在浏览器查看"按钮</comment>
   </data>
+  <data name="HelpHeader" xml:space="preserve">
+    <value>帮助与反馈</value>
+    <comment>关于-帮助与反馈分区标题</comment>
+  </data>
+  <data name="DiagnosticInfoTitle" xml:space="preserve">
+    <value>诊断信息</value>
+    <comment>关于-诊断信息行标题</comment>
+  </data>
+  <data name="DiagnosticInfoHint" xml:space="preserve">
+    <value>反馈问题时附上它，能更快找到原因。</value>
+    <comment>关于-诊断信息行说明</comment>
+  </data>
+  <data name="ViewAction" xml:space="preserve">
+    <value>查看</value>
+    <comment>关于-查看按钮</comment>
+  </data>
+  <data name="AcknowledgementsHint" xml:space="preserve">
+    <value>感谢第三方库的作者和每一位贡献成员</value>
+    <comment>关于-鸣谢分区副标题</comment>
+  </data>
+  <data name="ThirdPartyLibsCountPrefix" xml:space="preserve">
+    <value>本应用使用了 </value>
+    <comment>关于-第三方库行说明（前段，后接数量）</comment>
+  </data>
+  <data name="ThirdPartyLibsCountSuffix" xml:space="preserve">
+    <value> 个第三方组件</value>
+    <comment>关于-第三方库行说明（后段）</comment>
+  </data>
+  <data name="CreditRoleInspiredBy" xml:space="preserve">
+    <value>灵感来源</value>
+    <comment>鸣谢网格-角色</comment>
+  </data>
+  <data name="CreditRoleTheme" xml:space="preserve">
+    <value>界面主题与部分控件</value>
+    <comment>鸣谢网格-角色</comment>
+  </data>
+  <data name="CreditRoleFont" xml:space="preserve">
+    <value>应用字体</value>
+    <comment>鸣谢网格-角色</comment>
+  </data>
+  <data name="CreditRoleWeather" xml:space="preserve">
+    <value>默认天气数据</value>
+    <comment>鸣谢网格-角色</comment>
+  </data>
+  <data name="CreditRoleServer" xml:space="preserve">
+    <value>服务器资源</value>
+    <comment>鸣谢网格-角色</comment>
+  </data>
+  <data name="CreditRoleServices" xml:space="preserve">
+    <value>TTS、遥测等服务资源</value>
+    <comment>鸣谢网格-角色</comment>
+  </data>
+  <data name="CreditRoleSpecialThanks" xml:space="preserve">
+    <value>特别感谢</value>
+    <comment>鸣谢网格-角色</comment>
+  </data>
+  <data name="CreditRoleTesting" xml:space="preserve">
+    <value>应用测试</value>
+    <comment>鸣谢网格-角色</comment>
+  </data>
+  <data name="CreditBodyFont" xml:space="preserve">
+    <value>HarmonyOS Sans（华为）</value>
+    <comment>鸣谢网格-字体正文</comment>
+  </data>
+  <data name="CreditBodyWeather" xml:space="preserve">
+    <value>小米天气</value>
+    <comment>鸣谢网格-天气数据正文</comment>
+  </data>
+  <data name="LegalHeader" xml:space="preserve">
+    <value>开源与隐私</value>
+    <comment>关于-开源与隐私分区标题</comment>
+  </data>
+  <data name="PrivacyPolicyHint" xml:space="preserve">
+    <value>了解 ClassFabric 如何处理你的数据</value>
+    <comment>关于-隐私政策行说明</comment>
+  </data>
+  <data name="EchoIdle" xml:space="preserve">
+    <value>点一下，听听回声。</value>
+    <comment>回声洞-未点击时的提示</comment>
+  </data>
+  <data name="VersionLabel" xml:space="preserve">
+    <value>版本</value>
+    <comment>横幅版本按钮前缀</comment>
+  </data>
+  <data name="AboutSlogan" xml:space="preserve">
+    <value>适用于班级多媒体屏幕的课表信息显示工具</value>
+    <comment>横幅一句话简介</comment>
+  </data>
+  <data name="CopyVersionSuccessToast" xml:space="preserve">
+    <value>已复制版本信息</value>
+    <comment>复制版本信息成功提示</comment>
+  </data>
+  <data name="SearchPlaceholder" xml:space="preserve">
+    <value>搜索</value>
+    <comment>抽屉搜索框占位</comment>
+  </data>
+  <data name="CopyVersionTooltip" xml:space="preserve">
+    <value>复制版本信息</value>
+    <comment>关于-版本按钮提示</comment>
+  </data>
 </root>
