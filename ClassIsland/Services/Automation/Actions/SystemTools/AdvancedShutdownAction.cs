@@ -70,6 +70,7 @@ public class AdvancedShutdownAction(ILogger<AdvancedShutdownAction> logger) : Ac
 
     public static bool CancelPlanOnAppStopping(bool isSessionEnding)
     {
+        Process? detachedProcess;
         lock (StateLock)
         {
             if (_appStoppingHandled != 0)
@@ -78,11 +79,14 @@ public class AdvancedShutdownAction(ILogger<AdvancedShutdownAction> logger) : Ac
             }
 
             _appStoppingHandled = 1;
-            StopCountdownProcessUnsafe();
-            if (!isSessionEnding)
-            {
-                TryAbortSystemShutdown();
-            }
+            detachedProcess = DetachCountdownProcessUnsafe();
+        }
+
+        // 在锁外终止子进程与调用 shutdown /a，避免阻塞锁持有时间。
+        TerminateDetachedProcess(detachedProcess);
+        if (!isSessionEnding)
+        {
+            TryAbortSystemShutdown();
         }
 
         return true;
@@ -255,13 +259,27 @@ public class AdvancedShutdownAction(ILogger<AdvancedShutdownAction> logger) : Ac
         }
     }
 
-    private static void StopCountdownProcessUnsafe()
+    private static Process? DetachCountdownProcessUnsafe()
     {
+        var process = _countdownProcess;
+        _countdownProcess = null;
+        _shutdownAt = DateTimeOffset.MinValue;
+        _totalScheduledSeconds = 0;
+        return process;
+    }
+
+    private static void TerminateDetachedProcess(Process? process)
+    {
+        if (process is null)
+        {
+            return;
+        }
+
         try
         {
-            if (_countdownProcess is { HasExited: false })
+            if (!process.HasExited)
             {
-                _countdownProcess.Kill(true);
+                process.Kill(true);
             }
         }
         catch
@@ -269,11 +287,13 @@ public class AdvancedShutdownAction(ILogger<AdvancedShutdownAction> logger) : Ac
         }
         finally
         {
-            _countdownProcess?.Dispose();
-            _countdownProcess = null;
-            _shutdownAt = DateTimeOffset.MinValue;
-            _totalScheduledSeconds = 0;
+            process.Dispose();
         }
+    }
+
+    private static void StopCountdownProcessUnsafe()
+    {
+        TerminateDetachedProcess(DetachCountdownProcessUnsafe());
     }
 
     private static void TryAbortSystemShutdown()
@@ -360,6 +380,7 @@ public class AdvancedShutdownAction(ILogger<AdvancedShutdownAction> logger) : Ac
 
     private void StopAllStates(bool onlyIfInactive = false)
     {
+        Process? detachedProcess;
         lock (StateLock)
         {
             if (onlyIfInactive && IsPlanActive())
@@ -367,9 +388,12 @@ public class AdvancedShutdownAction(ILogger<AdvancedShutdownAction> logger) : Ac
                 return;
             }
 
-            StopCountdownProcessUnsafe();
-            TryAbortSystemShutdown();
+            detachedProcess = DetachCountdownProcessUnsafe();
         }
+
+        // 子进程终止与 shutdown /a 移出 StateLock，避免锁内同步等待外部进程。
+        TerminateDetachedProcess(detachedProcess);
+        TryAbortSystemShutdown();
 
         Dispatcher.UIThread.Post(() =>
         {
