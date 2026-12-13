@@ -309,7 +309,7 @@
                 </controls1:FASettingsExpander.Footer>
             </controls1:FASettingsExpander>
 
-            <!-- 涟漪特效（FancyAnima 内置插件，Windows） -->
+            <!-- 涟漪特效（FancyAnima，随 Windows 平台工程提供） -->
             <controls1:FASettingsExpander IconSource="{ci:FluentIconSource &#xE649;}"
                                         Header="{x:Static locWnd:Localization.RippleEffectHeader}"
                                         Description="{x:Static locWnd:Localization.RippleEffectDescription}"

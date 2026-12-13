@@ -26,14 +26,9 @@ public partial class PluginsSettingsPageViewModel : ObservableRecipient
     
     [ObservableProperty] private PluginInfo? _selectedPluginInfo;
 
-    /// <summary>
-    /// 详情区实际渲染的插件信息：市场列表选中项与内置插件选中项都汇到这里，
-    /// 内置插件不写入 SelectedPluginInfo，避免和市场列表的 SelectedValue 双向绑定互相打架。
-    /// </summary>
+    /// <summary>详情区实际渲染的插件信息，即市场/已安装列表的选中项。</summary>
     [ObservableProperty] private PluginInfo? _selectedDetailPlugin;
 
-    /// <summary>内置插件列表当前选中的插件。</summary>
-    [ObservableProperty] private PluginInfo? _selectedBuiltInPluginInfo;
     [ObservableProperty] private Avalonia.Controls.Control? _readmeContent;
     [ObservableProperty] private ObservableCollection<string> _galleryImages = new();
     [ObservableProperty] private int _gallerySelectedIndex;
@@ -55,65 +50,31 @@ public partial class PluginsSettingsPageViewModel : ObservableRecipient
     [ObservableProperty] private string _dragInstallSubHintText = "";
     [ObservableProperty] private bool _pluginListBoxHasItems = false;
 
-    /// <summary>是否显示内置插件列表（替代市场/已安装列表）。</summary>
-    [ObservableProperty] private bool _isBuiltInPluginsView = false;
-
     /// <summary>
-    /// 详情区覆盖提示：选中的市场插件与某个内置插件同 ID 时给出该内置插件；
-    /// null 表示没有内置版本，InfoBar 不显示。
+    /// 详情区冲突提示：选中的市场插件 ID 命中 ClassFabric 原生功能清单时给出该条目；
+    /// null 表示无冲突，InfoBar 不显示。功能名走 InfoBar 的 Title，正文文案不含名字。
     /// </summary>
-    public PluginInfo? OverriddenBuiltInPlugin =>
-        SelectedPluginInfo is { } selected &&
-        EmbeddedPluginRegistry.TryGetById(selected.Manifest.Id, out var builtIn)
-            ? builtIn
+    public BuiltInFeature? ConflictingBuiltInFeature =>
+        SelectedPluginInfo is { } selected
+            ? BuiltInFeatureCatalog.TryGetById(selected.Manifest.Id)
             : null;
 
-    /// <summary>覆盖提示文案（含内置版本号）；无内置版本时为 null。</summary>
-    public string? BuiltInOverrideNoticeText =>
-        OverriddenBuiltInPlugin is { } info
-            ? string.Format(ClassIsland.Assets.Localization.SettingsPage.Plugins.Localization.BuiltInOverrideNotice,
-                info.Manifest.Version)
+    /// <summary>冲突提示正文（含内置版本号）；无冲突时为 null。功能名由 InfoBar 标题单独显示。</summary>
+    public string? BuiltInConflictNoticeMessage =>
+        ConflictingBuiltInFeature is { } feature
+            ? string.Format(ClassIsland.Assets.Localization.SettingsPage.Plugins.Localization.BuiltInConflictNotice,
+                feature.Version)
             : null;
+
+    /// <summary>冲突插件有内置功能入口时给 true，详情页显示「查看内置功能」跳转按钮。</summary>
+    public bool HasBuiltInFeatureEntrance => ConflictingBuiltInFeature?.SettingsNavigationId != null;
 
     partial void OnSelectedPluginInfoChanged(PluginInfo? value)
     {
         SelectedDetailPlugin = value;
-        OnPropertyChanged(nameof(OverriddenBuiltInPlugin));
-        OnPropertyChanged(nameof(BuiltInOverrideNoticeText));
-    }
-
-    partial void OnSelectedBuiltInPluginInfoChanged(PluginInfo? value)
-    {
-        if (value is { } info)
-        {
-            ApplyBuiltInMarketResources(info);
-        }
-        SelectedDetailPlugin = value;
-        IsDetailsShown = value is not null;
-    }
-
-    /// <summary>
-    /// 内置插件没有随包图标，展示用的图标取市场索引里同 ID 条目的，和社区版保持一致。
-    /// 市场索引晚于详情打开就绪时，页面会再调用一次把资源补上。
-    /// </summary>
-    internal void ApplyBuiltInMarketResources(PluginInfo info)
-    {
-        if (PluginMarketService.MergedPlugins.TryGetValue(info.Manifest.Id, out var market))
-        {
-            info.RealIconPath = market.RealIconPath;
-        }
-    }
-
-    /// <summary>
-    /// 给全部内置插件补展示图标。内置插件列表卡片要在未点选时就显示真实图标，
-    /// 不能等用户点进详情才补；市场索引就绪前后各调一次即可全覆盖。
-    /// </summary>
-    internal void RefreshBuiltInMarketResources()
-    {
-        foreach (var info in EmbeddedPluginRegistry.BuiltInPlugins)
-        {
-            ApplyBuiltInMarketResources(info);
-        }
+        OnPropertyChanged(nameof(ConflictingBuiltInFeature));
+        OnPropertyChanged(nameof(BuiltInConflictNoticeMessage));
+        OnPropertyChanged(nameof(HasBuiltInFeatureEntrance));
     }
 
     /// <summary>README 没有图片时轮播整体隐藏；有图时供绑定判断。</summary>

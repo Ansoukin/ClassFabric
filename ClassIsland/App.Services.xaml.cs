@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
@@ -17,6 +18,7 @@ using ClassIsland.Controls.RuleSettingsControls;
 using ClassIsland.Controls.SpeechProviderSettingsControls;
 using ClassIsland.Controls.TriggerSettingsControls;
 using ClassIsland.Controls.ActionSettingsControls.SystemTools;
+using ClassIsland.Core;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Abstractions.Services.Management;
 using ClassIsland.Core.Abstractions.Services.Metadata;
@@ -52,6 +54,9 @@ using ClassIsland.ViewModels.SettingsPages;
 using ClassIsland.Views;
 using ClassIsland.Views.MainViewPages;
 using ClassIsland.Views.SettingPages;
+using ClassIsland.UltraCode;
+using ClassIsland.UltraCode.Views;
+using ClassIsland.UltraCodeShared;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -64,13 +69,6 @@ namespace ClassIsland;
 public partial class App
 {
     internal Action<IServiceCollection>? ConfigurePlatformServices { get; set; }
-
-    /// <summary>
-    /// 内置插件注册钩子，由 Desktop 侧装配（插件工程只被 Desktop 引用）。
-    /// 在 <see cref="PluginService.InitializePlugins"/> 之后调用，让位判断才能看到
-    /// 已成功加载的外部社区插件。
-    /// </summary>
-    internal Action<HostBuilderContext, IServiceCollection>? ConfigureBuiltInPlugins { get; set; }
 
     private void ConfigureServices(HostBuilderContext context, IServiceCollection services)
     {
@@ -481,6 +479,25 @@ public partial class App
             Url = "https://github.com/ClassIsland/ClassIsland",
             VerticalSafeAreaPx = 10
         });
+
+        // 像素流动主题（原社区插件 PixelFlow @GordonYoung，MIT）。主题模板引用本程序集的
+        // UltraCodeField 控件，随主工程同一次编译，不再有跨程序集 XAML 编译的依赖序问题。
+        services.AddXamlTheme(new Uri("avares://ClassIsland/XamlThemes/PixelFlowTheme/Styles.axaml"), new ThemeManifest()
+        {
+            Id = "gordon.ultracode",
+            Name = "像素流动",
+            Description = "仿 Claude Code UltraCode 的像素流动动画，替换提醒的遮罩层与正文层背景。"
+                          + "配色跟随应用主题色，倒计时以彩带长度表示剩余时间。",
+            Author = "GordonYoung",
+            Version = "1.1.0.0",
+            Url = "https://github.com/Gordonynh/PixelFlow",
+            Banner = "avares://ClassIsland/Assets/XamlThemePreviews/ClassIsland.fluent.png"
+        }, () => new PixelFlowSettingsView());
+
+        // 动画参数存主题自己的配置目录，注册即载入，主题内 x:Static 绑定即时生效。
+        UltraCodeOptions.Initialize(Path.Combine(CommonDirectories.AppConfigPath, "Themes", "gordon.ultracode"));
+        UltraCodeOptions.PaletteInvalidated += (_, _) => UltraCodePalette.Invalidate();
+        UltraCodeTuning.Current = UltraCodeOptions.Current;
     }
 
     private void RegisterTutorialsAndEffects(IServiceCollection services)
@@ -504,8 +521,6 @@ public partial class App
         if (!ApplicationCommand.Safe && string.IsNullOrWhiteSpace(ApplicationCommand.ImportV1) && string.IsNullOrWhiteSpace(ApplicationCommand.ImportV2))
         {
             PluginService.InitializePlugins(context, services);
-            // 内置插件紧随外部插件注册：让位判断要求外部插件已完成加载枚举。
-            ConfigureBuiltInPlugins?.Invoke(context, services);
         }
     }
 

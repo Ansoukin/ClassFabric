@@ -15,13 +15,13 @@
       xmlns:avalonedit="http://icsharpcode.net/sharpdevelop/avalonedit"
       xmlns:system="clr-namespace:System;assembly=System.Runtime"
       xmlns:converters="clr-namespace:ClassIsland.Converters"
+      xmlns:coreConverters="clr-namespace:ClassIsland.Core.Converters;assembly=ClassIsland.Core"
       xmlns:asyncImageLoader="clr-namespace:AsyncImageLoader;assembly=AsyncImageLoader.Avalonia"
       xmlns:controls2="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
       xmlns:mdxaml="https://github.com/whistyun/Markdown.Avalonia"
       xmlns:helpers="clr-namespace:ClassIsland.Core.Helpers;assembly=ClassIsland.Core"
       xmlns:enums="clr-namespace:ClassIsland.Core.Enums;assembly=ClassIsland.Core"
       xmlns:icons="clr-namespace:ClassIsland.Core.Icons;assembly=ClassIsland.Core"
-      xmlns:coreServices="clr-namespace:ClassIsland.Core.Services;assembly=ClassIsland.Core"
       xmlns:input="clr-namespace:Avalonia.Labs.Input;assembly=Avalonia.Labs.CommandManager"
       xmlns:locPlg="clr-namespace:ClassIsland.Assets.Localization.SettingsPage.Plugins"
       mc:Ignorable="d" 
@@ -29,6 +29,17 @@
       Loaded="PluginsSettingsPage_OnLoaded"
       Unloaded="PluginsSettingsPage_OnUnloaded"
       d:DataContext="{d:DesignInstance local:PluginsSettingsPage}">
+
+    <UserControl.Styles>
+        <!--  冲突警告告示盒：警告黄底细描边，内容自排三列（图标+名 / 正文 / 动作）。  -->
+        <Style Selector="Border.builtin-conflict-bar">
+            <Setter Property="Padding" Value="12 8"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Background" Value="{DynamicResource InfoBarWarningSeverityBackgroundBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource InfoBarBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+    </UserControl.Styles>
 
     <ci:SettingsPageBase.Resources>
         <DataTemplate DataType="{x:Type plugin:PluginInfo}" x:Key="PluginDetailDataTemplate">
@@ -176,7 +187,9 @@
                                     <Binding Path="RestartRequired" Converter="{StaticResource InvertBooleanConverter}"/>
                                 </MultiBinding>
                             </WrapPanel.IsVisible>
-                            <Button Click="ButtonInstallPlugin_OnClick" Classes="accent">
+                            <Button Click="ButtonInstallPlugin_OnClick" Classes="accent"
+                                    IsEnabled="{Binding Manifest.Id, Converter={StaticResource NotBuiltInFeatureIdConverter}}"
+                                    ToolTip.Tip="{Binding Manifest.Id, Converter={StaticResource BuiltInFeatureIdToToolTipConverter}}">
                                 <ci:IconText Glyph="&#xE0D3;" Text="{x:Static locPlg:Localization.Install}"/>
                             </Button>
                         </WrapPanel>
@@ -223,12 +236,32 @@
                         </Button.Flyout>
                     </Button>
                 </Grid>
-                <!-- 内置覆盖提示：市场插件与内置插件同 ID 时告知用户安装会覆盖内置版 -->
-                <controls2:FAInfoBar Grid.Row="1" Margin="4 8 4 0"
-                                     Severity="Informational"
-                                     IsClosable="False"
-                                     Message="{Binding ViewModel.BuiltInOverrideNoticeText, RelativeSource={RelativeSource FindAncestor, AncestorType=local:PluginsSettingsPage}, FallbackValue={x:Null}}"
-                                     IsOpen="{Binding ViewModel.BuiltInOverrideNoticeText, RelativeSource={RelativeSource FindAncestor, AncestorType=local:PluginsSettingsPage}, Converter={x:Static ObjectConverters.IsNotNull}, FallbackValue={x:False}}"/>
+                <!-- 冲突警告：市场插件与 ClassFabric 原生功能同 ID，安装被禁止。
+                     WinUI InfoBar 的规范几何：窄图标列 | 标题与正文竖排 | 动作按钮右侧居中。
+                     FA 的 InfoBar 模板行距松、动作按钮吊底，这里按同款语言自绘收紧。 -->
+                <Border Classes="builtin-conflict-bar"
+                        Grid.Row="1" Margin="4 8 4 0"
+                        IsVisible="{Binding ViewModel.ConflictingBuiltInFeature, RelativeSource={RelativeSource FindAncestor, AncestorType=local:PluginsSettingsPage}, Converter={x:Static ObjectConverters.IsNotNull}}">
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                        <ci:FluentIcon Grid.Column="0" Glyph="&#xE808;" FontSize="16"
+                                       VerticalAlignment="Top" Margin="0 3 10 0"/>
+                        <StackPanel Grid.Column="1" Spacing="2">
+                            <TextBlock Text="{Binding ViewModel.ConflictingBuiltInFeature.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=local:PluginsSettingsPage}}"
+                                       FontSize="14" FontWeight="SemiBold"
+                                       TextTrimming="CharacterEllipsis"/>
+                            <TextBlock Text="{Binding ViewModel.BuiltInConflictNoticeMessage, RelativeSource={RelativeSource FindAncestor, AncestorType=local:PluginsSettingsPage}}"
+                                       FontSize="12" Opacity="0.85" TextWrapping="Wrap"/>
+                        </StackPanel>
+                        <Button Grid.Column="2" Theme="{StaticResource TransparentButton}"
+                                VerticalAlignment="Center" Margin="8 0 0 0"
+                                Click="ButtonOpenBuiltInFeature_OnClick"
+                                IsVisible="{Binding ViewModel.HasBuiltInFeatureEntrance, RelativeSource={RelativeSource FindAncestor, AncestorType=local:PluginsSettingsPage}}">
+                            <ci:IconText Glyph="{ci:FI ArrowRightRegular}" FontSize="13"
+                                         Text="{x:Static locPlg:Localization.OpenBuiltInFeature}"
+                                         Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
+                        </Button>
+                    </Grid>
+                </Border>
                 <TabStrip Grid.Row="2" x:Name="TabStrip"
                           Classes="compact">
                     <TabStripItem Content="{x:Static locPlg:Localization.OverviewTab}"/>
@@ -448,6 +481,8 @@
         </Grid>
         <converters:LargeNumberToFriendlyNumberConverter x:Key="LargeNumberToFriendlyNumberConverter" />
         <converters:SupportedOSPlatformsToBooleanConverter x:Key="SupportedOSPlatformsToBooleanConverter" />
+        <coreConverters:NotBuiltInFeatureIdConverter x:Key="NotBuiltInFeatureIdConverter" />
+        <converters:BuiltInFeatureIdToToolTipConverter x:Key="BuiltInFeatureIdToToolTipConverter" />
         <DataTemplate x:Key="InstallPluginConfirmTemplate">
             <DockPanel>
                 <Border DockPanel.Dock="Bottom"
@@ -559,9 +594,6 @@
                         </Button.IsVisible>
                         <ci:IconText Glyph="&#xF08B;" Text="{x:Static locPlg:Localization.GoToMarket}" />
                     </Button>
-                    <Button HorizontalAlignment="Center" Margin="0 8 0 0" Click="ButtonOpenBuiltInList_OnClick">
-                        <ci:IconText Glyph="&#xE99E;" Text="{x:Static locPlg:Localization.BuiltInPluginsButton}" />
-                    </Button>
                 </StackPanel>
             </Grid>
         </ControlTemplate>
@@ -594,25 +626,10 @@
                         <DockPanel Dock="Left" LastChildFill="False">
                             <TabStrip SelectedIndex="{Binding ViewModel.PluginCategoryIndex}"
                                       Classes="compact"
-                                      SelectionChanged="ListBoxCategory_OnSelectionChanged"
-                                      IsVisible="{Binding !ViewModel.IsBuiltInPluginsView}">
+                                      SelectionChanged="ListBoxCategory_OnSelectionChanged">
                                 <TabStripItem Content="{x:Static locPlg:Localization.MarketTab}"/>
                                 <TabStripItem Content="{x:Static locPlg:Localization.InstalledTab}"/>
                             </TabStrip>
-
-                            <!-- 内置列表视图下分类页签没有意义，换成返回入口 -->
-                            <Button DockPanel.Dock="Left"
-                                    Theme="{StaticResource TransparentButton}"
-                                    Click="ButtonBackToPluginList_OnClick"
-                                    IsVisible="{Binding ViewModel.IsBuiltInPluginsView}">
-                                <ci:IconText Glyph="&#xE72B;" Text="{x:Static locPlg:Localization.BackToPluginList}"/>
-                            </Button>
-
-                            <Button DockPanel.Dock="Right"
-                                    Theme="{StaticResource TransparentButton}"
-                                    Click="ButtonOpenBuiltInList_OnClick">
-                                <ci:IconText Glyph="&#xE99E;" Text="{x:Static locPlg:Localization.BuiltInPluginsButton}"/>
-                            </Button>
 
                             <Button Content="{ci:FluentIcon &#xEBAC;}"
                                     Theme="{StaticResource TransparentButton}"
@@ -656,9 +673,6 @@
                              SelectedValue="{Binding ViewModel.SelectedPluginInfo}"
                              SelectedValueBinding="{Binding Value}"
                              SelectionChanged="Selector_OnSelectionChanged">
-                        <ListBox.IsVisible>
-                            <Binding Path="!ViewModel.IsBuiltInPluginsView"/>
-                        </ListBox.IsVisible>
                         <ListBox.Styles>
                             <Style Selector="ListBox:empty">
                                 <Setter Property="Template" Value="{StaticResource BlankListBoxTemplate}"/>
@@ -813,6 +827,7 @@
                                                         <Binding Path="Value.IsLocal" Converter="{StaticResource InvertBooleanConverter}"/>
                                                         <Binding Path="Value.IsAvailableOnMarket"/>
                                                         <Binding Path="Value.RestartRequired" Converter="{StaticResource InvertBooleanConverter}"/>
+                                                        <Binding Path="Value.Manifest.Id" Converter="{StaticResource NotBuiltInFeatureIdConverter}"/>
                                                     </MultiBinding>
                                                 </Button.IsVisible>
                                             </Button>
@@ -831,6 +846,7 @@
                                                         <Binding Path="Value.IsAvailableOnMarket"/>
                                                         <Binding Path="Value.IsUpdateAvailable"/>
                                                         <Binding Path="Value.RestartRequired" Converter="{StaticResource InvertBooleanConverter}"/>
+                                                        <Binding Path="Value.Manifest.Id" Converter="{StaticResource NotBuiltInFeatureIdConverter}"/>
                                                     </MultiBinding>
                                                 </Button.IsVisible>
                                             </Button>
@@ -850,61 +866,15 @@
                                         </Button>
 
                                         <CheckBox IsVisible="{Binding Value.IsLocal}"
-                                                  ToolTip.Tip="{x:Static locPlg:Localization.EnablePluginToolTip}"
+                                                  ToolTip.Tip="{Binding Value.Manifest.Id, Converter={StaticResource BuiltInFeatureIdToToolTipConverter}}"
                                                   Margin="4 0 0 0"
                                                   Padding="0"
                                                   VerticalAlignment="Bottom"
-                                                  IsChecked="{Binding Value.IsEnabled}"/>
-                                    </StackPanel>
-                                </Grid>
-                            </DataTemplate>
-                        </ListBox.ItemTemplate>
-                    </ListBox>
-
-                    <!-- 内置插件列表：随应用分发的插件，只读展示，无启停/更新/卸载；点击卡片进详情看说明 -->
-                    <ListBox Grid.Row="1"
-                             IsVisible="{Binding ViewModel.IsBuiltInPluginsView}"
-                             ItemsSource="{x:Static coreServices:EmbeddedPluginRegistry.BuiltInPlugins}"
-                             SelectedItem="{Binding ViewModel.SelectedBuiltInPluginInfo}">
-                        <ListBox.ItemTemplate>
-                            <DataTemplate>
-                                <Grid Background="Transparent"
-                                      Margin="-8 8 -2 8" RowDefinitions="*,*"
-                                      ColumnDefinitions="Auto,*,Auto">
-                                    <Grid Grid.Column="0" Grid.Row="0" Grid.RowSpan="2"
-                                          Width="40" Height="40"
-                                          VerticalAlignment="Center" Margin="4 0 10 0"
-                                          ClipToBounds="True">
-                                        <asyncImageLoader:AdvancedImage Source="{Binding RealIconPath, FallbackValue={x:Null}}"
-                                                                        IsVisible="{Binding RealIconPath, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
-                                        <!-- 市场索引没覆盖到时回退占位图标 -->
-                                        <ci:FluentIcon Glyph="&#xE99E;"
-                                                       Width="40" Height="40" FontSize="24"
-                                                       IsVisible="{Binding RealIconPath, Converter={x:Static StringConverters.IsNullOrEmpty}}"/>
-                                    </Grid>
-                                    <StackPanel Grid.Column="1" Grid.Row="0" Orientation="Horizontal" Spacing="8">
-                                        <TextBlock Text="{Binding Manifest.Name}"
-                                                   FontSize="16" FontWeight="Medium"
-                                                   VerticalAlignment="Center"/>
-                                        <Border Background="{DynamicResource SystemFillColorSuccessBackgroundBrush}"
-                                                CornerRadius="999" Padding="8 2"
-                                                VerticalAlignment="Center">
-                                            <StackPanel Orientation="Horizontal" Spacing="4">
-                                                <ci:FluentIcon Glyph="&#xE426;" FontSize="12" VerticalAlignment="Center"/>
-                                                <TextBlock Text="{x:Static locPlg:Localization.BuiltInBadge}"
-                                                           FontSize="12" VerticalAlignment="Center"/>
-                                            </StackPanel>
-                                        </Border>
-                                    </StackPanel>
-                                    <TextBlock Grid.Column="1" Grid.Row="1"
-                                               Text="{Binding Manifest.Description}"
-                                               FontSize="12" TextWrapping="Wrap"/>
-                                    <StackPanel Grid.Column="2" Grid.Row="0" Grid.RowSpan="2"
-                                                Orientation="Vertical"
-                                                VerticalAlignment="Center" HorizontalAlignment="Right"
-                                                Opacity="0.7">
-                                        <TextBlock Text="{Binding Manifest.Version}" FontSize="12" HorizontalAlignment="Right"/>
-                                        <TextBlock Text="{Binding Manifest.Author}" FontSize="12" HorizontalAlignment="Right"/>
+                                                  IsChecked="{Binding Value.IsEnabled}">
+                                            <CheckBox.IsEnabled>
+                                                <Binding Path="Value.Manifest.Id" Converter="{StaticResource NotBuiltInFeatureIdConverter}"/>
+                                            </CheckBox.IsEnabled>
+                                        </CheckBox>
                                     </StackPanel>
                                 </Grid>
                             </DataTemplate>

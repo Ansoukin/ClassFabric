@@ -11,7 +11,7 @@ public class WindowSettingsViewModel(SettingsService settingsService, IFancyAnim
     public SettingsService SettingsService { get; } = settingsService;
 
     /// <summary>
-    /// 涟漪特效设置，由 FancyAnima 内置插件注册（仅 Windows）。构造参数带默认值：
+    /// 涟漪特效设置，由 Windows 平台工程注册的 FancyAnima 提供。构造参数带默认值：
     /// 非 Windows 平台未注册此服务时 DI 落默认 null，对应设置组随之隐藏。
     /// </summary>
     public IFancyAnimaSettings? RippleEffectSettings { get; } = rippleEffectSettings;

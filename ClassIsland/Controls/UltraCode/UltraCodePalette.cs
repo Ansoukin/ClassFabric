@@ -304,9 +304,8 @@ public static class UltraCodePalette
     /// 按资源键找到主题里定义的画笔实例。
     /// </summary>
     /// <remarks>
-    /// 只有 UltraCode 插件的主题挂上来之后这三支画笔才存在。
-    /// 别的插件按源码共享这套代码时找不到它们是正常的——
-    /// 那些插件自己用 <see cref="ForegroundColor"/> 上色，不依赖资源字典。
+    /// 三支画笔由像素流动主题的资源段定义，主题未加载时找不到是正常的——
+    /// 那时走 <see cref="ForegroundColor"/> 兜底上色，不依赖资源字典。
     /// </remarks>
     private static SolidColorBrush? FindBrush(string key)
     {

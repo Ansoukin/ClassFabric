@@ -19,7 +19,6 @@ public class PluginInfo : ObservableRecipient, IMarketplaceItemInfo
     private long _downloadCount = 0;
     private long _starsCount = 0;
     private bool _isNotSupportCurrentOS = false;
-    private bool _isBuiltIn = false;
 
     /// <summary>
     /// 插件元数据
@@ -110,7 +109,7 @@ public class PluginInfo : ObservableRecipient, IMarketplaceItemInfo
     /// 图标真实路径
     /// </summary>
     /// <remarks>
-    /// 内置插件的展示图标取自市场索引，补齐时机晚于列表首次渲染，
+    /// 市场条目的图标地址解析自索引数据，就绪时机晚于列表首次渲染，
     /// 所以这里必须发属性变更通知，列表卡片绑定才能跟着刷新。
     /// </remarks>
     public string RealIconPath
@@ -244,21 +243,6 @@ public class PluginInfo : ObservableRecipient, IMarketplaceItemInfo
         {
             if (value == _starsCount) return;
             _starsCount = value;
-            OnPropertyChanged();
-        }
-    }
-
-    /// <summary>
-    /// 是否为随应用分发的内置插件。内置插件无本地安装目录，禁用/卸载/更新等操作不适用。
-    /// </summary>
-    [JsonIgnore]
-    public bool IsBuiltIn
-    {
-        get => _isBuiltIn;
-        internal set
-        {
-            if (value == _isBuiltIn) return;
-            _isBuiltIn = value;
             OnPropertyChanged();
         }
     }

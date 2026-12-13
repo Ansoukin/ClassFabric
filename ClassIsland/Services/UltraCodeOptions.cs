@@ -1,6 +1,8 @@
 using System;
 using System.IO;
 using System.Text.Json;
+using ClassIsland.Core;
+using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.UltraCodeShared;
 using CommunityToolkit.Mvvm.ComponentModel;
 
@@ -101,21 +103,27 @@ public partial class UltraCodeOptions : ObservableObject, IUltraCodeTuning
 
     private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true };
 
-    /// <summary>由插件入口调用，指定配置文件位置并载入已有设置。</summary>
-    public static void Initialize(string pluginConfigFolder)
+    /// <summary>由主题注册流程调用，指定配置文件位置并载入已有设置。</summary>
+    public static void Initialize(string configFolder)
     {
-        _configPath = Path.Combine(pluginConfigFolder, "options.json");
-        try
+        _configPath = Path.Combine(configFolder, "options.json");
+        // 旧位置：早期版本把这份配置按插件存放，能认领到就认领，用户的滑块调参不丢。
+        var legacyPath = Path.Combine(CommonDirectories.AppConfigPath, "Plugins", "BuildIn", "gordon.ultracode", "options.json");
+        foreach (var path in new[] { legacyPath, _configPath })
         {
-            if (File.Exists(_configPath) &&
-                JsonSerializer.Deserialize<UltraCodeOptions>(File.ReadAllText(_configPath), JsonOptions) is { } loaded)
+            try
             {
-                Current = loaded;
+                if (File.Exists(path) &&
+                    JsonSerializer.Deserialize<UltraCodeOptions>(File.ReadAllText(path), JsonOptions) is { } loaded)
+                {
+                    // 数组里主题目录的配置排在后面，同存时以它为准。
+                    Current = loaded;
+                }
             }
-        }
-        catch (Exception)
-        {
-            // 配置坏了就用默认值，不要因为一个 json 拦住整个插件。
+            catch (Exception)
+            {
+                // 配置坏了就用默认值，不要因为一个 json 拦住整个主题。
+            }
         }
 
         // 任何一项改动都落盘。设置页里拖滑块是高频操作，但写的是几百字节，可以接受。

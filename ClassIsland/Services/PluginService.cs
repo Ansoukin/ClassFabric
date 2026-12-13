@@ -25,6 +25,9 @@ using System.Threading.Tasks;
 using YamlDotNet.Serialization;
 using YamlDotNet.Serialization.NamingConventions;
 using ClassIsland.Assets.Localization.Services.Plugins;
+using SettingsPagePluginsLocalization = ClassIsland.Assets.Localization.SettingsPage.Plugins.Localization;
+using ClassIsland.Platforms.Abstraction;
+using ClassIsland.Platforms.Abstraction.Models;
 
 namespace ClassIsland.Services;
 
@@ -52,8 +55,14 @@ public class PluginService : IPluginService
     internal static readonly Dictionary<string, PluginLoadContext> PluginLoadContexts = new();
 
     internal static List<PluginManifest> InstalledPlugins { get; } = [];
-    
+
     internal static List<PluginManifest> UninstalledPlugins { get; } = [];
+
+    /// <summary>
+    /// 本次启动因与原生功能冲突而被停用的社区插件（插件名, 内置功能名）。
+    /// 仅记录真正做了停用动作的；早已带 .disabled 标记的不重复通知。
+    /// </summary>
+    internal static List<(string PluginName, string FeatureName)> ConflictingPluginsDisabled { get; } = [];
 
     /// <summary>
     /// 插件诊断信息字典：{插件ID -> (用户消息, 技术细节)}
@@ -199,6 +208,14 @@ public class PluginService : IPluginService
                 continue;
             IPluginService.LoadedPluginsIds.Add(manifest.Id);
             IPluginService.LoadedPluginsInternal.Add(info);
+            // 与原生功能同 ID 的社区版一律停用：功能已并入应用，混装会双份运行。
+            var builtInFeature = BuiltInFeatureCatalog.TryGetById(manifest.Id);
+            if (builtInFeature != null && info.IsEnabled)
+            {
+                File.WriteAllText(Path.Combine(info.PluginFolderPath, ".disabled"), "");
+                ConflictingPluginsDisabled.Add((manifest.Name, builtInFeature.Name));
+                Console.WriteLine($"检测到插件 {manifest.Id} 与内置功能冲突，已停用社区版。");
+            }
             if (!info.IsEnabled)
             {
                 info.LoadStatus = PluginLoadStatus.Disabled;
@@ -286,6 +303,19 @@ public class PluginService : IPluginService
 
     private static void CurrentOnAppStarted(object? sender, EventArgs e)
     {
+        // 冲突插件停用通知放在 AppStarted：启动期 toast 服务尚不可用时排队到这一刻发。
+        if (ConflictingPluginsDisabled.Count > 0)
+        {
+            PlatformServices.DesktopToastService.ShowToastAsync(new DesktopToastContent()
+            {
+                Title = SettingsPagePluginsLocalization.BuiltInDisabledToastTitle,
+                Body = string.Join("\n", ConflictingPluginsDisabled
+                    .Select(x => string.Format(SettingsPagePluginsLocalization.BuiltInDisabledToastBody, x.PluginName))),
+                Activated = (_, _) => IAppHost.GetService<IUriNavigationService>()
+                    .NavigateWrapped(new Uri("classisland://app/settings/classisland.plugins"))
+            });
+        }
+
         if (IAppHost.TryGetService<IManagementService>() is not
             { IsManagementEnabled: true, Connection: ManagementServerConnection connection })
         {

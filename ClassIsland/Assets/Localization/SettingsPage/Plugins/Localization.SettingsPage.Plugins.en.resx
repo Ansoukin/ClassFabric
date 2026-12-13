@@ -498,21 +498,25 @@ Required dependencies not found:
     <value>OK</value>
     <comment>通用对话框按钮-"确定"</comment>
   </data>
-  <data name="BuiltInPluginsButton" xml:space="preserve">
-    <value>Built-in Plugins</value>
-    <comment>插件设置-BuiltInPluginsButton</comment>
+  <data name="BuiltInConflictNotice" xml:space="preserve">
+    <value>ClassFabric already includes this feature ({0}); installing the community plugin version is disabled to avoid conflicts.</value>
+    <comment>插件设置-BuiltInConflictNotice，{0}=内置功能显示名，{1}=内置版本号</comment>
   </data>
-  <data name="BuiltInBadge" xml:space="preserve">
-    <value>Built-in</value>
-    <comment>插件设置-BuiltInBadge</comment>
+  <data name="OpenBuiltInFeature" xml:space="preserve">
+    <value>Open built-in feature</value>
+    <comment>插件设置-OpenBuiltInFeature</comment>
   </data>
-  <data name="BuiltInOverrideNotice" xml:space="preserve">
-    <value>ClassFabric already ships this plugin ({0}). Installing it will override the built-in version!</value>
-    <comment>插件设置-BuiltInOverrideNotice</comment>
+  <data name="BuiltInDisabledToastTitle" xml:space="preserve">
+    <value>Conflicting plugin disabled</value>
+    <comment>插件设置-BuiltInDisabledToastTitle</comment>
   </data>
-    <data name="BuiltInReadmeUnavailable" xml:space="preserve">
-    <value>No readme was found for this plugin in the market. Once the plugin market is loaded, the readme shared with the community listing will be shown here.</value>
-    <comment>Plugins settings - placeholder when a built-in plugin has no market readme</comment>
+  <data name="BuiltInDisabledToastBody" xml:space="preserve">
+    <value>"{0}" is a ClassFabric built-in feature; the community plugin version has been disabled to avoid conflicts.</value>
+    <comment>插件设置-BuiltInDisabledToastBody，{0}=插件名</comment>
+  </data>
+  <data name="BuiltInDisabledEnableBlockedToolTip" xml:space="preserve">
+    <value>ClassFabric already includes this feature; the community plugin version is unavailable</value>
+    <comment>插件设置-BuiltInDisabledEnableBlockedToolTip</comment>
   </data>
 <data name="BackToPluginList" xml:space="preserve">
     <value>Back to plugins</value>

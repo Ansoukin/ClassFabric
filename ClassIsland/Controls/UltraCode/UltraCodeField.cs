@@ -15,11 +15,7 @@ namespace ClassIsland.UltraCodeShared;
 /// </summary>
 /// <remarks>
 /// 保持和宿主 <c>SlantedMaskControl</c> 相同的 <see cref="IsOpened"/> 契约，
-/// 在 UltraCode 主题里可以直接互换。
-/// <para/>
-/// <b>这份源码被三个插件共享</b>（UltraCode / 值日提醒 / 课后自动复原）。
-/// 它是纯过程式绘制，没有任何 <c>avares://</c> 资源依赖，所以按源码分发是干净的；
-/// 而按 dll 共享会因为每个插件有独立的 PluginLoadContext 而拿到不同的程序集身份。
+/// 在像素流动主题里可以直接互换。
 /// <para/>
 /// 揭示方向：<c>frontier = 1 - reveal</c>，reveal 从 0 到 1 时 frontier 从 1 到 0，
 /// 点亮区域<b>由右向左</b>扩张；<see cref="Collapse"/> 反向播放即「从右往左流走」。
@@ -45,7 +41,7 @@ public class UltraCodeField : Control
     /// <remarks>颜色由 <see cref="UltraCodePalette"/> 从应用主题色推导，实例本身不会被替换。</remarks>
     public static IBrush BaseGradient => UltraCodePalette.BaseGradient;
 
-    // 提醒面板的不透明度**不再**跟随主界面的「背景不透明度」，改由插件设置里的
+    // 提醒面板的不透明度**不再**跟随主界面的「背景不透明度」，改由主题设置里的
     // 「动画不透明度」单独控制（见 UltraCodeOptions.AnimationOpacity）。
     // 原因：跟随的时候把主界面调透一点，提醒动画就跟着淡到几乎看不见了，
     // 但提醒本来就是要被看清的，这两件事不该绑在一起。

@@ -498,21 +498,25 @@
     <value>確定</value>
     <comment>通用对话框按钮-"确定"</comment>
   </data>
-  <data name="BuiltInPluginsButton" xml:space="preserve">
-    <value>內置插件</value>
-    <comment>插件设置-BuiltInPluginsButton</comment>
+  <data name="BuiltInConflictNotice" xml:space="preserve">
+    <value>ClassFabric 已內置此功能（{0}），為避免衝突已禁止安裝社群外掛程式版。</value>
+    <comment>插件设置-BuiltInConflictNotice，{0}=内置功能显示名，{1}=内置版本号</comment>
   </data>
-  <data name="BuiltInBadge" xml:space="preserve">
-    <value>內置</value>
-    <comment>插件设置-BuiltInBadge</comment>
+  <data name="OpenBuiltInFeature" xml:space="preserve">
+    <value>查看內置功能</value>
+    <comment>插件设置-OpenBuiltInFeature</comment>
   </data>
-  <data name="BuiltInOverrideNotice" xml:space="preserve">
-    <value>ClassFabric 已內置此外掛程式 {0}，繼續安裝將會覆蓋本機版本！</value>
-    <comment>插件设置-BuiltInOverrideNotice</comment>
+  <data name="BuiltInDisabledToastTitle" xml:space="preserve">
+    <value>已停用衝突外掛程式</value>
+    <comment>插件设置-BuiltInDisabledToastTitle</comment>
   </data>
-    <data name="BuiltInReadmeUnavailable" xml:space="preserve">
-    <value>暫未在插件市場中找到該插件的說明文件。連網載入插件市場後，這裡會顯示與社群插件同源的說明。</value>
-    <comment>插件設定-內建插件無市場說明文件時的佔位文案</comment>
+  <data name="BuiltInDisabledToastBody" xml:space="preserve">
+    <value>「{0}」為 ClassFabric 內置功能，為避免衝突已停用社群外掛程式版。</value>
+    <comment>插件设置-BuiltInDisabledToastBody，{0}=插件名</comment>
+  </data>
+  <data name="BuiltInDisabledEnableBlockedToolTip" xml:space="preserve">
+    <value>ClassFabric 已內置此功能，社群外掛程式版不再可用</value>
+    <comment>插件设置-BuiltInDisabledEnableBlockedToolTip</comment>
   </data>
 <data name="BackToPluginList" xml:space="preserve">
     <value>返回外掛程式清單</value>

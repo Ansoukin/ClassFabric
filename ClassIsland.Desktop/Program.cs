@@ -54,7 +54,6 @@ class Program
             {
                 var app = buildApp();
                 app.ConfigurePlatformServices = ConfigurePlatformServices;
-                app.ConfigureBuiltInPlugins = BuiltInPlugins.Register;
 #if Platforms_Windows
                 app.OperatingSystem = "windows";
 #endif
@@ -121,6 +120,8 @@ class Program
         services.AddSingleton<IAccentPickerService, DesktopAccentPickerService>();
 #if Platforms_Windows
         services.AddSingleton<IScreenshotService, ScreenshotService>();
+        // 涟漪特效（原社区插件 FancyAnima）已并入 Windows 平台工程，随平台能力一并注册。
+        FancyAnima.FancyAnimaSetup.Register(services);
 #endif
 #if Platforms_Windows || Platforms_Linux || Platforms_MacOs
         services.AddSingleton<IDesktopAccentImageSource, DesktopAccentImageSource>();

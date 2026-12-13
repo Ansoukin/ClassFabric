@@ -76,10 +76,9 @@ public partial class PluginsSettingsPage : SettingsPageBase
             return;
         }
         var plugin = ViewModel.SelectedDetailPlugin;
-        // 内置插件包内没有 README 文件，说明文档直接取市场索引里同 ID 条目的在线 README，
-        // 与社区插件共用同一份数据来源；市场里没有对应条目时给占位提示。
+        // 市场插件没有本地 README 文件，说明文档直接取市场索引里的在线 README。
         string path;
-        if (plugin.IsBuiltIn)
+        if (!plugin.IsLocal)
         {
             path = ViewModel.PluginMarketService.MergedPlugins.TryGetValue(plugin.Manifest.Id, out var market)
                 ? market.Manifest.Readme
@@ -104,7 +103,7 @@ public partial class PluginsSettingsPage : SettingsPageBase
                 "https" or "http" => await new HttpClient().GetStringAsync(uri,
                     DocumentLoadingCancellationTokenSource.Token),
                 "file" => await File.ReadAllTextAsync(path, DocumentLoadingCancellationTokenSource.Token),
-                _ => plugin.IsBuiltIn ? Localization.BuiltInReadmeUnavailable : ""
+                _ => ""
             };
         }
         catch (TaskCanceledException)
@@ -459,6 +458,12 @@ public partial class PluginsSettingsPage : SettingsPageBase
     [RelayCommand]
     private async Task InstallPlugin(string id)
     {
+        // 与原生功能同 ID 的社区版一律拒绝安装，双份运行会互相覆盖资源。
+        if (BuiltInFeatureCatalog.TryGetById(id) is { } feature)
+        {
+            Logger.LogWarning("插件 {} 与 ClassFabric 内置功能冲突（内置版本 {}），拒绝安装。", id, feature.Version);
+            return;
+        }
         List<PluginInfo> resolvedPlugins = [];
         List<string> missingPlugins = [];
         var plugin = ViewModel.PluginMarketService.ResolveMarketPlugin(id);
@@ -719,8 +724,6 @@ public partial class PluginsSettingsPage : SettingsPageBase
     private void PluginsSettingsPage_OnLoaded(object sender, RoutedEventArgs e)
     {
         ViewModel.Activate();
-        // 市场索引已就绪（本地缓存命中）时，进入页面立刻把内置插件列表图标补齐
-        ViewModel.RefreshBuiltInMarketResources();
         ViewModel.PropertyChanged += ViewModelOnPropertyChanged;
         ViewModel.PluginMarketService.RestartRequested += OnPluginMarketServiceOnRestartRequested;
         ((INotifyCollectionChanged)ViewModel.PluginMarketService.MergedPlugins).CollectionChanged += MergedPluginsOnCollectionChanged;
@@ -736,26 +739,24 @@ public partial class PluginsSettingsPage : SettingsPageBase
     }
 
     /// <summary>
-    /// 合并标志：市场索引就绪时 MergedPlugins 会连续触发大量集合变更，
+    /// 合并标志：市场索引就绪时 MergedPlugins 会连续触发大量变更，
     /// 用单个后台派发把重试请求并成一次，避免对着同一个详情反复拉 README。
     /// </summary>
-    private int _builtinDetailRetryPending;
+    private int _marketDetailRetryPending;
 
     private void MergedPluginsOnCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {
-        if (Interlocked.Exchange(ref _builtinDetailRetryPending, 1) == 1)
+        if (Interlocked.Exchange(ref _marketDetailRetryPending, 1) == 1)
         {
             return;
         }
         Dispatcher.UIThread.Post(() =>
         {
-            _builtinDetailRetryPending = 0;
-            // 市场索引可能晚于页面加载才就绪（首次启动后台下载、手动刷新等），
-            // 就绪后在这里把内置插件列表图标与当前详情的资源自动补上。
-            ViewModel.RefreshBuiltInMarketResources();
-            if (ViewModel.SelectedDetailPlugin is { IsBuiltIn: true } info)
+            _marketDetailRetryPending = 0;
+            // 市场索引可能晚于详情打开才就绪（首次启动后台下载、手动刷新等），
+            // 就绪后在这里刷新当前详情的在线 README。
+            if (ViewModel.SelectedDetailPlugin is { IsLocal: false })
             {
-                ViewModel.ApplyBuiltInMarketResources(info);
                 _ = UpdateReadmeDocument();
             }
         }, DispatcherPriority.Background);
@@ -785,17 +786,13 @@ public partial class PluginsSettingsPage : SettingsPageBase
         ViewModel.PluginCategoryIndex = 0;
     }
 
-    private void ButtonOpenBuiltInList_OnClick(object sender, RoutedEventArgs e)
+    private void ButtonOpenBuiltInFeature_OnClick(object? sender, RoutedEventArgs e)
     {
-        ViewModel.IsBuiltInPluginsView = true;
-    }
-
-    private void ButtonBackToPluginList_OnClick(object sender, RoutedEventArgs e)
-    {
-        ViewModel.IsBuiltInPluginsView = false;
-        // 回到市场列表时把详情还原为上次选中的市场插件；没有选中过就清空详情区。
-        ViewModel.SelectedBuiltInPluginInfo = null;
-        ViewModel.SelectedDetailPlugin = ViewModel.SelectedPluginInfo;
+        if (ViewModel.ConflictingBuiltInFeature?.SettingsNavigationId is not { } pageId)
+        {
+            return;
+        }
+        App.GetService<IUriNavigationService>().NavigateWrapped(new Uri($"classisland://app/settings/{pageId}"));
     }
 
     private void MenuItemManagePluginSources_OnClick(object? sender, RoutedEventArgs e)

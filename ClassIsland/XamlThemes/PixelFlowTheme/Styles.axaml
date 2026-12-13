@@ -15,7 +15,7 @@
     </Design.PreviewWith>
     
     <!-- 复用宿主自带的 MainWindowLine 基础样式，不重复定义。 -->
-    <StyleInclude Source="avares://ClassIsland/Controls/MainWindowLine.axaml"/>
+    <StyleInclude Source="/Controls/MainWindowLine.axaml"/>
     
     <Style Selector="ItemsControl#RootMainWindowLinesItemsControl">
         <Setter Property="ClipToBounds" Value="False"/>

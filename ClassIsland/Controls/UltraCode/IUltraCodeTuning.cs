@@ -6,15 +6,9 @@ namespace ClassIsland.UltraCodeShared;
 /// 像素场动画的调参来源。
 /// </summary>
 /// <remarks>
-/// 这套渲染代码被三个插件按源码共享（UltraCode / 值日提醒 / 课后自动复原）。
-/// 参数的<b>唯一权威</b>是 UltraCode 插件的 <c>options.json</c>：
-/// UltraCode 自己注入可写的设置单例，另外两个插件注入
-/// <see cref="JsonTuningSource"/> 去读同一个文件。
-/// 这样用户在 UltraCode 设置页拖滑块，三处动画一起变。
-/// <para/>
-/// 之所以不直接跨插件引用 UltraCode 的 dll：每个插件由宿主用独立的
-/// PluginLoadContext 加载，引用会得到<b>不同的程序集身份</b>，
-/// 而调色板和设置都是进程级静态，共享必然打架。
+/// 参数的<b>唯一权威</b>是主题配置目录下的 <c>options.json</c>：
+/// 主题注册时注入可写的设置单例（UltraCodeOptions），其他使用方可以注入
+/// <see cref="JsonTuningSource"/> 去读同一份文件，保持多处动画同步。
 /// </remarks>
 public interface IUltraCodeTuning
 {
@@ -43,7 +37,7 @@ public interface IUltraCodeTuning
     bool CountdownDrain { get; }
 }
 
-/// <summary>出厂默认值。UltraCode 插件没装、或配置文件读不到时用这一套。</summary>
+/// <summary>出厂默认值。配置文件读不到时用这一套。</summary>
 public sealed class DefaultUltraCodeTuning : IUltraCodeTuning
 {
     public double AnimationOpacity => 0.92;
@@ -56,7 +50,7 @@ public sealed class DefaultUltraCodeTuning : IUltraCodeTuning
     public bool CountdownDrain => true;
 }
 
-/// <summary>当前生效的调参来源。插件启动时设一次。</summary>
+/// <summary>当前生效的调参来源。应用启动注册主题时设一次。</summary>
 public static class UltraCodeTuning
 {
     private static IUltraCodeTuning _current = new DefaultUltraCodeTuning();

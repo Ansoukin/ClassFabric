@@ -906,38 +906,47 @@ namespace ClassIsland.Assets.Localization.SettingsPage.Plugins {
             }
         }
         /// <summary>
-        ///   查找类似 内置插件 的本地化字符串。
+        ///   查找类似 ClassFabric 已内置此功能（{0}），为避免冲突已禁止安装社区插件版。 的本地化字符串。
         /// </summary>
-        public static string BuiltInPluginsButton {
+        public static string BuiltInConflictNotice {
             get {
-                return ResourceManager.GetString("BuiltInPluginsButton", resourceCulture);
+                return ResourceManager.GetString("BuiltInConflictNotice", resourceCulture);
             }
         }
 
         /// <summary>
-        ///   查找类似 内置 的本地化字符串。
+        ///   查找类似 查看内置功能 的本地化字符串。
         /// </summary>
-        public static string BuiltInBadge {
+        public static string OpenBuiltInFeature {
             get {
-                return ResourceManager.GetString("BuiltInBadge", resourceCulture);
+                return ResourceManager.GetString("OpenBuiltInFeature", resourceCulture);
             }
         }
 
         /// <summary>
-        ///   查找类似 ClassFabric 已内置此插件 {0}，继续安装将会覆盖本地版本！ 的本地化字符串。
+        ///   查找类似 已停用冲突插件 的本地化字符串。
         /// </summary>
-        public static string BuiltInOverrideNotice {
+        public static string BuiltInDisabledToastTitle {
             get {
-                return ResourceManager.GetString("BuiltInOverrideNotice", resourceCulture);
+                return ResourceManager.GetString("BuiltInDisabledToastTitle", resourceCulture);
             }
         }
 
         /// <summary>
-        ///   查找类似 暂未在插件市场中找到该插件的说明文档。联网加载插件市场后，这里会显示与社区插件同源的说明。 的本地化字符串。
+        ///   查找类似 「{0}」为 ClassFabric 内置功能，为避免冲突已停用社区插件版。 的本地化字符串。
         /// </summary>
-        public static string BuiltInReadmeUnavailable {
+        public static string BuiltInDisabledToastBody {
             get {
-                return ResourceManager.GetString("BuiltInReadmeUnavailable", resourceCulture);
+                return ResourceManager.GetString("BuiltInDisabledToastBody", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 ClassFabric 已内置此功能，社区插件版不再可用 的本地化字符串。
+        /// </summary>
+        public static string BuiltInDisabledEnableBlockedToolTip {
+            get {
+                return ResourceManager.GetString("BuiltInDisabledEnableBlockedToolTip", resourceCulture);
             }
         }
 
