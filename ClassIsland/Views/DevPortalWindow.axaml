@@ -12,6 +12,7 @@
         xmlns:scheduleDataGrid="clr-namespace:ClassIsland.Controls.ScheduleDataGrid"
         xmlns:tutorial="clr-namespace:ClassIsland.Controls.Tutorial;assembly=ClassIsland"
         xmlns:iconSources="clr-namespace:ClassIsland.Core.Controls.IconSources;assembly=ClassIsland.Core"
+        xmlns:gallery="using:ClassIsland.Controls.Automation.Gallery"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="ClassIsland.Views.DevPortalWindow"
         Header="DevPortal"
@@ -167,6 +168,9 @@
                         </ci:TutorialBarrier>
                     </StackPanel>
                 </ScrollViewer>
+            </TabItem>
+            <TabItem Header="卡片基建">
+                <gallery:CardKitGallery/>
             </TabItem>
             <TabItem Header="默认字体">
                 <ScrollViewer>

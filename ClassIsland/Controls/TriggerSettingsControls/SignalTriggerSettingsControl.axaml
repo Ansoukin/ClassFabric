@@ -1,15 +1,19 @@
-﻿<ci:TriggerSettingsControlBase x:Class="ClassIsland.Controls.TriggerSettingsControls.SignalTriggerSettingsControl"
-                               x:TypeArguments="triggers:SignalTriggerSettings"
-             xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:local="clr-namespace:ClassIsland.Controls.TriggerSettingsControls"
-             xmlns:ci="http://classisland.tech/schemas/xaml/core"
-             xmlns:triggers="clr-namespace:ClassIsland.Models.Automation.Triggers"
-             mc:Ignorable="d"
-             d:DesignHeight="450" d:DesignWidth="800">
-    <Grid DataContext="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=local:SignalTriggerSettingsControl}}">
-        <TextBox Text="{Binding Settings.SignalName}"/>
-    </Grid>
-</ci:TriggerSettingsControlBase>
+<ci:TriggerEditorBase x:Class="ClassIsland.Controls.TriggerSettingsControls.SignalTriggerSettingsControl"
+                      x:TypeArguments="triggers:SignalTriggerSettings"
+                      xmlns="https://github.com/avaloniaui"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                      xmlns:ci="http://classisland.tech/schemas/xaml/core"
+                      xmlns:auto="using:ClassIsland.Core.Controls.Automation"
+                      xmlns:triggers="clr-namespace:ClassIsland.Models.Automation.Triggers">
+    <!--  收到信号时：一个输入说明一切。头部摘要实时显示信号名；
+          面板里只有输入行，情报（谁在发）写在提示里，没有多余零件。  -->
+    <StackPanel Spacing="8">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBlock Text="收到名为" VerticalAlignment="Center"/>
+            <AutoCompleteBox x:Name="NameBox" Width="220" Watermark="信号名称"
+                             FilterMode="Contains" VerticalAlignment="Center"/>
+            <TextBlock Text="的信号时触发" VerticalAlignment="Center"/>
+        </StackPanel>
+        <auto:InlineNote x:Name="Note"/>
+    </StackPanel>
+</ci:TriggerEditorBase>

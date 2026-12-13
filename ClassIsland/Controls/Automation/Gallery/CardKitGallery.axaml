@@ -1,0 +1,81 @@
+<UserControl x:Class="ClassIsland.Controls.Automation.Gallery.CardKitGallery"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ci="http://classisland.tech/schemas/xaml/core"
+             xmlns:auto="using:ClassIsland.Core.Controls.Automation"
+             xmlns:gallery="using:ClassIsland.Controls.Automation.Gallery">
+    <!--  卡片基建画廊：不用启动自动化页就能看到每个组件的样子（深浅色、窄窗口都在这里检查）。  -->
+    <ScrollViewer>
+        <StackPanel Classes="card-stack" Margin="16">
+            <TextBlock Text="步骤行 + 卡片编辑器（标准写法见 CardEditorRecipe）" FontWeight="Bold"/>
+            <Border BorderThickness="1" Padding="8" CornerRadius="4"
+                    BorderBrush="{DynamicResource ComboBoxBorderBrush}">
+                <auto:AutomationStepRow x:Name="DemoRow">
+                    <auto:AutomationStepRow.Leading>
+                        <Button Theme="{StaticResource TransparentButton}" Classes="circle" Content="{ci:FluentIcon &#xE671;}"/>
+                    </auto:AutomationStepRow.Leading>
+                    <auto:AutomationStepRow.Header>
+                        <ComboBox MinWidth="100" SelectedIndex="0">
+                            <ComboBoxItem Content="示例类型"/>
+                        </ComboBox>
+                    </auto:AutomationStepRow.Header>
+                </auto:AutomationStepRow>
+            </Border>
+
+            <TextBlock Text="自定义写法：自定义头部 + 无面板框" FontWeight="Bold"/>
+            <Border BorderThickness="1" Padding="8" CornerRadius="4"
+                    BorderBrush="{DynamicResource ComboBoxBorderBrush}">
+                <auto:AutomationStepRow x:Name="CustomRow"/>
+            </Border>
+
+            <TextBlock Text="EchoBlock" FontWeight="Bold"/>
+            <ci:EchoBlock Headline="每天 08:00 触发" Detail="下一次：明天 08:00"/>
+            <ci:EchoBlock Headline="表达式无效" Detail="请检查第 3 段" Level="Error"/>
+
+            <TextBlock Text="InlineNote" FontWeight="Bold"/>
+            <ci:InlineNote Text="普通说明" Level="Info"/>
+            <ci:InlineNote Text="警告说明" Level="Warning"/>
+            <ci:InlineNote Text="错误说明" Level="Error"/>
+
+            <TextBlock Text="NoticeBox" FontWeight="Bold"/>
+            <ci:NoticeBox Level="Info" Text="提示（蓝）"/>
+            <ci:NoticeBox Level="Warning" Text="警告（黄）+ 按钮">
+                <ci:NoticeBox.Actions>
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <Button Content="保留"/>
+                        <Button Content="替换"/>
+                    </StackPanel>
+                </ci:NoticeBox.Actions>
+            </ci:NoticeBox>
+            <ci:NoticeBox Level="Error" Text="错误（红）"/>
+
+            <TextBlock Text="ModeStrip / ChipGroup / PreviewGrid" FontWeight="Bold"/>
+            <ci:ModeStrip SelectedIndex="1">
+                <TabStripItem><ci:AnimatedIconButton Glyph="{ci:FI TimerRegular}" Text="分钟" Classes="display-role" IsKeepingExpanded="True"/></TabStripItem>
+                <TabStripItem><ci:AnimatedIconButton Glyph="{ci:FI ClockRegular}" Text="每小时" Classes="display-role" IsKeepingExpanded="True"/></TabStripItem>
+                <TabStripItem><ci:AnimatedIconButton Glyph="{ci:FI CalendarDayRegular}" Text="每天" Classes="display-role" IsKeepingExpanded="True"/></TabStripItem>
+            </ci:ModeStrip>
+            <ci:ChipGroup x:Name="Chips"/>
+            <ci:ChipGroup x:Name="MultiChips" SelectionMode="Multiple,Toggle"/>
+            <ci:PreviewGrid x:Name="PreviewDemo">
+                <ci:PreviewGrid.ItemTemplate>
+                    <DataTemplate>
+                        <ci:PreviewCard Caption="{Binding Date}" Value="{Binding Time}"
+                                        Footnote="{Binding Relative}" IsPrimary="{Binding IsFirst}"/>
+                    </DataTemplate>
+                </ci:PreviewGrid.ItemTemplate>
+            </ci:PreviewGrid>
+
+            <TextBlock Text="DurationBox / SliderBox / PathBox" FontWeight="Bold"/>
+            <ci:DurationBox x:Name="Duration" HorizontalAlignment="Left"/>
+            <ci:SliderBox HorizontalAlignment="Left"/>
+            <ci:PathBox Kind="Folder" Title="选择文件夹" Watermark="文件夹路径" HorizontalAlignment="Left"/>
+            <ci:PathBox Kind="File" Title="选择文件" Watermark="文件路径" HorizontalAlignment="Left"/>
+
+            <TextBlock Text="文字类名" FontWeight="Bold"/>
+            <TextBlock Classes="card-invalid" Text="card-invalid 错误标题"/>
+            <TextBlock Classes="card-hint" Text="card-hint 次要说明"/>
+            <TextBlock Classes="card-caption" Text="card-caption 小字标签"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

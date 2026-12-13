@@ -1,0 +1,277 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ci="http://classisland.tech/schemas/xaml/core"
+        xmlns:auto="using:ClassIsland.Core.Controls.Automation">
+    <!-- ===== 设计令牌：卡片里的间距/圆角/字号一律引用这些，不要写死数字 ===== -->
+    <Styles.Resources>
+        <x:Double x:Key="CardGap">8</x:Double>
+        <x:Double x:Key="CardHintFontSize">13</x:Double>
+        <x:Double x:Key="CardCaptionFontSize">12</x:Double>
+        <Thickness x:Key="CardPadding">12</Thickness>
+        <CornerRadius x:Key="CardCornerRadius">4</CornerRadius>
+    </Styles.Resources>
+
+
+    <!-- ===== InlineNote：行下一句说明（信息 / 警告 / 错误） ===== -->
+    <Style Selector="auto|InlineNote">
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <!--  图标列 + 文本列的 Grid：横向 StackPanel 会给 TextBlock 无限宽约束，
+                      TextWrapping 永远不触发，长文案直接画出容器被裁掉。  -->
+                <Grid ColumnDefinitions="Auto,*">
+                    <ci:FluentIcon x:Name="PART_Icon"
+                                   Grid.Column="0"
+                                   Glyph="{ci:FI WarningRegular}"
+                                   FontSize="14"
+                                   VerticalAlignment="Top"
+                                   Margin="0 2 0 0"
+                                   IsVisible="False" />
+                    <TextBlock x:Name="PART_Text"
+                               Grid.Column="1"
+                               Text="{TemplateBinding Text}"
+                               FontSize="12"
+                               TextWrapping="Wrap"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="auto|InlineNote:warning /template/ ci|FluentIcon#PART_Icon">
+        <Setter Property="IsVisible" Value="True" />
+        <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCautionBrush}" />
+    </Style>
+    <Style Selector="auto|InlineNote:warning /template/ TextBlock#PART_Text">
+        <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCautionBrush}" />
+    </Style>
+    <Style Selector="auto|InlineNote:error /template/ ci|FluentIcon#PART_Icon">
+        <Setter Property="IsVisible" Value="True" />
+        <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+    </Style>
+    <Style Selector="auto|InlineNote:error /template/ TextBlock#PART_Text">
+        <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+    </Style>
+
+    <!-- ===== EchoBlock：面板第一行（粗体回声 + 次要说明） ===== -->
+    <Style Selector="auto|EchoBlock">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <StackPanel Spacing="2">
+                    <TextBlock x:Name="PART_Headline"
+                               Text="{TemplateBinding Headline}"
+                               FontSize="18"
+                               FontWeight="Bold"
+                               TextWrapping="Wrap" />
+                    <TextBlock x:Name="PART_Detail"
+                               Text="{TemplateBinding Detail}"
+                               FontSize="12"
+                               TextWrapping="Wrap"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                               IsVisible="{Binding Detail, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                </StackPanel>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="auto|EchoBlock:error /template/ TextBlock#PART_Headline">
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+    </Style>
+
+    <!-- ===== AutomationStepRow：触发器 / 行动共用的步骤行 ===== -->
+    <Style Selector="auto|AutomationStepRow">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,Auto,Auto,*,Auto">
+                    <ContentPresenter Grid.Row="0" Grid.Column="0"
+                                      VerticalAlignment="Top"
+                                      Content="{TemplateBinding Leading}" />
+                    <ContentPresenter Grid.Row="0" Grid.Column="1"
+                                      VerticalAlignment="Center"
+                                      Content="{TemplateBinding Header}" />
+                    <!-- 摘要头：仅卡片编辑器显示。图标 + 摘要 + 展开箭头，和删除/类型同一行。 -->
+                    <Button x:Name="PART_Summary"
+                            Grid.Row="0" Grid.Column="2"
+                            Margin="4 0 0 0"
+                            VerticalAlignment="Center"
+                            Theme="{StaticResource TransparentButton}"
+                            IsVisible="{TemplateBinding HasCard}"
+                            AutomationProperties.Name="{TemplateBinding Summary}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <ci:FluentIcon x:Name="PART_Glyph"
+                                           Glyph="{TemplateBinding Glyph}"
+                                           FontSize="16"
+                                           VerticalAlignment="Center"
+                                           IsVisible="{Binding Glyph, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                            <ContentPresenter x:Name="PART_HeaderContent"
+                                              Content="{TemplateBinding HeaderContent}"
+                                              IsVisible="{TemplateBinding HasHeaderContent}"
+                                              VerticalAlignment="Center" />
+                            <TextBlock x:Name="PART_SummaryText"
+                                       Text="{TemplateBinding Summary}"
+                                       IsVisible="{TemplateBinding ShowSummaryText}"
+                                       VerticalAlignment="Center"
+                                       TextTrimming="CharacterEllipsis" />
+                            <ci:FluentIcon Glyph="{TemplateBinding ChevronGlyph}"
+                                           FontSize="12"
+                                           VerticalAlignment="Center"
+                                           Opacity="0.7" />
+                        </StackPanel>
+                    </Button>
+                    <ContentPresenter Grid.Row="0" Grid.Column="4"
+                                      VerticalAlignment="Center"
+                                      Content="{TemplateBinding Status}" />
+                    <Border Classes="body-host"
+                            Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="4"
+                            Padding="{TemplateBinding BodyPadding}"
+                            IsVisible="{TemplateBinding IsBodyVisible}">
+                        <Border x:Name="PART_Body">
+                            <ContentPresenter Content="{TemplateBinding Editor}" />
+                        </Border>
+                    </Border>
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="auto|AutomationStepRow /template/ TextBlock#PART_SummaryText">
+        <Setter Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+    </Style>
+    <Style Selector="auto|AutomationStepRow /template/ ci|FluentIcon#PART_Glyph">
+        <Setter Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+    </Style>
+    <Style Selector="auto|AutomationStepRow:invalid /template/ TextBlock#PART_SummaryText">
+        <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+    </Style>
+    <Style Selector="auto|AutomationStepRow:invalid /template/ ci|FluentIcon#PART_Glyph">
+        <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+    </Style>
+    <!-- 卡片面板框：与定时触发已验证的外观一致（ComboBox 底色与描边，12 内距，左缘与行边框齐平）。 -->
+    <Style Selector="auto|AutomationStepRow:card /template/ Border#PART_Body">
+        <Setter Property="Margin" Value="0 6 0 4" />
+        <Setter Property="Padding" Value="{DynamicResource CardPadding}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource CardCornerRadius}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Background" Value="{DynamicResource ComboBoxBackground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ComboBoxBorderBrush}" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+
+    <!-- 卡片面板占满整行（左缘与行边框对齐）；普通行内控件保持从类型列起，
+         主体与头部图标列对齐。模板 Body 默认 Column=1，卡片态拉回 0。 -->
+    <Style Selector="auto|AutomationStepRow:card /template/ Border.body-host">
+        <Setter Property="Grid.Column" Value="0" />
+        <Setter Property="Grid.ColumnSpan" Value="5" />
+    </Style>
+
+    <!-- ===== CardKit：卡片内容的通用写法。编辑器只组合它们，不自己写 Border/按钮布局/颜色 ===== -->
+
+    <!-- 文字类名：card-hint 次要说明；card-invalid 错误标题；card-caption 小字标签 -->
+    <Style Selector="TextBlock.card-hint">
+        <Setter Property="Opacity" Value="0.6" />
+        <Setter Property="FontSize" Value="{DynamicResource CardHintFontSize}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.card-caption">
+        <Setter Property="Opacity" Value="0.6" />
+        <Setter Property="FontSize" Value="{DynamicResource CardCaptionFontSize}" />
+    </Style>
+    <Style Selector="TextBlock.card-invalid">
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+    </Style>
+    <!-- 面板根：StackPanel Classes="card-stack"，统一纵向间距 -->
+    <Style Selector="StackPanel.card-stack">
+        <Setter Property="Spacing" Value="{DynamicResource CardGap}" />
+    </Style>
+    <Style Selector="Separator.card">
+        <Setter Property="Margin" Value="0 4" />
+    </Style>
+
+    <!-- NoticeBox -->
+    <Style Selector="auto|NoticeBox">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="PART_Box"
+                        Padding="12 8"
+                        CornerRadius="4"
+                        BorderThickness="1">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="{TemplateBinding Text}" FontSize="13" TextWrapping="Wrap" />
+                        <ContentPresenter Content="{TemplateBinding Actions}"
+                                          IsVisible="{Binding Actions, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                    </StackPanel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="auto|NoticeBox /template/ Border#PART_Box">
+        <Setter Property="Background" Value="{DynamicResource InfoBarWarningSeverityBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource InfoBarBorderBrush}" />
+    </Style>
+    <Style Selector="auto|NoticeBox:info /template/ Border#PART_Box">
+        <Setter Property="Background" Value="{DynamicResource InfoBarInformationalSeverityBackgroundBrush}" />
+    </Style>
+    <Style Selector="auto|NoticeBox:error /template/ Border#PART_Box">
+        <Setter Property="Background" Value="{DynamicResource SystemFillColorCriticalBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+    </Style>
+
+    <!-- PreviewCard / PreviewGrid -->
+    <Style Selector="auto|PreviewCard">
+        <Setter Property="Margin" Value="0 0 4 0" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="PART_Box" Padding="5 8" CornerRadius="4" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="{TemplateBinding Caption}" FontSize="12" Opacity="0.6" />
+                        <TextBlock Text="{TemplateBinding Value}" FontSize="16" FontWeight="Bold" />
+                        <TextBlock Text="{TemplateBinding Footnote}" FontSize="12" Opacity="0.6" />
+                    </StackPanel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="auto|PreviewCard /template/ Border#PART_Box">
+        <Setter Property="Background" Value="{DynamicResource ComboBoxBackground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ComboBoxBorderBrush}" />
+    </Style>
+    <Style Selector="auto|PreviewCard:primary /template/ Border#PART_Box">
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+    </Style>
+    <!-- PreviewGrid 的三列排布由控件构造函数设置（ItemsPanel 样式 Setter 在
+         ItemsControl 派生类上实测不生效）。 -->
+
+    <!-- ChipGroup：胶囊主题、左对齐与 WrapPanel 由控件构造函数与 ChipListBoxTheme 提供。
+         不在此处用样式 Setter 设 Theme——DynamicResource 求值时机早于资源就绪，实测不生效。 -->
+    <Style Selector="auto|ChipGroup">
+        <Setter Property="ItemTemplate">
+            <DataTemplate x:CompileBindings="False">
+                <TextBlock Text="{Binding Label}" HorizontalAlignment="Center" />
+            </DataTemplate>
+        </Setter>
+    </Style>
+
+    <!-- ModeStrip：等宽一行选项卡。Theme 与 ItemsPanel 均由构造函数设置。 -->
+
+    <!-- CardFooter -->
+    <Style Selector="auto|CardFooter">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <StackPanel>
+                    <Separator Margin="0 4" />
+                    <Grid ColumnDefinitions="*,Auto" Margin="0 4 0 0">
+                        <ContentPresenter Grid.Column="0" Content="{TemplateBinding Leading}" VerticalAlignment="Center" />
+                        <ContentPresenter Grid.Column="1" Content="{TemplateBinding Trailing}" VerticalAlignment="Center" />
+                    </Grid>
+                </StackPanel>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <!-- 进阶：编辑器声明 Frameless 时不画面板框，由编辑器自己的容器负责 -->
+    <Style Selector="auto|AutomationStepRow:card:frameless /template/ Border#PART_Body">
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+</Styles>

@@ -1,0 +1,173 @@
+{
+  "$comment": "ClassFabric 第四代自动化 CardKit 机器可读清单。AI 编写编辑器前读取。与文档站 dev/automation/ 同步。",
+  "namespace": "ClassIsland.Core.Controls.Automation",
+  "xaml_prefix": {
+    "ci": "http://classisland.tech/schemas/xaml/core"
+  },
+  "decision": {
+    "use_card_if_at_least_two": [
+      "值不直观",
+      "需要预览或校验",
+      "参数互相关联或有几种互斥写法",
+      "是列表或序列",
+      "填错代价高"
+    ],
+    "otherwise": "写成普通行内控件，不实现 ICardEditor"
+  },
+  "base_classes": {
+    "trigger": "TriggerEditorBase<TSettings>",
+    "action": "ActionEditorBase<TSettings>",
+    "rule": "必须直接继承，TSettings 是直接泛型参数；构造函数里不能读 Settings，初始化写在 OnSettingsAttached()",
+    "safety": "OnSettingsAttached 抛异常会被基类接住，Card.Fault 被设置，宿主显示失败说明并隐藏面板"
+  },
+  "card_state": {
+    "Summary": "收起时一句话，写意图",
+    "Glyph": "头部图标字形",
+    "IsInvalid": "无效时头部变红",
+    "IsExpanded": "宿主与编辑器共同读写",
+    "HeaderContent": "进阶：自定义头部内容，仍须写 Summary",
+    "Frameless": "进阶：不要宿主面板框",
+    "Fault": "基类在加载失败时设置，一般不手动写"
+  },
+  "panel_order": [
+    "EchoBlock",
+    "ModeStrip",
+    "参数行",
+    "ChipGroup",
+    "InlineNote 或 NoticeBox",
+    "PreviewGrid",
+    "CardFooter"
+  ],
+  "components": {
+    "EchoBlock": {
+      "use": "面板第一行，说清现在配置会发生什么",
+      "props": [
+        "Headline",
+        "Detail",
+        "Level(Info|Error)"
+      ],
+      "method": "Set(headline, detail?, level?)"
+    },
+    "InlineNote": {
+      "use": "一句提示，无按钮，文字为空自动隐藏",
+      "props": [
+        "Text",
+        "Level(Info|Warning|Error)"
+      ],
+      "method": "Set(text?, level)"
+    },
+    "NoticeBox": {
+      "use": "需要确认或知晓的提示，可带按钮",
+      "props": [
+        "Text",
+        "Level(Info|Warning|Error)，默认 Warning",
+        "Actions"
+      ]
+    },
+    "ModeStrip": {
+      "use": "几种互斥写法的模式条",
+      "children": "TabStripItem 里放 AnimatedIconButton(Classes=display-role, IsKeepingExpanded=True)"
+    },
+    "ChipGroup": {
+      "use": "常用值(单选)或星期几(多选 SelectionMode=Multiple,Toggle)",
+      "item_requires": "Label 属性（通过反射读取作为显示文字）；条目没有 Label 时回退为 ToString()，字符串条目直接显示原文"
+    },
+    "PreviewGrid": {
+      "use": "预览接下来会发生什么，每行固定 3 列，最多 3 项",
+      "item": "PreviewCard(Caption, Value, Footnote, IsPrimary)",
+      "columns": "固定 3 列，没有可调整的属性"
+    },
+    "CardFooter": {
+      "use": "底栏：左操作右信息",
+      "slots": [
+        "Leading",
+        "Trailing"
+      ]
+    },
+    "DurationBox": {
+      "use": "数值+单位+常用值",
+      "props": [
+        "Value(基准单位,NaN=无效)",
+        "BaseUnit",
+        "Units",
+        "Presets"
+      ],
+      "note": "控件不截断范围，范围校验在编辑器里做"
+    },
+    "SliderBox": {
+      "use": "滑块+数字框",
+      "props": [
+        "Value",
+        "Minimum",
+        "Maximum",
+        "Suffix"
+      ]
+    },
+    "PathBox": {
+      "use": "选择文件、文件夹或保存位置；文本框可直接输入，右侧为浏览按钮",
+      "properties": "Path（双向）、Kind（File、Folder、SaveFile）、Title、Watermark、BrowseText、FileTypes",
+      "notes": "通过 PlatformServices.FilePickerService 打开对话框；路径是否存在由编辑器校验，路径无效时按“处理无效输入”的规则处理"
+    }
+  },
+  "style_classes": {
+    "StackPanel.card-stack": "面板根，纵向间距 CardGap",
+    "TextBlock.card-hint": "次要说明",
+    "TextBlock.card-caption": "小字标签",
+    "TextBlock.card-invalid": "错误标题",
+    "Separator.card": "分隔线"
+  },
+  "tokens": {
+    "CardGap": 8,
+    "CardPadding": 12,
+    "CardCornerRadius": 4,
+    "CardHintFontSize": 13,
+    "CardCaptionFontSize": 12
+  },
+  "forbidden": [
+    "硬编码十六进制颜色",
+    "自行绘制头部按钮、展开箭头、面板外框(除非 Frameless 并写 CUSTOM 说明)",
+    "遍历可视树找宿主槽位",
+    "构造函数里读 Settings",
+    "无效值写回 Settings",
+    "打开条目时改写已有值",
+    "修改 ClassIsland.Core.* 已有公开类型的签名",
+    "在样式 Setter 里用 DynamicResource 设置 Theme（不会生效，应在控件构造函数中设置）",
+    "图标裸码点（用 FluentIconKind 枚举名）",
+    "x:Name 与 CardKit 控件类名相同",
+    "把控件实例直接放进 ItemsPanelTemplate（编译通过，运行时崩溃）"
+  ],
+  "custom_policy": "允许进阶写法，但必须: 1 仍实现 ICardEditor 并写 Summary; 2 颜色用主题资源; 3 在违规行写 `CUSTOM: 原因` 注释; 4 在画廊里看过深浅色; 5 通过 tools/automation/check-editors.py",
+  "tools": {
+    "scaffold": "python tools/automation/new-editor.py <action|trigger> <ControlName> <SettingsType>",
+    "lint": "python tools/automation/check-editors.py [files]",
+    "lint_rules": "R1 硬编码颜色 R2 查找宿主可视树 R3 大缩进 R4 自行构造摘要按钮 R5 自绘外框 R6 字号 R7 构造函数读取 Settings R8 缺少 x:TypeArguments R9 样式 Setter 设置 Theme R10 x:Name 与控件类名相同 R11 图标裸码点"
+  },
+  "gallery": "ClassIsland/Controls/Automation/Gallery/CardKitGallery 与 CardEditorRecipe(标准写法) 与 CardEditorCustom(进阶写法)",
+  "lifecycle": {
+    "OnSettingsAttached": "由宿主取得设置控件时通过 EnsureAttached() 调用，同一设置对象只执行一次；控件进入可视树时同样会调用 EnsureAttached()，先到者执行，后到者跳过。收起的面板不在可视树中，因此不要把定时器等需要随可视树启停的资源放进 OnSettingsAttached。",
+    "ICardEditor.EnsureAttached": "默认接口方法，默认实现为空，由步骤行调用；不继承基类、自行实现 ICardEditor 的控件不受影响。"
+  },
+  "theme_rule": "自定义控件需要主题资源时，在构造函数中写 this[!ThemeProperty] = new DynamicResourceExtension(\"键\")（命名空间 Avalonia.Markup.Xaml.MarkupExtensions）。ChipGroup 使用 ChipListBoxTheme，ModeStrip 使用 TabStripStyle。",
+  "api_namespaces": {
+    "说明": "来自实际编译修复，Avalonia 12 下的命名空间",
+    "PseudoClasses.Set": "Avalonia.Controls",
+    "AutomationLiveSetting": "Avalonia.Automation",
+    "TabStrip": "Avalonia.Controls.Primitives",
+    "DynamicResourceExtension": "Avalonia.Markup.Xaml.MarkupExtensions",
+    "SetTextAsync（剪贴板扩展方法）": "Avalonia.Input.Platform.ClipboardExtensions"
+  },
+  "icons": "使用 FluentIconKind 枚举名，键名 ic_fluent_<name>_20_regular 对应枚举成员 <Name>Regular；映射表为 ClassIsland.Core/Assets/Fonts/FluentSystemIcons-Resizable.json",
+  "native_first": "优先使用 Avalonia 和 FluentAvalonia 自带的控件，不自行重新实现。仓库内已有用法可作参考。",
+  "native_controls": {
+    "数值": "NumericUpDown，Width 130，FormatString=\"0\" 控制小数位，设置 Minimum 和 Maximum",
+    "时间": "TimePicker，SelectedTime 为 TimeSpan?，UseSeconds 显示秒；最小宽度由资源 TimePickerThemeMinWidth 决定，示例见 ClassIsland/Views/TimeAdjustmentWindow.axaml",
+    "日期": "CalendarDatePicker，SelectedDate",
+    "多个日期": "MultipleDateSelector（ClassIsland.Core.Controls）",
+    "颜色": "ColorPicker，Color 双向绑定，设置 AutomationProperties.Name，示例见 ClassIsland/Views/SettingPages/AppearanceSettingsPage.axaml",
+    "开关": "ToggleSwitch",
+    "选项": "2 到 5 个互斥写法用 ModeStrip，常用值用 ChipGroup，选项较多时用 ComboBox",
+    "滑块": "SliderBox",
+    "路径": "PathBox",
+    "热键": "HotkeyRecorderControl（应用层 ClassIsland.Controls.TriggerSettingsControls，插件无法引用）"
+  }
+}

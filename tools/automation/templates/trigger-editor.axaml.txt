@@ -1,0 +1,14 @@
+<ci:TriggerEditorBase x:Class="ClassIsland.Controls.TriggerSettingsControls.__Name__"
+                     x:TypeArguments="models:__Settings__"
+                     xmlns="https://github.com/avaloniaui"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                     xmlns:ci="http://classisland.tech/schemas/xaml/core"
+                     xmlns:models="clr-namespace:ClassIsland.Models.Automation.Triggers">
+    <!-- 只写内容。头部摘要、展开箭头、面板外框由宿主绘制。
+         顺序：回声 > 模式条 > 参数 > 常用值 > 提示 > 预览 > 底栏，没有的跳过。 -->
+    <StackPanel Classes="card-stack">
+        <ci:EchoBlock x:Name="Echo"/>
+        <!-- TODO: 参数行，写法见 CardEditorRecipe.axaml -->
+        <ci:InlineNote x:Name="Note"/>
+    </StackPanel>
+</ci:TriggerEditorBase>

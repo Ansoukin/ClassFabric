@@ -274,20 +274,6 @@ public class CronEditorViewModel : ObservableObject
     /// <summary>手动模式切换按钮的图标字符：手动态为齿轮（设置），快捷态为代码。</summary>
     public string ManualToggleIcon => char.ConvertFromUtf32(IsManual ? 0xEF27 : 0xE508);
 
-    private bool _headerFallbackVisible = true;
-
-    /// <summary>宿主头部槽位未接管摘要时的兜底显示开关，由控件回写。</summary>
-    public bool HeaderFallbackVisible
-    {
-        get => _headerFallbackVisible;
-        set
-        {
-            if (_headerFallbackVisible == value)
-                return;
-            _headerFallbackVisible = value;
-            OnPropertyChanged();
-        }
-    }
     public bool CanUndo => _undo != null;
 
     /// <summary>还原修改按钮：仅在有改动且不在撤销态时显示，与撤销替换互斥。</summary>
@@ -308,6 +294,13 @@ public class CronEditorViewModel : ObservableObject
         _opened = s.CronExpression;
         _undo = null;
         Load(_opened);
+    }
+
+    /// <summary>按宿主给出的展开状态同步；与当前一致时不动作。</summary>
+    public void SetExpanded(bool expanded)
+    {
+        if (IsExpanded != expanded)
+            ToggleExpanded();
     }
 
     public void ToggleExpanded()

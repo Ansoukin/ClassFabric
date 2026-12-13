@@ -37,6 +37,7 @@ using ClassIsland.Models.Rules;
 using ClassIsland.Platforms.Abstraction;
 using ClassIsland.Platforms.Abstraction.Services;
 using ClassIsland.Services;
+using ClassIsland.Services.Automation;
 using ClassIsland.Services.WeatherProviders;
 using ClassIsland.Services.AppUpdating;
 using ClassIsland.Services.Automation.Actions;
@@ -139,6 +140,8 @@ public partial class App
         services.AddSingleton<IAudioService, AudioService>();
         services.AddSingleton<ITutorialService, TutorialService>();
         services.AddSingleton<IRefreshingService, RefreshingService>();
+        // 信号目录：设置界面查询广播信号与收到信号触发器的对应关系，只读展示用。
+        services.AddSingleton<ISignalCatalog, SignalCatalog>();
     }
 
     private void RegisterViewModelsAndViews(IServiceCollection services)

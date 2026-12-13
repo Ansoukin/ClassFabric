@@ -1,0 +1,42 @@
+using ClassIsland.Core.Abstractions.Controls;
+using ClassIsland.Core.Controls.Automation;
+using ClassIsland.Core.Icons;
+using ClassIsland.Models.Automation.Triggers;
+
+namespace ClassIsland.Controls.TriggerSettingsControls;
+
+public partial class __Name__ : TriggerEditorBase<__Settings__>
+{
+    private bool _loading;
+
+    public __Name__()
+    {
+        InitializeComponent();          // 构造函数里不能读 Settings
+    }
+
+    // Settings 在这里才可用，每个设置对象只调用一次。抛出的异常会被基类接住，只影响这一行。
+    protected override void OnSettingsAttached()
+    {
+        Card.Glyph = char.ConvertFromUtf32((int)FluentIconKind.SettingsRegular);   // TODO: 换成合适的图标
+        _loading = true;
+        // TODO: 把 Settings 的值读进控件
+        _loading = false;
+        Refresh();
+    }
+
+    // 用户改动控件时调用：先校验，通过才写回 Settings；无效值绝不写回。
+    private void OnEdited()
+    {
+        if (_loading) return;
+        // TODO: if (校验通过) Settings.Xxx = ...;
+        Refresh();
+    }
+
+    private void Refresh()
+    {
+        var ok = true;                  // TODO: 当前内容是否有效
+        Card.IsInvalid = !ok;
+        Card.Summary = ok ? "TODO: 用一句意图写摘要" : "TODO: 写明为什么无效";
+        Echo.Set(Card.Summary);
+    }
+}

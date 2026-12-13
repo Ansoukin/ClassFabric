@@ -58,7 +58,18 @@ public partial class ActionItemControl : UserControl
 
     void UpdateContent()
     {
-        var newControl = ActionSettingsControlBase.GetInstance(ActionItem);
+        ActionSettingsControlBase? newControl;
+        try
+        {
+            newControl = ActionSettingsControlBase.GetInstance(ActionItem);
+        }
+        catch (Exception ex)
+        {
+            // 设置控件创建失败：显示错误提示，不让整页崩溃。
+            StepRow.Editor = AutomationStepRow.CreateFault(ActionItem.Id, ex);
+            ActionItem.IsNewAdded = false;
+            return;
+        }
 
         ActionInfoIconText.IconSource =
             IActionService.ActionInfos.TryGetValue(ActionItem.Id, out var actionInfo)
@@ -70,14 +81,12 @@ public partial class ActionItemControl : UserControl
         {
             newControl.ActionNameChanged += ControlOnActionNameChanged;
             newControl.ActionIconChanged += ControlOnActionIconChanged;
-            RootContentPresenter.Content = newControl;
-            RootContentPresenter.IsVisible = true;
+            StepRow.Editor = newControl;
             newControl.IsNewAdded = ActionItem.IsNewAdded;
         }
         else
         {
-            RootContentPresenter.Content = null;
-            RootContentPresenter.IsVisible = false;
+            StepRow.Editor = null;
         }
         ActionItem.IsNewAdded = false;
     }
@@ -89,13 +98,13 @@ public partial class ActionItemControl : UserControl
 
     void Unload()
     {
-        if (RootContentPresenter.Content is ActionSettingsControlBase oldControl)
+        if (StepRow.Editor is ActionSettingsControlBase oldControl)
         {
             oldControl.ActionNameChanged -= ControlOnActionNameChanged;
             oldControl.ActionIconChanged -= ControlOnActionIconChanged;
         }
 
-        RootContentPresenter.Content = null;
+        StepRow.Editor = null;
     }
 
 
@@ -168,7 +177,7 @@ public partial class ActionItemControl : UserControl
     {
         if (actionItem.IsWorking) return;
 
-        if (RootContentPresenter.Content is ActionSettingsControlBase controlBase)
+        if (StepRow.Editor is ActionSettingsControlBase controlBase)
         {
             if (controlBase.ShouldShowUndoDeleteButton())
             {

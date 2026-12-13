@@ -45,6 +45,7 @@
     <StyleInclude Source="/Themes/MenuItemStyles.axaml"/>
     <StyleInclude Source="/Themes/Layers.axaml"/>
     <StyleInclude Source="/Themes/TabStrip.axaml"/>
+    <StyleInclude Source="/Controls/Automation/AutomationStyles.axaml"/>
     <StyleInclude Source="/Themes/Utils.axaml"/>
     <StyleInclude Source="/Themes/NavigationBackButton.axaml"/>
     <StyleInclude Source="/Themes/TabControlWithBarrier.axaml"/>

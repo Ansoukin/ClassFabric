@@ -1,0 +1,65 @@
+<UserControl x:Class="ClassIsland.Controls.Automation.Gallery.CardEditorRecipe"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ci="http://classisland.tech/schemas/xaml/core">
+    <!--
+        【卡片面板标准解剖】新建卡片编辑器时复制本文件，按需删减，不要增加新的排版发明。
+        顺序固定：回声 → 模式条 → 参数 → 常用值 → 提示/告示 → 预览 → 底栏
+        头部摘要、展开箭头、面板外框全部由宿主 AutomationStepRow 画，这里不要画。
+    -->
+    <StackPanel Classes="card-stack">
+
+        <!-- 1 回声：第一行，一句话说清“现在这样配置会发生什么” -->
+        <ci:EchoBlock x:Name="Echo"/>
+
+        <!-- 2 模式条：只有“多种互斥写法”时才有 -->
+        <ci:ModeStrip x:Name="Modes" SelectedIndex="0">
+            <TabStripItem>
+                <ci:AnimatedIconButton Glyph="{ci:FI TimerRegular}" Text="倒计时" Classes="display-role" IsKeepingExpanded="True"/>
+            </TabStripItem>
+            <TabStripItem>
+                <ci:AnimatedIconButton Glyph="{ci:FI ClockRegular}" Text="指定时刻" Classes="display-role" IsKeepingExpanded="True"/>
+            </TabStripItem>
+        </ci:ModeStrip>
+
+        <!-- 3 参数行：左文字 + 控件 + 右文字，水平 Spacing 8 -->
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBlock Text="每" VerticalAlignment="Center"/>
+            <NumericUpDown x:Name="Number" Width="130" Minimum="1" Maximum="59" FormatString="0" Value="5"/>
+            <TextBlock Text="分钟一次" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <!-- 4 常用值：ChipGroup，点一下就设置 -->
+        <ci:ChipGroup x:Name="Presets"/>
+
+        <!-- 5 提示：一句话用 InlineNote；需要用户确认/选择用 NoticeBox（带按钮） -->
+        <ci:InlineNote x:Name="Note"/>
+        <ci:NoticeBox x:Name="Confirm" Level="Warning" IsVisible="False" Text="这个值会让任务每天只运行一次。">
+            <ci:NoticeBox.Actions>
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <Button Content="知道了" Click="Dismiss_OnClick"/>
+                </StackPanel>
+            </ci:NoticeBox.Actions>
+        </ci:NoticeBox>
+
+        <!-- 6 预览：接下来会发生什么（最多 3 张，第一张 IsPrimary） -->
+        <ci:PreviewGrid x:Name="Preview">
+            <ci:PreviewGrid.ItemTemplate>
+                <DataTemplate>
+                    <ci:PreviewCard Caption="{Binding Date}" Value="{Binding Time}"
+                                    Footnote="{Binding Relative}" IsPrimary="{Binding IsFirst}"/>
+                </DataTemplate>
+            </ci:PreviewGrid.ItemTemplate>
+        </ci:PreviewGrid>
+
+        <!-- 7 底栏：左操作，右信息 -->
+        <ci:CardFooter>
+            <ci:CardFooter.Leading>
+                <Button Theme="{StaticResource TransparentButton}" Content="还原修改" Click="Revert_OnClick"/>
+            </ci:CardFooter.Leading>
+            <ci:CardFooter.Trailing>
+                <TextBlock Classes="card-hint" Text="示例数据，不会保存"/>
+            </ci:CardFooter.Trailing>
+        </ci:CardFooter>
+    </StackPanel>
+</UserControl>

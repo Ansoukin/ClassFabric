@@ -21,65 +21,56 @@
                 <DataTemplate>
                     <Border HorizontalAlignment="Stretch"
                             Background="{DynamicResource MaterialDesignCardBackground}">
-                        <Grid Margin="0 4" RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,Auto,*">
-                            <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Top" Margin="0 0 4 0">
-                                    <Button Grid.Column="0"
-                                            Theme="{StaticResource TransparentButton}"
-                                            Classes="circle"
-                                            ToolTip.Tip="删除"
-                                            Command="{Binding RemoveTriggerCommand, RelativeSource={RelativeSource AncestorType=automation:TriggerSettingsControl}}"
+                        <!--  第四代：整行交给 TriggerStepRow。前导区=删除，类型区=下拉/按钮；
+                              卡片编辑器的摘要头与面板由宿主画，设置控件不再自己找槽位。  -->
+                        <automation:TriggerStepRow Margin="0 4"
+                                                   BodyPadding="0 0 0 4"
+                                                   Trigger="{Binding}"
+                                                   TriggerId="{Binding Id}">
+                            <automation:TriggerStepRow.Leading>
+                                <Button Theme="{StaticResource TransparentButton}"
+                                        Classes="circle"
+                                        ToolTip.Tip="删除"
+                                        Command="{Binding RemoveTriggerCommand, RelativeSource={RelativeSource AncestorType=automation:TriggerSettingsControl}}"
+                                        CommandParameter="{Binding}"
+                                        Margin="0 0 2 0"
+                                        IsVisible="{Binding IsEnabled, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=automation:TriggerSettingsControl}}"
+                                        Content="{controls:FluentIcon &#xE671;}"
+                                        VerticalAlignment="Stretch" />
+                            </automation:TriggerStepRow.Leading>
+                            <automation:TriggerStepRow.Header>
+                                <Panel VerticalAlignment="Center">
+                                    <!--  经典模式：行内下拉选择类型  -->
+                                    <ComboBox SelectedValue="{Binding Id}"
+                                              SelectedValueBinding="{Binding Id}"
+                                              ItemsSource="{x:Static services:IAutomationService.RegisteredTriggers}"
+                                              MinWidth="100"
+                                              IsVisible="{Binding $parent[automation:TriggerSettingsControl].UsePanelPicker, Converter={x:Static BoolConverters.Not}}">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <controls:IconText IconSource="{Binding IconSource}"
+                                                                   Text="{Binding Name}"/>
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                    <!--  面板模式：按钮唤起选择面板  -->
+                                    <Button Theme="{StaticResource TransparentButton}"
+                                            Command="{Binding PickForTriggerCommand, RelativeSource={RelativeSource AncestorType=automation:TriggerSettingsControl}}"
                                             CommandParameter="{Binding}"
-                                            Margin="0 0 2 0"
-                                            IsVisible="{Binding IsEnabled, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=automation:TriggerSettingsControl}}"
-                                            Content="{controls:FluentIcon &#xE671;}"
-                                            VerticalAlignment="Stretch">
+                                            IsVisible="{Binding $parent[automation:TriggerSettingsControl].UsePanelPicker}">
+                                        <Panel>
+                                            <TextBlock Text="{Binding TriggerDisplayName}"
+                                                       VerticalAlignment="Center"
+                                                       IsVisible="{Binding AssociatedTriggerInfo, Converter={x:Static ObjectConverters.IsNull}}" />
+                                            <controls:IconText IconSource="{Binding TriggerDisplayIconSource}"
+                                                               Text="{Binding TriggerDisplayName}"
+                                                               Glyph="{ci:FI PersonWalkingRegular}"
+                                                               IsVisible="{Binding AssociatedTriggerInfo, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                                        </Panel>
                                     </Button>
-                                    <Panel VerticalAlignment="Center">
-                                        <!--  经典模式：行内下拉选择类型  -->
-                                        <ComboBox SelectedValue="{Binding Id}"
-                                                  SelectedValueBinding="{Binding Id}"
-                                                  ItemsSource="{x:Static services:IAutomationService.RegisteredTriggers}"
-                                                  MinWidth="100"
-                                                  IsVisible="{Binding $parent[automation:TriggerSettingsControl].UsePanelPicker, Converter={x:Static BoolConverters.Not}}">
-                                            <ComboBox.ItemTemplate>
-                                                <DataTemplate>
-                                                    <controls:IconText IconSource="{Binding IconSource}"
-                                                                       Text="{Binding Name}"/>
-                                                </DataTemplate>
-                                            </ComboBox.ItemTemplate>
-                                        </ComboBox>
-                                        <!--  面板模式：按钮唤起选择面板  -->
-                                        <Button Theme="{StaticResource TransparentButton}"
-                                                Command="{Binding PickForTriggerCommand, RelativeSource={RelativeSource AncestorType=automation:TriggerSettingsControl}}"
-                                                CommandParameter="{Binding}"
-                                                IsVisible="{Binding $parent[automation:TriggerSettingsControl].UsePanelPicker}">
-                                            <Panel>
-                                                <TextBlock Text="{Binding TriggerDisplayName}"
-                                                           VerticalAlignment="Center"
-                                                           IsVisible="{Binding AssociatedTriggerInfo, Converter={x:Static ObjectConverters.IsNull}}" />
-                                                <controls:IconText IconSource="{Binding TriggerDisplayIconSource}"
-                                                                   Text="{Binding TriggerDisplayName}"
-                                                                   Glyph="{ci:FI PersonWalkingRegular}"
-                                                                   IsVisible="{Binding AssociatedTriggerInfo, Converter={x:Static ObjectConverters.IsNotNull}}" />
-                                            </Panel>
-                                        </Button>
-                                    </Panel>
-                            </StackPanel>
-                            <!--  卡片头部槽：需要"摘要按钮与删除/下拉同行"的卡片在
-                                  OnAttachedToVisualTree 里通过 FindControl 找到 PART_HeaderHost
-                                  并把自己的摘要控件赋进来；普通卡片此槽保持为空。  -->
-                            <ContentPresenter x:Name="PART_HeaderHost"
-                                              Grid.Row="0" Grid.Column="1"
-                                              VerticalAlignment="Top"
-                                              Margin="4 0 0 0"/>
-                            <!--  卡片主体：控件独占第二行、跨全部列。  -->
-                            <automation:TriggerSettingsControlPresenter Grid.Row="1" Grid.Column="0"
-                                                                       Grid.ColumnSpan="3"
-                                                                       Settings="{Binding}"
-                                                                       Id="{Binding Id}"
-                                                                       HorizontalAlignment="Stretch"
-                                                                       Margin="0 0 0 4" />
-                        </Grid>
+                                </Panel>
+                            </automation:TriggerStepRow.Header>
+                        </automation:TriggerStepRow>
                     </Border>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
