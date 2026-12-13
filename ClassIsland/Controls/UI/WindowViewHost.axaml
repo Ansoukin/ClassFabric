@@ -23,8 +23,6 @@
             </Style>
         </Style>
         <Style Selector=":is(Window):not(:mobile):not(:closed)">
-            <Setter Property="Width" Value="{Binding #NavigationPage.CurrentPage.(ci:ViewBase.HostWidth), Mode=TwoWay}"/>
-            <Setter Property="Height" Value="{Binding #NavigationPage.CurrentPage.(ci:ViewBase.HostHeight), Mode=TwoWay}"/>
             <Setter Property="CanResize" Value="{Binding #NavigationPage.CurrentPage.(ci:ViewBase.CanResize), Mode=TwoWay, FallbackValue={x:True}}"/>
             <Setter Property="CanMaximize" Value="{Binding #NavigationPage.CurrentPage.(ci:ViewBase.CanMaximize), FallbackValue={x:True}}"/>
             <Setter Property="SizeToContent" Value="{Binding #NavigationPage.CurrentPage.(ci:ViewBase.SizeToContent)}"/>

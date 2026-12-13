@@ -69,6 +69,10 @@ public partial class WindowViewHost : MyWindow, IViewHost
     public ViewBase? CurrentView => _currentView;
     bool IViewHost.CanGoBack => !NavigationPage.IsNavigating;
 
+    private IDisposable? _currentViewHostWidthObserver;
+
+    private IDisposable? _currentViewHostHeightObserver;
+
     private IDisposable? _currentViewHostPositionObserver;
 
     private IDisposable? _currentViewHostWindowStateObserver;
@@ -284,12 +288,22 @@ public partial class WindowViewHost : MyWindow, IViewHost
 
     private void ApplyHostSizeToWindow(ViewBase view)
     {
-        if (IsMobileMode || _isSyncingHostSize)
+        if (IsMobileMode || _isSyncingHostSize || (_isShowed && WindowState != WindowState.Normal))
         {
             return;
         }
 
         if (view.HostWidth <= 0 || view.HostHeight <= 0)
+        {
+            return;
+        }
+
+        // 尺寸已匹配时跳过重复回设，避免拖拽缩放或视图加载触发多余的 Win32 Resize。
+        var currentSize = _isShowed && ClientSize is { Width: > 0, Height: > 0 }
+            ? ClientSize
+            : new Size(Width, Height);
+        if (Math.Abs(currentSize.Width - view.HostWidth) < 0.5 &&
+            Math.Abs(currentSize.Height - view.HostHeight) < 0.5)
         {
             return;
         }
@@ -442,21 +456,28 @@ public partial class WindowViewHost : MyWindow, IViewHost
 
     private void UpdateHostSizeFromWindow(ViewBase view)
     {
-        if (IsMobileMode || _isSyncingHostSize)
+        if (IsMobileMode || _isSyncingHostSize || (_isShowed && WindowState != WindowState.Normal))
         {
             return;
         }
 
         var size = ClientSize;
-        
+        if (size is not { Width: > 0, Height: > 0 })
+        {
+            return;
+        }
+
+        if (Math.Abs(view.HostWidth - size.Width) < 0.5 &&
+            Math.Abs(view.HostHeight - size.Height) < 0.5)
+        {
+            return;
+        }
+
         _isSyncingHostSize = true;
         try
         {
-            if (size is { Width: > 0, Height: > 0 })
-            {
-                view.HostWidth = size.Width;
-                view.HostHeight = size.Height;
-            }
+            view.HostWidth = size.Width;
+            view.HostHeight = size.Height;
         }
         finally
         {
@@ -596,6 +617,10 @@ public partial class WindowViewHost : MyWindow, IViewHost
         if (_currentView != null)
         {
             _currentView.Loaded -= CurrentView_OnLoaded;
+            _currentViewHostWidthObserver?.Dispose();
+            _currentViewHostWidthObserver = null;
+            _currentViewHostHeightObserver?.Dispose();
+            _currentViewHostHeightObserver = null;
             _currentViewHostPositionObserver?.Dispose();
             _currentViewHostPositionObserver = null;
             _currentViewHostWindowStateObserver?.Dispose();
@@ -623,6 +648,11 @@ public partial class WindowViewHost : MyWindow, IViewHost
         }
 
         _currentView.Loaded += CurrentView_OnLoaded;
+        // 宽高同步改由受 _isSyncingHostSize 保护的订阅处理，避免 XAML TwoWay 绑定在拖拽缩放时反向回写 Width/Height。
+        _currentViewHostWidthObserver = _currentView.GetObservable(ViewBase.HostWidthProperty)
+            .Subscribe(_ => ApplyHostSizeToWindow(_currentView));
+        _currentViewHostHeightObserver = _currentView.GetObservable(ViewBase.HostHeightProperty)
+            .Subscribe(_ => ApplyHostSizeToWindow(_currentView));
         _currentViewHostPositionObserver = _currentView.GetObservable(ViewBase.HostPositionProperty)
             .Subscribe(_ => ApplyHostPositionToWindow(_currentView));
         _currentViewHostWindowStateObserver = _currentView.GetObservable(ViewBase.HostWindowStateProperty)
