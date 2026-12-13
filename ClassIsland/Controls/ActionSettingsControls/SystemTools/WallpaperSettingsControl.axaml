@@ -1,0 +1,70 @@
+<ci:ActionEditorBase x:Class="ClassIsland.Controls.ActionSettingsControls.SystemTools.WallpaperSettingsControl"
+                     x:TypeArguments="systemTools:WallpaperSettings"
+                     xmlns="https://github.com/avaloniaui"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                     xmlns:ci="http://classisland.tech/schemas/xaml/core"
+                     xmlns:systemTools="clr-namespace:ClassIsland.Models.Actions.SystemTools"
+                     mc:Ignorable="d"
+                     d:DesignHeight="360"
+                     d:DesignWidth="600">
+    <!--  切换壁纸：图片壁纸 / 纯色壁纸双模式卡片，使用 PathBox、ChipGroup 与原生 ColorPicker。  -->
+    <StackPanel Classes="card-stack">
+        <ci:EchoBlock x:Name="Echo" />
+
+        <ci:ModeStrip x:Name="ModeTabs" SelectedIndex="0">
+            <TabStripItem>
+                <ci:AnimatedIconButton Glyph="{ci:FI ImageRegular}"
+                                       Text="图片壁纸"
+                                       Classes="display-role"
+                                       IsKeepingExpanded="True" />
+            </TabStripItem>
+            <TabStripItem>
+                <ci:AnimatedIconButton Glyph="{ci:FI ColorRegular}"
+                                       Text="纯色壁纸"
+                                       Classes="display-role"
+                                       IsKeepingExpanded="True" />
+            </TabStripItem>
+        </ci:ModeStrip>
+
+        <!--  图片壁纸参数区  -->
+        <StackPanel x:Name="ImagePanel" Spacing="8">
+            <StackPanel Spacing="4">
+                <TextBlock Classes="card-caption" Text="壁纸图片" />
+                <ci:PathBox x:Name="ImagePathInput"
+                            Kind="File"
+                            Title="选择壁纸图片"
+                            Watermark="请选择或输入图片文件路径" />
+            </StackPanel>
+
+            <StackPanel Spacing="4">
+                <TextBlock Classes="card-caption" Text="契合度" />
+                <ci:ChipGroup x:Name="FitChips" />
+            </StackPanel>
+        </StackPanel>
+
+        <!--  纯色壁纸参数区  -->
+        <StackPanel x:Name="SolidColorPanel" Spacing="8" IsVisible="False">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="壁纸颜色" VerticalAlignment="Center" />
+                <ColorPicker x:Name="SolidColorPicker"
+                             IsAlphaEnabled="False"
+                             IsAlphaVisible="False"
+                             VerticalAlignment="Center"
+                             AutomationProperties.Name="壁纸纯色颜色" />
+                <TextBox x:Name="ColorHexInput"
+                         Width="140"
+                         FontFamily="Consolas"
+                         PlaceholderText="#RRGGBB 或 R,G,B"
+                         VerticalAlignment="Center"
+                         AutomationProperties.Name="颜色代码" />
+            </StackPanel>
+        </StackPanel>
+
+        <CheckBox x:Name="NotifyCheck"
+                  Content="执行时发送提醒通知" />
+
+        <ci:InlineNote x:Name="Note" />
+    </StackPanel>
+</ci:ActionEditorBase>

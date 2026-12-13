@@ -1,15 +1,73 @@
-﻿<ci:TriggerSettingsControlBase x:Class="ClassIsland.Controls.TriggerSettingsControls.UriTriggerSettingsControl"
-                               x:TypeArguments="triggers:UriTriggerSettings"
-             xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:local="clr-namespace:ClassIsland.Controls.TriggerSettingsControls"
-             xmlns:ci="http://classisland.tech/schemas/xaml/core"
-             xmlns:triggers="clr-namespace:ClassIsland.Models.Automation.Triggers"
-             mc:Ignorable="d"
-             d:DesignHeight="450" d:DesignWidth="800">
-    <Grid DataContext="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=local:UriTriggerSettingsControl}}">
-        <TextBox Text="{Binding Settings.UriSuffix}"/>
-    </Grid>
-</ci:TriggerSettingsControlBase>
+﻿<ci:TriggerEditorBase x:Class="ClassIsland.Controls.TriggerSettingsControls.UriTriggerSettingsControl"
+                      x:TypeArguments="triggers:UriTriggerSettings"
+                      xmlns="https://github.com/avaloniaui"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                      xmlns:ci="http://classisland.tech/schemas/xaml/core"
+                      xmlns:triggers="clr-namespace:ClassIsland.Models.Automation.Triggers"
+                      mc:Ignorable="d"
+                      d:DesignHeight="300"
+                      d:DesignWidth="600">
+    <!--  调用 Uri 时：后缀本身不直观，在面板里实时拼出完整执行/恢复链接、校验语法并提供一键复制。  -->
+    <StackPanel Classes="card-stack">
+        <ci:EchoBlock x:Name="Echo" />
+
+        <StackPanel Spacing="4">
+            <TextBlock Classes="card-caption" Text="触发路径后缀" />
+            <TextBox x:Name="SuffixInput"
+                     FontFamily="Consolas"
+                     PlaceholderText="例如 bell/ring 或 class-end"
+                     AutomationProperties.Name="触发路径后缀" />
+        </StackPanel>
+
+        <!--  用户误粘贴完整 classisland:// 链接时提供一键提取，避免手动删前缀  -->
+        <ci:NoticeBox x:Name="PrefixNotice"
+                      Level="Warning"
+                      IsVisible="False">
+            <ci:NoticeBox.Actions>
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <Button x:Name="ExtractSuffixButton"
+                            Content="提取路径后缀"
+                            Click="ExtractSuffixButton_OnClick" />
+                </StackPanel>
+            </ci:NoticeBox.Actions>
+        </ci:NoticeBox>
+
+        <ci:InlineNote x:Name="Note" />
+
+        <ci:CardFooter x:Name="Footer" IsVisible="False">
+            <ci:CardFooter.Leading>
+                <Button x:Name="CopyRevertButton"
+                        Theme="{StaticResource TransparentButton}"
+                        Click="CopyRevertButton_OnClick"
+                        ToolTip.Tip="复制触发“恢复”分支的完整链接">
+                    <ci:IconText x:Name="CopyRevertIconText"
+                                 Glyph="{ci:FI ArrowUndoRegular}"
+                                 Text="复制恢复链接"
+                                 Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                </Button>
+            </ci:CardFooter.Leading>
+            <ci:CardFooter.Trailing>
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                    <TextBlock x:Name="RunUriText"
+                               FontFamily="Consolas"
+                               FontSize="12"
+                               Opacity="0.6"
+                               MaxWidth="260"
+                               TextTrimming="CharacterEllipsis"
+                               VerticalAlignment="Center" />
+                    <Button x:Name="CopyRunButton"
+                            Theme="{StaticResource TransparentButton}"
+                            Click="CopyRunButton_OnClick"
+                            ToolTip.Tip="复制触发执行的完整链接">
+                        <ci:IconText x:Name="CopyRunIconText"
+                                     Glyph="{ci:FI CopyRegular}"
+                                     Text="复制"
+                                     Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                    </Button>
+                </StackPanel>
+            </ci:CardFooter.Trailing>
+        </ci:CardFooter>
+    </StackPanel>
+</ci:TriggerEditorBase>

@@ -1,0 +1,58 @@
+<ci:ActionEditorBase x:Class="ClassIsland.Controls.ActionSettingsControls.SystemTools.ShutdownSettingsControl"
+                     x:TypeArguments="systemTools:ShutdownSettings"
+                     xmlns="https://github.com/avaloniaui"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                     xmlns:ci="http://classisland.tech/schemas/xaml/core"
+                     xmlns:systemTools="clr-namespace:ClassIsland.Models.Actions.SystemTools"
+                     mc:Ignorable="d"
+                     d:DesignHeight="320"
+                     d:DesignWidth="600">
+    <!--  计时关机：高风险电源行动，支持秒/分钟/小时切换与常用倒计时，并对“0 秒静默关机”给出明确警示。  -->
+    <StackPanel Classes="card-stack">
+        <ci:EchoBlock x:Name="Echo" />
+
+        <StackPanel Spacing="4">
+            <TextBlock Classes="card-caption" Text="关机倒计时" />
+            <ci:DurationBox x:Name="CountdownInput"
+                            BaseUnit="Seconds"
+                            HorizontalAlignment="Left" />
+        </StackPanel>
+
+        <StackPanel Spacing="4">
+            <CheckBox x:Name="ShowPromptCheck"
+                      Content="执行前显示系统关机提示弹窗" />
+            <CheckBox x:Name="NotifyCheck"
+                      Content="执行时发送提醒通知" />
+        </StackPanel>
+
+        <ci:NoticeBox x:Name="DangerNotice"
+                      Level="Warning"
+                      IsVisible="False"
+                      Text="当前设置为立即关机且跳过系统提示，触发后电脑将立刻开始关机，未保存的课件与文档可能丢失。">
+            <ci:NoticeBox.Actions>
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <Button Content="改为 1 分钟并保留提示"
+                            Click="SafePresetButton_OnClick" />
+                </StackPanel>
+            </ci:NoticeBox.Actions>
+        </ci:NoticeBox>
+
+        <ci:InlineNote x:Name="Note" />
+
+        <ci:CardFooter>
+            <ci:CardFooter.Leading>
+                <TextBlock Classes="card-hint"
+                           Text="中途取消计划可在终端运行 shutdown -a" />
+            </ci:CardFooter.Leading>
+            <ci:CardFooter.Trailing>
+                <TextBlock x:Name="CommandPreview"
+                           FontFamily="Consolas"
+                           FontSize="12"
+                           Opacity="0.6"
+                           VerticalAlignment="Center" />
+            </ci:CardFooter.Trailing>
+        </ci:CardFooter>
+    </StackPanel>
+</ci:ActionEditorBase>

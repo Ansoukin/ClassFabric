@@ -1,0 +1,279 @@
+using System;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using Avalonia.Controls;
+using Avalonia.Media;
+using Avalonia.Platform.Storage;
+using ClassIsland.Core.Abstractions.Controls;
+using ClassIsland.Core.Controls.Automation;
+using ClassIsland.Core.Icons;
+using ClassIsland.Models.Actions.SystemTools;
+
+namespace ClassIsland.Controls.ActionSettingsControls.SystemTools;
+
+/// <summary>
+/// 切换壁纸行动的第四代卡片设置界面。
+/// 支持图片壁纸与纯色壁纸双模式切换；设置字段 <c>Mode</c>、<c>ImagePath</c>、<c>FitStyle</c>、
+/// <c>SolidColor</c>、<c>NotifyOnExecute</c> 保持不变。
+/// </summary>
+public partial class WallpaperSettingsControl : ActionEditorBase<WallpaperSettings>
+{
+    private sealed record FitOption(string Label, int FitStyle);
+
+    // 顺序对应 FitStyle 0-5，与平台服务 SetWallpaperImage 的取值约定一致。
+    private static readonly FitOption[] FitOptions =
+    [
+        new("平铺", 0),
+        new("居中", 1),
+        new("拉伸", 2),
+        new("填充", 3),
+        new("适应", 4),
+        new("跨区", 5)
+    ];
+
+    private static readonly FilePickerFileType[] ImageFileTypes =
+    [
+        new("图片文件")
+        {
+            Patterns = ["*.jpg", "*.jpeg", "*.png", "*.bmp", "*.gif", "*.tiff", "*.webp"]
+        },
+        new("所有文件")
+        {
+            Patterns = ["*"]
+        }
+    ];
+
+    private bool _loading;
+
+    public WallpaperSettingsControl()
+    {
+        InitializeComponent();
+        ImagePathInput.FileTypes = ImageFileTypes;
+        FitChips.ItemsSource = FitOptions;
+
+        ModeTabs.SelectionChanged += (_, _) => OnModeChanged();
+        ImagePathInput.PropertyChanged += (_, e) =>
+        {
+            if (e.Property == PathBox.PathProperty) OnImageEdited();
+        };
+        FitChips.SelectionChanged += (_, _) => OnFitChanged();
+        SolidColorPicker.ColorChanged += (_, e) => OnPickerColorChanged(e.NewColor);
+        ColorHexInput.TextChanged += (_, _) => OnColorTextEdited();
+        NotifyCheck.IsCheckedChanged += (_, _) => OnNotifyChanged();
+    }
+
+    protected override void OnSettingsAttached()
+    {
+        Card.Glyph = FluentIcons.ImageRegular;
+        _loading = true;
+        try
+        {
+            ModeTabs.SelectedIndex = Settings.Mode == ChangeWallpaperMode.SolidColor ? 1 : 0;
+            ImagePathInput.Path = Settings.ImagePath;
+            FitChips.SelectedItem = FitOptions.FirstOrDefault(x => x.FitStyle == Settings.FitStyle) ?? FitOptions[3];
+            ColorHexInput.Text = Settings.SolidColor;
+            if (TryParseColor(Settings.SolidColor, out var parsed))
+            {
+                SolidColorPicker.Color = parsed;
+            }
+            else
+            {
+                SolidColorPicker.Color = new Color(255, 0, 0, 0);
+            }
+
+            NotifyCheck.IsChecked = Settings.NotifyOnExecute;
+        }
+        finally
+        {
+            _loading = false;
+        }
+
+        RefreshView(writeBack: false);
+    }
+
+    private void OnModeChanged()
+    {
+        if (_loading) return;
+        Settings.Mode = ModeTabs.SelectedIndex == 1 ? ChangeWallpaperMode.SolidColor : ChangeWallpaperMode.Image;
+        RefreshView(writeBack: false);
+    }
+
+    private void OnImageEdited()
+    {
+        if (_loading) return;
+        RefreshView(writeBack: true);
+    }
+
+    private void OnFitChanged()
+    {
+        if (_loading) return;
+        if (FitChips.SelectedItem is FitOption opt)
+        {
+            Settings.FitStyle = opt.FitStyle;
+        }
+
+        RefreshView(writeBack: false);
+    }
+
+    private void OnPickerColorChanged(Color newColor)
+    {
+        if (_loading) return;
+        var hex = FormatHex(newColor);
+        _loading = true;
+        ColorHexInput.Text = hex;
+        _loading = false;
+        Settings.SolidColor = hex;
+        RefreshView(writeBack: false);
+    }
+
+    private void OnColorTextEdited()
+    {
+        if (_loading) return;
+        RefreshView(writeBack: true);
+    }
+
+    private void OnNotifyChanged()
+    {
+        if (_loading) return;
+        Settings.NotifyOnExecute = NotifyCheck.IsChecked ?? false;
+        RefreshView(writeBack: false);
+    }
+
+    private void RefreshView(bool writeBack)
+    {
+        var isSolid = ModeTabs.SelectedIndex == 1;
+        ImagePanel.IsVisible = !isSolid;
+        SolidColorPanel.IsVisible = isSolid;
+
+        if (!isSolid)
+        {
+            RefreshImageMode(writeBack);
+        }
+        else
+        {
+            RefreshSolidColorMode(writeBack);
+        }
+    }
+
+    private void RefreshImageMode(bool writeBack)
+    {
+        var rawPath = (ImagePathInput.Path ?? "").Trim();
+        var fitLabel = (FitChips.SelectedItem as FitOption)?.Label
+                       ?? FitOptions.FirstOrDefault(x => x.FitStyle == Settings.FitStyle)?.Label
+                       ?? "填充";
+
+        if (string.IsNullOrEmpty(rawPath))
+        {
+            if (writeBack) Settings.ImagePath = "";
+            Card.Summary = "尚未选择壁纸图片";
+            Card.IsInvalid = false;
+            Echo.Set("请选择一张壁纸图片", "支持 JPG、PNG、BMP、WebP 等常见格式");
+            Note.Set(OperatingSystem.IsWindows()
+                ? null
+                : "壁纸切换功能当前仅在 Windows 桌面端生效。",
+                OperatingSystem.IsWindows() ? NoteLevel.Info : NoteLevel.Warning);
+            return;
+        }
+
+        if (Directory.Exists(rawPath))
+        {
+            // 输入了文件夹而不是图片文件：无效不写回。
+            Card.Summary = "壁纸路径无效";
+            Card.IsInvalid = true;
+            Echo.Set("所选路径是文件夹，请选择具体的图片文件", "当前修改未保存，保留上次有效路径", NoteLevel.Error);
+            Note.Set("可以点击右侧“浏览…”按钮直接选取图片文件。", NoteLevel.Error);
+            return;
+        }
+
+        if (writeBack) Settings.ImagePath = rawPath;
+
+        var fileName = Path.GetFileName(rawPath);
+        if (string.IsNullOrEmpty(fileName)) fileName = rawPath;
+
+        Card.Summary = $"图片壁纸 · {fileName}（{fitLabel}）";
+        Card.IsInvalid = false;
+        Echo.Set($"切换为图片壁纸（{fitLabel}）", rawPath);
+
+        if (!OperatingSystem.IsWindows())
+        {
+            Note.Set("壁纸切换功能当前仅在 Windows 桌面端生效。", NoteLevel.Warning);
+        }
+        else if (!File.Exists(rawPath))
+        {
+            Note.Set("当前电脑上找不到该图片文件，触发执行时如果文件仍不存在将会失败。", NoteLevel.Warning);
+        }
+        else
+        {
+            Note.Set(null);
+        }
+    }
+
+    private void RefreshSolidColorMode(bool writeBack)
+    {
+        var raw = (ColorHexInput.Text ?? "").Trim();
+        if (!TryParseColor(raw, out var color))
+        {
+            // 无效颜色不写回 Settings.SolidColor，保留上一次有效值。
+            Card.Summary = "壁纸颜色格式无效";
+            Card.IsInvalid = true;
+            Echo.Set("纯色颜色格式无效", "当前输入未保存，请输入有效的 #RRGGBB 或 R,G,B 颜色值", NoteLevel.Error);
+            Note.Set("可使用左侧取色器选择，或手动输入 6 位十六进制颜色代码 / R,G,B 数值。", NoteLevel.Error);
+            return;
+        }
+
+        var normalizedHex = FormatHex(color);
+        if (writeBack)
+        {
+            Settings.SolidColor = raw;
+            if (SolidColorPicker.Color != color)
+            {
+                _loading = true;
+                SolidColorPicker.Color = color;
+                _loading = false;
+            }
+        }
+
+        Card.Summary = $"纯色壁纸 · {normalizedHex}";
+        Card.IsInvalid = false;
+        Echo.Set($"切换为纯色壁纸（{normalizedHex}）", $"RGB({color.R}, {color.G}, {color.B})");
+
+        if (!OperatingSystem.IsWindows())
+        {
+            Note.Set("壁纸切换功能当前仅在 Windows 桌面端生效。", NoteLevel.Warning);
+        }
+        else
+        {
+            Note.Set(null);
+        }
+    }
+
+    private static string FormatHex(Color c) => $"#{c.R:X2}{c.G:X2}{c.B:X2}";
+
+    // 与 ChangeWallpaperAction.ParseColor 同口径，兼容 #RRGGBB 与 R,G,B 两种历史写法。
+    private static bool TryParseColor(string? value, out Color color)
+    {
+        color = default;
+        if (string.IsNullOrWhiteSpace(value)) return false;
+
+        var trimmed = value.Trim();
+        var hex = trimmed.StartsWith('#') ? trimmed[1..] : trimmed;
+        if (hex.Length == 6 && int.TryParse(hex, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var rgb))
+        {
+            color = new Color(255, (byte)((rgb >> 16) & 0xFF), (byte)((rgb >> 8) & 0xFF), (byte)(rgb & 0xFF));
+            return true;
+        }
+
+        var parts = trimmed.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+        if (parts.Length == 3 &&
+            byte.TryParse(parts[0], out var r) &&
+            byte.TryParse(parts[1], out var g) &&
+            byte.TryParse(parts[2], out var b))
+        {
+            color = new Color(255, r, g, b);
+            return true;
+        }
+
+        return false;
+    }
+}
