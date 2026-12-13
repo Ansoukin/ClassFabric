@@ -25,6 +25,7 @@ public class WindowPlatformService : IWindowPlatformService, IDisposable
     private List<EventHandler<ForegroundWindowChangedEventArgs>> _changedEventHandlers = [];
 
     private bool _isMoving = false;
+    private int _foregroundDispatchPending;
 
     public nint ForegroundWindowHandle { get; set; } = nint.Zero;
 
@@ -102,21 +103,33 @@ public class WindowPlatformService : IWindowPlatformService, IDisposable
             return;
         }
 
-        _isMoving = @event switch
+        if (@event == EVENT_SYSTEM_MOVESIZESTART)
         {
-            EVENT_SYSTEM_MOVESIZESTART => true,
-            EVENT_SYSTEM_MOVESIZEEND => false,
-            _ => _isMoving
-        };
+            _isMoving = true;
+            return;
+        }
 
-        var foregroundWindow = ForegroundWindowHandle = currentForeground;
-        Dispatcher.UIThread.Invoke(() =>
+        if (@event == EVENT_SYSTEM_MOVESIZEEND)
         {
-            foreach (var handler in _changedEventHandlers)
+            _isMoving = false;
+        }
+
+        ForegroundWindowHandle = currentForeground;
+        // 异步合并短时间内连续到达的前台/位置变更事件，避免在 Win32 模态拖拽循环中同步阻塞 UI 线程。
+        if (Interlocked.Exchange(ref _foregroundDispatchPending, 1) != 0)
+        {
+            return;
+        }
+
+        Dispatcher.UIThread.Post(() =>
+        {
+            Volatile.Write(ref _foregroundDispatchPending, 0);
+            var foregroundWindow = ForegroundWindowHandle;
+            foreach (var handler in _changedEventHandlers.ToArray())
             {
                 handler.Invoke(this, new ForegroundWindowChangedEventArgs(foregroundWindow));
             }
-        });
+        }, DispatcherPriority.Normal);
     }
     
     public void SetWindowFeature(TopLevel toplevel, WindowFeatures features, bool state)
