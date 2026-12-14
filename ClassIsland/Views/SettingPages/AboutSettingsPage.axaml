@@ -183,6 +183,29 @@
             <Setter Property="BorderBrush" Value="{DynamicResource DividerStrokeColorDefaultBrush}"/>
             <Setter Property="Padding" Value="16 12"/>
         </Style>
+        <!-- FluentAvalonia 的 HyperlinkButton 模板将 TextDecorations=Underline 写在内部 ContentPresenter.Styles 里，
+             因样式作用域更贴近内层 TextBlock，外部页面级样式无法直接覆盖。此处覆写同结构且保留 x:Name="ContentPresenter"
+             的模板以移除常驻下划线，同时保留主题原有的悬停/按下前景色，并仅在悬停时显示下划线。 -->
+        <Style Selector="Border.credit :is(HyperlinkButton)">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <ContentPresenter x:Name="ContentPresenter"
+                                      Background="{TemplateBinding Background}"
+                                      BorderBrush="{TemplateBinding BorderBrush}"
+                                      BorderThickness="{TemplateBinding BorderThickness}"
+                                      CornerRadius="{TemplateBinding CornerRadius}"
+                                      Foreground="{TemplateBinding Foreground}"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      Padding="{TemplateBinding Padding}"
+                                      HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                      VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover /template/ ContentPresenter#ContentPresenter TextBlock">
+                <Setter Property="TextDecorations" Value="Underline"/>
+            </Style>
+        </Style>
         <Style Selector=":is(controls2|TypingControl)">
             <Setter Property="FontSize" Value="18"/>
             <Setter Property="FontWeight" Value="Bold"/>
@@ -208,6 +231,7 @@
             <Grid>
                 <!-- 吸顶条：滚过头部后露出，图标 + 标题 + 版本。它背后没有任何滚动内容（滚动区从 58 以下才开始），所以不画底色，直接透出设置页本身的层底色，才不会和页面色不一致。头部卡片是半透明的，所以条的不透明度与卡片互补（卡片 1 → 条 0），避免展开时文字从卡片背后透出来。 -->
                 <Border x:Name="StickyBar" Height="58" VerticalAlignment="Bottom"
+                        IsHitTestVisible="False"
                         Opacity="{Binding $self.(ci2:StickyScrollViewer.HeaderFadingOpacity), Converter={x:Static local:AboutSettingsPage.InverseOpacityConverter}}"
                         BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}"
                         BorderThickness="0 0 0 1">
