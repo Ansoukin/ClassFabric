@@ -1,14 +1,15 @@
-using System;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
+using ClassIsland.Core.Controls;
 
 namespace ClassIsland.Controls.SystemTools;
 
 /// <summary>
-/// 延长高级计时关机倒计时的输入对话框，确认后以 ResultMinutes 回传分钟数。
+/// 延长高级计时关机倒计时的输入对话框，采用无系统标题栏的 MyWindow 原生卡片外观，确认后以 ResultMinutes 回传分钟数。
 /// </summary>
-public partial class ExtendShutdownDialog : Window
+public partial class ExtendShutdownDialog : MyWindow
 {
     public int? ResultMinutes { get; private set; }
 
@@ -43,6 +44,14 @@ public partial class ExtendShutdownDialog : Window
     public NumericUpDown? MinutesInput => MinutesInputElement;
     public Button? ConfirmButton => ConfirmButtonElement;
     public Button? CancelButton => CancelButtonElement;
+
+    private void HeaderArea_OnPointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
+        {
+            BeginMoveDrag(e);
+        }
+    }
 
     private void OnConfirmButtonClick(object? sender, RoutedEventArgs e)
     {

@@ -36,6 +36,8 @@ public class AdvancedShutdownAction(ILogger<AdvancedShutdownAction> logger) : Ac
     private readonly ILogger<AdvancedShutdownAction> _logger = logger;
 
     private static readonly object StateLock = new();
+    private static bool _isPlanRunning;
+    private static bool _isShutdownArmed;
     private static DateTimeOffset _shutdownAt = DateTimeOffset.MinValue;
     private static int _totalScheduledSeconds;
     private static Process? _countdownProcess;
@@ -71,6 +73,7 @@ public class AdvancedShutdownAction(ILogger<AdvancedShutdownAction> logger) : Ac
     public static bool CancelPlanOnAppStopping(bool isSessionEnding)
     {
         Process? detachedProcess;
+        bool wasArmed;
         lock (StateLock)
         {
             if (_appStoppingHandled != 0)
@@ -79,12 +82,13 @@ public class AdvancedShutdownAction(ILogger<AdvancedShutdownAction> logger) : Ac
             }
 
             _appStoppingHandled = 1;
+            wasArmed = _isShutdownArmed;
             detachedProcess = DetachCountdownProcessUnsafe();
         }
 
         // 在锁外终止子进程与调用 shutdown /a，避免阻塞锁持有时间。
         TerminateDetachedProcess(detachedProcess);
-        if (!isSessionEnding)
+        if (!isSessionEnding && wasArmed)
         {
             TryAbortSystemShutdown();
         }
@@ -109,8 +113,9 @@ public class AdvancedShutdownAction(ILogger<AdvancedShutdownAction> logger) : Ac
         }
 
         var configuredMinutes = Math.Max(1, Settings?.Minutes ?? 2);
+        var autoShutdownOnNoResponse = Settings?.AutoShutdownOnNoResponse ?? false;
         EnsureAppStoppingHooked();
-        if (!ScheduleShutdown(configuredMinutes))
+        if (!ScheduleShutdown(configuredMinutes, autoShutdownOnNoResponse))
         {
             return;
         }
@@ -135,11 +140,24 @@ public class AdvancedShutdownAction(ILogger<AdvancedShutdownAction> logger) : Ac
     {
         lock (StateLock)
         {
-            return _countdownProcess is { HasExited: false } && _shutdownAt > DateTimeOffset.Now;
+            if (!_isPlanRunning || _shutdownAt <= DateTimeOffset.Now)
+            {
+                return false;
+            }
+
+            return !_isShutdownArmed || _countdownProcess is { HasExited: false };
         }
     }
 
-    private bool ScheduleShutdown(int minutes)
+    private static bool IsShutdownArmed()
+    {
+        lock (StateLock)
+        {
+            return _isPlanRunning && _isShutdownArmed;
+        }
+    }
+
+    private bool ScheduleShutdown(int minutes, bool autoShutdownOnNoResponse)
     {
         var safeMinutes = Math.Max(1, minutes);
         var seconds = checked(safeMinutes * 60);
@@ -153,16 +171,58 @@ public class AdvancedShutdownAction(ILogger<AdvancedShutdownAction> logger) : Ac
 
             if (IsPlanActive())
             {
+                if (autoShutdownOnNoResponse && !_isShutdownArmed)
+                {
+                    ArmShutdownForRemainingTimeUnsafe();
+                }
+
                 return true;
             }
 
-            // The process and the UI deadline form one plan. Cancellation
-            // must not run between publishing its deadline and its process.
-            StartOrReplaceCountdownProcessUnsafe(seconds);
+            if (autoShutdownOnNoResponse)
+            {
+                // The process and the UI deadline form one plan. Cancellation
+                // must not run between publishing its deadline and its process.
+                StartOrReplaceCountdownProcessUnsafe(seconds);
+            }
+            else
+            {
+                // 默认无人操作时不执行关机：仅开启提示倒计时，用户点击「已阅」或「延迟关机」后再拉起系统关机子进程。
+                StopCountdownProcessUnsafe();
+                _isPlanRunning = true;
+                _isShutdownArmed = false;
+                _shutdownAt = DateTimeOffset.Now.AddSeconds(seconds);
+                _totalScheduledSeconds = seconds;
+                _logger.LogInformation("已启动高级计时关机提示窗口，{Seconds} 秒内无操作将自动结束且不关机。", seconds);
+            }
         }
 
         EnsureWatchdogRunning();
         return true;
+    }
+
+    private bool ArmShutdownForRemainingTime()
+    {
+        lock (StateLock)
+        {
+            if (_appStoppingHandled != 0 || !IsPlanActive())
+            {
+                return false;
+            }
+
+            if (!_isShutdownArmed)
+            {
+                ArmShutdownForRemainingTimeUnsafe();
+            }
+
+            return true;
+        }
+    }
+
+    private void ArmShutdownForRemainingTimeUnsafe()
+    {
+        var remainingSeconds = Math.Max(1, (int)Math.Ceiling((_shutdownAt - DateTimeOffset.Now).TotalSeconds));
+        StartOrReplaceCountdownProcessUnsafe(remainingSeconds, preserveTotalDuration: true);
     }
 
     private async Task AssignProgressAnimatorAsync(ProgressBar bar, TimeSpan targetTime, TimeSpan totalTime)
@@ -229,9 +289,12 @@ public class AdvancedShutdownAction(ILogger<AdvancedShutdownAction> logger) : Ac
         StopAllStates();
     }
 
-    private void StartOrReplaceCountdownProcessUnsafe(int seconds)
+    private void StartOrReplaceCountdownProcessUnsafe(int seconds, bool preserveTotalDuration = false)
     {
-        var safeSeconds = Math.Max(60, seconds);
+        var safeSeconds = Math.Max(1, seconds);
+        var preservedTotal = preserveTotalDuration && _totalScheduledSeconds > 0
+            ? _totalScheduledSeconds
+            : safeSeconds;
         StopCountdownProcessUnsafe();
 
         try
@@ -248,12 +311,15 @@ public class AdvancedShutdownAction(ILogger<AdvancedShutdownAction> logger) : Ac
 
             _countdownProcess = Process.Start(psi)
                 ?? throw new InvalidOperationException("无法启动计时关机进程。");
+            _isPlanRunning = true;
+            _isShutdownArmed = true;
             _shutdownAt = DateTimeOffset.Now.AddSeconds(safeSeconds);
-            _totalScheduledSeconds = safeSeconds;
+            _totalScheduledSeconds = preservedTotal;
             _logger.LogInformation("已启动 Windows 计时关机进程，{Seconds} 秒后执行关机。", safeSeconds);
         }
         catch (Exception ex)
         {
+            DetachCountdownProcessUnsafe();
             _logger.LogError(ex, "启动计时关机进程失败。秒数: {Seconds}", safeSeconds);
             throw;
         }
@@ -263,6 +329,8 @@ public class AdvancedShutdownAction(ILogger<AdvancedShutdownAction> logger) : Ac
     {
         var process = _countdownProcess;
         _countdownProcess = null;
+        _isPlanRunning = false;
+        _isShutdownArmed = false;
         _shutdownAt = DateTimeOffset.MinValue;
         _totalScheduledSeconds = 0;
         return process;
@@ -345,9 +413,22 @@ public class AdvancedShutdownAction(ILogger<AdvancedShutdownAction> logger) : Ac
     private static string BuildCountdownText()
     {
         var remainingSeconds = GetRemainingSeconds();
-        var minutes = remainingSeconds / 60;
+        var hours = remainingSeconds / 3600;
+        var minutes = remainingSeconds % 3600 / 60;
         var seconds = remainingSeconds % 60;
-        return $"距离关机还有{minutes}分{seconds:00}秒";
+        var durationText = hours > 0
+            ? $"{hours}小时{minutes:00}分{seconds:00}秒"
+            : $"{minutes}分{seconds:00}秒";
+        return IsShutdownArmed()
+            ? $"距离关机还有{durationText}"
+            : $"倒计时剩余{durationText}";
+    }
+
+    private static string BuildDialogDescriptionText()
+    {
+        return IsShutdownArmed()
+            ? "即将关闭计算机。请及时保存您的工作或选择其他操作。"
+            : "倒计时结束前若未操作，将自动取消关机；点击“已阅”确认按时关机。";
     }
 
     private void EnsureWatchdogRunning()
@@ -381,6 +462,7 @@ public class AdvancedShutdownAction(ILogger<AdvancedShutdownAction> logger) : Ac
     private void StopAllStates(bool onlyIfInactive = false)
     {
         Process? detachedProcess;
+        bool shouldAbortSystemShutdown;
         lock (StateLock)
         {
             if (onlyIfInactive && IsPlanActive())
@@ -388,12 +470,16 @@ public class AdvancedShutdownAction(ILogger<AdvancedShutdownAction> logger) : Ac
                 return;
             }
 
+            shouldAbortSystemShutdown = _isShutdownArmed;
             detachedProcess = DetachCountdownProcessUnsafe();
         }
 
         // 子进程终止与 shutdown /a 移出 StateLock，避免锁内同步等待外部进程。
         TerminateDetachedProcess(detachedProcess);
-        TryAbortSystemShutdown();
+        if (shouldAbortSystemShutdown)
+        {
+            TryAbortSystemShutdown();
+        }
 
         Dispatcher.UIThread.Post(() =>
         {
@@ -431,6 +517,16 @@ public class AdvancedShutdownAction(ILogger<AdvancedShutdownAction> logger) : Ac
     {
         if (_activeDialog is { IsVisible: true })
         {
+            if (_activeDialog.CountdownTextBlock is { } existingCountdown)
+            {
+                existingCountdown.Text = BuildCountdownText();
+            }
+
+            if (_activeDialog.DescriptionTextBlock is { } existingDescription)
+            {
+                existingDescription.Text = BuildDialogDescriptionText();
+            }
+
             _activeDialog.Activate();
             return;
         }
@@ -450,6 +546,7 @@ public class AdvancedShutdownAction(ILogger<AdvancedShutdownAction> logger) : Ac
         };
 
         var textBlock = dialog.CountdownTextBlock ?? throw new InvalidOperationException("CountdownTextBlockElement 未找到");
+        var descriptionTextBlock = dialog.DescriptionTextBlock;
         var progressBar = dialog.CountdownProgressBar ?? throw new InvalidOperationException("CountdownProgressBarElement 未找到");
         var immediateShutdownButton = dialog.ImmediateShutdownButton ?? throw new InvalidOperationException("ImmediateShutdownButtonElement 未找到");
         var readButton = dialog.ReadButton ?? throw new InvalidOperationException("ReadButtonElement 未找到");
@@ -457,16 +554,24 @@ public class AdvancedShutdownAction(ILogger<AdvancedShutdownAction> logger) : Ac
         var extendButton = dialog.ExtendButton ?? throw new InvalidOperationException("ExtendButtonElement 未找到");
 
         textBlock.Text = BuildCountdownText();
+        if (descriptionTextBlock != null)
+        {
+            descriptionTextBlock.Text = BuildDialogDescriptionText();
+        }
         progressBar.Value = BuildCountdownProgress();
 
         var countdownTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
         countdownTimer.Tick += (_, _) =>
         {
             textBlock.Text = BuildCountdownText();
+            if (descriptionTextBlock != null)
+            {
+                descriptionTextBlock.Text = BuildDialogDescriptionText();
+            }
 
             if (!IsPlanActive())
             {
-                CloseMainDialogProgrammatically();
+                StopAllStates(onlyIfInactive: true);
             }
         };
         lock (StateLock)
@@ -492,6 +597,12 @@ public class AdvancedShutdownAction(ILogger<AdvancedShutdownAction> logger) : Ac
 
         readButton.Click += (_, _) =>
         {
+            if (!ArmShutdownForRemainingTime())
+            {
+                StopAllStates(onlyIfInactive: true);
+                return;
+            }
+
             CloseMainDialogProgrammatically();
             ShowOrUpdateFloatingWindow();
         };
@@ -572,7 +683,7 @@ public class AdvancedShutdownAction(ILogger<AdvancedShutdownAction> logger) : Ac
 
         var floatWindow = new Window
         {
-            Width = 320,
+            Width = 360,
             Height = 56,
             CanResize = false,
             Topmost = true,

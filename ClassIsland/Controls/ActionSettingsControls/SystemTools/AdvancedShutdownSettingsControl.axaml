@@ -1,0 +1,41 @@
+<ci:ActionEditorBase x:Class="ClassIsland.Controls.ActionSettingsControls.SystemTools.AdvancedShutdownSettingsControl"
+                     x:TypeArguments="systemTools:AdvancedShutdownSettings"
+                     xmlns="https://github.com/avaloniaui"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                     xmlns:ci="http://classisland.tech/schemas/xaml/core"
+                     xmlns:systemTools="clr-namespace:ClassIsland.Models.Actions.SystemTools"
+                     mc:Ignorable="d"
+                     d:DesignHeight="300"
+                     d:DesignWidth="600">
+    <!--  高级计时关机：支持分钟/小时倒计时配置，以及“无人操作时自动关机”开关（默认关闭，无操作时不关机）。  -->
+    <StackPanel Classes="card-stack">
+        <ci:EchoBlock x:Name="Echo" />
+
+        <StackPanel Spacing="4">
+            <TextBlock Classes="card-caption" Text="初始倒计时" />
+            <ci:DurationBox x:Name="CountdownInput"
+                            BaseUnit="Minutes"
+                            HorizontalAlignment="Left" />
+        </StackPanel>
+
+        <StackPanel Spacing="4">
+            <CheckBox x:Name="AutoShutdownCheck"
+                      Content="无人操作时自动关机" />
+            <TextBlock Classes="card-hint"
+                       Margin="28,0,0,0"
+                       TextWrapping="Wrap"
+                       Text="启用后，倒计时结束且未进行任何操作时将自动执行关机；关闭时，若始终未操作提示窗口，倒计时结束后将直接关闭窗口而不关机。" />
+        </StackPanel>
+
+        <ci:InlineNote x:Name="Note" />
+
+        <ci:CardFooter>
+            <ci:CardFooter.Leading>
+                <TextBlock Classes="card-hint"
+                           Text="触发时弹出独立倒计时窗口，支持已阅、延迟、取消或立即关机" />
+            </ci:CardFooter.Leading>
+        </ci:CardFooter>
+    </StackPanel>
+</ci:ActionEditorBase>

@@ -12,4 +12,11 @@ public class AdvancedShutdownSettings
     /// </summary>
     [JsonPropertyName("minutes")]
     public int Minutes { get; set; } = 2;
+
+    /// <summary>
+    /// 倒计时结束且未进行任何操作时是否自动执行关机。
+    /// 默认关闭：若用户未操作提示窗口，倒计时结束后将自动结束提示而不关机。
+    /// </summary>
+    [JsonPropertyName("autoShutdownOnNoResponse")]
+    public bool AutoShutdownOnNoResponse { get; set; } = false;
 }

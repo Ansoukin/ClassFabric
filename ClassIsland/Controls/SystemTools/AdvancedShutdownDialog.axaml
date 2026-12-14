@@ -1,71 +1,116 @@
-<Window xmlns="https://github.com/avaloniaui"
-        x:Class="ClassIsland.Controls.SystemTools.AdvancedShutdownDialog"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:ci="http://classisland.tech/schemas/xaml/core"
-        xmlns:icons="using:ClassIsland.Core.Icons"
-        Width="588"
-        Height="200"
-        WindowStartupLocation="CenterScreen"
-        Topmost="True"
-        CanResize="False"
-        Title="ClassFabric - 高级计时关机">
+<ci:MyWindow xmlns="https://github.com/avaloniaui"
+             x:Class="ClassIsland.Controls.SystemTools.AdvancedShutdownDialog"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ci="http://classisland.tech/schemas/xaml/core"
+             xmlns:icons="using:ClassIsland.Core.Icons"
+             Width="580"
+             SizeToContent="Height"
+             WindowStartupLocation="CenterScreen"
+             WindowDecorations="BorderOnly"
+             EnableMicaWindow="True"
+             Icon="/Assets/AppLogo.png"
+             Topmost="True"
+             CanResize="False"
+             CanMaximize="False"
+             CanMinimize="False"
+             Title="ClassFabric - 高级计时关机">
 
-    <Border Padding="16" CornerRadius="8"
-            Background="{DynamicResource LayerFillColorAltBrush}">
-        <Grid RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="8">
-
-            <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10">
-                <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.ClockRegular}" FontSize="21" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{DynamicResource AccentFillColorDefaultBrush}" />
-                <TextBlock Text="即将关机…" FontSize="19.5" FontWeight="SemiBold" VerticalAlignment="Center" />
-            </StackPanel>
-
-            <Border Grid.Row="1" Padding="16" CornerRadius="8"
-                    Background="{DynamicResource SystemFillColorAttentionBackgroundBrush}">
-                <StackPanel Spacing="10">
-                    <TextBlock x:Name="CountdownTextBlockElement"
-                               FontSize="18"
-                               FontWeight="DemiBold"
-                               Text="将在2分00秒后关机……" />
-                    <ProgressBar x:Name="CountdownProgressBarElement" Height="5" Minimum="0" Maximum="3000" Value="3000">
-                        <ProgressBar.Styles>
-                            <Style Selector="ProgressBar">
-                                <Setter Property="Foreground" Value="{DynamicResource AccentFillColorDefaultBrush}"/>
-                            </Style>
-                        </ProgressBar.Styles>
-                    </ProgressBar>
-                </StackPanel>
-            </Border>
-
-            <StackPanel Grid.Row="2" Spacing="12">
-                <TextBlock Text=" 即将关闭计算机。请及时保存您的工作或选择其他操作。"
-                           TextWrapping="Wrap"
-                           FontSize="14"
-                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-            </StackPanel>
-
-            <Grid Grid.Row="3" ColumnDefinitions="*,Auto,Auto,Auto">
-                <Button x:Name="ReadButtonElement"
-                        Grid.Column="0"
-                        Height="33"
-                        MinWidth="81"
-                        Classes="accent"
-                        IsDefault="True">
-                    <ci:IconText Glyph="{x:Static icons:FluentIcons.CheckmarkFilled}" Text="已阅" Spacing="8" FontSize="15" Foreground="{DynamicResource TextOnAccentFillColorSelectedTextBrush}"/>
-                </Button>
-
-                <Button x:Name="ImmediateShutdownButtonElement" Height="33" MinWidth="110" Grid.Column="1" Margin="0 0 8 0">
-                    <ci:IconText Glyph="{x:Static icons:FluentIcons.PowerRegular}" Text="立即关机" Spacing="8" FontSize="15"/>
-                </Button>
-
-                <Button x:Name="ExtendButtonElement" Height="33" MinWidth="110" Grid.Column="2" Margin="0 0 8 0">
-                    <ci:IconText Glyph="{x:Static icons:FluentIcons.CalendarClockRegular}" Text="延迟关机" Spacing="8" FontSize="15"/>
-                </Button>
-
-                <Button x:Name="CancelPlanButtonElement" Height="33" MinWidth="130" Grid.Column="3">
-                    <ci:IconText Glyph="{x:Static icons:FluentIcons.ClockDismissRegular}" Text="取消关机计划" Spacing="8" FontSize="15"/>
-                </Button>
-            </Grid>
-
+    <Grid Margin="20" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="12">
+        <Grid Grid.Row="0"
+              ColumnDefinitions="Auto,*,Auto"
+              ColumnSpacing="10"
+              Background="Transparent"
+              PointerPressed="HeaderArea_OnPointerPressed">
+            <ci:FluentIcon Grid.Column="0"
+                           Glyph="{x:Static icons:FluentIcons.ClockSparkleRegular}"
+                           FontSize="20"
+                           VerticalAlignment="Center"
+                           Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+            <TextBlock Grid.Column="1"
+                       Text="即将关机…"
+                       FontSize="18"
+                       FontWeight="SemiBold"
+                       VerticalAlignment="Center" />
+            <TextBlock Grid.Column="2"
+                       Text="ClassFabric · 高级计时关机"
+                       FontSize="12"
+                       VerticalAlignment="Center"
+                       Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
         </Grid>
-    </Border>
-</Window>
+
+        <Border Grid.Row="1"
+                Padding="16,14"
+                CornerRadius="8"
+                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1">
+            <StackPanel Spacing="10">
+                <TextBlock x:Name="CountdownTextBlockElement"
+                           FontSize="18"
+                           FontWeight="SemiBold"
+                           Text="距离关机还有2分00秒" />
+                <ProgressBar x:Name="CountdownProgressBarElement"
+                             Height="4"
+                             Minimum="0"
+                             Maximum="3000"
+                             Value="3000"
+                             Foreground="{DynamicResource AccentFillColorDefaultBrush}" />
+            </StackPanel>
+        </Border>
+
+        <TextBlock x:Name="DescriptionTextBlockElement"
+                   Grid.Row="2"
+                   Text="即将关闭计算机。请及时保存您的工作或选择其他操作。"
+                   TextWrapping="Wrap"
+                   FontSize="13"
+                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+
+        <Grid Grid.Row="3" Margin="0,4,0,0" ColumnDefinitions="*,Auto,Auto,Auto">
+            <Button x:Name="ReadButtonElement"
+                    Grid.Column="0"
+                    Height="32"
+                    MinWidth="84"
+                    HorizontalAlignment="Left"
+                    Classes="accent"
+                    IsDefault="True">
+                <ci:IconText Glyph="{x:Static icons:FluentIcons.CheckmarkFilled}"
+                             Text="已阅"
+                             Spacing="6"
+                             FontSize="14"
+                             Foreground="{DynamicResource TextOnAccentFillColorSelectedTextBrush}" />
+            </Button>
+
+            <Button x:Name="ImmediateShutdownButtonElement"
+                    Grid.Column="1"
+                    Height="32"
+                    MinWidth="104"
+                    Margin="0,0,8,0">
+                <ci:IconText Glyph="{x:Static icons:FluentIcons.PowerRegular}"
+                             Text="立即关机"
+                             Spacing="6"
+                             FontSize="14" />
+            </Button>
+
+            <Button x:Name="ExtendButtonElement"
+                    Grid.Column="2"
+                    Height="32"
+                    MinWidth="104"
+                    Margin="0,0,8,0">
+                <ci:IconText Glyph="{x:Static icons:FluentIcons.CalendarClockRegular}"
+                             Text="延迟关机"
+                             Spacing="6"
+                             FontSize="14" />
+            </Button>
+
+            <Button x:Name="CancelPlanButtonElement"
+                    Grid.Column="3"
+                    Height="32"
+                    MinWidth="124">
+                <ci:IconText Glyph="{x:Static icons:FluentIcons.ClockDismissRegular}"
+                             Text="取消关机计划"
+                             Spacing="6"
+                             FontSize="14" />
+            </Button>
+        </Grid>
+    </Grid>
+</ci:MyWindow>
