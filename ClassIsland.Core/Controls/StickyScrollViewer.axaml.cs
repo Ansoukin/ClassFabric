@@ -5,6 +5,7 @@ using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Data.Converters;
+using Avalonia.Input;
 
 namespace ClassIsland.Core.Controls;
 
@@ -84,6 +85,18 @@ public class StickyScrollViewer : ContentControl
 
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
+        if (_mainScrollViewer != null)
+        {
+            _mainScrollViewer.ScrollChanged -= MainScrollViewerOnScrollChanged;
+            _mainScrollViewer = null;
+        }
+        if (_header != null)
+        {
+            _header.SizeChanged -= HeaderOnSizeChanged;
+            _header.PointerWheelChanged -= HeaderOnPointerWheelChanged;
+            _header = null;
+        }
+
         if (this.GetTemplateChildren().OfType<ScrollViewer>().FirstOrDefault(x => x.Name == MainScrollViewerName) is {} scrollViewer)
         {
             _mainScrollViewer = scrollViewer;
@@ -93,8 +106,20 @@ public class StickyScrollViewer : ContentControl
         {
             _header = header;
             _header.SizeChanged += HeaderOnSizeChanged;
+            _header.PointerWheelChanged += HeaderOnPointerWheelChanged;
         }
         base.OnApplyTemplate(e);
+    }
+
+    private void HeaderOnPointerWheelChanged(object? sender, PointerWheelEventArgs e)
+    {
+        if (e.Handled || _mainScrollViewer?.Presenter is not InputElement presenter)
+        {
+            return;
+        }
+
+        // 头部与主滚动区是兄弟节点；在头部区域滚动鼠标滚轮时，转发给主滚动区的 ScrollContentPresenter。
+        presenter.RaiseEvent(e);
     }
 
     private void HeaderOnSizeChanged(object? sender, SizeChangedEventArgs e)
@@ -114,12 +139,18 @@ public class StickyScrollViewer : ContentControl
             return;
         }
 
+        var fadeDistance = _header.Bounds.Height - CollapsedHeight;
         var collapsed = _header.Bounds.Height - _mainScrollViewer.Offset.Y < CollapsedHeight;
         RealHeaderHeight = collapsed
-            ? (_header.Bounds.Height - CollapsedHeight)
+            ? Math.Max(0, fadeDistance)
             : _mainScrollViewer.Offset.Y;
-        SpaceAreaHeight = _header.Bounds.Height - CollapsedHeight;
-        SetHeaderFadingOpacity(this, collapsed ? 0 : 1 - Math.Pow(_mainScrollViewer.Offset.Y / (_header.Bounds.Height - CollapsedHeight), 3));
+        SpaceAreaHeight = Math.Max(0, fadeDistance);
+        var fadeOpacity = collapsed
+            ? 0
+            : fadeDistance <= 0
+                ? 1
+                : 1 - Math.Pow(_mainScrollViewer.Offset.Y / fadeDistance, 3);
+        SetHeaderFadingOpacity(this, fadeOpacity);
         PseudoClasses.Set(":header-collapsed", collapsed);
     }
 }

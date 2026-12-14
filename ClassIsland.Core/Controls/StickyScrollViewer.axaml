@@ -12,10 +12,6 @@
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
                     <Border Grid.Row="0" Height="{TemplateBinding CollapsedHeight, Mode=OneWay}"/>
-                    <ContentPresenter Content="{TemplateBinding HeaderContent}"
-                                      ContentTemplate="{TemplateBinding HeaderTemplate}"
-                                      x:Name="PART_Header"
-                                      Margin="{TemplateBinding RealHeaderHeight, Converter={x:Static controls:StickyScrollViewer.DoubleToHeaderMarginConverter}}"/>
                     <ScrollViewer x:Name="PART_MainScrollViewer"
                                   HorizontalScrollBarVisibility="Disabled"
                                   VerticalScrollBarVisibility="Auto">
@@ -30,6 +26,12 @@
                                               ContentTemplate="{TemplateBinding ContentTemplate}"/>
                         </Grid>
                     </ScrollViewer>
+                    <!-- 头部放在 ScrollViewer 之后：否则 CollapsedHeight 以下的头部区域会被 ScrollViewer 的 Transparent 背景拦死点击与悬停；
+                         HeaderContent 底部始终与 SpaceAreaHeight 对齐，不会遮挡滚动区正文，且滚轮事件会转发给主滚动区。 -->
+                    <ContentPresenter Content="{TemplateBinding HeaderContent}"
+                                      ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                      x:Name="PART_Header"
+                                      Margin="{TemplateBinding RealHeaderHeight, Converter={x:Static controls:StickyScrollViewer.DoubleToHeaderMarginConverter}}"/>
                 </Grid>
             </ControlTemplate>
         </Setter>
