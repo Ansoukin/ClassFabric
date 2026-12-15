@@ -516,7 +516,7 @@ namespace ClassIsland.Assets.Localization.SettingsPage.General {
             }
         }
         /// <summary>
-        ///   查找类似 ClassFabric 的多语言翻译由 Crowdin 托管，欢迎访问项目主页，为翻译贡献力量。 的本地化字符串。
+        ///   查找类似 ClassFabric 的多语言翻译由 Weblate 托管，欢迎参与校对与翻译。 的本地化字符串。
         /// </summary>
         public static string TranslationCredit {
             get {
@@ -524,7 +524,7 @@ namespace ClassIsland.Assets.Localization.SettingsPage.General {
             }
         }
         /// <summary>
-        ///   查找类似 贡献译文 的本地化字符串。
+        ///   查找类似 协助改进译文 的本地化字符串。
         /// </summary>
         public static string TranslationCreditAction {
             get {
@@ -578,5 +578,15 @@ namespace ClassIsland.Assets.Localization.SettingsPage.General {
             get {
                 return ResourceManager.GetString("AdminStartupStatusNormal", resourceCulture);
             }
-        }    }
+        }
+
+        /// <summary>
+        ///   查找类似 前往 Weblate 的本地化字符串。
+        /// </summary>
+        public static string OpenWeblate {
+            get {
+                return ResourceManager.GetString("OpenWeblate", resourceCulture);
+            }
+        }
+}
 }

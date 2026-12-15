@@ -266,7 +266,8 @@
             <!-- 界面语言 -->
             <controls3:FASettingsExpander IconSource="{ci:FluentIconSource {x:Static icons:FluentIcons.LocalLanguageRegular}}"
                                         Header="{x:Static locG:Localization.Language}"
-                                        Description="{x:Static locG:Localization.LanguageDescription}">
+                                        Description="{x:Static locG:Localization.LanguageDescription}"
+                                        IsExpanded="True">
                 <controls3:FASettingsExpander.Footer>
                     <ComboBox MinWidth="140"
                               HorizontalContentAlignment="Left"
@@ -276,33 +277,27 @@
                         <ComboBoxItem Content="繁體中文" />
                     </ComboBox>
                 </controls3:FASettingsExpander.Footer>
+                <controls3:FASettingsExpanderItem Content="{x:Static locG:Localization.TranslationCreditAction}"
+                                                  Description="{x:Static locG:Localization.TranslationCredit}">
+                    <!-- Weblate 官方单色标识，自动跟随主题前景色 -->
+                    <controls3:FASettingsExpanderItem.IconSource>
+                        <controls3:FAPathIconSource Data="M9.662 3.809c-1.875 1.19-2.81 3.515-2.83 5.795-.014 2.628.666 5.258 1.988 7.305.936 1.46 2.238 2.715 3.836 3.412a6.942 6.942 0 0 0 5.647-.07c1.997-.927 3.523-2.73 4.463-4.785 1.606-3.518 1.643-7.724.12-11.295-1.146.458-2.166-.271-2.166-.271s.003 1.122-1.083 1.685c1.115 2.612 1.088 5.717-.03 8.263-.538 1.225-1.358 2.365-2.498 3.01-.917.52-2.04.625-3.052.184-1.342-.585-2.293-1.864-2.89-3.254-.466-1.067-.782-2.447-.802-3.878-.037-1.724.728-3.193 1.635-3.218.622-.024 1.427.918 1.598 2.435.158 1.543-.177 3.72-1.174 5.49.677 1.085 1.77 1.98 2.951 1.974 1.386-2.338 1.827-4.911 1.793-6.987-.02-2.28-.955-4.603-2.83-5.795-1.437-.907-3.173-.948-4.676 0zM3.278 3.9s-1.018.73-2.163.27c-1.524 3.573-1.488 7.778.12 11.296.94 2.056 2.465 3.858 4.462 4.785a6.95 6.95 0 0 0 5.523.124 9.12 9.12 0 0 1 -1.75-1.455 11.18 11.18 0 0 1 -1.267-1.628c-.768-.08-1.498-.482-2.003-.913-1.447-1.213-2.453-3.478-2.632-5.9-.12-1.635.14-3.354.795-4.894C3.276 5.022 3.278 3.9 3.278 3.9z" />
+                    </controls3:FASettingsExpanderItem.IconSource>
+                    <controls3:FASettingsExpanderItem.Footer>
+                        <Button MinWidth="140"
+                                Click="ButtonOpenWeblate_OnClick"
+                                ToolTip.Tip="https://hosted.weblate.org/projects/classfabric/">
+                            <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
+                                <controls1:FluentIcon Glyph="{x:Static icons:FluentIcons.OpenRegular}"
+                                                      FontSize="14"
+                                                      VerticalAlignment="Center" />
+                                <TextBlock Text="{x:Static locG:Localization.OpenWeblate}"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                    </controls3:FASettingsExpanderItem.Footer>
+                </controls3:FASettingsExpanderItem>
             </controls3:FASettingsExpander>
-            <!-- 翻译贡献入口；Path 为 Crowdin 官方标识，跟随主题前景色；左缩进与相邻项标题文字对齐 -->
-            <Border Background="{DynamicResource ExpanderHeaderBackground}"
-                    BorderBrush="{DynamicResource ExpanderHeaderBorderBrush}"
-                    BorderThickness="{DynamicResource ExpanderHeaderBorderThickness}"
-                    CornerRadius="{DynamicResource ControlCornerRadius}"
-                    Padding="16 5">
-                <StackPanel Orientation="Horizontal" Spacing="4" Margin="42 0 0 0" VerticalAlignment="Center">
-                    <Path Width="12" Height="12"
-                          Stretch="Uniform"
-                          VerticalAlignment="Center"
-                          Fill="{DynamicResource TextFillColorSecondaryBrush}"
-                          Data="M16.119 17.793a2.619 2.619 0 0 1-1.667-.562c-.546-.436-1.004-1.09-1.018-1.858-.008-.388.414-.388.414-.388l1.018-.008c.332.008.43.47.445.586.128 1.04.717 1.495 1.168 1.702.273.123.204.513-.362.528zm-5.695-5.287L8.5 12.252c-.867-.214-.844-.982-.807-1.247a5.119 5.119 0 0 1 .814-2.125c.545-.804 1.303-1.508 2.29-2.073 1.856-1.074 4.45-1.673 7.31-1.673 2.09 0 4.256.27 4.29.27.197.025.328.213.333.437a.377.377 0 0 1-.355.393l-.92-.01c-2.902 0-4.968.394-6.506 1.248-1.527.837-2.57 2.117-3.287 4.012-.076.163-.335 1.12-1.24 1.022zm2.533 7.823c-1.44 0-2.797-.622-3.825-1.746-.87-.96-1.397-1.931-1.493-3.164-.06-.813.3-1.094.788-1.044l1.988.218c.45.092.75.34.825.854.397 2.736 2.122 3.814 3.15 4.046.18.042.292.157.283.365a.412.412 0 0 1-.322.398c-.458.074-.936.073-1.394.073zm-4.101 2.418a14.216 14.216 0 0 1-2.307-.214c-1.202-.214-2.208-.582-3.072-1.13C1.41 20.095.163 17.786.014 15.048c-.037-.65-.11-1.89 1.427-1.797.638.033 1.653.343 2.368.548.887.247 1.314.933 1.314 1.608 0 3.858 3.494 6.408 5.02 6.408.654 0 .414.701.127.779-.502.136-1.15.153-1.413.153zM3.525 11.419c-.605-.109-1.194-.358-1.768-.5C-.018 10.479.284 8.688.45 8.196c1.617-4.757 6.746-6.35 10.887-6.773 3.898-.4 7.978-.092 11.778.967.31.083 1.269.327.718.891-.35.358-1.7-.016-2.073-.041-2.23-.167-4.434-.192-6.656.15-2.349.357-4.768 1.099-6.71 2.665-.938.758-1.76 1.723-2.313 2.866-.144.3-.256.6-.354.9-.11.327-.47 1.91-2.215 1.6zm9.94.917c.332-1.488 1.81-3.848 6.385-3.686 1.05.033.57.749.052.731-2.586-.09-3.815 1.578-4.457 3.27-.219.546-.68.626-1.271.53-.415-.074-.866-.123-.71-.846Z"/>
-                    <TextBlock Text="{x:Static locG:Localization.TranslationCredit}"
-                               FontSize="11"
-                               Opacity="0.7"
-                               VerticalAlignment="Center"/>
-                    <HyperlinkButton Click="UriNavigationCommands_OnClick"
-                                     CommandParameter="https://crowdin.com/project/classfabric"
-                                     Padding="0"
-                                     MinHeight="0"
-                                     FontSize="11"
-                                     VerticalAlignment="Center">
-                        <TextBlock Text="{x:Static locG:Localization.TranslationCreditAction}"/>
-                    </HyperlinkButton>
-                </StackPanel>
-            </Border>
             
             <!-- 隐藏窗口 -->
             <controls3:FASettingsExpander IconSource="{ci:FluentIconSource &#xEFBF;}" 

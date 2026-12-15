@@ -370,11 +370,15 @@
     <comment>降低主界面进度条精度-描述</comment>
   </data>
   <data name="TranslationCredit" xml:space="preserve">
-    <value>ClassFabric 的多語言翻譯由 Crowdin 託管。</value>
-    <comment>设置-通用-界面语言-翻译贡献宣传</comment>
+    <value>ClassFabric 的多語言翻譯由 Weblate 託管，歡迎參與校對與翻譯。</value>
+    <comment>设置-通用-界面语言-翻译贡献说明</comment>
   </data>
   <data name="TranslationCreditAction" xml:space="preserve">
-    <value>貢獻譯文</value>
-    <comment>设置-通用-界面语言-翻译贡献链接文字</comment>
+    <value>協助改進譯文</value>
+    <comment>设置-通用-界面语言-翻译贡献标题</comment>
+  </data>
+  <data name="OpenWeblate" xml:space="preserve">
+    <value>前往 Weblate</value>
+    <comment>设置-通用-界面语言-打开 Weblate 按钮</comment>
   </data>
 </root>
