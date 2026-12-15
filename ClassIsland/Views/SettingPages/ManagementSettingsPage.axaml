@@ -1,4 +1,4 @@
-﻿<ci:SettingsPageBase x:Class="ClassIsland.Views.SettingPages.ManagementSettingsPage"
+<ci:SettingsPageBase x:Class="ClassIsland.Views.SettingPages.ManagementSettingsPage"
       xmlns="https://github.com/avaloniaui"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -9,6 +9,7 @@
       xmlns:classFabric="clr-namespace:ClassIsland"
       xmlns:controls="clr-namespace:ClassIsland.Controls"
       xmlns:controls1="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+      xmlns:locMgt="clr-namespace:ClassIsland.Assets.Localization.SettingsPage.Management"
       mc:Ignorable="d" 
       d:DataContext="{d:DesignInstance local:ManagementSettingsPage}"
       d:DesignHeight="450" d:DesignWidth="800"
@@ -19,16 +20,14 @@
             <StackPanel Classes="cardContainer">
                 <controls1:FASettingsExpanderItem>
                     <StackPanel Spacing="8">
-                        <TextBlock Text="集控" FontWeight="Bold"/>
+                        <TextBlock Text="{x:Static locMgt:Localization.CentralizedManagementHeader}" FontWeight="Bold"/>
 
                         <StackPanel>
-                            <TextBlock  TextWrapping="Wrap">
-                                <Run>学校/组织的 IT 可以通过集控功能向学校内的 ClassFabric 实例统一分发课表、时间表和科目等信息，并且可以集中调整软件设置和限制部分功能的使用，提高管理的便利性。</Run>
+                            <TextBlock TextWrapping="Wrap">
+                                <Run Text="{x:Static locMgt:Localization.ManagementIntro}"/>
                             </TextBlock>
-                            <TextBlock  TextWrapping="Wrap" Margin="0 6 0 0" IsVisible="{Binding ManagementService.IsManagementEnabled}">
-                                <Run>您目前正在受</Run>
-                                <Run Text="{Binding ManagementService.Manifest.OrganizationName}"/>
-                                <Run>的管理。</Run>
+                            <TextBlock TextWrapping="Wrap" Margin="0 6 0 0" IsVisible="{Binding ManagementService.IsManagementEnabled}">
+                                <Run Text="{x:Static locMgt:Localization.CurrentlyManagedPrefix}"/><Run Text="{Binding ManagementService.Manifest.OrganizationName}"/><Run Text="{x:Static locMgt:Localization.CurrentlyManagedSuffix}"/>
                             </TextBlock>
                         </StackPanel>
                     </StackPanel>
@@ -37,7 +36,7 @@
                                                 IsClickEnabled="True"
                                                 IsVisible="{Binding !ManagementService.IsManagementEnabled}">
                     <Grid>
-                        <TextBlock Text="加入管理" />
+                        <TextBlock Text="{x:Static locMgt:Localization.JoinManagement}" />
                     </Grid>
                 </controls1:FASettingsExpanderItem>
                 <controls1:FASettingsExpanderItem Command="{x:Static ci:UriNavigationCommands.UriNavigationCommand}"
@@ -45,7 +44,7 @@
                                                 ActionIconSource="{ci:FluentIconSource &#xEC2E;}"
                                                 CommandParameter="https://docs.classisland.tech/management/">
                     <Grid>
-                        <TextBlock Text="了解更多" />
+                        <TextBlock Text="{x:Static locMgt:Localization.LearnMore}" />
                     </Grid>
                 </controls1:FASettingsExpanderItem>
             </StackPanel>
@@ -54,11 +53,11 @@
                         IsVisible="{Binding !ManagementService.IsManagementEnabled}">
                 <controls1:FASettingsExpanderItem>
                     <StackPanel Spacing="8">
-                        <TextBlock Text="管理" FontWeight="Bold"/>
+                        <TextBlock Text="{x:Static locMgt:Localization.LocalManagementHeader}" FontWeight="Bold"/>
 
                         <StackPanel>
-                            <TextBlock  TextWrapping="Wrap">
-                                <Run>您可以在不启用云端集控的情况下调整应用的一些策略。</Run>
+                            <TextBlock TextWrapping="Wrap">
+                                <Run Text="{x:Static locMgt:Localization.LocalManagementDescription}"/>
                             </TextBlock>
                         </StackPanel>
                     </StackPanel>
@@ -67,14 +66,14 @@
                                                 IsClickEnabled="True"
                                                 CommandParameter="classisland://app/settings/management.credentials?ci_keepHistory=true">
                     <Grid>
-                        <TextBlock Text="密码保护设置…" />
+                        <TextBlock Text="{x:Static locMgt:Localization.CredentialSettingsEntry}" />
                     </Grid>
                 </controls1:FASettingsExpanderItem>
                 <controls1:FASettingsExpanderItem Command="{x:Static ci:UriNavigationCommands.UriNavigationCommand}"
                                                 IsClickEnabled="True"
                                                 CommandParameter="classisland://app/settings/management.policy?ci_keepHistory=true">
                     <Grid>
-                        <TextBlock Text="限制策略…" />
+                        <TextBlock Text="{x:Static locMgt:Localization.PolicySettingsEntry}" />
                     </Grid>
                 </controls1:FASettingsExpanderItem>
             </StackPanel>
@@ -82,18 +81,18 @@
             <StackPanel Classes="cardContainer">
                 <controls1:FASettingsExpanderItem>
                     <StackPanel Spacing="8">
-                        <TextBlock Text="客户端信息" FontWeight="Bold"/>
+                        <TextBlock Text="{x:Static locMgt:Localization.ClientInfoHeader}" FontWeight="Bold"/>
                     </StackPanel>
                 </controls1:FASettingsExpanderItem>
                 <controls1:FASettingsExpanderItem>
                     <TextBlock TextWrapping="Wrap">
-                        <Run>CUID：</Run><Run Text="{Binding ManagementService.Persist.ClientUniqueId}" />
+                        <Run Text="{x:Static locMgt:Localization.CuidLabel}"/><Run Text="{Binding ManagementService.Persist.ClientUniqueId}" />
                     </TextBlock>
                 </controls1:FASettingsExpanderItem>
                 <controls1:FASettingsExpanderItem
                     IsVisible="{Binding ManagementService.IsManagementEnabled}">
                     <TextBlock TextWrapping="Wrap">
-                        <Run>ID：</Run><Run Text="{Binding ManagementService.Settings.ClassIdentity}" />
+                        <Run Text="{x:Static locMgt:Localization.IdLabel}"/><Run Text="{Binding ManagementService.Settings.ClassIdentity}" />
                     </TextBlock>
                 </controls1:FASettingsExpanderItem>
             </StackPanel>
@@ -102,12 +101,12 @@
                         IsVisible="{Binding ManagementService.IsManagementEnabled}">
                 <controls1:FASettingsExpanderItem>
                     <StackPanel Spacing="8">
-                        <TextBlock Text="服务端信息" FontWeight="Bold"/>
+                        <TextBlock Text="{x:Static locMgt:Localization.ServerInfoHeader}" FontWeight="Bold"/>
                     </StackPanel>
                 </controls1:FASettingsExpanderItem>
                 <controls1:FASettingsExpanderItem>
                     <TextBlock TextWrapping="Wrap">
-                        <Run>服务端类型：</Run><Run Text="{Binding ManagementService.Manifest.ServerKind}"/>
+                        <Run Text="{x:Static locMgt:Localization.ServerKindLabel}"/><Run Text="{Binding ManagementService.Manifest.ServerKind}"/>
                     </TextBlock>
                 </controls1:FASettingsExpanderItem>
             </StackPanel>

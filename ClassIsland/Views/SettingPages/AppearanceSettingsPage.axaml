@@ -115,43 +115,43 @@
             </controls2:FASettingsExpander>
             
             <Separator Margin="0 12 0 4" />
-            <controls1:IconText Glyph="&#xE51E;" Text="主题" Margin="0 0 0 4" />
+            <controls1:IconText Glyph="&#xE51E;" Text="{x:Static locApp:Localization.SectionTheme}" Margin="0 0 0 4" />
             
-            <controls2:FAInfoBar Title="要调整应用界面主题色？"
-                                 Message="前往【界面】设置以调整应用界面的主题色。"
+            <controls2:FAInfoBar Title="{x:Static locApp:Localization.InterfaceThemeRedirectTitle}"
+                                 Message="{x:Static locApp:Localization.InterfaceThemeRedirectMessage}"
                                  IsOpen="True" IsClosable="False">
                 <controls2:FAInfoBar.ActionButton>
-                    <Button Content="前往【界面】设置" Command="{x:Static ci:UriNavigationCommands.UriNavigationCommand}"
+                    <Button Content="{x:Static locApp:Localization.GoToInterfaceSettings}" Command="{x:Static ci:UriNavigationCommands.UriNavigationCommand}"
                             CommandParameter="classisland://app/settings/interface"/>
                 </controls2:FAInfoBar.ActionButton>
             </controls2:FAInfoBar>
             
             <controls2:FASettingsExpander IconSource="{ci:FluentIconSource {ci:FI DarkThemeRegular}}"
-                                        Header="主界面主题"
-                                        Description="开启后单独设置主界面的明暗主题。">
+                                        Header="{x:Static locApp:Localization.MainWindowThemeHeader}"
+                                        Description="{x:Static locApp:Localization.MainWindowThemeDescription}">
                 <controls2:FASettingsExpander.Footer>
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <ComboBox SelectedIndex="{Binding ViewModel.SettingsService.Settings.MainWindowTheme, Mode=TwoWay}"
                                   IsVisible="{Binding ViewModel.SettingsService.Settings.IsMainWindowThemeOverrideEnabled}"
-                                  AutomationProperties.Name="主界面主题">
-                            <controls1:IconText Glyph="{ci:FI DesktopRegular}" Text="跟随系统"/>
-                            <controls1:IconText Glyph="{ci:FI WeatherSunnyRegular}" Text="明亮"/>
-                            <controls1:IconText Glyph="{ci:FI WeatherMoonRegular}" Text="黑暗"/>
+                                  AutomationProperties.Name="{x:Static locApp:Localization.MainWindowThemeHeader}">
+                            <controls1:IconText Glyph="{ci:FI DesktopRegular}" Text="{x:Static locApp:Localization.ThemeFollowSystem}"/>
+                            <controls1:IconText Glyph="{ci:FI WeatherSunnyRegular}" Text="{x:Static locApp:Localization.ThemeLight}"/>
+                            <controls1:IconText Glyph="{ci:FI WeatherMoonRegular}" Text="{x:Static locApp:Localization.ThemeDark}"/>
                         </ComboBox>
                         <ToggleSwitch VerticalAlignment="Center"
                                       IsChecked="{Binding ViewModel.SettingsService.Settings.IsMainWindowThemeOverrideEnabled}"
-                                      AutomationProperties.Name="覆盖主界面主题"/>
+                                      AutomationProperties.Name="{x:Static locApp:Localization.OverrideMainWindowTheme}"/>
                     </StackPanel>
                 </controls2:FASettingsExpander.Footer>
             </controls2:FASettingsExpander>
 
             <controls2:FASettingsExpander IconSource="{ci:FluentIconSource {ci:FI ColorRegular}}"
-                                        Header="主界面主题色来源"
-                                        Description="开启后单独设置主界面的主题色来源。">
+                                        Header="{x:Static locApp:Localization.MainWindowColorSourceHeader}"
+                                        Description="{x:Static locApp:Localization.MainWindowColorSourceDescription}">
                 <controls2:FASettingsExpander.Footer>
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <ColorPicker Color="{Binding ViewModel.SettingsService.Settings.MainWindowPrimaryColor, Mode=TwoWay}"
-                                     AutomationProperties.Name="主界面强调色">
+                                     AutomationProperties.Name="{x:Static locApp:Localization.MainWindowAccentColor}">
                             <ColorPicker.IsVisible>
                                 <MultiBinding Converter="{x:Static BoolConverters.And}">
                                     <Binding Path="ViewModel.SettingsService.Settings.IsMainWindowColorSourceOverrideEnabled"/>
@@ -166,13 +166,13 @@
                         </ColorPicker>
                         <ComboBox SelectedIndex="{Binding ViewModel.SettingsService.Settings.MainWindowColorSource, Mode=TwoWay}"
                                   IsVisible="{Binding ViewModel.SettingsService.Settings.IsMainWindowColorSourceOverrideEnabled}"
-                                  AutomationProperties.Name="主界面主题色来源">
-                            <controls1:IconText Glyph="{ci:FI PaintBrushRegular}" Text="自定义"/>
-                            <controls1:IconText Glyph="{ci:FI DesktopRegular}" Text="系统"/>
+                                  AutomationProperties.Name="{x:Static locApp:Localization.MainWindowColorSourceHeader}">
+                            <controls1:IconText Glyph="{ci:FI PaintBrushRegular}" Text="{x:Static locApp:Localization.ColorSourceCustom}"/>
+                            <controls1:IconText Glyph="{ci:FI DesktopRegular}" Text="{x:Static locApp:Localization.ColorSourceSystem}"/>
                         </ComboBox>
                         <ToggleSwitch VerticalAlignment="Center"
                                       IsChecked="{Binding ViewModel.SettingsService.Settings.IsMainWindowColorSourceOverrideEnabled}"
-                                      AutomationProperties.Name="覆盖主界面主题色来源"/>
+                                      AutomationProperties.Name="{x:Static locApp:Localization.OverrideMainWindowColorSource}"/>
                     </StackPanel>
                 </controls2:FASettingsExpander.Footer>
             </controls2:FASettingsExpander>

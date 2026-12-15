@@ -6,6 +6,7 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Controls;
+using ClassIsland.Assets.Localization.SettingsPage.Automation;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Attributes;
 using ClassIsland.Core.Controls;
@@ -101,9 +102,9 @@ public partial class AutomationSettingsPage : SettingsPageBase
 
         var revertButton = new Button
         {
-            Content = "撤销"
+            Content = Localization.Undo
         };
-        var toastMessage = new ToastMessage($"已删除自动化“{workflow.ActionSet.Name}”。")
+        var toastMessage = new ToastMessage(string.Format(Localization.DeletedAutomationToastFmt, workflow.ActionSet.Name))
         {
             ActionContent = revertButton,
             Duration = TimeSpan.FromSeconds(10)
@@ -145,14 +146,14 @@ public partial class AutomationSettingsPage : SettingsPageBase
         };
         var dialogResult = await new FAContentDialog
         {
-            Title = "新建自动化配置方案",
+            Title = Localization.CreateConfigDialogTitle,
             DefaultButton = FAContentDialogButton.Primary,
-            PrimaryButtonText = "创建",
-            SecondaryButtonText = "取消",
+            PrimaryButtonText = Localization.Create,
+            SecondaryButtonText = Localization.Cancel,
             Content = new Field
             {
                 Content = textBox,
-                Label = "配置方案名称",
+                Label = Localization.ConfigProfileNameLabel,
                 Suffix = ".json"
             }
         }.ShowAsyncAuto();
@@ -176,7 +177,7 @@ public partial class AutomationSettingsPage : SettingsPageBase
         {
             ActionSet = new ActionSet
             {
-                Name = "新自动化"
+                Name = Localization.NewAutomationDefaultName
                 // 恢复开关不默认勾选：默认开启会让规则集不再满足时行动停在「已开启」等待恢复，
                 // 不了解恢复机制的用户只会看到自动化不生效。
             }

@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="NotificationDisabledTitle" xml:space="preserve">
+    <value>通知尚未开启</value>
+    <comment>实时通知-权限未开启提示标题</comment>
+  </data>
+  <data name="NotificationDisabledMessage" xml:space="preserve">
+    <value>请在系统设置中允许 ClassFabric 发送通知，以便在通知栏查看课程进度和实时通知。</value>
+    <comment>实时通知-权限未开启提示内容</comment>
+  </data>
+  <data name="EnableNotificationsButton" xml:space="preserve">
+    <value>开启通知</value>
+    <comment>实时通知-开启通知按钮</comment>
+  </data>
+  <data name="PreviewDescription" xml:space="preserve">
+    <value>在通知区域常驻显示课程信息，并在特定时间点提升为实时通知显示在屏幕顶端。具体外观和行为因系统而异。</value>
+    <comment>实时通知-预览说明</comment>
+  </data>
+  <data name="UpcomingClassHeader" xml:space="preserve">
+    <value>即将上课提醒</value>
+    <comment>实时通知-即将上课提醒标题</comment>
+  </data>
+  <data name="UpcomingClassDescription" xml:space="preserve">
+    <value>在上课前指定时间内，将课程进度通知提升为实时通知。</value>
+    <comment>实时通知-即将上课提醒描述</comment>
+  </data>
+  <data name="LeadTimeContent" xml:space="preserve">
+    <value>提前提醒时长</value>
+    <comment>实时通知-提前提醒时长</comment>
+  </data>
+  <data name="LeadTimeDescription" xml:space="preserve">
+    <value>设为 0 分钟时，不提前显示课程提醒。</value>
+    <comment>实时通知-提前提醒时长描述</comment>
+  </data>
+  <data name="MinutesSuffix" xml:space="preserve">
+    <value>分钟</value>
+    <comment>实时通知-分钟单位后缀</comment>
+  </data>
+  <data name="DisplayedContent" xml:space="preserve">
+    <value>显示的内容</value>
+    <comment>实时通知-显示的内容标签</comment>
+  </data>
+  <data name="FieldSubjectName" xml:space="preserve">
+    <value>课程名</value>
+    <comment>实时通知-显示内容选项：课程名</comment>
+  </data>
+  <data name="FieldRemainingTime" xml:space="preserve">
+    <value>剩余时间</value>
+    <comment>实时通知-显示内容选项：剩余时间</comment>
+  </data>
+  <data name="FieldTimeRange" xml:space="preserve">
+    <value>持续时间</value>
+    <comment>实时通知-显示内容选项：持续时间</comment>
+  </data>
+  <data name="FieldLocation" xml:space="preserve">
+    <value>上课地点</value>
+    <comment>实时通知-显示内容选项：上课地点</comment>
+  </data>
+  <data name="FieldTeacherName" xml:space="preserve">
+    <value>上课教师</value>
+    <comment>实时通知-显示内容选项：上课教师</comment>
+  </data>
+  <data name="CurrentClassHeader" xml:space="preserve">
+    <value>课程持续信息</value>
+    <comment>实时通知-课程持续信息标题</comment>
+  </data>
+  <data name="CurrentClassDescription" xml:space="preserve">
+    <value>上课期间，将课程进度通知提升为实时通知。</value>
+    <comment>实时通知-课程持续信息描述</comment>
+  </data>
+</root>

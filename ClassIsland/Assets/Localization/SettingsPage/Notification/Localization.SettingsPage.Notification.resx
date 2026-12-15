@@ -269,4 +269,20 @@
     <value>前往</value>
     <comment>提醒设置-RippleConfigJumpGo</comment>
   </data>
+  <data name="NotificationEffect" xml:space="preserve">
+    <value>提醒特效</value>
+    <comment>提醒设置-提醒特效选项</comment>
+  </data>
+  <data name="OverrideEffectSource" xml:space="preserve">
+    <value>覆盖特效来源</value>
+    <comment>提供方覆盖特效来源下拉框无障碍名称</comment>
+  </data>
+  <data name="OverrideNotificationEffect" xml:space="preserve">
+    <value>覆盖提醒效果</value>
+    <comment>提供方高级设置-覆盖提醒效果</comment>
+  </data>
+  <data name="OverrideNotificationEffects" xml:space="preserve">
+    <value>覆盖提醒特效</value>
+    <comment>提供方覆盖提醒特效开关无障碍名称</comment>
+  </data>
 </root>

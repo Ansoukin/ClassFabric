@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <!-- ========== 界面设置（InterfaceSettingsPage & ViewModel） ========== -->
+  <data name="BackgroundImageHeader" xml:space="preserve">
+    <value>背景圖片</value>
+    <comment>界面设置-背景图片</comment>
+  </data>
+  <data name="BackgroundImageDescription" xml:space="preserve">
+    <value>在應用內頁面顯示背景圖片。</value>
+    <comment>界面设置-背景图片描述</comment>
+  </data>
+  <data name="SelectImage" xml:space="preserve">
+    <value>選擇圖片</value>
+    <comment>界面设置-选择图片按钮</comment>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>移除</value>
+    <comment>界面设置-移除按钮</comment>
+  </data>
+  <data name="ImageOpacity" xml:space="preserve">
+    <value>圖片不透明度</value>
+    <comment>界面设置-图片不透明度</comment>
+  </data>
+  <data name="BackgroundImageOpacityName" xml:space="preserve">
+    <value>背景圖片不透明度</value>
+    <comment>界面设置-背景图片不透明度滑块无障碍名称</comment>
+  </data>
+  <data name="BackgroundImageHighOpacityHint" xml:space="preserve">
+    <value>過高的背景不透明度可能會導致界面內容難以閱讀。</value>
+    <comment>界面设置-过高背景不透明度提示</comment>
+  </data>
+  <data name="BackgroundImagePickerUnavailable" xml:space="preserve">
+    <value>暫時無法選擇圖片，請稍後重試。</value>
+    <comment>界面设置-文件选择器不可用错误</comment>
+  </data>
+  <data name="SelectBackgroundImageTitle" xml:space="preserve">
+    <value>選擇背景圖片</value>
+    <comment>界面设置-选择背景图片对话框标题</comment>
+  </data>
+  <data name="BackgroundImageInvalidError" xml:space="preserve">
+    <value>無法使用這張圖片，請重新選擇其他圖片。</value>
+    <comment>界面设置-无效图片错误提示</comment>
+  </data>
+  <data name="AppThemeHeader" xml:space="preserve">
+    <value>應用主題</value>
+    <comment>界面设置-应用主题</comment>
+  </data>
+  <data name="AppThemeDescription" xml:space="preserve">
+    <value>控制應用的明暗主題。</value>
+    <comment>界面设置-应用主题描述</comment>
+  </data>
+  <data name="ThemeFollowSystem" xml:space="preserve">
+    <value>跟隨系統</value>
+    <comment>界面设置-主题跟随系统</comment>
+  </data>
+  <data name="ThemeLight" xml:space="preserve">
+    <value>明亮</value>
+    <comment>界面设置-主题明亮</comment>
+  </data>
+  <data name="ThemeDark" xml:space="preserve">
+    <value>黑暗</value>
+    <comment>界面设置-主题黑暗</comment>
+  </data>
+  <data name="ThemeColorSourceHeader" xml:space="preserve">
+    <value>主題色來源</value>
+    <comment>界面设置-主题色来源</comment>
+  </data>
+  <data name="ThemeColorSourceDescription" xml:space="preserve">
+    <value>選擇應用界面的主題色。</value>
+    <comment>界面设置-主题色来源描述</comment>
+  </data>
+  <data name="ColorSourceCustom" xml:space="preserve">
+    <value>自定義</value>
+    <comment>界面设置-主题色来源自定义</comment>
+  </data>
+  <data name="ColorSourceWallpaper" xml:space="preserve">
+    <value>壁紙主題色</value>
+    <comment>界面设置-主题色来源壁纸主题色</comment>
+  </data>
+  <data name="ColorSourceSystem" xml:space="preserve">
+    <value>系統</value>
+    <comment>界面设置-主题色来源系统</comment>
+  </data>
+  <data name="ColorSourceScreen" xml:space="preserve">
+    <value>屏幕主題色</value>
+    <comment>界面设置-主题色来源屏幕主题色</comment>
+  </data>
+  <data name="AccentColorContent" xml:space="preserve">
+    <value>強調色</value>
+    <comment>界面设置-强调色</comment>
+  </data>
+  <data name="CustomAccentColorName" xml:space="preserve">
+    <value>自定義強調色</value>
+    <comment>界面设置-自定义强调色无障碍名称</comment>
+  </data>
+  <data name="CurrentAccentColorContent" xml:space="preserve">
+    <value>當前主題色</value>
+    <comment>界面设置-当前主题色</comment>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>刷新</value>
+    <comment>共用-刷新按钮/提示</comment>
+  </data>
+  <data name="PreviewAccentResult" xml:space="preserve">
+    <value>預覽提取結果</value>
+    <comment>界面设置-预览提取结果按钮</comment>
+  </data>
+  <data name="ExtractingAccentName" xml:space="preserve">
+    <value>正在提取主題色</value>
+    <comment>界面设置-正在提取主题色进度条无障碍名称</comment>
+  </data>
+  <data name="AutoExtractWallpaperAccentContent" xml:space="preserve">
+    <value>自動提取壁紙主題色</value>
+    <comment>界面设置-自动提取壁纸主题色</comment>
+  </data>
+  <data name="AutoExtractWallpaperAccentDescription" xml:space="preserve">
+    <value>適合隨時間變化的壁紙。</value>
+    <comment>界面设置-自动提取壁纸主题色描述</comment>
+  </data>
+  <data name="AutoExtractIntervalContent" xml:space="preserve">
+    <value>自動提取間隔</value>
+    <comment>界面设置-自动提取间隔</comment>
+  </data>
+  <data name="AutoExtractIntervalDescription" xml:space="preserve">
+    <value>兩次自動提取之間的時間，單位為秒。</value>
+    <comment>界面设置-自动提取间隔描述</comment>
+  </data>
+  <data name="AutoExtractIntervalSecondsName" xml:space="preserve">
+    <value>自動提取間隔（秒）</value>
+    <comment>界面设置-自动提取间隔数值框无障碍名称</comment>
+  </data>
+  <data name="FallbackModeContent" xml:space="preserve">
+    <value>兼容模式</value>
+    <comment>界面设置-兼容模式</comment>
+  </data>
+  <data name="FallbackModeDescription" xml:space="preserve">
+    <value>從系統壁紙文件取色，適用於靜態壁紙。</value>
+    <comment>界面设置-兼容模式描述</comment>
+  </data>
+  <data name="WallpaperAccentFallbackModeName" xml:space="preserve">
+    <value>壁紙取色兼容模式</value>
+    <comment>界面设置-壁纸取色兼容模式无障碍名称</comment>
+  </data>
+  <data name="WallpaperWindowContent" xml:space="preserve">
+    <value>壁紙窗口</value>
+    <comment>界面设置-壁纸窗口</comment>
+  </data>
+  <data name="WallpaperWindowDescription" xml:space="preserve">
+    <value>動態壁紙可選擇對應的窗口。留空時使用系統桌面窗口。</value>
+    <comment>界面设置-壁纸窗口描述</comment>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>瀏覽…</value>
+    <comment>界面设置-浏览按钮</comment>
+  </data>
+  <data name="UnsupportedAccentInfo" xml:space="preserve">
+    <value>此設備無法使用當前取色來源。可以選擇系統或自定義主題色。</value>
+    <comment>界面设置-不支持当前取色来源提示</comment>
+  </data>
+  <data name="AccentErrorScreenFailed" xml:space="preserve">
+    <value>無法從屏幕提取主題色。請確認所選顯示器已連接，再試一次。</value>
+    <comment>界面设置 ViewModel-屏幕取色失败提示</comment>
+  </data>
+  <data name="AccentErrorWallpaperWindowFailed" xml:space="preserve">
+    <value>無法從壁紙窗口提取主題色。請選擇其他窗口，或開啓兼容模式後重試。</value>
+    <comment>界面设置 ViewModel-壁纸窗口取色失败提示</comment>
+  </data>
+  <data name="AccentErrorWallpaperFailed" xml:space="preserve">
+    <value>無法從當前壁紙提取主題色。請更換壁紙後重試。</value>
+    <comment>界面设置 ViewModel-当前壁纸取色失败提示</comment>
+  </data>
+  <data name="AccentErrorUnavailable" xml:space="preserve">
+    <value>暫時無法獲取主題色，請稍後重試。</value>
+    <comment>界面设置 ViewModel-暂时无法获取主题色提示</comment>
+  </data>
+  <!-- ========== 壁纸窗口选择器（WallpaperWindowPicker） ========== -->
+  <data name="WallpaperPickerHeader" xml:space="preserve">
+    <value>選擇壁紙窗口</value>
+    <comment>壁纸窗口选择器-标题</comment>
+  </data>
+  <data name="FullScreenWindowsOnly" xml:space="preserve">
+    <value>僅顯示覆蓋屏幕的窗口</value>
+    <comment>壁纸窗口选择器-全屏筛选复选框</comment>
+  </data>
+  <data name="RefreshWindows" xml:space="preserve">
+    <value>刷新窗口</value>
+    <comment>壁纸窗口选择器-刷新窗口按钮</comment>
+  </data>
+  <data name="LoadingWindowsName" xml:space="preserve">
+    <value>正在加載窗口</value>
+    <comment>壁纸窗口选择器-加载进度条无障碍名称</comment>
+  </data>
+  <data name="WallpaperWindowListName" xml:space="preserve">
+    <value>壁紙窗口列表</value>
+    <comment>壁纸窗口选择器-窗口列表无障碍名称</comment>
+  </data>
+  <data name="WindowClassNameLabel" xml:space="preserve">
+    <value>窗口類名</value>
+    <comment>壁纸窗口选择器-窗口类名标签</comment>
+  </data>
+  <data name="WindowClassNameWatermark" xml:space="preserve">
+    <value>留空時使用系統桌面窗口</value>
+    <comment>壁纸窗口选择器-窗口类名输入框水印</comment>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+    <comment>壁纸窗口选择器-取消按钮</comment>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>確定</value>
+    <comment>壁纸窗口选择器-确定按钮</comment>
+  </data>
+  <data name="NoMatchingWindowsStatus" xml:space="preserve">
+    <value>沒有找到符合條件的窗口。可以取消篩選，或直接輸入窗口類名。</value>
+    <comment>壁纸窗口选择器-无匹配窗口状态提示</comment>
+  </data>
+  <data name="LoadWindowsFailedStatus" xml:space="preserve">
+    <value>無法加載窗口。請刷新列表，或直接輸入窗口類名。</value>
+    <comment>壁纸窗口选择器-加载窗口失败状态提示</comment>
+  </data>
+  <!-- ========== 主题色预览（AccentPreviewView） ========== -->
+  <data name="AccentPreviewHeader" xml:space="preserve">
+    <value>主題色提取預覽</value>
+    <comment>主题色预览-抽屉标题</comment>
+  </data>
+  <data name="RefreshAccentPreviewName" xml:space="preserve">
+    <value>刷新主題色預覽</value>
+    <comment>主题色预览-刷新按钮无障碍名称</comment>
+  </data>
+</root>

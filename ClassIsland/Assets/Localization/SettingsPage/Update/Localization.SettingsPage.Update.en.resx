@@ -309,4 +309,20 @@
     <value>Deploying updates…</value>
     <comment>工作状态：正在部署（解压）更新</comment>
   </data>
+  <data name="ChangelogCurrentVersion" xml:space="preserve">
+    <value>Current</value>
+    <comment>更新日志面板-当前版本徽章</comment>
+  </data>
+  <data name="ChangelogDateFormat" xml:space="preserve">
+    <value>{0:yyyy-MM-dd}</value>
+    <comment>更新日志面板-发布日期格式</comment>
+  </data>
+  <data name="ChangelogViewFullReleaseNotes" xml:space="preserve">
+    <value>View full release notes on GitHub</value>
+    <comment>更新日志面板-页脚 GitHub 发布说明链接</comment>
+  </data>
+  <data name="ChangelogUpstreamBadge" xml:space="preserve">
+    <value>Upstream</value>
+    <comment>更新日志面板-上游变更徽章</comment>
+  </data>
 </root>

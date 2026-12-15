@@ -150,6 +150,13 @@
         <AvaloniaResource Remove="Assets\Localization\SettingsPage\Refreshing\Localization.SettingsPage.Refreshing.resx" />
         <AvaloniaResource Remove="Assets\Localization\SettingsPage\Themes\Localization.SettingsPage.Themes.resx" />
         <AvaloniaResource Remove="Assets\Localization\SettingsPage\Plugins\Localization.SettingsPage.Plugins.resx" />
+        <AvaloniaResource Remove="Assets\Localization\SettingsPage\Privacy\Localization.SettingsPage.Privacy.resx" />
+        <AvaloniaResource Remove="Assets\Localization\SettingsPage\Error\Localization.SettingsPage.Error.resx" />
+        <AvaloniaResource Remove="Assets\Localization\SettingsPage\Management\Localization.SettingsPage.Management.resx" />
+        <AvaloniaResource Remove="Assets\Localization\SettingsPage\Advanced\Localization.SettingsPage.Advanced.resx" />
+        <AvaloniaResource Remove="Assets\Localization\SettingsPage\Interface\Localization.SettingsPage.Interface.resx" />
+        <AvaloniaResource Remove="Assets\Localization\SettingsPage\Automation\Localization.SettingsPage.Automation.resx" />
+        <AvaloniaResource Remove="Assets\Localization\SettingsPage\RealtimeNotification\Localization.SettingsPage.RealtimeNotification.resx" />
 <AvaloniaResource Remove="Assets\Localization\Windows\ClassChanging\Localization.Windows.ClassChanging.resx" />
 <AvaloniaResource Remove="Assets\Localization\Windows\TutorialEditor\Localization.Windows.TutorialEditor.resx" />
 <AvaloniaResource Remove="Assets\Localization\Views\DataTransfer\Localization.Views.DataTransfer.resx" />
@@ -202,6 +209,13 @@
         <None Include="Assets\Localization\SettingsPage\Refreshing\Localization.SettingsPage.Refreshing.resx" />
         <None Include="Assets\Localization\SettingsPage\Themes\Localization.SettingsPage.Themes.resx" />
         <None Include="Assets\Localization\SettingsPage\Plugins\Localization.SettingsPage.Plugins.resx" />
+        <None Include="Assets\Localization\SettingsPage\Privacy\Localization.SettingsPage.Privacy.resx" />
+        <None Include="Assets\Localization\SettingsPage\Error\Localization.SettingsPage.Error.resx" />
+        <None Include="Assets\Localization\SettingsPage\Management\Localization.SettingsPage.Management.resx" />
+        <None Include="Assets\Localization\SettingsPage\Advanced\Localization.SettingsPage.Advanced.resx" />
+        <None Include="Assets\Localization\SettingsPage\Interface\Localization.SettingsPage.Interface.resx" />
+        <None Include="Assets\Localization\SettingsPage\Automation\Localization.SettingsPage.Automation.resx" />
+        <None Include="Assets\Localization\SettingsPage\RealtimeNotification\Localization.SettingsPage.RealtimeNotification.resx" />
 <None Include="Assets\Localization\Windows\ClassChanging\Localization.Windows.ClassChanging.resx" />
 <None Include="Assets\Localization\Windows\TutorialEditor\Localization.Windows.TutorialEditor.resx" />
 <None Include="Assets\Localization\Views\DataTransfer\Localization.Views.DataTransfer.resx" />

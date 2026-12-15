@@ -518,5 +518,23 @@ namespace ClassIsland.Assets.Localization.SettingsPage.Window {
             }
         }
 
+        /// <summary>
+        ///   查找类似 显示悬浮主界面 的本地化字符串。
+        /// </summary>
+        public static string ShowFloatingMainWindowHeader {
+            get {
+                return ResourceManager.GetString("ShowFloatingMainWindowHeader", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 在其他应用上方显示组件和提醒，触摸会穿透到背后的内容。需要允许 ClassFabric 显示在其他应用上层；未授权时不会显示，... 的本地化字符串。
+        /// </summary>
+        public static string ShowFloatingMainWindowDescription {
+            get {
+                return ResourceManager.GetString("ShowFloatingMainWindowDescription", resourceCulture);
+            }
+        }
+
     }
 }

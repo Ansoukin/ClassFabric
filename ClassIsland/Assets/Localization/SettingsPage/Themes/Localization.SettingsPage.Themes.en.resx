@@ -130,11 +130,11 @@
     <comment>主题加载顺序-描述</comment>
   </data>
   <data name="SeparateMainWindowInfoBar" xml:space="preserve">
-    <value>After enabling a supported theme (such as Fluent), you can turn on the "Split main window" option directly in the 【Appearance】 settings to split the main window. Without this option, the main window will not split even if a supported theme is enabled.</value>
+    <value>After enabling a supported theme (such as Fluent), you can turn on the "Split main window" option directly in Appearance settings to split the main window. Without this option, the main window will not split even if a supported theme is enabled.</value>
     <comment>主题页-分体主界面提示 InfoBar</comment>
   </data>
   <data name="GoToAppearanceSettings" xml:space="preserve">
-    <value>Go to the 【Appearance】 settings</value>
+    <value>Go to Appearance settings</value>
     <comment>主题页-InfoBar 动作按钮：前往外观设置</comment>
   </data>
   <data name="TabMarket" xml:space="preserve">
@@ -236,5 +236,89 @@
   <data name="TabConfig" xml:space="preserve">
     <value>Theme Settings</value>
     <comment>主题设置-TabConfig</comment>
+  </data>
+  <data name="PixelFlowIntro" xml:space="preserve">
+    <value>Colors follow the app theme color; the settings below are for fine-tuning.</value>
+    <comment>PixelFlow 主题配置-顶部说明</comment>
+  </data>
+  <data name="PixelFlowSectionAnimationIntensity" xml:space="preserve">
+    <value>Animation intensity</value>
+    <comment>PixelFlow 主题配置-动画强度分区</comment>
+  </data>
+  <data name="PixelFlowAnimationOpacityHeader" xml:space="preserve">
+    <value>Animation opacity</value>
+    <comment>PixelFlow 主题配置-动画不透明度</comment>
+  </data>
+  <data name="PixelFlowAnimationOpacityDescription" xml:space="preserve">
+    <value>Overall opacity of the animation, independent of the main window background opacity.</value>
+    <comment>PixelFlow 主题配置-动画不透明度描述</comment>
+  </data>
+  <data name="PixelFlowIntensityHeader" xml:space="preserve">
+    <value>Pixel brightness</value>
+    <comment>PixelFlow 主题配置-像素亮度</comment>
+  </data>
+  <data name="PixelFlowIntensityDescription" xml:space="preserve">
+    <value>Intensity of twinkling pixels. Set to 0 to keep only the base gradient.</value>
+    <comment>PixelFlow 主题配置-像素亮度描述</comment>
+  </data>
+  <data name="PixelFlowSectionColorTuning" xml:space="preserve">
+    <value>Color fine-tuning</value>
+    <comment>PixelFlow 主题配置-取色微调分区</comment>
+  </data>
+  <data name="PixelFlowSaturationHeader" xml:space="preserve">
+    <value>Saturation</value>
+    <comment>PixelFlow 主题配置-饱和度</comment>
+  </data>
+  <data name="PixelFlowSaturationDescription" xml:space="preserve">
+    <value>Higher values approach the pure theme color; lower values appear grayer.</value>
+    <comment>PixelFlow 主题配置-饱和度描述</comment>
+  </data>
+  <data name="PixelFlowContrastHeader" xml:space="preserve">
+    <value>Contrast</value>
+    <comment>PixelFlow 主题配置-对比度</comment>
+  </data>
+  <data name="PixelFlowContrastDescription" xml:space="preserve">
+    <value>Higher values create sharper layers; lower values approach a solid block.</value>
+    <comment>PixelFlow 主题配置-对比度描述</comment>
+  </data>
+  <data name="PixelFlowBrightnessHeader" xml:space="preserve">
+    <value>Brightness</value>
+    <comment>PixelFlow 主题配置-亮度</comment>
+  </data>
+  <data name="PixelFlowBrightnessDescription" xml:space="preserve">
+    <value>Brighten or darken overall; text color automatically maintains contrast.</value>
+    <comment>PixelFlow 主题配置-亮度描述</comment>
+  </data>
+  <data name="PixelFlowSectionPixelField" xml:space="preserve">
+    <value>Pixel field</value>
+    <comment>PixelFlow 主题配置-像素场分区</comment>
+  </data>
+  <data name="PixelFlowCellSizeHeader" xml:space="preserve">
+    <value>Pixel cell size</value>
+    <comment>PixelFlow 主题配置-像素格大小</comment>
+  </data>
+  <data name="PixelFlowCellSizeDescription" xml:space="preserve">
+    <value>Side length of each pixel cell. Larger values produce coarser grain and lower resource usage.</value>
+    <comment>PixelFlow 主题配置-像素格大小描述</comment>
+  </data>
+  <data name="PixelFlowFlowSpeedHeader" xml:space="preserve">
+    <value>Flow speed</value>
+    <comment>PixelFlow 主题配置-流动速度</comment>
+  </data>
+  <data name="PixelFlowFlowSpeedDescription" xml:space="preserve">
+    <value>Horizontal flow speed of the ripples. 1.0 is the default speed.</value>
+    <comment>PixelFlow 主题配置-流动速度描述</comment>
+  </data>
+  <data name="PixelFlowCountdownDrainHeader" xml:space="preserve">
+    <value>Countdown ribbon drain</value>
+    <comment>PixelFlow 主题配置-倒计时彩带递减</comment>
+  </data>
+  <data name="PixelFlowCountdownDrainDescription" xml:space="preserve">
+    <value>During a countdown, the ribbon shrinks from right to left according to remaining time.</value>
+    <comment>PixelFlow 主题配置-倒计时彩带递减描述</comment>
+  </data>
+  <data name="PixelFlowResetDefaults" xml:space="preserve">
+    <value>Reset to defaults</value>
+    <comment>PixelFlow 主题配置-恢复默认值按钮</comment>
   </data>
 </root>

@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Windows;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using ClassIsland.Assets.Localization.SettingsPage.Privacy;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Attributes;
 using ClassIsland.Core.Controls;
@@ -40,7 +41,7 @@ public partial class PrivacySettingsPage : SettingsPageBase
         new DocumentReaderWindow()
         {
             Source = new Uri("avares://ClassIsland/Assets/Documents/Privacy_.md"),
-            Title = "ClassFabric 隐私政策"
+            Title = Localization.PrivacyPolicyTitle
         }.ShowDialog((TopLevel.GetTopLevel(this) as Window)!);
     }
 

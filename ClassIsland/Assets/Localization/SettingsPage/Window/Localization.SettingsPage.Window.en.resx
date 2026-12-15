@@ -321,4 +321,12 @@
     <value>Plays the ripple in addition when the default effect style is selected.</value>
     <comment>窗口设置-RippleEffectManualOverrideDescription</comment>
   </data>
+  <data name="ShowFloatingMainWindowHeader" xml:space="preserve">
+    <value>Show floating main window</value>
+    <comment>窗口设置-ShowFloatingMainWindowHeader</comment>
+  </data>
+  <data name="ShowFloatingMainWindowDescription" xml:space="preserve">
+    <value>Display components and reminders on top of other apps; touches pass through to the content behind. Requires permission for ClassFabric to display over other apps; it will not be shown if not granted, and you can turn it off and back on to grant permission again.</value>
+    <comment>窗口设置-ShowFloatingMainWindowDescription</comment>
+  </data>
 </root>

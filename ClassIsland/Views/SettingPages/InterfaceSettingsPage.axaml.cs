@@ -10,6 +10,7 @@ using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using Avalonia.Platform.Storage;
+using ClassIsland.Assets.Localization.SettingsPage.Interface;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Attributes;
 using ClassIsland.Core.Enums.SettingsWindow;
@@ -27,7 +28,7 @@ namespace ClassIsland.Views.SettingPages;
 public partial class InterfaceSettingsPage : SettingsPageBase
 {
     public static readonly FuncValueConverter<double, string?> BackgroundImageOpacityDescriptionConverter = new(
-        opacity => opacity > 0.4 ? "过高的背景不透明度可能会导致界面内容难以阅读。" : null);
+        opacity => opacity > 0.4 ? Localization.BackgroundImageHighOpacityHint : null);
 
     public static readonly FuncValueConverter<int, bool> IsCustomSource = new(source => source == 0);
     public static readonly FuncValueConverter<int, bool> IsWallpaperSource = new(source => source == 1);
@@ -73,7 +74,7 @@ public partial class InterfaceSettingsPage : SettingsPageBase
         var root = TopLevel.GetTopLevel(this);
         if (root == null)
         {
-            ViewModel.BackgroundImageError = "暂时无法选择图片，请稍后重试。";
+            ViewModel.BackgroundImageError = Localization.BackgroundImagePickerUnavailable;
             return;
         }
 
@@ -84,7 +85,7 @@ public partial class InterfaceSettingsPage : SettingsPageBase
         {
             var files = await PlatformServices.FilePickerService.OpenBlobFilesPickerAsync(new BlobFilePickerOpenOptions
             {
-                Title = "选择背景图片",
+                Title = Localization.SelectBackgroundImageTitle,
                 AllowMultiple = false,
                 FileTypeFilter = [FilePickerFileTypes.ImageAll]
             }, root);
@@ -107,7 +108,7 @@ public partial class InterfaceSettingsPage : SettingsPageBase
         }
         catch (Exception)
         {
-            ViewModel.BackgroundImageError = "无法使用这张图片，请重新选择其他图片。";
+            ViewModel.BackgroundImageError = Localization.BackgroundImageInvalidError;
         }
         finally
         {

@@ -329,5 +329,194 @@ namespace ClassIsland.Assets.Localization.SettingsPage.Themes {
             }
         }
 
+        /// <summary>
+        ///   查找类似 配色跟随应用主题色，以下为微调项。 的本地化字符串。
+        /// </summary>
+        public static string PixelFlowIntro {
+            get {
+                return ResourceManager.GetString("PixelFlowIntro", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 动画强度 的本地化字符串。
+        /// </summary>
+        public static string PixelFlowSectionAnimationIntensity {
+            get {
+                return ResourceManager.GetString("PixelFlowSectionAnimationIntensity", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 动画不透明度 的本地化字符串。
+        /// </summary>
+        public static string PixelFlowAnimationOpacityHeader {
+            get {
+                return ResourceManager.GetString("PixelFlowAnimationOpacityHeader", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 动画整体浓淡，与主界面背景不透明度相互独立。 的本地化字符串。
+        /// </summary>
+        public static string PixelFlowAnimationOpacityDescription {
+            get {
+                return ResourceManager.GetString("PixelFlowAnimationOpacityDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 像素亮度 的本地化字符串。
+        /// </summary>
+        public static string PixelFlowIntensityHeader {
+            get {
+                return ResourceManager.GetString("PixelFlowIntensityHeader", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 闪烁像素的强度。0 为仅保留底色渐变。 的本地化字符串。
+        /// </summary>
+        public static string PixelFlowIntensityDescription {
+            get {
+                return ResourceManager.GetString("PixelFlowIntensityDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 取色微调 的本地化字符串。
+        /// </summary>
+        public static string PixelFlowSectionColorTuning {
+            get {
+                return ResourceManager.GetString("PixelFlowSectionColorTuning", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 饱和度 的本地化字符串。
+        /// </summary>
+        public static string PixelFlowSaturationHeader {
+            get {
+                return ResourceManager.GetString("PixelFlowSaturationHeader", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 调高接近主题色纯色，调低偏灰。 的本地化字符串。
+        /// </summary>
+        public static string PixelFlowSaturationDescription {
+            get {
+                return ResourceManager.GetString("PixelFlowSaturationDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 对比度 的本地化字符串。
+        /// </summary>
+        public static string PixelFlowContrastHeader {
+            get {
+                return ResourceManager.GetString("PixelFlowContrastHeader", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 调高层次更分明，调低更接近整块纯色。 的本地化字符串。
+        /// </summary>
+        public static string PixelFlowContrastDescription {
+            get {
+                return ResourceManager.GetString("PixelFlowContrastDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 亮度 的本地化字符串。
+        /// </summary>
+        public static string PixelFlowBrightnessHeader {
+            get {
+                return ResourceManager.GetString("PixelFlowBrightnessHeader", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 整体提亮或压暗，文字颜色自动保持对比度。 的本地化字符串。
+        /// </summary>
+        public static string PixelFlowBrightnessDescription {
+            get {
+                return ResourceManager.GetString("PixelFlowBrightnessDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 像素场 的本地化字符串。
+        /// </summary>
+        public static string PixelFlowSectionPixelField {
+            get {
+                return ResourceManager.GetString("PixelFlowSectionPixelField", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 像素格大小 的本地化字符串。
+        /// </summary>
+        public static string PixelFlowCellSizeHeader {
+            get {
+                return ResourceManager.GetString("PixelFlowCellSizeHeader", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 单个格子的边长。调大颗粒更粗，性能占用更低。 的本地化字符串。
+        /// </summary>
+        public static string PixelFlowCellSizeDescription {
+            get {
+                return ResourceManager.GetString("PixelFlowCellSizeDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 流动速度 的本地化字符串。
+        /// </summary>
+        public static string PixelFlowFlowSpeedHeader {
+            get {
+                return ResourceManager.GetString("PixelFlowFlowSpeedHeader", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 波纹横向流动速度。1.0 为原速。 的本地化字符串。
+        /// </summary>
+        public static string PixelFlowFlowSpeedDescription {
+            get {
+                return ResourceManager.GetString("PixelFlowFlowSpeedDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 倒计时彩带递减 的本地化字符串。
+        /// </summary>
+        public static string PixelFlowCountdownDrainHeader {
+            get {
+                return ResourceManager.GetString("PixelFlowCountdownDrainHeader", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 倒计时期间彩带随剩余时间从右向左缩短。 的本地化字符串。
+        /// </summary>
+        public static string PixelFlowCountdownDrainDescription {
+            get {
+                return ResourceManager.GetString("PixelFlowCountdownDrainDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 恢复默认值 的本地化字符串。
+        /// </summary>
+        public static string PixelFlowResetDefaults {
+            get {
+                return ResourceManager.GetString("PixelFlowResetDefaults", resourceCulture);
+            }
+        }
+
     }
 }

@@ -237,4 +237,88 @@
     <value>主题配置</value>
     <comment>主题设置-TabConfig</comment>
   </data>
+  <data name="PixelFlowIntro" xml:space="preserve">
+    <value>配色跟随应用主题色，以下为微调项。</value>
+    <comment>PixelFlow 主题配置-顶部说明</comment>
+  </data>
+  <data name="PixelFlowSectionAnimationIntensity" xml:space="preserve">
+    <value>动画强度</value>
+    <comment>PixelFlow 主题配置-动画强度分区</comment>
+  </data>
+  <data name="PixelFlowAnimationOpacityHeader" xml:space="preserve">
+    <value>动画不透明度</value>
+    <comment>PixelFlow 主题配置-动画不透明度</comment>
+  </data>
+  <data name="PixelFlowAnimationOpacityDescription" xml:space="preserve">
+    <value>动画整体浓淡，与主界面背景不透明度相互独立。</value>
+    <comment>PixelFlow 主题配置-动画不透明度描述</comment>
+  </data>
+  <data name="PixelFlowIntensityHeader" xml:space="preserve">
+    <value>像素亮度</value>
+    <comment>PixelFlow 主题配置-像素亮度</comment>
+  </data>
+  <data name="PixelFlowIntensityDescription" xml:space="preserve">
+    <value>闪烁像素的强度。0 为仅保留底色渐变。</value>
+    <comment>PixelFlow 主题配置-像素亮度描述</comment>
+  </data>
+  <data name="PixelFlowSectionColorTuning" xml:space="preserve">
+    <value>取色微调</value>
+    <comment>PixelFlow 主题配置-取色微调分区</comment>
+  </data>
+  <data name="PixelFlowSaturationHeader" xml:space="preserve">
+    <value>饱和度</value>
+    <comment>PixelFlow 主题配置-饱和度</comment>
+  </data>
+  <data name="PixelFlowSaturationDescription" xml:space="preserve">
+    <value>调高接近主题色纯色，调低偏灰。</value>
+    <comment>PixelFlow 主题配置-饱和度描述</comment>
+  </data>
+  <data name="PixelFlowContrastHeader" xml:space="preserve">
+    <value>对比度</value>
+    <comment>PixelFlow 主题配置-对比度</comment>
+  </data>
+  <data name="PixelFlowContrastDescription" xml:space="preserve">
+    <value>调高层次更分明，调低更接近整块纯色。</value>
+    <comment>PixelFlow 主题配置-对比度描述</comment>
+  </data>
+  <data name="PixelFlowBrightnessHeader" xml:space="preserve">
+    <value>亮度</value>
+    <comment>PixelFlow 主题配置-亮度</comment>
+  </data>
+  <data name="PixelFlowBrightnessDescription" xml:space="preserve">
+    <value>整体提亮或压暗，文字颜色自动保持对比度。</value>
+    <comment>PixelFlow 主题配置-亮度描述</comment>
+  </data>
+  <data name="PixelFlowSectionPixelField" xml:space="preserve">
+    <value>像素场</value>
+    <comment>PixelFlow 主题配置-像素场分区</comment>
+  </data>
+  <data name="PixelFlowCellSizeHeader" xml:space="preserve">
+    <value>像素格大小</value>
+    <comment>PixelFlow 主题配置-像素格大小</comment>
+  </data>
+  <data name="PixelFlowCellSizeDescription" xml:space="preserve">
+    <value>单个格子的边长。调大颗粒更粗，性能占用更低。</value>
+    <comment>PixelFlow 主题配置-像素格大小描述</comment>
+  </data>
+  <data name="PixelFlowFlowSpeedHeader" xml:space="preserve">
+    <value>流动速度</value>
+    <comment>PixelFlow 主题配置-流动速度</comment>
+  </data>
+  <data name="PixelFlowFlowSpeedDescription" xml:space="preserve">
+    <value>波纹横向流动速度。1.0 为原速。</value>
+    <comment>PixelFlow 主题配置-流动速度描述</comment>
+  </data>
+  <data name="PixelFlowCountdownDrainHeader" xml:space="preserve">
+    <value>倒计时彩带递减</value>
+    <comment>PixelFlow 主题配置-倒计时彩带递减</comment>
+  </data>
+  <data name="PixelFlowCountdownDrainDescription" xml:space="preserve">
+    <value>倒计时期间彩带随剩余时间从右向左缩短。</value>
+    <comment>PixelFlow 主题配置-倒计时彩带递减描述</comment>
+  </data>
+  <data name="PixelFlowResetDefaults" xml:space="preserve">
+    <value>恢复默认值</value>
+    <comment>PixelFlow 主题配置-恢复默认值按钮</comment>
+  </data>
 </root>

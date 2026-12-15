@@ -401,5 +401,41 @@ namespace ClassIsland.Assets.Localization.SettingsPage.Notification {
             }
         }
 
+        /// <summary>
+        ///   查找类似 提醒特效 的本地化字符串。
+        /// </summary>
+        public static string NotificationEffect {
+            get {
+                return ResourceManager.GetString("NotificationEffect", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 覆盖特效来源 的本地化字符串。
+        /// </summary>
+        public static string OverrideEffectSource {
+            get {
+                return ResourceManager.GetString("OverrideEffectSource", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 覆盖提醒效果 的本地化字符串。
+        /// </summary>
+        public static string OverrideNotificationEffect {
+            get {
+                return ResourceManager.GetString("OverrideNotificationEffect", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 覆盖提醒特效 的本地化字符串。
+        /// </summary>
+        public static string OverrideNotificationEffects {
+            get {
+                return ResourceManager.GetString("OverrideNotificationEffects", resourceCulture);
+            }
+        }
+
     }
 }

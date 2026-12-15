@@ -321,4 +321,12 @@
     <value>選擇默認特效風格時，額外疊加播放漣漪特效。</value>
     <comment>窗口设置-RippleEffectManualOverrideDescription</comment>
   </data>
+  <data name="ShowFloatingMainWindowHeader" xml:space="preserve">
+    <value>顯示懸浮主界面</value>
+    <comment>窗口设置-ShowFloatingMainWindowHeader</comment>
+  </data>
+  <data name="ShowFloatingMainWindowDescription" xml:space="preserve">
+    <value>在其他應用上方顯示組件和提醒，觸摸會穿透到背後的內容。需要允許 ClassFabric 顯示在其他應用上層；未授權時不會顯示，關閉後重新開啓可再次授權。</value>
+    <comment>窗口设置-ShowFloatingMainWindowDescription</comment>
+  </data>
 </root>

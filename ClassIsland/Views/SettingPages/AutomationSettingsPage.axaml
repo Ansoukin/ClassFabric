@@ -9,7 +9,8 @@
                      xmlns:automation="clr-namespace:ClassIsland.Core.Controls.Automation;assembly=ClassIsland.Core"
                      xmlns:controls="clr-namespace:ClassIsland.Controls"
                      xmlns:enums="clr-namespace:ClassIsland.Shared.Enums;assembly=ClassIsland.Shared"
-                     xmlns:models="clr-namespace:ClassIsland.Core.Models.Automation;assembly=ClassIsland.Core">
+                     xmlns:models="clr-namespace:ClassIsland.Core.Models.Automation;assembly=ClassIsland.Core"
+                     xmlns:locAut="clr-namespace:ClassIsland.Assets.Localization.SettingsPage.Automation">
     <ci:SettingsPageBase.Resources>
         <ci:PreventNullConverter x:Key="PreventNullConverter" />
     </ci:SettingsPageBase.Resources>
@@ -22,8 +23,8 @@
             <controls:ListDetailView.LeftContent>
                 <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" Classes="animated-intro">
                     <!--  左上：自动化开关  -->
-                    <fa:FASettingsExpander Description="自动化是一种可使 ClassFabric 自动作出行动的功能。"
-                                         Header="启用自动化"
+                    <fa:FASettingsExpander Description="{x:Static locAut:Localization.EnableAutomationDescription}"
+                                         Header="{x:Static locAut:Localization.EnableAutomationHeader}"
                                          IconSource="{ci:FluentIconSource &#xEEF1;}">
                         <fa:FASettingsExpander.Resources>
                             <x:Double x:Key="SettingsExpanderItemAdaptiveWidthTrigger">495</x:Double>
@@ -38,25 +39,25 @@
                                         Spacing="6">
                                 <ci:AnimatedIconButton x:Name="HelperButton"
                                                        Glyph="&#xE23C;"
-                                                       Text="帮助…"
+                                                       Text="{x:Static locAut:Localization.Help}"
                                                        Command="{x:Static ci:UriNavigationCommands.UriNavigationCommand}"
                                                        CommandParameter="https://docs.classisland.tech/app/automation.html"
                                                        Theme="{StaticResource TransparentButton}"
-                                                       ToolTip.Tip="打开自动化帮助文档…" />
+                                                       ToolTip.Tip="{x:Static locAut:Localization.HelpToolTip}" />
                                 <ToggleSwitch IsChecked="{Binding ViewModel.SettingsService.Settings.IsAutomationEnabled}" />
                             </StackPanel>
                         </fa:FASettingsExpander.Footer>
                     </fa:FASettingsExpander>
                     <!--  左上：面板/经典菜单选择方式切换  -->
                     <fa:FASettingsExpander Grid.Row="1"
-                                         Description="添加触发器与行动时使用的选择方式。"
-                                         Header="菜单选择方式"
+                                         Description="{x:Static locAut:Localization.MenuSelectionModeDescription}"
+                                         Header="{x:Static locAut:Localization.MenuSelectionModeHeader}"
                                          IconSource="{ci:FluentIconSource {ci:FI MultiselectLtrRegular}}">
                         <fa:FASettingsExpander.Footer>
                             <ComboBox MinWidth="120"
                                       SelectedIndex="{Binding ViewModel.MenuSelectionModeIndex, Mode=TwoWay}">
-                                <ComboBoxItem Content="全屏选择面板" />
-                                <ComboBoxItem Content="下拉与级联菜单" />
+                                <ComboBoxItem Content="{x:Static locAut:Localization.SelectionModePanel}" />
+                                <ComboBoxItem Content="{x:Static locAut:Localization.SelectionModeClassicMenu}" />
                             </ComboBox>
                         </fa:FASettingsExpander.Footer>
                     </fa:FASettingsExpander>
@@ -68,8 +69,8 @@
                                 Theme="{StaticResource TransparentButton}"
                                 Classes.invert-foreground-accent="{Binding ViewModel.AutomationService.Workflows.Count}">
                             <ci:IconText Glyph="&#xE00D;"
-                                         Text="添加自动化"
-                                         ToolTip.Tip="添加一个自动化。"
+                                         Text="{x:Static locAut:Localization.AddAutomation}"
+                                         ToolTip.Tip="{x:Static locAut:Localization.AddAutomationToolTip}"
                                          Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
                         </Button>
                         <!--  左上：自动化配置方案  -->
@@ -83,17 +84,17 @@
                                       ItemsSource="{Binding ViewModel.AutomationService.Configs}"
                                       SelectedItem="{Binding ViewModel.SettingsService.Settings.CurrentAutomationConfig, Converter={StaticResource PreventNullConverter}}"
                                       ToolTip.ShowDelay="50"
-                                      ToolTip.Tip="自动化配置方案" />
+                                      ToolTip.Tip="{x:Static locAut:Localization.AutomationConfigScheme}" />
                             <ci:AnimatedIconButton Glyph="&#xE689;"
-                                                   Text="新建…"
+                                                   Text="{x:Static locAut:Localization.NewConfig}"
                                                    Command="{Binding $parent[local:AutomationSettingsPage].CreateConfigCommand}"
                                                    Theme="{StaticResource TransparentButton}"
-                                                   ToolTip.Tip="新建自动化配置方案…" />
+                                                   ToolTip.Tip="{x:Static locAut:Localization.NewConfigToolTip}" />
                             <ci:AnimatedIconButton Glyph="&#xE88D;"
-                                                   Text="打开…"
+                                                   Text="{x:Static locAut:Localization.OpenConfigFolder}"
                                                    Command="{Binding $parent[local:AutomationSettingsPage].OpenConfigFolderCommand}"
                                                    Theme="{StaticResource TransparentButton}"
-                                                   ToolTip.Tip="打开自动化配置文件夹…" />
+                                                   ToolTip.Tip="{x:Static locAut:Localization.OpenConfigFolderToolTip}" />
                         </StackPanel>
                     </Grid>
                     <!--  左：自动化导航栏  -->
@@ -183,8 +184,8 @@
                              Text="{Binding ActionSet.Name, UpdateSourceTrigger=PropertyChanged}"
                              FontSize="15"
                              FontWeight="Medium"
-                             Watermark="自动化名称"
-                             ToolTip.Tip="自动化名称。" />
+                             Watermark="{x:Static locAut:Localization.AutomationName}"
+                             ToolTip.Tip="{x:Static locAut:Localization.AutomationNameToolTip}" />
                     <StackPanel Margin="4 0 0 0"
                                 Orientation="Horizontal"
                                 Tag="{Binding ActionSet.IsRevertEnabled}">
@@ -203,8 +204,8 @@
                             </Style>
                         </StackPanel.Styles>
 
-                        <CheckBox Content="启用恢复"
-                                  ToolTip.Tip="该自动化是否启用恢复。"
+                        <CheckBox Content="{x:Static locAut:Localization.EnableRevert}"
+                                  ToolTip.Tip="{x:Static locAut:Localization.EnableRevertToolTip}"
                                   IsChecked="{Binding ActionSet.IsRevertEnabled}" />
 
                         <automation:ActionSetRunningControl ActionSet="{Binding ActionSet}"/>
@@ -215,16 +216,16 @@
                                    Foreground="{DynamicResource TextFillColorDisabledBrush}" />
 
                         <ci:AnimatedIconButton Glyph="&#xE58B;"
-                                               Text="复制"
+                                               Text="{x:Static locAut:Localization.Duplicate}"
                                                Command="{Binding $parent[local:AutomationSettingsPage].DuplicateWorkflowCommand}"
                                                CommandParameter="{Binding}"
-                                               ToolTip.Tip="创建该自动化的副本。" />
+                                               ToolTip.Tip="{x:Static locAut:Localization.DuplicateToolTip}" />
                         <ci:AnimatedIconButton Glyph="&#xE61D;"
-                                               Text="删除"
+                                               Text="{x:Static locAut:Localization.Delete}"
                                                Command="{Binding $parent[local:AutomationSettingsPage].DeleteWorkflowCommand}"
                                                CommandParameter="{Binding}"
                                                Foreground="IndianRed"
-                                               ToolTip.Tip="删除该自动化。" />
+                                               ToolTip.Tip="{x:Static locAut:Localization.DeleteToolTip}" />
                     </StackPanel>
                 </WrapPanel>
             </controls:ListDetailView.TitleElement>
@@ -255,7 +256,7 @@
                                             <Expander Classes="compact stretch-header">
                                                 <Expander.Header>
                                                     <ci:IconText Glyph="&#xE84F;"
-                                                                 Text="当事件触发时" />
+                                                                 Text="{x:Static locAut:Localization.WhenTriggered}" />
                                                 </Expander.Header>
                                                 <automation:TriggerSettingsControl Triggers="{Binding Triggers}"
                                                                                    UsePanelPicker="{Binding $parent[local:AutomationSettingsPage].ViewModel.IsPanelPickerEnabled}" />
@@ -265,7 +266,7 @@
                                                 <Expander.Header>
                                                     <Grid ColumnDefinitions="Auto, *, Auto">
                                                         <ci:IconText Glyph="&#xF17E;"
-                                                                     Text="并且满足规则集时" />
+                                                                     Text="{x:Static locAut:Localization.AndRulesetMatches}" />
                                                         <ToggleSwitch Grid.Column="2"
                                                                       Margin="0 -6 2 0"
                                                                       VerticalAlignment="Center"
@@ -276,7 +277,7 @@
                                                 <Grid>
                                                     <TextBlock Margin="9 0 0 0"
                                                                VerticalAlignment="Center"
-                                                               Text="工作流运行时不会考虑规则集。"
+                                                               Text="{x:Static locAut:Localization.ConditionDisabledHint}"
                                                                IsVisible="{Binding !IsConditionEnabled}" />
                                                     <ci:RulesetControl IsVisible="{Binding IsConditionEnabled}"
                                                                        Ruleset="{Binding Ruleset}"
@@ -287,7 +288,7 @@
                                             <Expander Classes="compact stretch-header">
                                                 <Expander.Header>
                                                     <ci:IconText Glyph="&#xE01F;"
-                                                                 Text="触发行动" />
+                                                                 Text="{x:Static locAut:Localization.TriggerActions}" />
                                                 </Expander.Header>
                                                 <automation:ActionControl ActionSet="{Binding ActionSet}"
                                                                           UsePanelPicker="{Binding $parent[local:AutomationSettingsPage].ViewModel.IsPanelPickerEnabled}" />
@@ -304,7 +305,7 @@
                                                 </Expander>-->
                                             <ci:IconText Margin="10 2 2 10"
                                                          Glyph="&#xE01D;"
-                                                         Text="当规则集不再满足时，将自动恢复行动。"
+                                                         Text="{x:Static locAut:Localization.RevertHint}"
                                                          IsVisible="{Binding ActionSet.IsRevertEnabled}" />
                                         </StackPanel>
                                     </ScrollViewer>
@@ -314,7 +315,7 @@
                         <ci:Emptiable.EmptyContent>
                             <!--  右：未选择自动化时，显示占位符  -->
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock Text="在左侧选择或添加一个自动化，然后在此处进行设置。"
+                                <TextBlock Text="{x:Static locAut:Localization.EmptyStateHint}"
                                            Margin="0 8 0 0"
                                            HorizontalAlignment="Center"/>
                                 <Button Margin="0 16 0 0"
@@ -322,9 +323,9 @@
                                         Command="{x:Static ci:UriNavigationCommands.UriNavigationCommand}"
                                         CommandParameter="https://docs.classisland.tech/app/automation.html"
                                         Theme="{StaticResource TransparentButton}"
-                                        ToolTip.Tip="https://docs.classisland.tech/app/automation">
+                                        ToolTip.Tip="https://docs.classisland.tech/app/automation.html">
                                     <ci:IconText Glyph="&#xEC2D;"
-                                                 Text="阅读自动化帮助"
+                                                 Text="{x:Static locAut:Localization.ReadAutomationHelp}"
                                                  Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
                                 </Button>
                             </StackPanel>
@@ -376,20 +377,18 @@
                                    FontSize="75" />
                 </Grid>
                 <TextBlock Margin="0 8 0 0"
-                           Text="自动化"
+                           Text="{x:Static locAut:Localization.AutomationTitle}"
                            Theme="{StaticResource SubtitleTextBlockStyle}" />
                 <TextBlock Margin="0 10 0 0"
-                           xml:space="preserve" LineSpacing="4">
-　欢迎使用自动化！
-　自动化可以使 ClassFabric 根据条件自动作出行动，
-　比如修改应用设置、打开应用，等等。</TextBlock>
+                           LineSpacing="4"
+                           Text="{x:Static locAut:Localization.AutomationWelcomeBody}" />
                 <Button Margin="0 15"
                         Command="{x:Static ci:UriNavigationCommands.UriNavigationCommand}"
                         CommandParameter="https://docs.classisland.tech/app/automation.html"
                         Theme="{StaticResource TransparentButton}"
-                        ToolTip.Tip="https://docs.classisland.tech/app/automation">
+                        ToolTip.Tip="https://docs.classisland.tech/app/automation.html">
                     <ci:IconText Glyph="&#xEC2D;"
-                                 Text="阅读自动化帮助"
+                                 Text="{x:Static locAut:Localization.ReadAutomationHelp}"
                                  Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
                 </Button>
                 <Border Padding="10 10 10 14"
@@ -397,18 +396,16 @@
                         CornerRadius="4">
                     <StackPanel Spacing="-7">
                         <ci:IconText Glyph="&#xF430;"
-                                     Text="警告" />
-                        <TextBlock xml:space="preserve" LineSpacing="3">
-自动化允许自动修改 ClassFabric 的各项设置，并调用
-　外部程序，可能有一定安全风险。
-　不当的自动化编写可能对正常教学造成影响，请勿滥用。</TextBlock>
+                                     Text="{x:Static locAut:Localization.NoticeWarningTitle}" />
+                        <TextBlock LineSpacing="3"
+                                   Text="{x:Static locAut:Localization.AutomationWarningBody}" />
                     </StackPanel>
                 </Border>
                 <Button Margin="0 20 0 0"
                         Classes="accent"
                         Command="{Binding $parent[local:AutomationSettingsPage].AgreeAutomationNoticeCommand}">
                     <ci:IconText Glyph="&#xE424;"
-                                 Text="同意并开始使用自动化" />
+                                 Text="{x:Static locAut:Localization.AgreeAndStartAutomation}" />
                 </Button>
             </StackPanel>
         </ScrollViewer>

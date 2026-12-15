@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="EnableAutomationDescription" xml:space="preserve">
+    <value>Automation lets ClassFabric perform actions automatically.</value>
+    <comment>自动化设置-启用自动化描述</comment>
+  </data>
+  <data name="EnableAutomationHeader" xml:space="preserve">
+    <value>Enable automation</value>
+    <comment>自动化设置-启用自动化开关</comment>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>Help…</value>
+    <comment>自动化设置-帮助按钮</comment>
+  </data>
+  <data name="HelpToolTip" xml:space="preserve">
+    <value>Open automation help documentation…</value>
+    <comment>自动化设置-帮助按钮提示</comment>
+  </data>
+  <data name="MenuSelectionModeDescription" xml:space="preserve">
+    <value>Selection mode used when adding triggers and actions.</value>
+    <comment>自动化设置-菜单选择方式描述</comment>
+  </data>
+  <data name="MenuSelectionModeHeader" xml:space="preserve">
+    <value>Menu selection mode</value>
+    <comment>自动化设置-菜单选择方式</comment>
+  </data>
+  <data name="SelectionModePanel" xml:space="preserve">
+    <value>Full-screen picker panel</value>
+    <comment>自动化设置-全屏选择面板选项</comment>
+  </data>
+  <data name="SelectionModeClassicMenu" xml:space="preserve">
+    <value>Dropdown and cascading menus</value>
+    <comment>自动化设置-下拉与级联菜单选项</comment>
+  </data>
+  <data name="AddAutomation" xml:space="preserve">
+    <value>Add automation</value>
+    <comment>自动化设置-添加自动化按钮</comment>
+  </data>
+  <data name="AddAutomationToolTip" xml:space="preserve">
+    <value>Add a new automation.</value>
+    <comment>自动化设置-添加自动化提示</comment>
+  </data>
+  <data name="AutomationConfigScheme" xml:space="preserve">
+    <value>Automation configuration profile</value>
+    <comment>自动化设置-配置方案下拉框提示</comment>
+  </data>
+  <data name="NewConfig" xml:space="preserve">
+    <value>New…</value>
+    <comment>自动化设置-新建配置方案按钮</comment>
+  </data>
+  <data name="NewConfigToolTip" xml:space="preserve">
+    <value>Create a new automation profile…</value>
+    <comment>自动化设置-新建配置方案提示</comment>
+  </data>
+  <data name="OpenConfigFolder" xml:space="preserve">
+    <value>Open…</value>
+    <comment>自动化设置-打开配置文件夹按钮</comment>
+  </data>
+  <data name="OpenConfigFolderToolTip" xml:space="preserve">
+    <value>Open automation configuration folder…</value>
+    <comment>自动化设置-打开配置文件夹提示</comment>
+  </data>
+  <data name="AutomationName" xml:space="preserve">
+    <value>Automation name</value>
+    <comment>自动化设置-自动化名称输入框水印</comment>
+  </data>
+  <data name="AutomationNameToolTip" xml:space="preserve">
+    <value>Name of the automation.</value>
+    <comment>自动化设置-自动化名称提示</comment>
+  </data>
+  <data name="EnableRevert" xml:space="preserve">
+    <value>Enable revert</value>
+    <comment>自动化设置-启用恢复复选框</comment>
+  </data>
+  <data name="EnableRevertToolTip" xml:space="preserve">
+    <value>Whether reverting is enabled for this automation.</value>
+    <comment>自动化设置-启用恢复提示</comment>
+  </data>
+  <data name="Duplicate" xml:space="preserve">
+    <value>Duplicate</value>
+    <comment>自动化设置-复制按钮</comment>
+  </data>
+  <data name="DuplicateToolTip" xml:space="preserve">
+    <value>Create a duplicate of this automation.</value>
+    <comment>自动化设置-复制提示</comment>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Delete</value>
+    <comment>自动化设置-删除按钮</comment>
+  </data>
+  <data name="DeleteToolTip" xml:space="preserve">
+    <value>Delete this automation.</value>
+    <comment>自动化设置-删除提示</comment>
+  </data>
+  <data name="WhenTriggered" xml:space="preserve">
+    <value>When events trigger</value>
+    <comment>自动化设置-触发器折叠区标题</comment>
+  </data>
+  <data name="AndRulesetMatches" xml:space="preserve">
+    <value>And ruleset is satisfied</value>
+    <comment>自动化设置-规则集折叠区标题</comment>
+  </data>
+  <data name="ConditionDisabledHint" xml:space="preserve">
+    <value>Rulesets are ignored when this workflow runs.</value>
+    <comment>自动化设置-关闭规则集时提示</comment>
+  </data>
+  <data name="TriggerActions" xml:space="preserve">
+    <value>Execute actions</value>
+    <comment>自动化设置-行动折叠区标题</comment>
+  </data>
+  <data name="RevertHint" xml:space="preserve">
+    <value>Actions will be reverted automatically when the ruleset is no longer satisfied.</value>
+    <comment>自动化设置-启用恢复提示语</comment>
+  </data>
+  <data name="EmptyStateHint" xml:space="preserve">
+    <value>Select or add an automation on the left to configure it here.</value>
+    <comment>自动化设置-右侧空状态提示</comment>
+  </data>
+  <data name="ReadAutomationHelp" xml:space="preserve">
+    <value>Read automation help</value>
+    <comment>自动化设置-阅读自动化帮助按钮</comment>
+  </data>
+  <data name="AutomationTitle" xml:space="preserve">
+    <value>Automation</value>
+    <comment>自动化使用须知-标题</comment>
+  </data>
+  <data name="AutomationWelcomeBody" xml:space="preserve">
+    <value>Welcome to Automation!
+Automation lets ClassFabric automatically perform actions based on conditions,
+such as changing app settings, opening apps, and more.</value>
+    <comment>自动化使用须知-欢迎语正文</comment>
+  </data>
+  <data name="NoticeWarningTitle" xml:space="preserve">
+    <value>Warning</value>
+    <comment>自动化使用须知-警告标题</comment>
+  </data>
+  <data name="AutomationWarningBody" xml:space="preserve">
+    <value>Automation can automatically modify ClassFabric settings and invoke
+external programs, which may carry security risks.
+Improper automation rules may disrupt normal teaching; please do not abuse this feature.</value>
+    <comment>自动化使用须知-风险警告正文</comment>
+  </data>
+  <data name="AgreeAndStartAutomation" xml:space="preserve">
+    <value>Agree and start using Automation</value>
+    <comment>自动化使用须知-同意按钮</comment>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Undo</value>
+    <comment>自动化设置-删除后撤销按钮</comment>
+  </data>
+  <data name="DeletedAutomationToastFmt" xml:space="preserve">
+    <value>Deleted automation "{0}".</value>
+    <comment>自动化设置-删除工作流 Toast 格式化字符串</comment>
+  </data>
+  <data name="CreateConfigDialogTitle" xml:space="preserve">
+    <value>New automation profile</value>
+    <comment>自动化设置-新建配置方案对话框标题</comment>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>Create</value>
+    <comment>自动化设置-新建配置方案确认按钮</comment>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+    <comment>自动化设置-新建配置方案取消按钮</comment>
+  </data>
+  <data name="ConfigProfileNameLabel" xml:space="preserve">
+    <value>Profile name</value>
+    <comment>自动化设置-配置方案名称标签</comment>
+  </data>
+  <data name="NewAutomationDefaultName" xml:space="preserve">
+    <value>New automation</value>
+    <comment>自动化设置-新建工作流默认名称</comment>
+  </data>
+</root>

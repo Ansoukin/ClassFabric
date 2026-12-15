@@ -313,6 +313,96 @@ namespace ClassIsland.Assets.Localization.SettingsPage.Appearance {
         }
 
         /// <summary>
+        ///   查找类似 要调整应用界面主题色？ 的本地化字符串。
+        /// </summary>
+        public static string InterfaceThemeRedirectTitle {
+            get {
+                return ResourceManager.GetString("InterfaceThemeRedirectTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 前往【界面】设置以调整应用界面的主题色。 的本地化字符串。
+        /// </summary>
+        public static string InterfaceThemeRedirectMessage {
+            get {
+                return ResourceManager.GetString("InterfaceThemeRedirectMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 前往【界面】设置 的本地化字符串。
+        /// </summary>
+        public static string GoToInterfaceSettings {
+            get {
+                return ResourceManager.GetString("GoToInterfaceSettings", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 主界面主题 的本地化字符串。
+        /// </summary>
+        public static string MainWindowThemeHeader {
+            get {
+                return ResourceManager.GetString("MainWindowThemeHeader", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 开启后单独设置主界面的明暗主题。 的本地化字符串。
+        /// </summary>
+        public static string MainWindowThemeDescription {
+            get {
+                return ResourceManager.GetString("MainWindowThemeDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 覆盖主界面主题 的本地化字符串。
+        /// </summary>
+        public static string OverrideMainWindowTheme {
+            get {
+                return ResourceManager.GetString("OverrideMainWindowTheme", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 主界面主题色来源 的本地化字符串。
+        /// </summary>
+        public static string MainWindowColorSourceHeader {
+            get {
+                return ResourceManager.GetString("MainWindowColorSourceHeader", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 开启后单独设置主界面的主题色来源。 的本地化字符串。
+        /// </summary>
+        public static string MainWindowColorSourceDescription {
+            get {
+                return ResourceManager.GetString("MainWindowColorSourceDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 主界面强调色 的本地化字符串。
+        /// </summary>
+        public static string MainWindowAccentColor {
+            get {
+                return ResourceManager.GetString("MainWindowAccentColor", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 覆盖主界面主题色来源 的本地化字符串。
+        /// </summary>
+        public static string OverrideMainWindowColorSource {
+            get {
+                return ResourceManager.GetString("OverrideMainWindowColorSource", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   查找类似 自定义字体 的本地化字符串。
         /// </summary>
         public static string CustomFontHeader {

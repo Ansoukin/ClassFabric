@@ -308,18 +308,18 @@
                                         </controls3:FASettingsExpanderItem.IsVisible>
                                         <controls3:FASettingsExpanderItem.Footer>
                                             <ComboBox SelectedIndex="{Binding ViewModel.SettingsService.Settings.NotificationEffectStyle, Mode=TwoWay}"
-                                                      AutomationProperties.Name="特效风格">
+                                                      AutomationProperties.Name="{x:Static locNtf:Localization.EffectStyleContent}">
                                                 <ComboBoxItem Content="{x:Static locNtf:Localization.EffectStyleOfficialOption}" />
                                                 <ComboBoxItem Content="{x:Static locNtf:Localization.EffectStyleRippleOption}" />
                                             </ComboBox>
                                         </controls3:FASettingsExpanderItem.Footer>
                                     </controls3:FASettingsExpanderItem>
-                                    <controls3:FASettingsExpanderItem Content="提醒特效">
+                                    <controls3:FASettingsExpanderItem Content="{x:Static locNtf:Localization.NotificationEffect}">
                                         <controls3:FASettingsExpanderItem.Footer>
                                             <ComboBox ItemsSource="{x:Static services:INotificationWorkerService.RegisteredEffects}"
                                                       SelectedValueBinding="{Binding Id}"
                                                       SelectedValue="{Binding ViewModel.SettingsService.Settings.NotificationEffectId, Mode=TwoWay}"
-                                                      AutomationProperties.Name="提醒特效">
+                                                      AutomationProperties.Name="{x:Static locNtf:Localization.NotificationEffect}">
                                                 <ComboBox.ItemTemplate>
                                                     <DataTemplate>
                                                         <TextBlock Text="{Binding Name}" />
@@ -492,13 +492,13 @@
                                                                               Description="{x:Static locNtf:Localization.EffectStyleDescription}">
                                                 <controls3:FASettingsExpanderItem.Footer>
                                                     <ComboBox SelectedIndex="{Binding ProviderSettings.NotificationEffectStyle, Mode=TwoWay}"
-                                                              AutomationProperties.Name="覆盖特效来源">
+                                                              AutomationProperties.Name="{x:Static locNtf:Localization.OverrideEffectSource}">
                                                         <ComboBoxItem Content="{x:Static locNtf:Localization.EffectStyleOfficialOption}" />
                                                         <ComboBoxItem Content="{x:Static locNtf:Localization.EffectStyleRippleOption}" />
                                                     </ComboBox>
                                                 </controls3:FASettingsExpanderItem.Footer>
                                             </controls3:FASettingsExpanderItem>
-                                            <controls3:FASettingsExpanderItem Content="覆盖提醒效果">
+                                            <controls3:FASettingsExpanderItem Content="{x:Static locNtf:Localization.OverrideNotificationEffect}">
                                                 <controls3:FASettingsExpanderItem.IsVisible>
                                                     <Binding Path="ProviderSettings.NotificationEffectStyle" Converter="{x:Static ObjectConverters.Equal}">
                                                         <Binding.ConverterParameter>
@@ -512,7 +512,7 @@
                                                                   SelectedValueBinding="{Binding Id}"
                                                                   SelectedValue="{Binding ProviderSettings.NotificationEffectId, Mode=TwoWay}"
                                                                   IsEnabled="{Binding ProviderSettings.OverridesNotificationEffectId}"
-                                                                  AutomationProperties.Name="提醒特效">
+                                                                  AutomationProperties.Name="{x:Static locNtf:Localization.NotificationEffect}">
                                                             <ComboBox.ItemTemplate>
                                                                 <DataTemplate>
                                                                     <TextBlock Text="{Binding Name}" />
@@ -521,7 +521,7 @@
                                                         </ComboBox>
                                                         <ToggleSwitch
                                                             IsChecked="{Binding ProviderSettings.OverridesNotificationEffectId, Mode=TwoWay}"
-                                                            AutomationProperties.Name="覆盖提醒特效" />
+                                                            AutomationProperties.Name="{x:Static locNtf:Localization.OverrideNotificationEffects}" />
                                                     </StackPanel>
                                                 </controls3:FASettingsExpanderItem.Footer>
                                             </controls3:FASettingsExpanderItem>

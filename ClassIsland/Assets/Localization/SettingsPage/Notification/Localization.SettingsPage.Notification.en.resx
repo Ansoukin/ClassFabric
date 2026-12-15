@@ -130,11 +130,11 @@
     <comment>InfoBar 标题：主界面行提醒已禁用</comment>
   </data>
   <data name="NotificationMayNotShowMessage" xml:space="preserve">
-    <value>You have disabled reminders for all main window lines, which may prevent all reminders from being displayed. To fix this, enable reminders for at least one main window line on the 【Components】 page.</value>
+    <value>You have disabled reminders for all main window lines, which may prevent all reminders from being displayed. To fix this, enable reminders for at least one main window line on the Components page.</value>
     <comment>InfoBar 内容：主界面行提醒已禁用</comment>
   </data>
   <data name="GoToComponentsPage" xml:space="preserve">
-    <value>Go to the 【Components】 page</value>
+    <value>Go to Components page</value>
     <comment>InfoBar 动作按钮：前往组件设置页</comment>
   </data>
   <data name="NotificationProvidersTab" xml:space="preserve">
@@ -268,5 +268,21 @@
   <data name="RippleConfigJumpGo" xml:space="preserve">
     <value>Go</value>
     <comment>提醒设置-RippleConfigJumpGo</comment>
+  </data>
+  <data name="NotificationEffect" xml:space="preserve">
+    <value>Reminder effect</value>
+    <comment>提醒设置-提醒特效选项</comment>
+  </data>
+  <data name="OverrideEffectSource" xml:space="preserve">
+    <value>Override effect source</value>
+    <comment>提供方覆盖特效来源下拉框无障碍名称</comment>
+  </data>
+  <data name="OverrideNotificationEffect" xml:space="preserve">
+    <value>Override reminder effect</value>
+    <comment>提供方高级设置-覆盖提醒效果</comment>
+  </data>
+  <data name="OverrideNotificationEffects" xml:space="preserve">
+    <value>Override reminder effects</value>
+    <comment>提供方覆盖提醒特效开关无障碍名称</comment>
   </data>
 </root>

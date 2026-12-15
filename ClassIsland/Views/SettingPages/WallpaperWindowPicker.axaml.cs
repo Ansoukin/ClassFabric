@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
+using ClassIsland.Assets.Localization.SettingsPage.Interface;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Platforms.Abstraction.Services;
 using ClassIsland.Shared;
@@ -77,7 +78,7 @@ public partial class WallpaperWindowPicker : ViewBase, IDisposable
                 _windows.Add(new WindowCandidate(window.Title, window.ClassName, thumbnail));
             }
             if (_windows.Count == 0)
-                Status.Text = "没有找到符合条件的窗口。可以取消筛选，或直接输入窗口类名。";
+                Status.Text = Localization.NoMatchingWindowsStatus;
         }
         catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
         {
@@ -86,7 +87,7 @@ public partial class WallpaperWindowPicker : ViewBase, IDisposable
         {
             IAppHost.TryGetService<ILogger<WallpaperWindowPicker>>()?.LogWarning(exception, "无法列出壁纸窗口。");
             if (!cancellation.IsCancellationRequested)
-                Status.Text = "无法加载窗口。请刷新列表，或直接输入窗口类名。";
+                Status.Text = Localization.LoadWindowsFailedStatus;
         }
         finally
         {

@@ -491,5 +491,41 @@ namespace ClassIsland.Assets.Localization.SettingsPage.Update {
                 return ResourceManager.GetString("WorkingStatusExtractingUpdates", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   查找类似 当前版本 的本地化字符串。
+        /// </summary>
+        public static string ChangelogCurrentVersion {
+            get {
+                return ResourceManager.GetString("ChangelogCurrentVersion", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 {0:yyyy年M月d日} 的本地化字符串。
+        /// </summary>
+        public static string ChangelogDateFormat {
+            get {
+                return ResourceManager.GetString("ChangelogDateFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 在 GitHub 查看完整发布说明 的本地化字符串。
+        /// </summary>
+        public static string ChangelogViewFullReleaseNotes {
+            get {
+                return ResourceManager.GetString("ChangelogViewFullReleaseNotes", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 上游 的本地化字符串。
+        /// </summary>
+        public static string ChangelogUpstreamBadge {
+            get {
+                return ResourceManager.GetString("ChangelogUpstreamBadge", resourceCulture);
+            }
+        }
     }
 }

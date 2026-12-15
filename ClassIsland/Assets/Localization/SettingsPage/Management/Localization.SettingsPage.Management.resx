@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <!-- ========== 集控总览（ManagementSettingsPage） ========== -->
+  <data name="CentralizedManagementHeader" xml:space="preserve">
+    <value>集控</value>
+    <comment>集控总览-集控标题</comment>
+  </data>
+  <data name="ManagementIntro" xml:space="preserve">
+    <value>学校/组织的 IT 可以通过集控功能向学校内的 ClassFabric 实例统一分发课表、时间表和科目等信息，并且可以集中调整软件设置和限制部分功能的使用，提高管理的便利性。</value>
+    <comment>集控总览-集控功能说明</comment>
+  </data>
+  <data name="CurrentlyManagedPrefix" xml:space="preserve">
+    <value>您目前正在受 </value>
+    <comment>集控总览-当前受管理组织提示前缀</comment>
+  </data>
+  <data name="CurrentlyManagedSuffix" xml:space="preserve">
+    <value> 的管理。</value>
+    <comment>集控总览-当前受管理组织提示后缀</comment>
+  </data>
+  <data name="JoinManagement" xml:space="preserve">
+    <value>加入管理</value>
+    <comment>集控总览-加入管理按钮</comment>
+  </data>
+  <data name="LearnMore" xml:space="preserve">
+    <value>了解更多</value>
+    <comment>集控总览-了解更多按钮</comment>
+  </data>
+  <data name="LocalManagementHeader" xml:space="preserve">
+    <value>管理</value>
+    <comment>集控总览-本地管理标题</comment>
+  </data>
+  <data name="LocalManagementDescription" xml:space="preserve">
+    <value>您可以在不启用云端集控的情况下调整应用的一些策略。</value>
+    <comment>集控总览-本地管理说明</comment>
+  </data>
+  <data name="CredentialSettingsEntry" xml:space="preserve">
+    <value>密码保护设置…</value>
+    <comment>集控总览-密码保护设置入口</comment>
+  </data>
+  <data name="PolicySettingsEntry" xml:space="preserve">
+    <value>限制策略…</value>
+    <comment>集控总览-限制策略入口</comment>
+  </data>
+  <data name="ClientInfoHeader" xml:space="preserve">
+    <value>客户端信息</value>
+    <comment>集控总览-客户端信息标题</comment>
+  </data>
+  <data name="CuidLabel" xml:space="preserve">
+    <value>CUID：</value>
+    <comment>集控总览-CUID 标签</comment>
+  </data>
+  <data name="IdLabel" xml:space="preserve">
+    <value>ID：</value>
+    <comment>集控总览-ID 标签</comment>
+  </data>
+  <data name="ServerInfoHeader" xml:space="preserve">
+    <value>服务端信息</value>
+    <comment>集控总览-服务端信息标题</comment>
+  </data>
+  <data name="ServerKindLabel" xml:space="preserve">
+    <value>服务端类型：</value>
+    <comment>集控总览-服务端类型标签</comment>
+  </data>
+  <!-- ========== 限制策略（ManagementPolicySettingsPage） ========== -->
+  <data name="PolicyRestartNotice" xml:space="preserve">
+    <value>部分策略设置可能需要重启才能生效。</value>
+    <comment>限制策略-顶部重启提示</comment>
+  </data>
+  <data name="RestartApp" xml:space="preserve">
+    <value>重启应用</value>
+    <comment>限制策略-重启应用按钮</comment>
+  </data>
+  <data name="SectionProfile" xml:space="preserve">
+    <value>档案</value>
+    <comment>限制策略-档案分区标题</comment>
+  </data>
+  <data name="DisableProfileEditingHeader" xml:space="preserve">
+    <value>禁止编辑档案</value>
+    <comment>限制策略-禁止编辑档案</comment>
+  </data>
+  <data name="DisableProfileEditingDescription" xml:space="preserve">
+    <value>启用此项后，用户将不能编辑档案内所有内容，同时【导入/导出】功能也将被禁用。临时换课和启用临时课表功能不受影响。</value>
+    <comment>限制策略-禁止编辑档案描述</comment>
+  </data>
+  <data name="DisableClassPlanEditingHeader" xml:space="preserve">
+    <value>禁止编辑课表</value>
+    <comment>限制策略-禁止编辑课表</comment>
+  </data>
+  <data name="DisableClassPlanEditingDescription" xml:space="preserve">
+    <value>启用此项后，用户将不能创建、删除和编辑课表，同时【导入/导出】也将被禁用。临时换课和启用临时课表功能不受影响。</value>
+    <comment>限制策略-禁止编辑课表描述</comment>
+  </data>
+  <data name="DisableTimeLayoutEditingHeader" xml:space="preserve">
+    <value>禁止编辑时间表</value>
+    <comment>限制策略-禁止编辑时间表</comment>
+  </data>
+  <data name="DisableTimeLayoutEditingDescription" xml:space="preserve">
+    <value>启用此项后，用户将不能创建、删除和编辑时间表，同时【导入/导出】也将被禁用。</value>
+    <comment>限制策略-禁止编辑时间表描述</comment>
+  </data>
+  <data name="DisableSubjectsEditingHeader" xml:space="preserve">
+    <value>禁止编辑科目</value>
+    <comment>限制策略-禁止编辑科目</comment>
+  </data>
+  <data name="DisableSubjectsEditingDescription" xml:space="preserve">
+    <value>启用此项后，用户将不能创建、删除和编辑科目，同时【导入/导出】也将被禁用。</value>
+    <comment>限制策略-禁止编辑科目描述</comment>
+  </data>
+  <data name="SectionAppSettings" xml:space="preserve">
+    <value>应用设置</value>
+    <comment>限制策略-应用设置分区标题</comment>
+  </data>
+  <data name="DisableSettingsEditingHeader" xml:space="preserve">
+    <value>禁止编辑应用设置</value>
+    <comment>限制策略-禁止编辑应用设置</comment>
+  </data>
+  <data name="DisableSettingsEditingDescription" xml:space="preserve">
+    <value>启用此项后，用户将不能调整应用的设置。但先前调整过的设置在启用此项后不受影响。</value>
+    <comment>限制策略-禁止编辑应用设置描述</comment>
+  </data>
+  <data name="DisableSplashCustomizeHeader" xml:space="preserve">
+    <value>禁止自定义启动加载界面</value>
+    <comment>限制策略-禁止自定义启动加载界面</comment>
+  </data>
+  <data name="DisableSplashCustomizeDescription" xml:space="preserve">
+    <value>启用此项后，用户将不能自定义启动界面。如果先前调整过启动界面自定义设置，这些设置会被清除。</value>
+    <comment>限制策略-禁止自定义启动加载界面描述</comment>
+  </data>
+  <data name="DisableDebugMenuHeader" xml:space="preserve">
+    <value>禁用调试菜单</value>
+    <comment>限制策略-禁用调试菜单</comment>
+  </data>
+  <data name="DisableDebugMenuDescription" xml:space="preserve">
+    <value>启用此项后，用户将不能进入调试页面。</value>
+    <comment>限制策略-禁用调试菜单描述</comment>
+  </data>
+  <data name="SectionMisc" xml:space="preserve">
+    <value>杂项</value>
+    <comment>限制策略-杂项分区标题</comment>
+  </data>
+  <data name="AllowExitManagementHeader" xml:space="preserve">
+    <value>允许退出集控</value>
+    <comment>限制策略-允许退出集控</comment>
+  </data>
+  <data name="AllowExitManagementDescription" xml:space="preserve">
+    <value>控制用户是否能主动退出集控。禁用后，用户将无法自行退出集控。</value>
+    <comment>限制策略-允许退出集控描述</comment>
+  </data>
+  <data name="DisableEasterEggsHeader" xml:space="preserve">
+    <value>禁用彩蛋</value>
+    <comment>限制策略-禁用彩蛋</comment>
+  </data>
+  <data name="DisableEasterEggsDescription" xml:space="preserve">
+    <value>启用此项后，界面中的彩蛋将被禁用。</value>
+    <comment>限制策略-禁用彩蛋描述</comment>
+  </data>
+  <!-- ========== 密码保护与授权（ManagementCredentialsSettingsPage，含共用权限选项） ========== -->
+  <data name="SectionAuthentication" xml:space="preserve">
+    <value>认证</value>
+    <comment>密码保护-认证分区标题</comment>
+  </data>
+  <data name="UserCredentialHeader" xml:space="preserve">
+    <value>用户认证方式</value>
+    <comment>密码保护-用户认证方式</comment>
+  </data>
+  <data name="UserCredentialDescription" xml:space="preserve">
+    <value>设置用户授权等级的认证方式。</value>
+    <comment>密码保护-用户认证方式描述</comment>
+  </data>
+  <data name="AdminCredentialHeader" xml:space="preserve">
+    <value>管理员认证方式</value>
+    <comment>密码保护-管理员认证方式</comment>
+  </data>
+  <data name="AdminCredentialDescription" xml:space="preserve">
+    <value>设置管理员授权等级的认证方式。</value>
+    <comment>密码保护-管理员认证方式描述</comment>
+  </data>
+  <data name="SectionOperationAuthLevel" xml:space="preserve">
+    <value>操作授权等级</value>
+    <comment>密码保护-操作授权等级分区标题</comment>
+  </data>
+  <data name="AuthLevelNone" xml:space="preserve">
+    <value>无</value>
+    <comment>共用授权等级选项-无</comment>
+  </data>
+  <data name="AuthLevelUser" xml:space="preserve">
+    <value>用户</value>
+    <comment>共用授权等级选项-用户</comment>
+  </data>
+  <data name="AuthLevelAdmin" xml:space="preserve">
+    <value>管理员</value>
+    <comment>共用授权等级选项-管理员</comment>
+  </data>
+  <data name="OpEditAuthorizeSettings" xml:space="preserve">
+    <value>编辑授权设置</value>
+    <comment>密码保护-编辑授权设置</comment>
+  </data>
+  <data name="OpEditPolicy" xml:space="preserve">
+    <value>编辑策略</value>
+    <comment>密码保护-编辑策略</comment>
+  </data>
+  <data name="OpExitManagement" xml:space="preserve">
+    <value>退出集控</value>
+    <comment>密码保护-退出集控</comment>
+  </data>
+  <data name="OpEditProfile" xml:space="preserve">
+    <value>编辑课表</value>
+    <comment>密码保护-编辑课表</comment>
+  </data>
+  <data name="OpEditSettings" xml:space="preserve">
+    <value>编辑应用设置</value>
+    <comment>密码保护-编辑应用设置</comment>
+  </data>
+  <data name="OpChangeLessons" xml:space="preserve">
+    <value>换课</value>
+    <comment>密码保护-换课</comment>
+  </data>
+  <data name="OpExitApplication" xml:space="preserve">
+    <value>退出应用</value>
+    <comment>密码保护-退出应用</comment>
+  </data>
+</root>

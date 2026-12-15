@@ -6,6 +6,7 @@
              xmlns:fa="using:FluentAvalonia.UI.Controls"
              xmlns:ci="http://classisland.tech/schemas/xaml/core"
              xmlns:settingPages="clr-namespace:ClassIsland.Views.SettingPages"
+             xmlns:locUpd="clr-namespace:ClassIsland.Assets.Localization.SettingsPage.Update"
              mc:Ignorable="d" d:DesignWidth="640" d:DesignHeight="800"
              x:Class="ClassIsland.Views.SettingPages.ChangelogPanel"
              d:DataContext="{d:DesignInstance settingPages:ChangelogPanel}">
@@ -27,7 +28,7 @@
                     <ci:LucideIcon Grid.Column="0" Glyph="&#xE34C;" FontSize="18"
                                    VerticalAlignment="Center" Margin="0,0,10,0"
                                    Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-                    <TextBlock Grid.Column="1" Text="更新日志" FontSize="17.5" FontWeight="SemiBold"
+                    <TextBlock Grid.Column="1" Text="{x:Static locUpd:Localization.ChangeLogTab}" FontSize="17.5" FontWeight="SemiBold"
                                VerticalAlignment="Center"/>
                     <Button x:Name="ButtonClose" Grid.Column="3" Click="ButtonClose_OnClick"
                             VerticalAlignment="Center" Background="Transparent" BorderThickness="0"
@@ -57,7 +58,7 @@
                                             CornerRadius="3" Padding="5,1.5"
                                             VerticalAlignment="Center"
                                             IsVisible="{Binding IsCurrent}">
-                                        <TextBlock Text="当前版本" FontSize="10"
+                                        <TextBlock Text="{x:Static locUpd:Localization.ChangelogCurrentVersion}" FontSize="10"
                                                    VerticalAlignment="Center"
                                                    Foreground="{DynamicResource TextFillColorInverseBrush}"/>
                                     </Border>
@@ -83,7 +84,7 @@
                                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                                 <TextBlock FontSize="12.5"
                                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                           Text="{Binding Document.Date, RelativeSource={RelativeSource AncestorType=UserControl}, StringFormat='{}{0:yyyy年M月d日}'}"/>
+                                           Text="{Binding Document.Date, RelativeSource={RelativeSource AncestorType=UserControl}, StringFormat={x:Static locUpd:Localization.ChangelogDateFormat}}"/>
                                 <TextBlock FontSize="12.5"
                                            Foreground="{DynamicResource TextFillColorTertiaryBrush}"
                                            IsVisible="{Binding Document.Author, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
@@ -153,7 +154,7 @@
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <ci:LucideIcon Glyph="&#xE0EA;" FontSize="13"
                                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                                <TextBlock Text="在 GitHub 查看完整发布说明" FontSize="12.5"
+                                <TextBlock Text="{x:Static locUpd:Localization.ChangelogViewFullReleaseNotes}" FontSize="12.5"
                                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                                 <ci:LucideIcon Glyph="&#xE0BD;" FontSize="11"
                                                Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
@@ -188,7 +189,7 @@
                         <Border Background="{DynamicResource ControlFillColorDefaultBrush}"
                                 CornerRadius="4" Padding="5,1"
                                 IsVisible="{Binding IsUpstream}">
-                            <TextBlock Text="上游" FontSize="11"
+                            <TextBlock Text="{x:Static locUpd:Localization.ChangelogUpstreamBadge}" FontSize="11"
                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                         </Border>
                     </StackPanel>

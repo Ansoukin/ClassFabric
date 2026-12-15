@@ -229,6 +229,46 @@
     <value>应用显示强调元素时所使用的颜色。</value>
     <comment>强调色-描述</comment>
   </data>
+  <data name="InterfaceThemeRedirectTitle" xml:space="preserve">
+    <value>要调整应用界面主题色？</value>
+    <comment>主题-前往界面设置提示标题</comment>
+  </data>
+  <data name="InterfaceThemeRedirectMessage" xml:space="preserve">
+    <value>前往【界面】设置以调整应用界面的主题色。</value>
+    <comment>主题-前往界面设置提示内容</comment>
+  </data>
+  <data name="GoToInterfaceSettings" xml:space="preserve">
+    <value>前往【界面】设置</value>
+    <comment>主题-前往【界面】设置按钮</comment>
+  </data>
+  <data name="MainWindowThemeHeader" xml:space="preserve">
+    <value>主界面主题</value>
+    <comment>外观-"主界面主题"</comment>
+  </data>
+  <data name="MainWindowThemeDescription" xml:space="preserve">
+    <value>开启后单独设置主界面的明暗主题。</value>
+    <comment>主界面主题-描述</comment>
+  </data>
+  <data name="OverrideMainWindowTheme" xml:space="preserve">
+    <value>覆盖主界面主题</value>
+    <comment>覆盖主界面主题开关的无障碍名称</comment>
+  </data>
+  <data name="MainWindowColorSourceHeader" xml:space="preserve">
+    <value>主界面主题色来源</value>
+    <comment>外观-"主界面主题色来源"</comment>
+  </data>
+  <data name="MainWindowColorSourceDescription" xml:space="preserve">
+    <value>开启后单独设置主界面的主题色来源。</value>
+    <comment>主界面主题色来源-描述</comment>
+  </data>
+  <data name="MainWindowAccentColor" xml:space="preserve">
+    <value>主界面强调色</value>
+    <comment>主界面强调色选择器的无障碍名称</comment>
+  </data>
+  <data name="OverrideMainWindowColorSource" xml:space="preserve">
+    <value>覆盖主界面主题色来源</value>
+    <comment>覆盖主界面主题色来源开关的无障碍名称</comment>
+  </data>
   <data name="CustomFontHeader" xml:space="preserve">
     <value>自定义字体</value>
     <comment>外观-"自定义字体"</comment>
