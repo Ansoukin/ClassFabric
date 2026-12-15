@@ -6,6 +6,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Reactive.Disposables;
 using System.Reactive.Linq;
+using ClassIsland.Assets.Localization.Windows.ProfileSettings;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Abstractions.Services.Management;
@@ -165,7 +166,7 @@ public partial class ProfileSettingsViewModel : ObservableRecipient
         ScheduleItemSubjects = new SyncDictionaryList<Guid, Subject>(
             ProfileService.Profile.Subjects,
             Guid.NewGuid,
-            new KeyValuePair<Guid, Subject>(Guid.Empty, new Subject { Name = "未指定科目" }));
+            new KeyValuePair<Guid, Subject>(Guid.Empty, new Subject { Name = Localization.UnspecifiedSubjectName }));
         ClassPlanGroups =
             new SyncDictionaryList<Guid, ClassPlanGroup>(ProfileService.Profile.ClassPlanGroups, Guid.NewGuid);
         OrderedSchedules =
@@ -337,15 +338,15 @@ public partial class ProfileSettingsViewModel : ObservableRecipient
         var date = DateOnly.FromDateTime(target.Date);
         if (!ProfileService.Profile.ScheduleItems.TryGetValue(target.ScheduleItemId, out var targetItem))
         {
-            SelectedScheduleItemReplacementDescription = $"原课程已不存在（{date:yyyy年M月d日}）";
+            SelectedScheduleItemReplacementDescription = string.Format(Localization.ReplacementTargetMissingFmt, date);
             return;
         }
 
         var subjectName = ProfileService.Profile.Subjects.TryGetValue(targetItem.SubjectId, out var subject)
                           && !string.IsNullOrWhiteSpace(subject.Name)
             ? subject.Name
-            : "未指定科目";
-        SelectedScheduleItemReplacementDescription = $"替换 {date:yyyy年M月d日} 的“{subjectName}”课程";
+            : Localization.UnspecifiedSubjectName;
+        SelectedScheduleItemReplacementDescription = string.Format(Localization.ReplacementTargetFmt, date, subjectName);
     }
 
     public void ReleaseResources()

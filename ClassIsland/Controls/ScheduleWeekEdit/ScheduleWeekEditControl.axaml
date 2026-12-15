@@ -1,7 +1,8 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:local="using:ClassIsland.Controls.ScheduleWeekEdit"
-                    xmlns:ci="http://classisland.tech/schemas/xaml/core">
+                    xmlns:ci="http://classisland.tech/schemas/xaml/core"
+                    xmlns:locSe="clr-namespace:ClassIsland.Assets.Localization.Controls.ScheduleEditor">
     <ControlTheme x:Key="{x:Type local:ScheduleWeekEditControl}" TargetType="local:ScheduleWeekEditControl">
         <Setter Property="Focusable" Value="True"/>
         <Setter Property="Template">
@@ -25,18 +26,18 @@
                         </Border>
                     </Canvas>
                     <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="2">
-                        <Button Name="PART_ZoomOut" Theme="{StaticResource TransparentButton}" ToolTip.Tip="缩小">
+                        <Button Name="PART_ZoomOut" Theme="{StaticResource TransparentButton}" ToolTip.Tip="{x:Static locSe:Localization.ScheduleWeekZoomOutTip}">
                             <ci:FluentIcon Glyph="{ci:FI ZoomOutRegular}"/>
                         </Button>
                         <TextBlock Text="{Binding Scale, RelativeSource={RelativeSource TemplatedParent}, StringFormat='P0'}"
                                    MinWidth="46" TextAlignment="Center" VerticalAlignment="Center"/>
-                        <Button Name="PART_ZoomIn" Theme="{StaticResource TransparentButton}" ToolTip.Tip="放大">
+                        <Button Name="PART_ZoomIn" Theme="{StaticResource TransparentButton}" ToolTip.Tip="{x:Static locSe:Localization.ScheduleWeekZoomInTip}">
                             <ci:FluentIcon Glyph="{ci:FI ZoomInRegular}"/>
                         </Button>
-                        <Button Name="PART_LocateSelected" Theme="{StaticResource TransparentButton}" ToolTip.Tip="定位到选择的日程">
+                        <Button Name="PART_LocateSelected" Theme="{StaticResource TransparentButton}" ToolTip.Tip="{x:Static locSe:Localization.ScheduleWeekLocateSelectedTip}">
                             <ci:FluentIcon Glyph="{ci:FI TargetRegular}"/>
                         </Button>
-                        <Button Name="PART_FitAll" Theme="{StaticResource TransparentButton}" ToolTip.Tip="缩放到显示本周所有日程">
+                        <Button Name="PART_FitAll" Theme="{StaticResource TransparentButton}" ToolTip.Tip="{x:Static locSe:Localization.ScheduleWeekFitAllTip}">
                             <ci:FluentIcon Glyph="{ci:FI ArrowAutofitContentRegular}"/>
                         </Button>
                     </StackPanel>

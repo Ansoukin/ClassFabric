@@ -5,7 +5,8 @@
         xmlns:scheduleDataGrid="clr-namespace:ClassIsland.Controls.ScheduleDataGrid;assembly=ClassIsland"
         xmlns:ci="http://classisland.tech/schemas/xaml/core"
         xmlns:profile="clr-namespace:ClassIsland.Shared.Models.Profile;assembly=ClassIsland.Shared"
-        xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia">
+        xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+        xmlns:locSe="clr-namespace:ClassIsland.Assets.Localization.Controls.ScheduleEditor">
     <Style Selector="scheduleDataGrid|ScheduleDataGrid">
         <Setter Property="Template">
             <ControlTemplate>
@@ -20,16 +21,15 @@
                                 Width="150" />
                             <Button Theme="{StaticResource TransparentButton}"
                                     Content="{ci:FluentIcon &#xE109;}"
-                                    ToolTip.Tip="上一周"
+                                    ToolTip.Tip="{x:Static locSe:Localization.ScheduleDataGridPreviousWeekTip}"
                                     Name="PART_ButtonPreviousWeek" />
                             <Button Theme="{StaticResource TransparentButton}"
                                     Content="{ci:FluentIcon &#xE131;}"
-                                    ToolTip.Tip="下一周"
+                                    ToolTip.Tip="{x:Static locSe:Localization.ScheduleDataGridNextWeekTip}"
                                     Name="PART_ButtonNextWeek" />
                             <TextBlock VerticalAlignment="Center"
-                                       Margin="4 0 0 0">
-                                <Run Text="第" /><Run Text="{Binding WeekIndex}" /><Run Text="周" />
-                            </TextBlock>
+                                       Margin="4 0 0 0"
+                                       Text="{Binding WeekIndex, StringFormat={x:Static locSe:Localization.ScheduleDataGridWeekIndexFmt}}" />
                         </StackPanel>
                     </ci:TutorialBarrier>
                     
@@ -56,7 +56,7 @@
                             </Style>
                         </DataGrid.Styles>
                         <DataGrid.Columns>
-                            <DataGridTemplateColumn Header="时间" Width="88">
+                            <DataGridTemplateColumn Header="{x:Static locSe:Localization.ScheduleDataGridTimeColumnHeader}" Width="88">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <Panel IsVisible="{Binding TimePoint, Converter={x:Static ObjectConverters.NotEqual}, ConverterParameter={x:Static profile:TimeLayoutItem.Empty}}"
@@ -178,7 +178,7 @@
                     <controls:FAProgressRing Grid.Row="1" Width="48" Height="48"
                                            IsVisible="{TemplateBinding IsLoading}"
                                            HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    <ci:Empty Grid.Row="1" Text="这里还没有课表，不妨先点击上方的【新课表】按钮创建课表吧"
+                    <ci:Empty Grid.Row="1" Text="{x:Static locSe:Localization.ScheduleDataGridEmptyClassPlanHint}"
                               Margin="0 60 0 0">
                         <ci:Empty.IsVisible>
                             <MultiBinding Converter="{x:Static BoolConverters.And}">
@@ -204,10 +204,11 @@
                                 <Binding Path="!IsLoading" RelativeSource="{RelativeSource TemplatedParent}" />
                             </MultiBinding>
                         </StackPanel.IsVisible>
-                        <ci:Empty Text="您需要先设置时间表才能创建课表" Icon="{ci:FluentIconSource &#xF0ED;, FontSize=64}"/>
+                        <ci:Empty Text="{x:Static locSe:Localization.ScheduleDataGridNeedTimeLayoutHint}" Icon="{ci:FluentIconSource &#xF0ED;, FontSize=64}"/>
                         <Button Classes="accent"
                                 Command="{x:Static ci:UriNavigationCommands.UriNavigationCommand}"
-                                CommandParameter="classisland://app/profile/timelayouts">前往创建</Button>
+                                CommandParameter="classisland://app/profile/timelayouts"
+                                Content="{x:Static locSe:Localization.ScheduleDataGridGoToCreateButton}" />
                     </StackPanel>
                     <ci:Empty Grid.Row="1"
                               Margin="0 60 0 0">

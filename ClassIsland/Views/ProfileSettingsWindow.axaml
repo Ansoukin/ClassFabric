@@ -50,7 +50,9 @@
         <views:ClassPlanTreeDropHandler x:Key="ClassPlanTreeDropHandler"/>
         <views:SubjectDataGridDropHandler x:Key="SubjectDataGridDropHandler"/>
         <views:ScheduleItemDataGridDropHandler x:Key="ScheduleItemDataGridDropHandler"/>
-        <profile:Subject x:Key="UnspecifiedScheduleSubject" Name="未指定科目" Initial="未"/>
+        <profile:Subject x:Key="UnspecifiedScheduleSubject"
+                         Name="{x:Static locPw:Localization.UnspecifiedSubjectName}"
+                         Initial="{x:Static locPw:Localization.UnspecifiedSubjectInitial}"/>
         <ci:BindingProxy x:TypeArguments="profile:ClassPlanGroup"
                          x:Key="ClassPlanGroupBindingProxy"
                          Data="{Binding ViewModel.ProfileService.Profile.SelectedClassPlanGroupId, Converter={StaticResource ClassPlanGroupIdToClassPlanGroupConverter}, Mode=OneWay}"/>
@@ -153,7 +155,7 @@
                 <TextBlock Text="{x:Static locPw:Localization.ManageProfilesHeader}" Theme="{StaticResource SubtitleTextBlockStyle}"/>
                 <TextBlock Text="{x:Static locPw:Localization.ManageProfilesDescription}" TextWrapping="Wrap"
                            Margin="0 6 0 0"/>
-                <ci:Field Label="课表模式">
+                <ci:Field Label="{x:Static locPw:Localization.ScheduleModeLabel}">
                     <TabStrip Theme="{StaticResource TabStripStyle}"
                               Classes="compact"
                               SelectedIndex="{Binding ViewModel.ProfileService.Profile.ScheduleType, Converter={x:Static ci:EnumToIntConverter.Instance}}"
@@ -1198,16 +1200,16 @@
                                                                       Content="{x:Static locPw:Localization.AutoMoveNextAfterSubjectSelected}" />
                                                         </Grid>
                                                     </TabItem>
-                                                    <TabItem Header="编辑课程">
+                                                    <TabItem Header="{x:Static locPw:Localization.EditCourseTabHeader}">
                                                         <ScrollViewer VerticalScrollBarVisibility="Auto">
                                                             <StackPanel Spacing="6" Margin="8">
-                                                                <ci:Field Label="上课地点">
+                                                                <ci:Field Label="{x:Static locPw:Localization.ClassLocationLabel}">
                                                                     <TextBox
                                                                         Text="{Binding $parent[views:ProfileSettingsWindow].ViewModel.SelectedClassInfo.Location, Mode=TwoWay}"
                                                                         PlaceholderText="{Binding $parent[views:ProfileSettingsWindow].ViewModel.SelectedClassInfo.Subject.Location}"
                                                                         IsEnabled="{Binding $parent[views:ProfileSettingsWindow].ViewModel.SelectedClassInfo.IsEmpty, Converter={StaticResource InvertBooleanConverter}}" />
                                                                 </ci:Field>
-                                                                <TextBlock Text="留空时将使用科目设置的上课地点。"
+                                                                <TextBlock Text="{x:Static locPw:Localization.ClassLocationEmptyHint}"
                                                                            Classes="l-secondary"
                                                                            TextWrapping="Wrap" />
                                                             </StackPanel>
@@ -1345,15 +1347,15 @@
                                                           Content="{x:Static locPw:Localization.AutoMoveNextAfterSubjectSelected}" />
                                             </Grid>
                                         </TabItem>
-                                        <TabItem Header="编辑课程">
+                                        <TabItem Header="{x:Static locPw:Localization.EditCourseTabHeader}">
                                             <ScrollViewer VerticalScrollBarVisibility="Auto">
                                                 <StackPanel Spacing="6" Margin="8">
-                                                    <ci:Field Label="上课地点">
+                                                    <ci:Field Label="{x:Static locPw:Localization.ClassLocationLabel}">
                                                         <TextBox Text="{Binding ViewModel.SelectedClassInfo.Location, Mode=TwoWay}"
                                                                  PlaceholderText="{Binding ViewModel.SelectedClassInfo.Subject.Location}"
                                                                  IsEnabled="{Binding !ViewModel.SelectedClassInfo.IsEmpty}" />
                                                     </ci:Field>
-                                                    <TextBlock Text="留空时将使用科目设置的上课地点。"
+                                                    <TextBlock Text="{x:Static locPw:Localization.ClassLocationEmptyHint}"
                                                                Classes="l-secondary"
                                                                TextWrapping="Wrap" />
                                                 </StackPanel>
@@ -1940,9 +1942,9 @@
                                         </controls:FACommandBarButton.IconSource>
                                     </controls:FACommandBarButton>
                                     <controls:FACommandBarButton Click="ButtonForkScheduleItem_OnClick"
-                                                               ToolTip.Tip="在日程视图中分叉并替换选中的课程。"
+                                                               ToolTip.Tip="{x:Static locPw:Localization.ForkScheduleItemTip}"
                                                                IsEnabled="{Binding ViewModel.SelectedScheduleItemKvp, Converter={x:Static ObjectConverters.IsNotNull}}"
-                                                               Label="分叉">
+                                                               Label="{x:Static locPw:Localization.ForkLabel}">
                                         <controls:FACommandBarButton.IconSource>
                                             <ci:FluentIconSource Glyph="{ci:FI BranchForkRegular}"/>
                                         </controls:FACommandBarButton.IconSource>
@@ -2059,7 +2061,7 @@
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
-                                        <DataGridCheckBoxColumn Header="启用" Width="60"
+                                        <DataGridCheckBoxColumn Header="{x:Static locPw:Localization.EnabledColumnHeader}" Width="60"
                                                                 Binding="{Binding Value.IsEnabled, Mode=TwoWay}"/>
                                                                                 <DataGridTemplateColumn Header="{x:Static locPw:Localization.SubjectLabel}" Width="*" MinWidth="140">
 
@@ -2081,12 +2083,12 @@
                                                                 VerticalAlignment="Center"
                                                                 Background="{DynamicResource AccentFillColorDefaultBrush}"
                                                                 IsVisible="{Binding Value.HasReplacementTarget}"
-                                                                ToolTip.Tip="临时覆盖课程">
+                                                                ToolTip.Tip="{x:Static locPw:Localization.TempOverrideBadgeToolTip}">
                                                             <StackPanel Orientation="Horizontal" Spacing="3">
                                                                 <ci:FluentIcon Glyph="{ci:FI BranchForkRegular}"
                                                                                FontSize="11"
                                                                                Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"/>
-                                                                <TextBlock Text="覆盖" FontSize="11"
+                                                                <TextBlock Text="{x:Static locPw:Localization.TempOverrideBadgeLabel}" FontSize="11"
                                                                            VerticalAlignment="Center"
                                                                            Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"/>
                                                             </StackPanel>
@@ -2220,7 +2222,7 @@
                                             <TextBlock Text="{x:Static locPw:Localization.EditClassInfoHeader}"
                                                        Theme="{StaticResource SubtitleTextBlockStyle}"/>
                                             <controls:FAInfoBar
-                                                Title="临时覆盖"
+                                                Title="{x:Static locPw:Localization.TempOverrideTitle}"
                                                 Message="{Binding $parent[views:ProfileSettingsWindow].ViewModel.SelectedScheduleItemReplacementDescription}"
                                                 Severity="Informational"
                                                 IsOpen="True"
@@ -2231,13 +2233,13 @@
                                                         <Button Click="ButtonRemoveReplacementScheduleItem_OnClick">
                                                             <StackPanel Orientation="Horizontal" Spacing="6">
                                                                 <ci:FluentIcon Glyph="{ci:FI DeleteRegular}"/>
-                                                                <TextBlock Text="解除替换" VerticalAlignment="Center"/>
+                                                                <TextBlock Text="{x:Static locPw:Localization.RemoveReplacementLabel}" VerticalAlignment="Center"/>
                                                             </StackPanel>
                                                         </Button>
                                                         <Button Click="ButtonConvertScheduleItemReplacementToNormal_OnClick">
                                                             <StackPanel Orientation="Horizontal" Spacing="6">
                                                                 <ci:FluentIcon Glyph="{ci:FI ArrowSyncRegular}"/>
-                                                                <TextBlock Text="转换为普通课程" VerticalAlignment="Center"/>
+                                                                <TextBlock Text="{x:Static locPw:Localization.ConvertToNormalCourseLabel}" VerticalAlignment="Center"/>
                                                             </StackPanel>
                                                         </Button>
                                                     </StackPanel>
@@ -2255,11 +2257,11 @@
                                                     </ComboBox.ItemTemplate>
                                                 </ComboBox>
                                             </ci:Field>
-                                            <ci:Field Label="上课地点">
+                                            <ci:Field Label="{x:Static locPw:Localization.ClassLocationLabel}">
                                                 <TextBox Text="{Binding Location, Mode=TwoWay}"
                                                          PlaceholderText="{Binding $parent[views:ProfileSettingsWindow].ViewModel.SelectedScheduleItemSubject.Location}" />
                                             </ci:Field>
-                                            <TextBlock Text="留空时将使用科目设置的上课地点。"
+                                            <TextBlock Text="{x:Static locPw:Localization.ClassLocationEmptyHint}"
                                                        Classes="l-secondary"
                                                        TextWrapping="Wrap" />
                                                                                         <ci:Field Label="{x:Static locPw:Localization.StartTimeLabel}">
@@ -2273,7 +2275,7 @@
                                                             UseSeconds="True" MinWidth="0"
                                                             HorizontalAlignment="Stretch"/>
                                             </ci:Field>
-                                            <CheckBox Content="启用此课程"
+                                            <CheckBox Content="{x:Static locPw:Localization.EnableThisCourseCheckBox}"
                                                       IsChecked="{Binding IsEnabled, Mode=TwoWay}"/>
                                             <controls1:TimeRuleEditControl x:Name="ScheduleItemTimeRuleEditControl"
                                                                            TimeRule="{Binding EnableRule, Mode=OneWay}"/>

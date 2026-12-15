@@ -10,6 +10,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using ClassIsland.Assets.Localization.Controls.ScheduleEditor;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Helpers.UI;
 using ClassIsland.Services;
@@ -137,12 +138,15 @@ public partial class ScheduleDataGridColHeaderControl : TemplatedControl
             sb.Append(' ');
             if (ViewModel.ClassPlanTimeRule.WeekCountDivTotal == 2)
             {
-                sb.Append(ViewModel.ClassPlanTimeRule.WeekCountDiv == 1 ? "单周" : "双周");
+                sb.Append(ViewModel.ClassPlanTimeRule.WeekCountDiv == 1
+                    ? Localization.OddWeekLabel
+                    : Localization.EvenWeekLabel);
             }
             else
             {
-                sb.Append(
-                    $"{ViewModel.ClassPlanTimeRule.WeekCountDiv}/{ViewModel.ClassPlanTimeRule.WeekCountDivTotal}周");
+                sb.Append(string.Format(Localization.WeekCycleFractionFmt,
+                    ViewModel.ClassPlanTimeRule.WeekCountDiv,
+                    ViewModel.ClassPlanTimeRule.WeekCountDivTotal));
             }
         }
 
@@ -152,13 +156,13 @@ public partial class ScheduleDataGridColHeaderControl : TemplatedControl
 
         static string ToWeek(int index) => index switch
         {
-            0 => "周日",
-            1 => "周一",
-            2 => "周二",
-            3 => "周三",
-            4 => "周四",
-            5 => "周五",
-            6 => "周六",
+            0 => Localization.WeekDayShortSunday,
+            1 => Localization.WeekDayShortMonday,
+            2 => Localization.WeekDayShortTuesday,
+            3 => Localization.WeekDayShortWednesday,
+            4 => Localization.WeekDayShortThursday,
+            5 => Localization.WeekDayShortFriday,
+            6 => Localization.WeekDayShortSaturday,
             _ => "???"
         };
     }
@@ -186,13 +190,13 @@ public partial class ScheduleDataGridColHeaderControl : TemplatedControl
         if (timeLayoutId == Guid.Empty ||
             !profileService.Profile.TimeLayouts.ContainsKey(timeLayoutId))
         {
-            this.ShowWarningToast("请选择一个有效的时间表。");
+            this.ShowWarningToast(Localization.ScheduleDataGridSelectValidTimeLayoutToast);
             return;
         }
         if (ViewModel.CopyFromClassPlan && (ViewModel.CopyClassPlanSource == Guid.Empty ||
              !profileService.Profile.ClassPlans.ContainsKey(ViewModel.CopyClassPlanSource)))
         {
-            this.ShowWarningToast("请选择一个有效要复制的课表。");
+            this.ShowWarningToast(Localization.ScheduleDataGridSelectValidCopyClassPlanToast);
             return;
         }
         

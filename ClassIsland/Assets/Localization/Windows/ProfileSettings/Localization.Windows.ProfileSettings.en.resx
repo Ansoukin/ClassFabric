@@ -316,7 +316,7 @@
     <value>Delete time layout</value>
   </data>
   <data name="CurrentPrefixLabel" xml:space="preserve">
-    <value>Current：</value>
+    <value>Current: </value>
   </data>
   <data name="MinutesSuffix" xml:space="preserve">
     <value>minutes</value>
@@ -733,7 +733,7 @@
     <value>A class plan is still using this time layout. Delete all class plans using it before deleting this time layout.</value>
   </data>
   <data name="DeleteTimeLayoutConfirmFmt" xml:space="preserve">
-    <value>Delete schedule “{0}”? This cannot be undone.</value>
+    <value>Delete schedule "{0}"? This cannot be undone.</value>
   </data>
   <data name="AddUndoDescriptionFmt" xml:space="preserve">
     <value>Add{0}</value>
@@ -796,6 +796,84 @@
     <value>Refresh the current view.</value>
   </data>
   <data name="EditSubjectTabHeader" xml:space="preserve">
-    <value>Edit Account</value>
+    <value>Edit Subject</value>
+  </data>
+  <data name="UnspecifiedSubjectName" xml:space="preserve">
+    <value>Unspecified subject</value>
+  </data>
+  <data name="UnspecifiedSubjectInitial" xml:space="preserve">
+    <value>U</value>
+  </data>
+  <data name="ScheduleModeLabel" xml:space="preserve">
+    <value>Schedule mode</value>
+  </data>
+  <data name="EditCourseTabHeader" xml:space="preserve">
+    <value>Edit course</value>
+  </data>
+  <data name="ClassLocationLabel" xml:space="preserve">
+    <value>Location</value>
+  </data>
+  <data name="ClassLocationEmptyHint" xml:space="preserve">
+    <value>Leave blank to use the location set on the subject.</value>
+  </data>
+  <data name="ForkScheduleItemTip" xml:space="preserve">
+    <value>Fork and replace the selected course in the schedule view.</value>
+  </data>
+  <data name="ForkLabel" xml:space="preserve">
+    <value>Fork</value>
+  </data>
+  <data name="TempOverrideBadgeToolTip" xml:space="preserve">
+    <value>Temporary override course</value>
+  </data>
+  <data name="TempOverrideBadgeLabel" xml:space="preserve">
+    <value>Override</value>
+  </data>
+  <data name="TempOverrideTitle" xml:space="preserve">
+    <value>Temporary override</value>
+  </data>
+  <data name="RemoveReplacementLabel" xml:space="preserve">
+    <value>Remove replacement</value>
+  </data>
+  <data name="ConvertToNormalCourseLabel" xml:space="preserve">
+    <value>Convert to regular course</value>
+  </data>
+  <data name="EnableThisCourseCheckBox" xml:space="preserve">
+    <value>Enable this course</value>
+  </data>
+  <data name="ProfileDuplicateFileSuffix" xml:space="preserve">
+    <value> - Copy.json</value>
+  </data>
+  <data name="NewTimeLayoutDefaultName" xml:space="preserve">
+    <value>New time layout</value>
+  </data>
+  <data name="CreateTempOverrideFailedToast" xml:space="preserve">
+    <value>Unable to create temporary override course. Please reselect a course and try again.</value>
+  </data>
+  <data name="CreatedTempOverrideToast" xml:space="preserve">
+    <value>Created temporary override course.</value>
+  </data>
+  <data name="SelectCourseToForkToast" xml:space="preserve">
+    <value>Please select a course to fork first.</value>
+  </data>
+  <data name="CannotForkOverrideCourseToast" xml:space="preserve">
+    <value>An override course cannot be forked and replaced again.</value>
+  </data>
+  <data name="SelectForkDateInScheduleViewToast" xml:space="preserve">
+    <value>Please select the course date to fork in the calendar view first.</value>
+  </data>
+  <data name="ReplacementRemovedToast" xml:space="preserve">
+    <value>Replacement course removed; original course restored.</value>
+  </data>
+  <data name="ConvertedToNormalCourseToast" xml:space="preserve">
+    <value>Converted to regular course.</value>
+  </data>
+  <data name="EditAffectsSourceCourseToast" xml:space="preserve">
+    <value>Editing will affect the source course and its recurring schedule.</value>
+  </data>
+  <data name="ReplacementTargetMissingFmt" xml:space="preserve">
+    <value>Original course no longer exists ({0:yyyy-MM-dd})</value>
+  </data>
+  <data name="ReplacementTargetFmt" xml:space="preserve">
+    <value>Replaces "{1}" on {0:yyyy-MM-dd}</value>
   </data>
 </root>

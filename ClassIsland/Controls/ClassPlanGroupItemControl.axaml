@@ -7,21 +7,22 @@
              xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              xmlns:ci="http://classisland.tech/schemas/xaml/core"
              xmlns:views="clr-namespace:ClassIsland.Views"
+             xmlns:locSe="clr-namespace:ClassIsland.Assets.Localization.Controls.ScheduleEditor"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <UserControl.Resources>
         <StackPanel x:Key="DisbandConfirmDialog" VerticalAlignment="Stretch">
             <TextBlock TextWrapping="Wrap" >
-                <Run Text="你确定要解散这个课表群吗？解散后，课表群内的课表将被移动到默认课表群中。"/>
+                <Run Text="{x:Static locSe:Localization.ClassPlanGroupDisbandConfirm}"/>
             </TextBlock>
         </StackPanel>
 
         <StackPanel x:Key="DeleteConfirmDialog" VerticalAlignment="Stretch" Spacing="4">
             <TextBlock TextWrapping="Wrap" >
-                <Run Text="你确定要删除这个课表群吗？删除后，此课表群内的课表也将全部删除。这个操作无法撤销！"/>
+                <Run Text="{x:Static locSe:Localization.ClassPlanGroupDeleteConfirmLine1}"/>
             </TextBlock>
             <TextBlock TextWrapping="Wrap">
-                <Run Text="如果您只是想移除课表群而保留课表，请解散课表群。"/>
+                <Run Text="{x:Static locSe:Localization.ClassPlanGroupDeleteConfirmLine2}"/>
             </TextBlock>
         </StackPanel>
     </UserControl.Resources>
@@ -30,15 +31,15 @@
           Background="Transparent">
         <Grid.ContextFlyout>
             <MenuFlyout>
-                <MenuItem Icon="{ci:FluentIcon &#xE6A1;}" Header="临时启用"
+                <MenuItem Icon="{ci:FluentIcon &#xE6A1;}" Header="{x:Static locSe:Localization.ClassPlanGroupTempEnable}"
                           Click="MenuItemTemp_OnClick" />
                 <Separator />
-                <MenuItem Icon="{ci:FluentIcon &#xEE7D;}" Header="重命名" Click="MenuItemRename_OnClick"
+                <MenuItem Icon="{ci:FluentIcon &#xEE7D;}" Header="{x:Static locSe:Localization.ClassPlanGroupRename}" Click="MenuItemRename_OnClick"
                           IsEnabled="{Binding IsProtected, Converter={StaticResource InvertBooleanConverter}}" />
                 <!--<MenuItem Icon="{materialDesign:PackIcon FileExportOutline}" Header="导出"/>-->
-                <MenuItem Icon="{ci:FluentIcon &#xE931;}" Header="解散" Click="MenuItemDisband_OnClick"
+                <MenuItem Icon="{ci:FluentIcon &#xE931;}" Header="{x:Static locSe:Localization.ClassPlanGroupDisband}" Click="MenuItemDisband_OnClick"
                           IsEnabled="{Binding IsProtected, Converter={StaticResource InvertBooleanConverter}}" />
-                <MenuItem Icon="{ci:FluentIcon &#xE61D;}" Header="删除" Click="MenuItemDelete_OnClick"
+                <MenuItem Icon="{ci:FluentIcon &#xE61D;}" Header="{x:Static locSe:Localization.ClassPlanGroupDelete}" Click="MenuItemDelete_OnClick"
                           IsEnabled="{Binding IsProtected, Converter={StaticResource InvertBooleanConverter}}" />
             </MenuFlyout>
         </Grid.ContextFlyout>

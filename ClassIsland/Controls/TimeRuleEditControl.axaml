@@ -3,7 +3,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:ci="http://classisland.tech/schemas/xaml/core"
              xmlns:controls="clr-namespace:ClassIsland.Controls"
-             xmlns:viewModels="clr-namespace:ClassIsland.ViewModels">
+             xmlns:viewModels="clr-namespace:ClassIsland.ViewModels"
+             xmlns:locSe="clr-namespace:ClassIsland.Assets.Localization.Controls.ScheduleEditor">
     <UserControl.Styles>
         <Style Selector=":is(Control).faded">
             <Setter Property="Opacity" Value="0.60"/>
@@ -14,8 +15,8 @@
     </UserControl.Resources>
     <StackPanel>
         <Separator Margin="0 8 0 8" />
-        <ci:IconText Text="触发规则" Glyph="&#xf17e;" Margin="0 0 0 8" />
-        <TextBlock Text="课表只有在规则全部满足时才会生效。" TextWrapping="Wrap"
+        <ci:IconText Text="{x:Static locSe:Localization.TimeRuleTriggerRulesHeader}" Glyph="&#xf17e;" Margin="0 0 0 8" />
+        <TextBlock Text="{x:Static locSe:Localization.TimeRuleAllRulesMatchHint}" TextWrapping="Wrap"
                    Classes="l-instructive"/>
         
         <TabStrip Theme="{StaticResource TabStripStyle}"
@@ -29,17 +30,17 @@
                 </ItemsPanelTemplate>
             </TabStrip.ItemsPanel>
             <TabStripItem>
-                <ci:AnimatedIconButton Glyph="{ci:FI CalendarRegular}" Text="每周" 
+                <ci:AnimatedIconButton Glyph="{ci:FI CalendarRegular}" Text="{x:Static locSe:Localization.TimeRuleWeeklyTab}" 
                                              Classes="display-role"
                                              IsKeepingExpanded="True"/>
             </TabStripItem>
             <TabStripItem>
-                <ci:AnimatedIconButton Glyph="{ci:FI CalendarDayRegular}" Text="某天" 
+                <ci:AnimatedIconButton Glyph="{ci:FI CalendarDayRegular}" Text="{x:Static locSe:Localization.TimeRuleSpecificDateTab}" 
                                              Classes="display-role"
                                              IsKeepingExpanded="True"/>
             </TabStripItem>
             <TabStripItem>
-                <ci:AnimatedIconButton Glyph="{ci:FI ArrowRepeatAllRegular}" Text="循环" 
+                <ci:AnimatedIconButton Glyph="{ci:FI ArrowRepeatAllRegular}" Text="{x:Static locSe:Localization.TimeRuleLoopTab}" 
                                        Classes="display-role"
                                        IsKeepingExpanded="True"/>
             </TabStripItem>
@@ -61,18 +62,18 @@
                     <StackPanel Orientation="Horizontal" Classes="items-valign-center"
                                 x:Name="StackPanelWeekDivSettings"
                                 Spacing="2">
-                        <TextBlock Text="每"
+                        <TextBlock Text="{x:Static locSe:Localization.TimeRuleEveryPrefix}"
                                    Classes.faded="{Binding !!!$parent[controls:TimeRuleEditControl].ViewModel.WeekCountDivIndex}"/>
                         <ComboBox x:Name="WeekCountDivTotalListBox"
                                   SelectedIndex="{Binding $parent[controls:TimeRuleEditControl].ViewModel.WeekCountDivTotalIndex}"
                                   Classes.faded="{Binding !!!$parent[controls:TimeRuleEditControl].ViewModel.WeekCountDivIndex}"/>
-                        <TextBlock Text="的"
+                        <TextBlock Text="{x:Static locSe:Localization.TimeRuleCycleConnector}"
                                    Classes.faded="{Binding !!!$parent[controls:TimeRuleEditControl].ViewModel.WeekCountDivIndex}"/>
                         <ComboBox x:Name="WeekCountDivListBox"
                                   SelectedIndex="{Binding $parent[controls:TimeRuleEditControl].ViewModel.WeekCountDivIndex}"/>
                     </StackPanel>
 
-                    <TextBlock Text="当今天是：" />
+                    <TextBlock Text="{x:Static locSe:Localization.TimeRuleWhenTodayIs}" />
                     <ListBox ItemsSource="{x:Static viewModels:TimeRuleEditViewModel.WeekDayOptions}"
                              SelectedIndex="{Binding $parent[controls:TimeRuleEditControl].TimeRule.WeekDay, Converter={StaticResource PreventNullConverter}}"
                              Theme="{StaticResource ChipListBoxTheme}">
@@ -92,7 +93,7 @@
             </TabItem>
             <TabItem Header="">
                 <StackPanel Spacing="2" >
-                    <TextBlock Text="当今天是以下任意日期："/>
+                    <TextBlock Text="{x:Static locSe:Localization.TimeRuleWhenAnyDate}"/>
                     <ci:MultipleDateSelector SelectedDates="{Binding $parent[controls:TimeRuleEditControl].TimeRule.EnableDates}"
                                              Width="NaN" HorizontalAlignment="Stretch"/>
                 </StackPanel>
@@ -100,25 +101,25 @@
             <TabItem Header="">
                 <StackPanel Spacing="6">
                     <WrapPanel Classes="items-valign-center" ItemSpacing="4">
-                        <TextBlock Text="从开学起，每"/>
+                        <TextBlock Text="{x:Static locSe:Localization.TimeRuleLoopEveryPrefix}"/>
                         <NumericUpDown Value="{Binding $parent[controls:TimeRuleEditControl].TimeRule.LoopCycleDays, Converter={x:Static ci:NotNaNConverter.Instance}}"
                                        MinWidth="100"
                                        Minimum="1"/>
-                        <TextBlock Text="天启用一次。"/>
+                        <TextBlock Text="{x:Static locSe:Localization.TimeRuleLoopEverySuffix}"/>
                     </WrapPanel>
                     <WrapPanel Classes="items-valign-center" ItemSpacing="4">
-                        <TextBlock Text="向后偏移"/>
+                        <TextBlock Text="{x:Static locSe:Localization.TimeRuleLoopOffsetPrefix}"/>
                         <NumericUpDown Value="{Binding $parent[controls:TimeRuleEditControl].TimeRule.LoopOffsetDays, Converter={x:Static ci:NotNaNConverter.Instance}}"
                                        MinWidth="100"
                                        Minimum="0"
                                        Maximum="{Binding $parent[controls:TimeRuleEditControl].TimeRule.LoopCycleDays, Converter={x:Static controls:TimeRuleEditControl.CycleDaysToMaxOffsetDaysConverter}}"/>
-                        <TextBlock Text="天。"/>
+                        <TextBlock Text="{x:Static locSe:Localization.TimeRuleLoopOffsetSuffix}"/>
                     </WrapPanel>
                 </StackPanel>
             </TabItem>
         </ci:ReusableTabControl>
        
-        <CheckBox Content="并且今天处于以下日期范围" IsChecked="{Binding $parent[controls:TimeRuleEditControl].TimeRule.RestrictsEnableRange}"
+        <CheckBox Content="{x:Static locSe:Localization.TimeRuleAndDateInRange}" IsChecked="{Binding $parent[controls:TimeRuleEditControl].TimeRule.RestrictsEnableRange}"
                   Margin="0 4 0 0"/>
         <Grid IsVisible="{Binding $parent[controls:TimeRuleEditControl].TimeRule.RestrictsEnableRange}"
               ColumnDefinitions="Auto * Auto * Auto"
@@ -136,11 +137,11 @@
             <TextBlock Text="]" Grid.Column="4" Margin="4 0 0 0"/>
         </Grid>
         
-        <ci:Field Label="排除以下日期" HorizontalAlignment="Stretch" Margin="0 4 0 0">
+        <ci:Field Label="{x:Static locSe:Localization.TimeRuleExcludeDatesLabel}" HorizontalAlignment="Stretch" Margin="0 4 0 0">
             <ci:MultipleDateSelector SelectedDates="{Binding $parent[controls:TimeRuleEditControl].TimeRule.ExcludedDates}"
                                      Width="NaN" HorizontalAlignment="Stretch"/>
         </ci:Field>
-        <ci:Field Label="附加以下日期" HorizontalAlignment="Stretch" Margin="0 4 0 0">
+        <ci:Field Label="{x:Static locSe:Localization.TimeRuleAdditionalDatesLabel}" HorizontalAlignment="Stretch" Margin="0 4 0 0">
             <ci:MultipleDateSelector SelectedDates="{Binding $parent[controls:TimeRuleEditControl].TimeRule.AdditionalDates}"
                                      Width="NaN" HorizontalAlignment="Stretch"/>
         </ci:Field>

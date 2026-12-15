@@ -1,13 +1,22 @@
 using System;
 using System.Collections.Generic;
+using ClassIsland.Assets.Localization.Controls.ScheduleEditor;
 using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace ClassIsland.ViewModels;
 
 public partial class TimeRuleEditViewModel : ObservableObject
 {
-    public static IReadOnlyList<string> WeekDayOptions { get; } =
-        ["日", "一", "二", "三", "四", "五", "六"];
+    public static IReadOnlyList<string> WeekDayOptions =>
+    [
+        Localization.WeekDayShortSunday,
+        Localization.WeekDayShortMonday,
+        Localization.WeekDayShortTuesday,
+        Localization.WeekDayShortWednesday,
+        Localization.WeekDayShortThursday,
+        Localization.WeekDayShortFriday,
+        Localization.WeekDayShortSaturday
+    ];
 
     public List<string> WeekCountDivOptions { get; set; } = [];
     

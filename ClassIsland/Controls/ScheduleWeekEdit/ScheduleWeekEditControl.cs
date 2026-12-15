@@ -17,6 +17,7 @@ using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using ClassIsland.Assets.Localization.Controls.ScheduleEditor;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Controls;
 using ClassIsland.Core.Icons;
@@ -359,7 +360,7 @@ public sealed class ScheduleWeekEditControl : TemplatedControl
             foreach (var (id, item) in lessonsService.GetScheduleItemsByDate(date))
             {
                 profile.Subjects.TryGetValue(item.SubjectId, out var subject);
-                var name = !string.IsNullOrWhiteSpace(subject?.Name) ? subject.Name : "未指定科目";
+                var name = !string.IsNullOrWhiteSpace(subject?.Name) ? subject.Name : Localization.ScheduleWeekUnspecifiedSubject;
                 occurrences.Add(new ScheduleWeekOccurrence(id, date, name, item.StartTime, item.EndTime)
                 {
                     SubjectColorHex = subject?.ColorHex,
@@ -603,7 +604,16 @@ public sealed class ScheduleWeekEditControl : TemplatedControl
         }
         _headerRuler.Width = width;
         _headerRuler.Height = headerHeight;
-        string[] days = ["一", "二", "三", "四", "五", "六", "日"];
+        string[] days =
+        [
+            Localization.ScheduleWeekHeaderMon,
+            Localization.ScheduleWeekHeaderTue,
+            Localization.ScheduleWeekHeaderWed,
+            Localization.ScheduleWeekHeaderThu,
+            Localization.ScheduleWeekHeaderFri,
+            Localization.ScheduleWeekHeaderSat,
+            Localization.ScheduleWeekHeaderSun
+        ];
         if (_compactHeaders != compactHeaders)
         {
             foreach (var header in _dayHeaders)
@@ -653,8 +663,9 @@ public sealed class ScheduleWeekEditControl : TemplatedControl
             header.Height = headerHeight;
             header.IsHitTestVisible = !IsReadonly;
             header.Focusable = !IsReadonly;
-            AutomationProperties.SetName(header, $"{date:yyyy年M月d日}，调整课程");
-            ToolTip.SetTip(header, $"{date:yyyy年M月d日}，调整课程");
+            var headerTip = string.Format(Localization.ScheduleWeekAdjustCoursesDayHeaderFmt, date);
+            AutomationProperties.SetName(header, headerTip);
+            ToolTip.SetTip(header, headerTip);
             var adjusted = _adjustedDates.Contains(date);
             var labelContent = (TextBlock)header.Content!;
             labelContent.Bind(TextBlock.ForegroundProperty, new DynamicResourceExtension(
@@ -763,8 +774,8 @@ public sealed class ScheduleWeekEditControl : TemplatedControl
             block.Cursor = new Cursor(IsReadonly || _openBlockMenu != null
                 ? StandardCursorType.Arrow : StandardCursorType.SizeAll);
             var tip = $"{item.SubjectName}\n{item.Date:yyyy-MM-dd} {block.TimeText}"
-                      + (item.IsReplacement ? "\n临时覆盖课程" : "")
-                      + (item.IsEnabled ? "" : "\n已禁用");
+                      + (item.IsReplacement ? $"\n{Localization.ScheduleWeekTempOverrideLabel}" : "")
+                      + (item.IsEnabled ? "" : $"\n{Localization.ScheduleWeekDisabledLabel}");
             AutomationProperties.SetName(block, tip);
             var dragging = _drag?.Item.ScheduleItemId == item.ScheduleItemId;
             if (dragging) ToolTip.SetIsOpen(block, false);
@@ -1084,7 +1095,7 @@ public sealed class ScheduleWeekEditControl : TemplatedControl
         var menu = new MenuFlyout();
         var duplicateItem = new MenuItem
         {
-            Header = "复制",
+            Header = Localization.ScheduleWeekMenuDuplicate,
             Icon = new FluentIcon(FluentIcons.CopyRegular) { FontSize = 16 },
             Cursor = new Cursor(StandardCursorType.Arrow)
         };
@@ -1102,7 +1113,7 @@ public sealed class ScheduleWeekEditControl : TemplatedControl
         };
         var deleteItem = new MenuItem
         {
-            Header = "删除",
+            Header = Localization.ScheduleWeekMenuDelete,
             Icon = new FluentIcon(FluentIcons.DeleteRegular) { FontSize = 16 },
             Cursor = new Cursor(StandardCursorType.Arrow)
         };
@@ -1120,13 +1131,13 @@ public sealed class ScheduleWeekEditControl : TemplatedControl
         };
         var forkItem = new MenuItem
         {
-            Header = "分叉并替换",
+            Header = Localization.ScheduleWeekMenuForkAndReplace,
             Icon = new FluentIcon(FluentIcons.BranchForkRegular) { FontSize = 16 },
             IsEnabled = !item.IsReplacement,
             Cursor = new Cursor(StandardCursorType.Arrow)
         };
         if (item.IsReplacement)
-            ToolTip.SetTip(forkItem, "覆盖课程不能再次分叉和替换。");
+            ToolTip.SetTip(forkItem, Localization.ScheduleWeekCannotForkOverrideTip);
         forkItem.Click += (_, _) =>
         {
             menu.Hide();
@@ -1162,7 +1173,7 @@ public sealed class ScheduleWeekEditControl : TemplatedControl
         };
         var addItem = new MenuItem
         {
-            Header = "添加",
+            Header = Localization.ScheduleWeekMenuAdd,
             Icon = new FluentIcon(FluentIcons.AddRegular) { FontSize = 16 },
             Cursor = new Cursor(StandardCursorType.Arrow)
         };

@@ -1,10 +1,12 @@
 using System;
 using System.ComponentModel;
+using System.Globalization;
 using System.Reactive.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Data.Converters;
 using Avalonia.Threading;
+using ClassIsland.Assets.Localization.Controls.ScheduleEditor;
 using ClassIsland.Core.Extensions;
 using ClassIsland.Core.Helpers.UI;
 using ClassIsland.Services;
@@ -132,14 +134,21 @@ public partial class TimeRuleEditControl : UserControl
         
         if (TimeRule.WeekCountDivTotal == 2)
         {
-            ViewModel.WeekCountDivOptions = ["每周启用", "单周", "双周"];
+            ViewModel.WeekCountDivOptions =
+            [
+                Localization.TimeRuleEnableWeekly,
+                Localization.OddWeekLabel,
+                Localization.EvenWeekLabel
+            ];
         }
         else
         {
-            ViewModel.WeekCountDivOptions = ["每周启用"];
+            var isChinese = CultureInfo.CurrentUICulture.Name.StartsWith("zh", StringComparison.OrdinalIgnoreCase);
+            ViewModel.WeekCountDivOptions = [Localization.TimeRuleEnableWeekly];
             for (var i = 1; i <= TimeRule.WeekCountDivTotal; i++)
             {
-                ViewModel.WeekCountDivOptions.Add($"第{i.ToChinese()}周");
+                ViewModel.WeekCountDivOptions.Add(string.Format(Localization.TimeRuleNthWeekFmt,
+                    isChinese ? i.ToChinese() : i.ToString()));
             }
         }
 
@@ -156,10 +165,12 @@ public partial class TimeRuleEditControl : UserControl
         if (ViewModel.WeekCountDivTotalOptions.Count == MaxCycle - 1) return;
         _updatingDivTotal = true;
         
-        ViewModel.WeekCountDivTotalOptions = ["两周"];
+        var isChinese = CultureInfo.CurrentUICulture.Name.StartsWith("zh", StringComparison.OrdinalIgnoreCase);
+        ViewModel.WeekCountDivTotalOptions = [Localization.TimeRuleTwoWeeks];
         for (var i = 3; i <= MaxCycle; i++)
         {
-            ViewModel.WeekCountDivTotalOptions.Add($"{i.ToChinese()}周");
+            ViewModel.WeekCountDivTotalOptions.Add(string.Format(Localization.TimeRuleNWeeksFmt,
+                isChinese ? i.ToChinese() : i.ToString()));
         }
 
         var w = ViewModel.WeekCountDivTotalIndex;
@@ -205,7 +216,7 @@ public partial class TimeRuleEditControl : UserControl
         var newDateOnly = DateOnly.FromDateTime(ViewModel.NewDateTime);
         if (TimeRule.EnableDates.Contains(newDateOnly))
         {
-            this.ShowWarningToast("日期已存在。");
+            this.ShowWarningToast(Localization.TimeRuleDateAlreadyExistsToast);
             return;
         }
         if (date is {} d)

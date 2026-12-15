@@ -666,7 +666,7 @@ public partial class ProfileSettingsWindow : ViewBase
     {
         SentrySdk.Metrics.EmitCounter("views.ProfileSettingsWindow.profile.duplicate", 1);
         var raw = Path.Combine(Services.ProfileService.ProfilePath, $"{ViewModel.SelectedProfile}");
-        var d = Path.GetFileNameWithoutExtension(ViewModel.SelectedProfile) + " - 副本.json";
+        var d = Path.GetFileNameWithoutExtension(ViewModel.SelectedProfile) + Localization.ProfileDuplicateFileSuffix;
         var d1 = Path.Combine(Services.ProfileService.ProfilePath, $"{d}");
         File.Copy(raw, d1);
         RefreshProfiles();
@@ -999,7 +999,7 @@ public partial class ProfileSettingsWindow : ViewBase
     {
         var timeLayout = new TimeLayout()
         {
-            Name = "新时间表"
+            Name = Localization.NewTimeLayoutDefaultName
         };
         ViewModel.ProfileService.Profile.TimeLayouts.Add(Guid.NewGuid(), timeLayout);
         OpenDrawer("TimeLayoutInfoEditor");
@@ -1566,19 +1566,19 @@ public partial class ProfileSettingsWindow : ViewBase
         if (!CanEditScheduleItems()) return;
         if (e.ScheduleItemId is not { } scheduleItemId)
         {
-            this.ShowWarningToast("无法创建临时覆盖课程，请重新选择课程后重试。");
+            this.ShowWarningToast(Localization.CreateTempOverrideFailedToast);
             return;
         }
         var newId = ViewModel.ProfileService.ForkAndReplaceScheduleItem(scheduleItemId,
             e.Date.ToDateTime(TimeOnly.MinValue));
         if (newId == null)
         {
-            this.ShowWarningToast("无法创建临时覆盖课程，请重新选择课程后重试。");
+            this.ShowWarningToast(Localization.CreateTempOverrideFailedToast);
             return;
         }
 
         ViewModel.SelectedScheduleItemId = newId;
-        this.ShowToast("已创建临时覆盖课程。");
+        this.ShowToast(Localization.CreatedTempOverrideToast);
         e.Handled = true;
     }
 
@@ -1587,29 +1587,29 @@ public partial class ProfileSettingsWindow : ViewBase
         if (!CanEditScheduleItems()) return;
         if (ViewModel.SelectedScheduleItemKvp is not { } selected)
         {
-            this.ShowWarningToast("请先选择要分叉的课程。");
+            this.ShowWarningToast(Localization.SelectCourseToForkToast);
             return;
         }
         if (selected.Value.ReplacementTarget != null)
         {
-            this.ShowWarningToast("覆盖课程不能再次分叉和替换。");
+            this.ShowWarningToast(Localization.CannotForkOverrideCourseToast);
             return;
         }
         if (ViewModel.ScheduleWeekSelectedDate is not { } date)
         {
-            this.ShowWarningToast("请先在日程视图中选择要分叉的课程日期。");
+            this.ShowWarningToast(Localization.SelectForkDateInScheduleViewToast);
             return;
         }
         var newId = ViewModel.ProfileService.ForkAndReplaceScheduleItem(selected.Key,
             date.ToDateTime(TimeOnly.MinValue));
         if (newId == null)
         {
-            this.ShowWarningToast("无法创建临时覆盖课程，请重新选择课程后重试。");
+            this.ShowWarningToast(Localization.CreateTempOverrideFailedToast);
             return;
         }
 
         ViewModel.SelectedScheduleItemId = newId;
-        this.ShowToast("已创建临时覆盖课程。");
+        this.ShowToast(Localization.CreatedTempOverrideToast);
     }
 
     private void ButtonRemoveReplacementScheduleItem_OnClick(object? sender, RoutedEventArgs e)
@@ -1626,9 +1626,9 @@ public partial class ProfileSettingsWindow : ViewBase
 
         var revertButton = new Button
         {
-            Content = "撤销"
+            Content = Localization.UndoButton
         };
-        var toastMessage = new ToastMessage("已移除替换课程，原课程已恢复。")
+        var toastMessage = new ToastMessage(Localization.ReplacementRemovedToast)
         {
             ActionContent = revertButton,
             Duration = TimeSpan.FromSeconds(10)
@@ -1650,13 +1650,13 @@ public partial class ProfileSettingsWindow : ViewBase
         if (ViewModel.SelectedScheduleItemKvp is not { } selected
             || !ViewModel.ProfileService.ConvertScheduleItemReplacementToNormal(selected.Key))
             return;
-        this.ShowToast("已转换为普通课程。");
+        this.ShowToast(Localization.ConvertedToNormalCourseToast);
     }
 
     private void WarnAboutAdjustedCourseEdit(DateOnly date)
     {
         if (ViewModel.ProfileService.Profile.OrderedSchedulesV2.ContainsKey(date.ToDateTime(TimeOnly.MinValue)))
-            this.ShowToast("编辑会影响来源课程及其重复安排。");
+            this.ShowToast(Localization.EditAffectsSourceCourseToast);
     }
 
     private void ScheduleWeekEditor_OnDayHeaderClicked(object? sender, ScheduleDayHeaderEventArgs e)

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.ObjectModel;
+using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia;
@@ -9,6 +10,7 @@ using Avalonia.Data;
 using Avalonia.Interactivity;
 using Avalonia.Styling;
 using Avalonia.Threading;
+using ClassIsland.Assets.Localization.Controls.ScheduleEditor;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Extensions;
 using ClassIsland.Core.Helpers.UI;
@@ -56,14 +58,22 @@ public partial class WeekOffsetSettingsControl : UserControl
     }
     
 
-    StackPanel CreateWeekSelectorPanel(int cycleWeeks) =>
-        new()
+    StackPanel CreateWeekSelectorPanel(int cycleWeeks)
+    {
+        var isChinese = CultureInfo.CurrentUICulture.Name.StartsWith("zh", StringComparison.OrdinalIgnoreCase);
+        return new()
         {
             Margin = new Thickness(0, 8, 0, 0),
             Spacing = 4,
             Children =
             {
-                new TextBlock { Text = cycleWeeks == 2 ? "单双周：" : $"{cycleWeeks.ToChinese()}周轮换：" },
+                new TextBlock
+                {
+                    Text = cycleWeeks == 2
+                        ? Localization.WeekOffsetOddEvenLabel
+                        : string.Format(Localization.WeekOffsetCycleRotationFmt,
+                            isChinese ? cycleWeeks.ToChinese() : cycleWeeks.ToString())
+                },
                 new ListBox
                 {
                     ItemsSource = CreateWeekItems(cycleWeeks),
@@ -78,14 +88,15 @@ public partial class WeekOffsetSettingsControl : UserControl
                 }
             }
         };
+    }
 
     static ObservableCollection<string> CreateWeekItems(int cycleWeeks)
     {
         if (cycleWeeks == 2)
-            return ["单周", "双周"];
+            return [Localization.OddWeekLabel, Localization.EvenWeekLabel];
         return new ObservableCollection<string>(
             Enumerable.Range(1, cycleWeeks)
-                      .Select(i => $"{i}/{cycleWeeks}周")
+                      .Select(i => string.Format(Localization.WeekCycleFractionFmt, i, cycleWeeks))
         );
     }
 

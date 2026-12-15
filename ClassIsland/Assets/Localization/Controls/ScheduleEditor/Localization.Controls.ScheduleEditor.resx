@@ -1,0 +1,409 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <!-- ========== 共用词条（ScheduleEditor 共用） ========== -->
+  <data name="CommonCancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="OddWeekLabel" xml:space="preserve">
+    <value>单周</value>
+  </data>
+  <data name="EvenWeekLabel" xml:space="preserve">
+    <value>双周</value>
+  </data>
+  <data name="WeekCycleFractionFmt" xml:space="preserve">
+    <value>{0}/{1}周</value>
+  </data>
+  <data name="WeekDayShortSunday" xml:space="preserve">
+    <value>周日</value>
+  </data>
+  <data name="WeekDayShortMonday" xml:space="preserve">
+    <value>周一</value>
+  </data>
+  <data name="WeekDayShortTuesday" xml:space="preserve">
+    <value>周二</value>
+  </data>
+  <data name="WeekDayShortWednesday" xml:space="preserve">
+    <value>周三</value>
+  </data>
+  <data name="WeekDayShortThursday" xml:space="preserve">
+    <value>周四</value>
+  </data>
+  <data name="WeekDayShortFriday" xml:space="preserve">
+    <value>周五</value>
+  </data>
+  <data name="WeekDayShortSaturday" xml:space="preserve">
+    <value>周六</value>
+  </data>
+  <!-- ========== 课表群条目（ClassPlanGroupItemControl） ========== -->
+  <data name="ClassPlanGroupDisbandConfirm" xml:space="preserve">
+    <value>你确定要解散这个课表群吗？解散后，课表群内的课表将被移动到默认课表群中。</value>
+  </data>
+  <data name="ClassPlanGroupDeleteConfirmLine1" xml:space="preserve">
+    <value>你确定要删除这个课表群吗？删除后，此课表群内的课表也将全部删除。这个操作无法撤销！</value>
+  </data>
+  <data name="ClassPlanGroupDeleteConfirmLine2" xml:space="preserve">
+    <value>如果您只是想移除课表群而保留课表，请解散课表群。</value>
+  </data>
+  <data name="ClassPlanGroupTempEnable" xml:space="preserve">
+    <value>临时启用</value>
+  </data>
+  <data name="ClassPlanGroupRename" xml:space="preserve">
+    <value>重命名</value>
+  </data>
+  <data name="ClassPlanGroupDisband" xml:space="preserve">
+    <value>解散</value>
+  </data>
+  <data name="ClassPlanGroupDelete" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="ClassPlanGroupDisbandTitle" xml:space="preserve">
+    <value>解散课表群</value>
+  </data>
+  <data name="ClassPlanGroupDeleteTitle" xml:space="preserve">
+    <value>删除课表群</value>
+  </data>
+  <!-- ========== 时间规则编辑（TimeRuleEditControl） ========== -->
+  <data name="TimeRuleTriggerRulesHeader" xml:space="preserve">
+    <value>触发规则</value>
+  </data>
+  <data name="TimeRuleAllRulesMatchHint" xml:space="preserve">
+    <value>课表只有在规则全部满足时才会生效。</value>
+  </data>
+  <data name="TimeRuleWeeklyTab" xml:space="preserve">
+    <value>每周</value>
+  </data>
+  <data name="TimeRuleSpecificDateTab" xml:space="preserve">
+    <value>某天</value>
+  </data>
+  <data name="TimeRuleLoopTab" xml:space="preserve">
+    <value>循环</value>
+  </data>
+  <data name="TimeRuleEveryPrefix" xml:space="preserve">
+    <value>每</value>
+  </data>
+  <data name="TimeRuleCycleConnector" xml:space="preserve">
+    <value>的</value>
+  </data>
+  <data name="TimeRuleWhenTodayIs" xml:space="preserve">
+    <value>当今天是：</value>
+  </data>
+  <data name="TimeRuleWhenAnyDate" xml:space="preserve">
+    <value>当今天是以下任意日期：</value>
+  </data>
+  <data name="TimeRuleLoopEveryPrefix" xml:space="preserve">
+    <value>从开学起，每</value>
+  </data>
+  <data name="TimeRuleLoopEverySuffix" xml:space="preserve">
+    <value>天启用一次。</value>
+  </data>
+  <data name="TimeRuleLoopOffsetPrefix" xml:space="preserve">
+    <value>向后偏移</value>
+  </data>
+  <data name="TimeRuleLoopOffsetSuffix" xml:space="preserve">
+    <value>天。</value>
+  </data>
+  <data name="TimeRuleAndDateInRange" xml:space="preserve">
+    <value>并且今天处于以下日期范围</value>
+  </data>
+  <data name="TimeRuleExcludeDatesLabel" xml:space="preserve">
+    <value>排除以下日期</value>
+  </data>
+  <data name="TimeRuleAdditionalDatesLabel" xml:space="preserve">
+    <value>附加以下日期</value>
+  </data>
+  <data name="TimeRuleEnableWeekly" xml:space="preserve">
+    <value>每周启用</value>
+  </data>
+  <data name="TimeRuleNthWeekFmt" xml:space="preserve">
+    <value>第{0}周</value>
+  </data>
+  <data name="TimeRuleTwoWeeks" xml:space="preserve">
+    <value>两周</value>
+  </data>
+  <data name="TimeRuleNWeeksFmt" xml:space="preserve">
+    <value>{0}周</value>
+  </data>
+  <data name="TimeRuleDateAlreadyExistsToast" xml:space="preserve">
+    <value>日期已存在。</value>
+  </data>
+  <!-- ========== 多周轮换偏移（WeekOffsetSettingsControl） ========== -->
+  <data name="WeekOffsetAdjustPrompt" xml:space="preserve">
+    <value>调整本周的多周轮换位置。</value>
+  </data>
+  <data name="WeekOffsetApply" xml:space="preserve">
+    <value>应用</value>
+  </data>
+  <data name="WeekOffsetResetTip" xml:space="preserve">
+    <value>将多周轮换偏移重置为学期开始时间。</value>
+  </data>
+  <data name="WeekOffsetReset" xml:space="preserve">
+    <value>重置</value>
+  </data>
+  <data name="WeekOffsetOddEvenLabel" xml:space="preserve">
+    <value>单双周：</value>
+  </data>
+  <data name="WeekOffsetCycleRotationFmt" xml:space="preserve">
+    <value>{0}周轮换：</value>
+  </data>
+  <!-- ========== 课表网格与列头（ScheduleDataGrid） ========== -->
+  <data name="ScheduleDataGridPreviousWeekTip" xml:space="preserve">
+    <value>上一周</value>
+  </data>
+  <data name="ScheduleDataGridNextWeekTip" xml:space="preserve">
+    <value>下一周</value>
+  </data>
+  <data name="ScheduleDataGridWeekIndexFmt" xml:space="preserve">
+    <value>第{0}周</value>
+  </data>
+  <data name="ScheduleDataGridTimeColumnHeader" xml:space="preserve">
+    <value>时间</value>
+  </data>
+  <data name="ScheduleDataGridEmptyClassPlanHint" xml:space="preserve">
+    <value>这里还没有课表，不妨先点击上方的【新课表】按钮创建课表吧</value>
+  </data>
+  <data name="ScheduleDataGridNeedTimeLayoutHint" xml:space="preserve">
+    <value>您需要先设置时间表才能创建课表</value>
+  </data>
+  <data name="ScheduleDataGridGoToCreateButton" xml:space="preserve">
+    <value>前往创建</value>
+  </data>
+  <data name="ScheduleDataGridEmptySubjectText" xml:space="preserve">
+    <value>（无）</value>
+  </data>
+  <data name="ScheduleDataGridTempOverlayLabel" xml:space="preserve">
+    <value>临时层</value>
+  </data>
+  <data name="ScheduleDataGridClassPlanInfoTip" xml:space="preserve">
+    <value>课表信息…</value>
+  </data>
+  <data name="ScheduleDataGridCreateClassPlanTitle" xml:space="preserve">
+    <value>新建课表</value>
+  </data>
+  <data name="ScheduleDataGridTimeLayoutFieldLabel" xml:space="preserve">
+    <value>时间表</value>
+  </data>
+  <data name="ScheduleDataGridNameFieldLabel" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="ScheduleDataGridCopyFromCheckBox" xml:space="preserve">
+    <value>复制自</value>
+  </data>
+  <data name="ScheduleDataGridCreateButton" xml:space="preserve">
+    <value>创建</value>
+  </data>
+  <data name="ScheduleDataGridNewClassPlanButton" xml:space="preserve">
+    <value>新课表</value>
+  </data>
+  <data name="ScheduleDataGridSelectValidTimeLayoutToast" xml:space="preserve">
+    <value>请选择一个有效的时间表。</value>
+  </data>
+  <data name="ScheduleDataGridSelectValidCopyClassPlanToast" xml:space="preserve">
+    <value>请选择一个有效要复制的课表。</value>
+  </data>
+  <!-- ========== 周视图日程编辑（ScheduleWeekEditControl） ========== -->
+  <data name="ScheduleWeekZoomOutTip" xml:space="preserve">
+    <value>缩小</value>
+  </data>
+  <data name="ScheduleWeekZoomInTip" xml:space="preserve">
+    <value>放大</value>
+  </data>
+  <data name="ScheduleWeekLocateSelectedTip" xml:space="preserve">
+    <value>定位到选择的日程</value>
+  </data>
+  <data name="ScheduleWeekFitAllTip" xml:space="preserve">
+    <value>缩放到显示本周所有日程</value>
+  </data>
+  <data name="ScheduleWeekUnspecifiedSubject" xml:space="preserve">
+    <value>未指定科目</value>
+  </data>
+  <data name="ScheduleWeekHeaderMon" xml:space="preserve">
+    <value>一</value>
+  </data>
+  <data name="ScheduleWeekHeaderTue" xml:space="preserve">
+    <value>二</value>
+  </data>
+  <data name="ScheduleWeekHeaderWed" xml:space="preserve">
+    <value>三</value>
+  </data>
+  <data name="ScheduleWeekHeaderThu" xml:space="preserve">
+    <value>四</value>
+  </data>
+  <data name="ScheduleWeekHeaderFri" xml:space="preserve">
+    <value>五</value>
+  </data>
+  <data name="ScheduleWeekHeaderSat" xml:space="preserve">
+    <value>六</value>
+  </data>
+  <data name="ScheduleWeekHeaderSun" xml:space="preserve">
+    <value>日</value>
+  </data>
+  <data name="ScheduleWeekAdjustCoursesDayHeaderFmt" xml:space="preserve">
+    <value>{0:yyyy年M月d日}，调整课程</value>
+  </data>
+  <data name="ScheduleWeekTempOverrideLabel" xml:space="preserve">
+    <value>临时覆盖课程</value>
+  </data>
+  <data name="ScheduleWeekDisabledLabel" xml:space="preserve">
+    <value>已禁用</value>
+  </data>
+  <data name="ScheduleWeekMenuDuplicate" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="ScheduleWeekMenuDelete" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="ScheduleWeekMenuForkAndReplace" xml:space="preserve">
+    <value>分叉并替换</value>
+  </data>
+  <data name="ScheduleWeekCannotForkOverrideTip" xml:space="preserve">
+    <value>覆盖课程不能再次分叉和替换。</value>
+  </data>
+  <data name="ScheduleWeekMenuAdd" xml:space="preserve">
+    <value>添加</value>
+  </data>
+  <!-- ========== 时间线视图（TimeLine） ========== -->
+  <data name="TimeLineDeleteTimePointTip" xml:space="preserve">
+    <value>删除时间点</value>
+  </data>
+  <data name="TimeLineTimeRangeTip" xml:space="preserve">
+    <value>时间段</value>
+  </data>
+  <data name="TimeLineDurationTip" xml:space="preserve">
+    <value>持续时间</value>
+  </data>
+  <data name="TimeLineAdornerAddLabel" xml:space="preserve">
+    <value>添加</value>
+  </data>
+  <data name="TimeLineAdornerAddOnClassTip" xml:space="preserve">
+    <value>添加上课时间点。</value>
+  </data>
+  <data name="TimeLineAdornerOnClassLabel" xml:space="preserve">
+    <value>上课</value>
+  </data>
+  <data name="TimeLineAdornerAddBreakTip" xml:space="preserve">
+    <value>添加上课间休息时间点。</value>
+  </data>
+  <data name="TimeLineAdornerBreakLabel" xml:space="preserve">
+    <value>课间</value>
+  </data>
+  <data name="TimeLineAdornerHideTip" xml:space="preserve">
+    <value>隐藏</value>
+  </data>
+</root>

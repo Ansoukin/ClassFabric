@@ -114,6 +114,7 @@
         <Folder Include="Assets\Localization\Controls\NotificationProviders\" />
         <Folder Include="Assets\Localization\Controls\SpeechProviderSettingsControls\" />
         <Folder Include="Assets\Localization\Controls\EditMode\" />
+        <Folder Include="Assets\Localization\Controls\ScheduleEditor\" />
         <Folder Include="Assets\Localization\Windows\ProfileSettings\" />
         <Folder Include="Assets\Localization\Services\Update\" />
         <Folder Include="Assets\Localization\Services\ProfileTransfer\" />
@@ -164,6 +165,7 @@
         <AvaloniaResource Remove="Assets\Localization\Controls\NotificationProviders\Localization.Controls.NotificationProviders.resx" />
         <AvaloniaResource Remove="Assets\Localization\Controls\SpeechProviderSettingsControls\Localization.Controls.SpeechProviderSettingsControls.resx" />
         <AvaloniaResource Remove="Assets\Localization\Controls\EditMode\Localization.Controls.EditMode.resx" />
+        <AvaloniaResource Remove="Assets\Localization\Controls\ScheduleEditor\Localization.Controls.ScheduleEditor.resx" />
         <AvaloniaResource Remove="Assets\Localization\Windows\ProfileSettings\Localization.Windows.ProfileSettings.resx" />
         <AvaloniaResource Remove="Assets\Localization\Services\Update\Localization.Services.Update.resx" />
         <AvaloniaResource Remove="Assets\Localization\Services\ProfileTransfer\Localization.Services.ProfileTransfer.resx" />
@@ -223,6 +225,7 @@
         <None Include="Assets\Localization\Controls\NotificationProviders\Localization.Controls.NotificationProviders.resx" />
         <None Include="Assets\Localization\Controls\SpeechProviderSettingsControls\Localization.Controls.SpeechProviderSettingsControls.resx" />
         <None Include="Assets\Localization\Controls\EditMode\Localization.Controls.EditMode.resx" />
+        <None Include="Assets\Localization\Controls\ScheduleEditor\Localization.Controls.ScheduleEditor.resx" />
         <None Include="Assets\Localization\Windows\ProfileSettings\Localization.Windows.ProfileSettings.resx" />
         <None Include="Assets\Localization\Services\Update\Localization.Services.Update.resx" />
         <None Include="Assets\Localization\Services\ProfileTransfer\Localization.Services.ProfileTransfer.resx" />

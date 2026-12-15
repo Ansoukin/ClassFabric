@@ -8,6 +8,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using ClassIsland.Assets.Localization.Controls.ScheduleEditor;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Abstractions.Services.Management;
 using ClassIsland.Core.Extensions.UI;
@@ -129,10 +130,10 @@ public sealed partial class ClassPlanGroupItemControl : UserControl, INotifyProp
     {
         var result = await new FAContentDialog()
         {
-            Title = "解散课表群",
+            Title = Localization.ClassPlanGroupDisbandTitle,
             Content = this.FindResource("DisbandConfirmDialog"),
-            PrimaryButtonText = "解散",
-            SecondaryButtonText = "取消",
+            PrimaryButtonText = Localization.ClassPlanGroupDisband,
+            SecondaryButtonText = Localization.CommonCancel,
             DefaultButton = FAContentDialogButton.Primary
         }.ShowAsyncAuto(TopLevel.GetTopLevel(this));
         if (result != FAContentDialogResult.Primary)
@@ -147,10 +148,10 @@ public sealed partial class ClassPlanGroupItemControl : UserControl, INotifyProp
     {
         var result = await new FAContentDialog()
         {
-            Title = "解散课表群",
+            Title = Localization.ClassPlanGroupDeleteTitle,
             Content = this.FindResource("DeleteConfirmDialog"),
-            PrimaryButtonText = "删除",
-            SecondaryButtonText = "取消",
+            PrimaryButtonText = Localization.ClassPlanGroupDelete,
+            SecondaryButtonText = Localization.CommonCancel,
             DefaultButton = FAContentDialogButton.Primary
         }.ShowAsyncAuto(TopLevel.GetTopLevel(this));
         if (result != FAContentDialogResult.Primary)

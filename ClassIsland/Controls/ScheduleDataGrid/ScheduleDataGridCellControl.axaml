@@ -5,7 +5,8 @@
         xmlns:profile="clr-namespace:ClassIsland.Shared.Models.Profile;assembly=ClassIsland.Shared"
         xmlns:scheduleDataGrid="using:ClassIsland.Controls.ScheduleDataGrid"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:controls="using:ClassIsland.Controls">
+        xmlns:controls="using:ClassIsland.Controls"
+        xmlns:locSe="clr-namespace:ClassIsland.Assets.Localization.Controls.ScheduleEditor">
     <Styles.Resources>
         <ci:CustomKeyDictionaryValueConverter x:TypeArguments="system:Guid, profile:Subject"
                                               x:Key="SubjectIdToSubjectConverter"/>
@@ -45,7 +46,7 @@
                                        VerticalAlignment="Center" />
 
                         </StackPanel>
-                        <TextBlock Text="（无）" FontSize="13"
+                        <TextBlock Text="{x:Static locSe:Localization.ScheduleDataGridEmptySubjectText}" FontSize="13"
                                    x:Name="PART_EmptyTextBlock"
                                    Opacity="0.25"
                                    ClipToBounds="False"

@@ -7,6 +7,7 @@
              xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              xmlns:timeLine="clr-namespace:ClassIsland.Controls.TimeLine;assembly=ClassIsland"
              xmlns:ci="http://classisland.tech/schemas/xaml/core"
+             xmlns:locSe="clr-namespace:ClassIsland.Assets.Localization.Controls.ScheduleEditor"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <UserControl.Styles>
@@ -76,11 +77,11 @@
                 <ci:TutorialBarrier>
                     <StackPanel Orientation="Horizontal" Classes="items-valign-center" Margin="4 0"
                                 Spacing="4">
-                        <ci:IconText Glyph="&#xE448;" Text="添加" Classes="l-instructive" FontSize="13"
+                        <ci:IconText Glyph="&#xE448;" Text="{x:Static locSe:Localization.TimeLineAdornerAddLabel}" Classes="l-instructive" FontSize="13"
                                      Margin="0 -1.5 0 1.5"/>
                         <Button
                             Theme="{StaticResource TransparentButton}"
-                            ToolTip.Tip="添加上课时间点。"
+                            ToolTip.Tip="{x:Static locSe:Localization.TimeLineAdornerAddOnClassTip}"
                             Click="ButtonAddOnClass_OnClick">
                             <Classes.foreground-accent>
                                 <Binding Path="$parent[timeLine:TimeLineListItemExpandingAdornerControl].TimePoint.TimeType"
@@ -90,11 +91,11 @@
                                     </Binding.ConverterParameter>
                                 </Binding>
                             </Classes.foreground-accent>
-                            <ci:IconText Glyph="&#xE47A;" Text="上课"/>
+                            <ci:IconText Glyph="&#xE47A;" Text="{x:Static locSe:Localization.TimeLineAdornerOnClassLabel}"/>
                         </Button>
                         <Button
                             Theme="{StaticResource TransparentButton}"
-                            ToolTip.Tip="添加上课间休息时间点。"
+                            ToolTip.Tip="{x:Static locSe:Localization.TimeLineAdornerAddBreakTip}"
                             Click="ButtonAddOnBreaking_OnClick">
                             <Classes.foreground-accent>
                                 <Binding Path="$parent[timeLine:TimeLineListItemExpandingAdornerControl].TimePoint.TimeType"
@@ -104,11 +105,11 @@
                                     </Binding.ConverterParameter>
                                 </Binding>
                             </Classes.foreground-accent>
-                            <ci:IconText Glyph="&#xE4C4;" Text="课间"/>
+                            <ci:IconText Glyph="&#xE4C4;" Text="{x:Static locSe:Localization.TimeLineAdornerBreakLabel}"/>
                         </Button>
                         <Button
                             Theme="{StaticResource TransparentButton}"
-                            ToolTip.Tip="隐藏"
+                            ToolTip.Tip="{x:Static locSe:Localization.TimeLineAdornerHideTip}"
                             Click="ButtonDismiss_OnClick">
                             <ci:FluentIcon Glyph="&#xE671;"/>
                         </Button>

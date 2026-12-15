@@ -3,7 +3,8 @@
         xmlns:controls="clr-namespace:ClassIsland.Controls.ScheduleDataGrid;assembly=ClassIsland"
         xmlns:ci="http://classisland.tech/schemas/xaml/core"
         xmlns:system="clr-namespace:System;assembly=System.Runtime"
-        xmlns:controls1="clr-namespace:ClassIsland.Controls;assembly=ClassIsland">
+        xmlns:controls1="clr-namespace:ClassIsland.Controls;assembly=ClassIsland"
+        xmlns:locSe="clr-namespace:ClassIsland.Assets.Localization.Controls.ScheduleEditor">
     <Design.PreviewWith>
         <controls:ScheduleDataGridColHeaderControl />
     </Design.PreviewWith>
@@ -42,9 +43,14 @@
                                 </MultiBinding>
                             </TextBlock.IsVisible>
                                                             
-                            <Run Text="{Binding ClassPlan.TimeRule.WeekCountDiv, RelativeSource={RelativeSource TemplatedParent}}" /><Run Text="/" /><Run Text="{Binding ClassPlan.TimeRule.WeekCountDivTotal, RelativeSource={RelativeSource TemplatedParent}}" /><Run Text="周" />
+                            <TextBlock.Text>
+                                <MultiBinding StringFormat="{x:Static locSe:Localization.WeekCycleFractionFmt}">
+                                    <Binding Path="ClassPlan.TimeRule.WeekCountDiv" RelativeSource="{RelativeSource TemplatedParent}" />
+                                    <Binding Path="ClassPlan.TimeRule.WeekCountDivTotal" RelativeSource="{RelativeSource TemplatedParent}" />
+                                </MultiBinding>
+                            </TextBlock.Text>
                         </TextBlock>
-                        <TextBlock Text="临时层" IsVisible="{Binding ClassPlan.IsOverlay, RelativeSource={RelativeSource TemplatedParent}}"
+                        <TextBlock Text="{x:Static locSe:Localization.ScheduleDataGridTempOverlayLabel}" IsVisible="{Binding ClassPlan.IsOverlay, RelativeSource={RelativeSource TemplatedParent}}"
                                    FontWeight="Bold" FontStyle="Italic" VerticalAlignment="Center"
                                    ClipToBounds="False"/>
                     </StackPanel>
@@ -54,7 +60,7 @@
                                     IsVisible="{Binding !$parent[controls:ScheduleDataGrid].IsReadonly}"
                                     Content="{ci:FluentIcon &#xEF27;}"
                                     x:Name="PART_ButtonOpenClassPlanSettings"
-                                    ToolTip.Tip="课表信息…"
+                                    ToolTip.Tip="{x:Static locSe:Localization.ScheduleDataGridClassPlanInfoTip}"
                                     Padding="8 4" />
                         </ci:TutorialBarrier>
                     </StackPanel>
@@ -80,8 +86,8 @@
                                     <Flyout>
                                         <StackPanel Spacing="4"
                                                     DataContext="{Binding ViewModel, RelativeSource={RelativeSource TemplatedParent}}">
-                                            <TextBlock Text="新建课表" FontWeight="Bold" />
-                                            <ci:Field Label="时间表">
+                                            <TextBlock Text="{x:Static locSe:Localization.ScheduleDataGridCreateClassPlanTitle}" FontWeight="Bold" />
+                                            <ci:Field Label="{x:Static locSe:Localization.ScheduleDataGridTimeLayoutFieldLabel}">
                                                 <ComboBox
                                                     SelectedValueBinding="{Binding Key}">
                                                     <ComboBox.SelectedValue>
@@ -101,12 +107,12 @@
                                                     </ComboBox.ItemTemplate>
                                                 </ComboBox>
                                             </ci:Field>
-                                            <ci:Field Label="名称">
+                                            <ci:Field Label="{x:Static locSe:Localization.ScheduleDataGridNameFieldLabel}">
                                                 <TextBox Text="{Binding ClassPlanName, Mode=TwoWay}"
                                                          Watermark="{Binding SuggestedClassPlanName, Mode=OneWay}" />
                                             </ci:Field>
                                             <DockPanel Dock="Left">
-                                                <CheckBox Content="复制自" DockPanel.Dock="Left"
+                                                <CheckBox Content="{x:Static locSe:Localization.ScheduleDataGridCopyFromCheckBox}" DockPanel.Dock="Left"
                                                           IsChecked="{Binding CopyFromClassPlan}" />
                                                 <ComboBox HorizontalAlignment="Stretch"
                                                           SelectedValue="{Binding CopyClassPlanSource}"
@@ -130,12 +136,12 @@
                                             <Button Classes="accent" Margin="0 2 0 0"
                                                     Command="{Binding CompleteCreateClassPlanCommand, RelativeSource={RelativeSource TemplatedParent}}"
                                                     CommandParameter="{Binding $self}">
-                                                <ci:IconText Glyph="&#xE424;" Text="创建" />
+                                                <ci:IconText Glyph="&#xE424;" Text="{x:Static locSe:Localization.ScheduleDataGridCreateButton}" />
                                             </Button>
                                         </StackPanel>
                                     </Flyout>
                                 </Button.Flyout>
-                                <ci:IconText Glyph="&#xE00D;" Text="新课表" />
+                                <ci:IconText Glyph="&#xE00D;" Text="{x:Static locSe:Localization.ScheduleDataGridNewClassPlanButton}" />
                             </Button></ci:TutorialBarrier>
                         
                     </Grid>

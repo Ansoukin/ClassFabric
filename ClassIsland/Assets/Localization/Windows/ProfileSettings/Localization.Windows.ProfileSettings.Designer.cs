@@ -2102,5 +2102,239 @@ namespace ClassIsland.Assets.Localization.Windows.ProfileSettings {
                 return ResourceManager.GetString("EditSubjectTabHeader", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   查找类似 未指定科目 的本地化字符串。
+        /// </summary>
+        public static string UnspecifiedSubjectName {
+            get {
+                return ResourceManager.GetString("UnspecifiedSubjectName", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 未 的本地化字符串。
+        /// </summary>
+        public static string UnspecifiedSubjectInitial {
+            get {
+                return ResourceManager.GetString("UnspecifiedSubjectInitial", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 课表模式 的本地化字符串。
+        /// </summary>
+        public static string ScheduleModeLabel {
+            get {
+                return ResourceManager.GetString("ScheduleModeLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 编辑课程 的本地化字符串。
+        /// </summary>
+        public static string EditCourseTabHeader {
+            get {
+                return ResourceManager.GetString("EditCourseTabHeader", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 上课地点 的本地化字符串。
+        /// </summary>
+        public static string ClassLocationLabel {
+            get {
+                return ResourceManager.GetString("ClassLocationLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 留空时将使用科目设置的上课地点。 的本地化字符串。
+        /// </summary>
+        public static string ClassLocationEmptyHint {
+            get {
+                return ResourceManager.GetString("ClassLocationEmptyHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 在日程视图中分叉并替换选中的课程。 的本地化字符串。
+        /// </summary>
+        public static string ForkScheduleItemTip {
+            get {
+                return ResourceManager.GetString("ForkScheduleItemTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 分叉 的本地化字符串。
+        /// </summary>
+        public static string ForkLabel {
+            get {
+                return ResourceManager.GetString("ForkLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 临时覆盖课程 的本地化字符串。
+        /// </summary>
+        public static string TempOverrideBadgeToolTip {
+            get {
+                return ResourceManager.GetString("TempOverrideBadgeToolTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 覆盖 的本地化字符串。
+        /// </summary>
+        public static string TempOverrideBadgeLabel {
+            get {
+                return ResourceManager.GetString("TempOverrideBadgeLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 临时覆盖 的本地化字符串。
+        /// </summary>
+        public static string TempOverrideTitle {
+            get {
+                return ResourceManager.GetString("TempOverrideTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 解除替换 的本地化字符串。
+        /// </summary>
+        public static string RemoveReplacementLabel {
+            get {
+                return ResourceManager.GetString("RemoveReplacementLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 转换为普通课程 的本地化字符串。
+        /// </summary>
+        public static string ConvertToNormalCourseLabel {
+            get {
+                return ResourceManager.GetString("ConvertToNormalCourseLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 启用此课程 的本地化字符串。
+        /// </summary>
+        public static string EnableThisCourseCheckBox {
+            get {
+                return ResourceManager.GetString("EnableThisCourseCheckBox", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似  - 副本.json 的本地化字符串。
+        /// </summary>
+        public static string ProfileDuplicateFileSuffix {
+            get {
+                return ResourceManager.GetString("ProfileDuplicateFileSuffix", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 新时间表 的本地化字符串。
+        /// </summary>
+        public static string NewTimeLayoutDefaultName {
+            get {
+                return ResourceManager.GetString("NewTimeLayoutDefaultName", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 无法创建临时覆盖课程，请重新选择课程后重试。 的本地化字符串。
+        /// </summary>
+        public static string CreateTempOverrideFailedToast {
+            get {
+                return ResourceManager.GetString("CreateTempOverrideFailedToast", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 已创建临时覆盖课程。 的本地化字符串。
+        /// </summary>
+        public static string CreatedTempOverrideToast {
+            get {
+                return ResourceManager.GetString("CreatedTempOverrideToast", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 请先选择要分叉的课程。 的本地化字符串。
+        /// </summary>
+        public static string SelectCourseToForkToast {
+            get {
+                return ResourceManager.GetString("SelectCourseToForkToast", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 覆盖课程不能再次分叉和替换。 的本地化字符串。
+        /// </summary>
+        public static string CannotForkOverrideCourseToast {
+            get {
+                return ResourceManager.GetString("CannotForkOverrideCourseToast", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 请先在日程视图中选择要分叉的课程日期。 的本地化字符串。
+        /// </summary>
+        public static string SelectForkDateInScheduleViewToast {
+            get {
+                return ResourceManager.GetString("SelectForkDateInScheduleViewToast", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 已移除替换课程，原课程已恢复。 的本地化字符串。
+        /// </summary>
+        public static string ReplacementRemovedToast {
+            get {
+                return ResourceManager.GetString("ReplacementRemovedToast", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 已转换为普通课程。 的本地化字符串。
+        /// </summary>
+        public static string ConvertedToNormalCourseToast {
+            get {
+                return ResourceManager.GetString("ConvertedToNormalCourseToast", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 编辑会影响来源课程及其重复安排。 的本地化字符串。
+        /// </summary>
+        public static string EditAffectsSourceCourseToast {
+            get {
+                return ResourceManager.GetString("EditAffectsSourceCourseToast", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 原课程已不存在（{0:yyyy年M月d日}） 的本地化字符串。
+        /// </summary>
+        public static string ReplacementTargetMissingFmt {
+            get {
+                return ResourceManager.GetString("ReplacementTargetMissingFmt", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 替换 {0:yyyy年M月d日} 的“{1}”课程 的本地化字符串。
+        /// </summary>
+        public static string ReplacementTargetFmt {
+            get {
+                return ResourceManager.GetString("ReplacementTargetFmt", resourceCulture);
+            }
+        }
     }
 }
