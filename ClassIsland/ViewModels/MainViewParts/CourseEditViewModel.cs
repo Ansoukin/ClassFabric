@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.ComponentModel;
+using System.Globalization;
+using ClassIsland.Assets.Localization.Views.MainView;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Extensions;
 using ClassIsland.Shared.Models.Profile;
@@ -19,7 +21,7 @@ internal sealed class CourseEditViewModel : ObservableObject, IDisposable
         ItemId = itemId;
         Date = date;
         Item = profileService.Profile.ScheduleItems.GetValueOrDefault(itemId) ??
-               throw new InvalidOperationException("找不到要编辑的课程。");
+               throw new InvalidOperationException(Localization.CourseEditNotFoundError);
         Item.PropertyChanged += ItemOnPropertyChanged;
         profileService.Profile.Subjects.CollectionChanged += SubjectsOnCollectionChanged;
     }
@@ -42,12 +44,12 @@ internal sealed class CourseEditViewModel : ObservableObject, IDisposable
             var date = DateOnly.FromDateTime(target.Date);
             if (!_profileService.Profile.ScheduleItems.TryGetValue(target.ScheduleItemId, out var targetItem))
             {
-                return $"原课程已不存在（{date:yyyy年M月d日}）";
+                return string.Format(CultureInfo.CurrentUICulture, Localization.CourseEditReplacementMissingFmt, date);
             }
 
             var subjectName = _profileService.Profile.Subjects.GetValueOrDefault(targetItem.SubjectId)?.Name;
-            var displayName = string.IsNullOrWhiteSpace(subjectName) ? "未指定科目" : subjectName;
-            return $"替换 {date:yyyy年M月d日} 的“{displayName}”课程";
+            var displayName = string.IsNullOrWhiteSpace(subjectName) ? Localization.UnspecifiedSubject : subjectName;
+            return string.Format(CultureInfo.CurrentUICulture, Localization.CourseEditReplacementFmt, date, displayName);
         }
     }
 
@@ -57,8 +59,8 @@ internal sealed class CourseEditViewModel : ObservableObject, IDisposable
         {
             var duration = Item.EndTime - Item.StartTime;
             return duration <= TimeSpan.Zero
-                ? "结束时间必须晚于开始时间。"
-                : $"课程持续 {duration.Hours} 小时 {duration.Minutes} 分钟。";
+                ? Localization.EndTimeMustBeAfterStartToast
+                : string.Format(Localization.CourseEditDurationFmt, duration.Hours, duration.Minutes);
         }
     }
 

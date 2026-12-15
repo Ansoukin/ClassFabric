@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -197,5 +197,11 @@
   </data>
   <data name="QuickClassChangeExportFailed" xml:space="preserve">
     <value>無法創建快捷換課圖標</value>
+  </data>
+  <data name="SearchBoxPlaceholder" xml:space="preserve">
+    <value>在此輸入以搜尋設定項目</value>
+  </data>
+  <data name="SearchSettingsButtonTip" xml:space="preserve">
+    <value>搜尋設定項目</value>
   </data>
 </root>

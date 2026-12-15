@@ -6,6 +6,7 @@
              xmlns:controls1="clr-namespace:ClassIsland.Controls"
              xmlns:views="clr-namespace:ClassIsland.Views"
              xmlns:ci="http://classisland.tech/schemas/xaml/core"
+             xmlns:locWlc="clr-namespace:ClassIsland.Assets.Localization.Windows.Welcome"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="ClassIsland.Views.WelcomePages.WelcomePage">
     <UserControl.Styles>
@@ -63,7 +64,7 @@
                         Width="48" Height="48"
                         CornerRadius="24"
                         Classes="accent"
-                        ToolTip.Tip="下一步" IsEnabled="True"
+                        ToolTip.Tip="{x:Static locWlc:Localization.CommonNextStep}" IsEnabled="True"
                         Click="ButtonNext_OnClick"
                         Margin="0 8 0 0" />
             </StackPanel>
@@ -81,13 +82,13 @@
                         </Style>
                     </StackPanel.Styles>
                     <HyperlinkButton Click="ButtonDataMigration_OnClick">
-                        <TextBlock>数据迁移</TextBlock>
+                        <TextBlock Text="{x:Static locWlc:Localization.DataMigrationLink}"/>
                     </HyperlinkButton>
                     <HyperlinkButton Click="ButtonEnterRecovery_OnClick">
-                        <TextBlock>故障排除/恢复备份</TextBlock>
+                        <TextBlock Text="{x:Static locWlc:Localization.TroubleshootingRecoveryLink}"/>
                     </HyperlinkButton>
                     <HyperlinkButton Click="ButtonJoinManagement_OnClick">
-                        <TextBlock>加入管理</TextBlock>
+                        <TextBlock Text="{x:Static locWlc:Localization.JoinManagementLink}"/>
                     </HyperlinkButton> 
                 </StackPanel>
             </StackPanel>

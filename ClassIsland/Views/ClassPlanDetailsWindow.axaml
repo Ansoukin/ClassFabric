@@ -10,8 +10,9 @@
         xmlns:services="clr-namespace:ClassIsland.Core.Abstractions.Services;assembly=ClassIsland.Core"
         xmlns:models="clr-namespace:ClassIsland.Models"
         xmlns:enums="clr-namespace:ClassIsland.Core.Enums;assembly=ClassIsland.Core"
+        xmlns:locUw="clr-namespace:ClassIsland.Assets.Localization.Windows.UtilityWindows"
         mc:Ignorable="d"
-        Header="课表详细信息"
+        Header="{x:Static locUw:Localization.ClassPlanDetailsHeader}"
         d:DataContext="{d:DesignInstance local:ClassPlanDetailsWindow}"
         HostHeight="500" HostWidth="800">
     <Grid RowDefinitions="Auto,*">
@@ -41,7 +42,7 @@
                 </Style>
             </DataGrid.Styles>
             <DataGrid.Columns>
-                <DataGridTemplateColumn Header="时间">
+                <DataGridTemplateColumn Header="{x:Static locUw:Localization.ClassPlanDetailsTimeColumn}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock VerticalAlignment="Center" Margin="4">
@@ -54,7 +55,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
-                <DataGridTextColumn Header="科目" Binding="{Binding Subject.Name}"/>
+                <DataGridTextColumn Header="{x:Static locUw:Localization.ClassPlanDetailsSubjectColumn}" Binding="{Binding Subject.Name}"/>
             </DataGrid.Columns>
         </DataGrid>
 
@@ -69,10 +70,10 @@
                       Data="{Binding ViewModel.SelectedLesson}">
             <TabControl HorizontalContentAlignment="Stretch"
                         Classes="compact">
-                <TabItem Header="附加设置结果">
+                <TabItem Header="{x:Static locUw:Localization.ClassPlanDetailsAttachedTab}">
                     <Grid RowDefinitions="Auto,Auto,*" HorizontalAlignment="Stretch">
                         <WrapPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Stretch">
-                            <ci:Field Label="要查看的附加设置">
+                            <ci:Field Label="{x:Static locUw:Localization.ClassPlanDetailsAttachedFieldLabel}">
                                 <ComboBox SelectedItem="{Binding ViewModel.SelectedControlInfo}"
                                           ItemsSource="{x:Static services:IAttachedSettingsHostService.RegisteredControls}"
                                           MinWidth="150"
@@ -84,7 +85,7 @@
                                     </ComboBox.ItemTemplate>
                                 </ComboBox>
                             </ci:Field>
-                            <Button ToolTip.Tip="刷新"
+                            <Button ToolTip.Tip="{x:Static locUw:Localization.CommonRefresh}"
                                     Margin="8 0 0 0"
                                     VerticalAlignment="Center"
                                     HorizontalAlignment="Right"
@@ -94,7 +95,7 @@
                         </WrapPanel>
                         <TextBlock Grid.Row="1" TextWrapping="Wrap"
                                    Margin="4">
-                            <Run Text="以下的附加设置将按从上到下的顺序使用。" /><LineBreak />
+                            <Run Text="{x:Static locUw:Localization.ClassPlanDetailsOrderNote}" /><LineBreak />
                             <Run Text="{Binding ViewModel.Summary}" />
                         </TextBlock>
                         <ListBox Grid.Row="2"
@@ -180,13 +181,13 @@
                 Grid.Row="0" >
             <Grid>
                 <StackPanel Orientation="Horizontal" Margin="8">
-                    <TextBlock Text="课表详细信息" Theme="{StaticResource TitleTextBlockStyle}"
+                    <TextBlock Text="{x:Static locUw:Localization.ClassPlanDetailsHeader}" Theme="{StaticResource TitleTextBlockStyle}"
                                HorizontalAlignment="Center"
                                VerticalAlignment="Center"
                                FontSize="24"
                                FontWeight="Medium"/>
                 </StackPanel>
-                <Button ToolTip.Tip="刷新"
+                <Button ToolTip.Tip="{x:Static locUw:Localization.CommonRefresh}"
                         VerticalAlignment="Center"
                         HorizontalAlignment="Right"
                         Theme="{StaticResource TransparentButton}"

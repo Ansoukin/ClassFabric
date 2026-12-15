@@ -110,6 +110,7 @@
         <Folder Include="Assets\Localization\Windows\ClassChanging\" />
         <Folder Include="Assets\Localization\Windows\TutorialEditor\" />
         <Folder Include="Assets\Localization\Views\DataTransfer\" />
+        <Folder Include="Assets\Localization\Views\MainView\" />
         <Folder Include="Assets\Localization\Controls\Components\" />
         <Folder Include="Assets\Localization\Controls\NotificationProviders\" />
         <Folder Include="Assets\Localization\Controls\SpeechProviderSettingsControls\" />
@@ -120,6 +121,8 @@
         <Folder Include="Assets\Localization\Services\ProfileTransfer\" />
         <Folder Include="Assets\Localization\Services\Plugins\" />
         <Folder Include="Assets\Localization\Windows\SettingsWindow\" />
+        <Folder Include="Assets\Localization\Windows\Welcome\" />
+        <Folder Include="Assets\Localization\Windows\UtilityWindows\" />
         <Folder Include="Models\Logging\" />
         <Folder Include="Models\Native\" />
         <Folder Include="Models\TimeRules\" />
@@ -161,6 +164,7 @@
 <AvaloniaResource Remove="Assets\Localization\Windows\ClassChanging\Localization.Windows.ClassChanging.resx" />
 <AvaloniaResource Remove="Assets\Localization\Windows\TutorialEditor\Localization.Windows.TutorialEditor.resx" />
 <AvaloniaResource Remove="Assets\Localization\Views\DataTransfer\Localization.Views.DataTransfer.resx" />
+        <AvaloniaResource Remove="Assets\Localization\Views\MainView\Localization.Views.MainView.resx" />
         <AvaloniaResource Remove="Assets\Localization\Controls\Components\Localization.Controls.Components.resx" />
         <AvaloniaResource Remove="Assets\Localization\Controls\NotificationProviders\Localization.Controls.NotificationProviders.resx" />
         <AvaloniaResource Remove="Assets\Localization\Controls\SpeechProviderSettingsControls\Localization.Controls.SpeechProviderSettingsControls.resx" />
@@ -171,6 +175,8 @@
         <AvaloniaResource Remove="Assets\Localization\Services\ProfileTransfer\Localization.Services.ProfileTransfer.resx" />
         <AvaloniaResource Remove="Assets\Localization\Services\Plugins\Localization.Services.Plugins.resx" />
         <AvaloniaResource Remove="Assets\Localization\Windows\SettingsWindow\Localization.Windows.SettingsWindow.resx" />
+        <AvaloniaResource Remove="Assets\Localization\Windows\Welcome\Localization.Windows.Welcome.resx" />
+        <AvaloniaResource Remove="Assets\Localization\Windows\UtilityWindows\Localization.Windows.UtilityWindows.resx" />
         <None Include="Assets\AppLogo.png" CopyToOutputDirectory="Always" CopyToPublishDirectory="Always" PublishFolderType="Resource" />
     </ItemGroup>
     <ItemGroup Condition="'$(ClassIslandBundleAssetsInAssembly)' == 'true'">
@@ -221,6 +227,7 @@
 <None Include="Assets\Localization\Windows\ClassChanging\Localization.Windows.ClassChanging.resx" />
 <None Include="Assets\Localization\Windows\TutorialEditor\Localization.Windows.TutorialEditor.resx" />
 <None Include="Assets\Localization\Views\DataTransfer\Localization.Views.DataTransfer.resx" />
+        <None Include="Assets\Localization\Views\MainView\Localization.Views.MainView.resx" />
         <None Include="Assets\Localization\Controls\Components\Localization.Controls.Components.resx" />
         <None Include="Assets\Localization\Controls\NotificationProviders\Localization.Controls.NotificationProviders.resx" />
         <None Include="Assets\Localization\Controls\SpeechProviderSettingsControls\Localization.Controls.SpeechProviderSettingsControls.resx" />
@@ -231,6 +238,8 @@
         <None Include="Assets\Localization\Services\ProfileTransfer\Localization.Services.ProfileTransfer.resx" />
         <None Include="Assets\Localization\Services\Plugins\Localization.Services.Plugins.resx" />
         <None Include="Assets\Localization\Windows\SettingsWindow\Localization.Windows.SettingsWindow.resx" />
+        <None Include="Assets\Localization\Windows\Welcome\Localization.Windows.Welcome.resx" />
+        <None Include="Assets\Localization\Windows\UtilityWindows\Localization.Windows.UtilityWindows.resx" />
     </ItemGroup>
     <ItemGroup Condition="'$(TrimAssets)'=='true'">
         <Resource Remove="Assets\Fonts\*.ttf" />

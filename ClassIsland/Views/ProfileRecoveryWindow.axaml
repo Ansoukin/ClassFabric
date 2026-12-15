@@ -3,6 +3,7 @@
              xmlns:ci="http://classisland.tech/schemas/xaml/core"
              xmlns:icons="using:ClassIsland.Core.Icons"
              xmlns:vm="clr-namespace:ClassIsland.ViewModels"
+             xmlns:locUw="clr-namespace:ClassIsland.Assets.Localization.Windows.UtilityWindows"
              x:Class="ClassIsland.Views.ProfileRecoveryWindow"
              x:DataType="vm:ProfileRecoveryViewModel"
              Header="ClassFabric"
@@ -18,18 +19,18 @@
                                FontSize="28" Width="32" Height="32"
                                Foreground="{DynamicResource SystemFillColorCriticalBrush}"/>
                 <StackPanel Grid.Column="1" Grid.Row="0" Spacing="8">
-                    <TextBlock Text="无法加载档案" Theme="{StaticResource SubtitleTextBlockStyle}"/>
+                    <TextBlock Text="{x:Static locUw:Localization.ProfileRecoveryTitle}" Theme="{StaticResource SubtitleTextBlockStyle}"/>
                     <TextBlock Text="{Binding Message}" TextWrapping="Wrap"/>
                 </StackPanel>
                 <StackPanel Grid.Column="1" Grid.Row="1" Spacing="8" Margin="0 20 0 0"
                             IsVisible="{Binding CanSwitchProfile}">
-                    <TextBlock Text="选择其他档案"/>
+                    <TextBlock Text="{x:Static locUw:Localization.ProfileRecoveryChooseOtherLabel}"/>
                     <ComboBox ItemsSource="{Binding Profiles}"
                               SelectedItem="{Binding SelectedProfile}"
-                              PlaceholderText="请选择档案"
-                              AutomationProperties.Name="选择其他档案"
+                              PlaceholderText="{x:Static locUw:Localization.ProfileRecoverySelectPlaceholder}"
+                              AutomationProperties.Name="{x:Static locUw:Localization.ProfileRecoveryChooseOtherLabel}"
                               HorizontalAlignment="Stretch"/>
-                    <TextBlock Text="选择或新建档案后将重启应用。" TextWrapping="Wrap"
+                    <TextBlock Text="{x:Static locUw:Localization.ProfileRecoveryRestartHint}" TextWrapping="Wrap"
                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                 </StackPanel>
                 <TextBlock Grid.Column="1" Grid.Row="2" Margin="0 12 0 0"
@@ -41,11 +42,11 @@
         <Border Grid.Row="1" Padding="20,12"
                 Background="{DynamicResource LayerOnMicaBaseAltFillColorDefaultBrush}">
             <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
-                <Button Content="退出" Command="{Binding ExitCommand}" MinWidth="88" IsCancel="True"/>
-                <Button Content="恢复备份" Command="{Binding RestoreBackupCommand}" MinWidth="88"/>
-                <Button Content="新建档案" Command="{Binding CreateProfileCommand}"
+                <Button Content="{x:Static locUw:Localization.CommonExit}" Command="{Binding ExitCommand}" MinWidth="88" IsCancel="True"/>
+                <Button Content="{x:Static locUw:Localization.CommonRestoreBackup}" Command="{Binding RestoreBackupCommand}" MinWidth="88"/>
+                <Button Content="{x:Static locUw:Localization.ProfileRecoveryCreateButton}" Command="{Binding CreateProfileCommand}"
                         IsVisible="{Binding CanSwitchProfile}" MinWidth="88"/>
-                <Button Content="使用所选档案" Command="{Binding SelectProfileCommand}"
+                <Button Content="{x:Static locUw:Localization.ProfileRecoveryUseSelectedButton}" Command="{Binding SelectProfileCommand}"
                         IsVisible="{Binding CanSwitchProfile}" Classes="accent" MinWidth="120"
                         IsDefault="True"/>
             </StackPanel>

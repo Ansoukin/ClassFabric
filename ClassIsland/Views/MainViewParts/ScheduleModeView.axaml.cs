@@ -1,6 +1,7 @@
 using System;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using ClassIsland.Assets.Localization.Views.MainView;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Extensions.UI;
@@ -42,13 +43,13 @@ public partial class ScheduleModeView : ViewBase
         try
         {
             _profileService.SaveProfile(() => _profileService.Profile.ScheduleType = previous);
-            ToastsHelper.ShowToast(this, value == ScheduleType.Schedule ? "已切换到日程模式。" : "已切换到经典模式。");
+            ToastsHelper.ShowToast(this, value == ScheduleType.Schedule ? Localization.ScheduleModeSwitchedScheduleToast : Localization.ScheduleModeSwitchedClassicToast);
         }
         catch (Exception exception)
         {
             ClassicRadio.IsChecked = previous == ScheduleType.Classic;
             ScheduleRadio.IsChecked = previous == ScheduleType.Schedule;
-            ToastsHelper.ShowErrorToast(this, "无法切换课程模式", exception);
+            ToastsHelper.ShowErrorToast(this, Localization.ScheduleModeSwitchFailedToast, exception);
         }
     }
 }

@@ -10,6 +10,7 @@ using Avalonia.Interactivity;
 using Avalonia.Labs.Input;
 using Avalonia.Markup.Xaml;
 using Avalonia.Platform;
+using ClassIsland.Assets.Localization.Windows.Welcome;
 using ClassIsland.Core.Extensions.UI;
 using ClassIsland.Core;
 using ClassIsland.Core.Abstractions.Controls;
@@ -223,10 +224,10 @@ public partial class WelcomeWindow : ViewBase, IFANavigationPageFactory
         e.Cancel = true;
         var r = await new FAContentDialog()
         {
-            Title = "退出 ClassFabric",
-            Content = "您需要完成设置才能开始使用本应用。关闭此窗口将直接退出应用。",
-            PrimaryButtonText = "退出",
-            SecondaryButtonText = "取消",
+            Title = Localization.ExitConfirmTitle,
+            Content = Localization.ExitConfirmContent,
+            PrimaryButtonText = Localization.ExitConfirmPrimary,
+            SecondaryButtonText = Localization.CommonCancel,
             DefaultButton = FAContentDialogButton.Primary
         }.ShowAsyncAuto(TopLevel.GetTopLevel(this));
         if (r != FAContentDialogResult.Primary)

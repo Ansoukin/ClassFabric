@@ -6,14 +6,15 @@
              xmlns:ci="http://classisland.tech/schemas/xaml/core"
              xmlns:converters="clr-namespace:ClassIsland.Converters"
              xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+             xmlns:locMv="clr-namespace:ClassIsland.Assets.Localization.Views.MainView"
              x:Class="ClassIsland.Views.MainViewParts.SubjectPickerView"
              ci:ViewHostAssist.DrawerMaxWidth="480"
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance viewModels:SubjectPickerViewModel}"
              ci:ViewHostAssist.DrawerContentHeightRatio="0.7"
-             Header="选择科目">
+             Header="{x:Static locMv:Localization.SubjectPickerTitle}">
     <NavigationPage.TopCommandBar>
-        <Button Theme="{StaticResource TransparentButton}" ToolTip.Tip="更多选项"
+        <Button Theme="{StaticResource TransparentButton}" ToolTip.Tip="{x:Static locMv:Localization.CommonMoreOptions}"
                 Click="MoreButton_OnClick">
             <ci:FluentIcon Glyph="{ci:FI MoreHorizontalRegular}"/>
         </Button>
@@ -24,7 +25,7 @@
         <converters:SubjectDetailsConverter x:Key="SubjectDetailsConverter"/>
     </ci:ViewBase.Resources>
     <Grid RowDefinitions="Auto,*" RowSpacing="10" Margin="0,0,0,8">
-        <TextBox PlaceholderText="搜索或新建科目"
+        <TextBox PlaceholderText="{x:Static locMv:Localization.SubjectPickerSearchPlaceholder}"
                  Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
         <DockPanel Grid.Row="1">
             <DockPanel.Styles>
@@ -35,7 +36,7 @@
                     <Setter Property="DockPanel.Dock" Value="Top"/>
                 </Style>
             </DockPanel.Styles>
-            <TextBlock DockPanel.Dock="Top" Text="找不到符合条件的科目。:(" LineHeight="20"
+            <TextBlock DockPanel.Dock="Top" Text="{x:Static locMv:Localization.SubjectPickerEmptySearchHint}" LineHeight="20"
                        Margin="0,0,0,4" IsVisible="{Binding !Subjects.Count}"/>
             <Button x:Name="createSubject" Classes.empty="{Binding !Subjects.Count}"
                     HorizontalAlignment="Stretch" VerticalAlignment="Top"

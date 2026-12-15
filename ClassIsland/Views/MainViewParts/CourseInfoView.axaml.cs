@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
+using ClassIsland.Assets.Localization.Views.MainView;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Abstractions.Services.Management;
@@ -62,7 +63,7 @@ public partial class CourseInfoView : ViewBase
         }
 
         _ = clipboard.SetTextAsync(text);
-        ToastsHelper.ShowToast(this, "已复制到剪贴板。");
+        ToastsHelper.ShowToast(this, Localization.CopiedToClipboardToast);
     }
 
     private async void EditButton_OnClick(object? sender, RoutedEventArgs e)
@@ -83,8 +84,8 @@ public partial class CourseInfoView : ViewBase
         }
 
         var menu = new MenuFlyout();
-        menu.Items.Add(CreateAction("编辑当天课程", async () => await OpenDailyEditorAsync()));
-        menu.Items.Add(CreateAction("编辑所有课程", async () => await OpenEditorAsync(_viewModel.ResolvedScheduleItemId)));
+        menu.Items.Add(CreateAction(Localization.CourseEditTodayAction, async () => await OpenDailyEditorAsync()));
+        menu.Items.Add(CreateAction(Localization.CourseEditAllAction, async () => await OpenEditorAsync(_viewModel.ResolvedScheduleItemId)));
         if (sender is Control anchor)
         {
             menu.ShowAt(anchor);
@@ -109,7 +110,7 @@ public partial class CourseInfoView : ViewBase
         }
 
         var menu = new MenuFlyout();
-        menu.Items.Add(CreateAction("禁用当天课程", async () =>
+        menu.Items.Add(CreateAction(Localization.CourseDisableTodayAction, async () =>
         {
             var id = EnsureDailyOverride(_viewModel.ResolvedScheduleItemId);
             var daily = _profileService.Profile.ScheduleItems.GetValueOrDefault(id);
@@ -129,17 +130,17 @@ public partial class CourseInfoView : ViewBase
                         }
                     });
                     _viewModel.SwitchToScheduleItem(id);
-                    var message = daily.IsEnabled ? "已启用当天课程。" : "已禁用当天课程。";
-                    ToastsHelper.ShowToast(this, created ? $"已创建分叉课程。{message}" : message);
+                    var message = daily.IsEnabled ? Localization.CourseEnabledTodayToast : Localization.CourseDisabledTodayToast;
+                    ToastsHelper.ShowToast(this, created ? string.Format(Localization.CourseForkedPrefixFmt, message) : message);
                 }
                 catch (Exception exception)
                 {
-                    ToastsHelper.ShowErrorToast(this, "无法保存课程修改", exception);
+                    ToastsHelper.ShowErrorToast(this, Localization.SaveCourseChangesFailedToast, exception);
                 }
             }
             await Task.CompletedTask;
         }));
-        menu.Items.Add(CreateAction("禁用所有课程", () =>
+        menu.Items.Add(CreateAction(Localization.CourseDisableAllAction, () =>
         {
             ToggleEnabled(_viewModel.Item);
             return Task.CompletedTask;
@@ -164,11 +165,11 @@ public partial class CourseInfoView : ViewBase
         try
         {
             _profileService.SaveProfile(() => item.IsEnabled = oldValue);
-            ToastsHelper.ShowToast(this, item.IsEnabled ? "已启用课程。" : "已禁用课程。");
+            ToastsHelper.ShowToast(this, item.IsEnabled ? Localization.CourseEnabledToast : Localization.CourseDisabledToast);
         }
         catch (Exception exception)
         {
-            ToastsHelper.ShowErrorToast(this, "无法保存课程修改", exception);
+            ToastsHelper.ShowErrorToast(this, Localization.SaveCourseChangesFailedToast, exception);
         }
     }
 
@@ -197,14 +198,14 @@ public partial class CourseInfoView : ViewBase
             });
             if (created)
             {
-                ToastsHelper.ShowToast(this, "已创建分叉课程。");
+                ToastsHelper.ShowToast(this, Localization.CourseForkedToast);
             }
             await OpenEditorAsync(id);
             _viewModel.SwitchToScheduleItem(id);
         }
         catch (Exception exception)
         {
-            ToastsHelper.ShowErrorToast(this, "无法创建当天课程覆盖", exception);
+            ToastsHelper.ShowErrorToast(this, Localization.CourseCreateDailyOverrideFailedToast, exception);
         }
     }
 

@@ -15,6 +15,7 @@
           xmlns:icons="using:ClassIsland.Core.Icons"
           xmlns:models="clr-namespace:ClassIsland.Models"
           xmlns:locS="clr-namespace:ClassIsland.Assets.Localization.SettingsPage"
+          xmlns:locSw="clr-namespace:ClassIsland.Assets.Localization.Windows.SettingsWindow"
           d:DataContext="{d:DesignInstance local:SettingsWindowNew}"
           mc:Ignorable="d"
           Header="{x:Static locS:Localization.Title}" HostHeight="550" HostWidth="1240"
@@ -264,15 +265,15 @@
                         <TextBox Name="SettingsSearchBox"
                                  Grid.Column="0"
                                  Margin="0 0 4 0"
-                                 PlaceholderText="在此键入搜索设置项"
+                                 PlaceholderText="{x:Static locSw:Localization.SearchBoxPlaceholder}"
                                  TextChanged="SettingsSearchBox_OnTextChanged"
                                  KeyDown="SettingsSearchBox_OnKeyDown"/>
                         <Button Name="SettingsSearchButton"
                                 Grid.Column="1"
                                 Theme="{StaticResource TransparentButton}"
                                 Width="40" Height="36"
-                                AutomationProperties.Name="搜索设置项"
-                                ToolTip.Tip="搜索设置项"
+                                AutomationProperties.Name="{x:Static locSw:Localization.SearchSettingsButtonTip}"
+                                ToolTip.Tip="{x:Static locSw:Localization.SearchSettingsButtonTip}"
                                 Click="SettingsSearchButton_OnClick">
                             <commands:FluentIcon Glyph="{x:Static icons:FluentIcons.SearchRegular}"/>
                         </Button>

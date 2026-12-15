@@ -1,4 +1,5 @@
 using System;
+using ClassIsland.Assets.Localization.Views.MainView;
 using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace ClassIsland.ViewModels;
@@ -19,7 +20,7 @@ public partial class MainViewViewModel
             // Match the profile editor's week numbering, which uses Saturday as its reference.
             var referenceDate = ScheduleWeekStart.AddDays(5).ToDateTime(TimeOnly.MinValue);
             var week = (int)Math.Ceiling((referenceDate - _calendarSettings.Settings.SingleWeekStartTime).TotalDays / 7);
-            return $"第 {week} 周";
+            return string.Format(Localization.ScheduleWeekCaptionFmt, week);
         }
     }
 

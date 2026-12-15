@@ -1,0 +1,532 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <!-- ========== 共用词条（UtilityWindows 共用） ========== -->
+  <data name="CommonOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="CommonCancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="CommonDelete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="CommonRefresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="CommonExit" xml:space="preserve">
+    <value>Exit</value>
+  </data>
+  <data name="CommonRestoreBackup" xml:space="preserve">
+    <value>Restore backup</value>
+  </data>
+  <data name="CommonOperationSucceededToast" xml:space="preserve">
+    <value>Operation completed successfully.</value>
+  </data>
+  <!-- ========== 恢复模式（RecoveryWindow / HomePage / RecoverBackupPage） ========== -->
+  <data name="RecoveryWindowHeader" xml:space="preserve">
+    <value>Recovery</value>
+  </data>
+  <data name="RecoveryHomeTitle" xml:space="preserve">
+    <value>Choose an option</value>
+  </data>
+  <data name="RecoveryHomeDescription" xml:space="preserve">
+    <value>Select an action to continue.</value>
+  </data>
+  <data name="RecoveryContinueNormal" xml:space="preserve">
+    <value>Continue to ClassFabric</value>
+  </data>
+  <data name="RecoveryContinueSafe" xml:space="preserve">
+    <value>Continue in Safe Mode</value>
+  </data>
+  <data name="RecoveryContinueSafeDescription" xml:space="preserve">
+    <value>Disable all plugins and automation features.</value>
+  </data>
+  <data name="RecoveryContinueDiagnostic" xml:space="preserve">
+    <value>Continue in Diagnostic Mode</value>
+  </data>
+  <data name="RecoveryContinueDiagnosticDescription" xml:space="preserve">
+    <value>Record detailed logs and enable console output.</value>
+  </data>
+  <data name="RecoveryOpenLogFolder" xml:space="preserve">
+    <value>Open log folder</value>
+  </data>
+  <data name="RecoveryRestoreBackupDescription" xml:space="preserve">
+    <value>Restore configuration files from a previous healthy backup.</value>
+  </data>
+  <data name="RecoveryRollBack" xml:space="preserve">
+    <value>Roll back</value>
+  </data>
+  <data name="RecoveryRollBackDescription" xml:space="preserve">
+    <value>Roll back to a previous version of ClassFabric</value>
+  </data>
+  <data name="RecoveryCleanTempFiles" xml:space="preserve">
+    <value>Clear temporary files</value>
+  </data>
+  <data name="RecoveryCleanTempFilesDescription" xml:space="preserve">
+    <value>Delete all cache and temporary files.</value>
+  </data>
+  <data name="RecoveryResetSettings" xml:space="preserve">
+    <value>Reset app settings</value>
+  </data>
+  <data name="RecoveryResetSettingsDescription" xml:space="preserve">
+    <value>Reset app settings without affecting profiles, components, automations, or plugins.</value>
+  </data>
+  <data name="RecoveryResetConfigs" xml:space="preserve">
+    <value>Reset all configurations</value>
+  </data>
+  <data name="RecoveryResetConfigsDescription" xml:space="preserve">
+    <value>Reset all app configurations, including settings, components, automations, and plugins, without affecting profiles.</value>
+  </data>
+  <data name="RecoveryResetAll" xml:space="preserve">
+    <value>Reset all data</value>
+  </data>
+  <data name="RecoveryResetAllDescription" xml:space="preserve">
+    <value>Reset all app data and restore to initial state.</value>
+  </data>
+  <data name="RecoveryCheckInstallationsFailedFmt" xml:space="preserve">
+    <value>Unable to check the status of other installations: {0}</value>
+  </data>
+  <data name="RecoveryRollbackUnavailableLine" xml:space="preserve">
+    <value>The "Roll back" option will be unavailable.</value>
+  </data>
+  <data name="RecoveryCleanTempFilesConfirm" xml:space="preserve">
+    <value>This will delete all cache and temporary files and cannot be undone. Are you sure you want to continue?</value>
+  </data>
+  <data name="RecoveryCleanTempFilesFailedToast" xml:space="preserve">
+    <value>Unable to clear temporary files</value>
+  </data>
+  <data name="RecoveryResetSettingsConfirmFmt" xml:space="preserve">
+    <value>This will reset app settings and cannot be undone. Profiles, components, automations, and plugins are not affected. Are you sure?{0}{0}To confirm, type "{1}" below.</value>
+  </data>
+  <data name="RecoveryResetSettingsPhrase" xml:space="preserve">
+    <value>Confirm reset app settings</value>
+  </data>
+  <data name="RecoveryResetSettingsFailedToast" xml:space="preserve">
+    <value>Unable to reset app settings</value>
+  </data>
+  <data name="RecoveryResetConfigsConfirmFmt" xml:space="preserve">
+    <value>This will reset all configurations except profiles, including components and automations. Are you sure?{0}{0}To confirm, type "{1}" below.</value>
+  </data>
+  <data name="RecoveryResetConfigsPhrase" xml:space="preserve">
+    <value>Confirm reset all configurations</value>
+  </data>
+  <data name="RecoveryResetAllConfirmFmt" xml:space="preserve">
+    <value>This will reset all app data and restore to initial state, including profiles, settings, components, automations, and plugins, and cannot be undone. Are you sure?{0}{0}To confirm, type "{1}" below.</value>
+  </data>
+  <data name="RecoveryResetAllPhrase" xml:space="preserve">
+    <value>Confirm reset all data</value>
+  </data>
+  <data name="RecoveryFeatureInDevelopmentToast" xml:space="preserve">
+    <value>This feature is still in development.</value>
+  </data>
+  <data name="RecoveryBackTip" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="RecoverySelectBackupTitle" xml:space="preserve">
+    <value>Select a backup to restore</value>
+  </data>
+  <data name="RecoveryModeIncremental" xml:space="preserve">
+    <value>Incremental restore: overwrite existing files from backup while keeping newly added files</value>
+  </data>
+  <data name="RecoveryModeFull" xml:space="preserve">
+    <value>Full restore: restore completely to the selected backup without keeping newly added files</value>
+  </data>
+  <data name="RecoveryRestoreSelectedBackupButton" xml:space="preserve">
+    <value>Restore selected backup</value>
+  </data>
+  <data name="RecoveryRestoreBackupConfirmFmt" xml:space="preserve">
+    <value>Are you sure you want to restore app configurations to backup "{0}"? This action cannot be undone.</value>
+  </data>
+  <data name="RecoveryRestoreBackupFailedToast" xml:space="preserve">
+    <value>Unable to restore backup</value>
+  </data>
+  <!-- ========== 崩溃报告窗口（CrashWindow） ========== -->
+  <data name="CrashWindowHeader" xml:space="preserve">
+    <value>ClassFabric Crash Report</value>
+  </data>
+  <data name="CrashTitleWithKaomoji" xml:space="preserve">
+    <value>ClassFabric encountered an error (&gt;_&lt;)</value>
+  </data>
+  <data name="CrashTitlePlain" xml:space="preserve">
+    <value>ClassFabric encountered an error</value>
+  </data>
+  <data name="CrashDescription" xml:space="preserve">
+    <value>ClassFabric encountered a critical error and cannot continue running normally. You can save the error details below to seek help. If you believe this is a bug in the app, click "Report issue" below.</value>
+  </data>
+  <data name="CrashCriticalInfoBar" xml:space="preserve">
+    <value>This exception cannot be ignored. You need to restart or exit the app. We apologize for the inconvenience.</value>
+  </data>
+  <data name="CrashDebugButton" xml:space="preserve">
+    <value>Debug</value>
+  </data>
+  <data name="CrashIgnoreButton" xml:space="preserve">
+    <value>Ignore</value>
+  </data>
+  <data name="CrashExitAppButton" xml:space="preserve">
+    <value>Exit app</value>
+  </data>
+  <data name="CrashRestartAppButton" xml:space="preserve">
+    <value>Restart app</value>
+  </data>
+  <data name="CrashCopyButton" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="CrashFeedbackButton" xml:space="preserve">
+    <value>Report issue</value>
+  </data>
+  <!-- ========== 档案恢复窗口（ProfileRecoveryWindow & ViewModel） ========== -->
+  <data name="ProfileRecoveryTitle" xml:space="preserve">
+    <value>Unable to load profile</value>
+  </data>
+  <data name="ProfileRecoveryChooseOtherLabel" xml:space="preserve">
+    <value>Select another profile</value>
+  </data>
+  <data name="ProfileRecoverySelectPlaceholder" xml:space="preserve">
+    <value>Select a profile</value>
+  </data>
+  <data name="ProfileRecoveryRestartHint" xml:space="preserve">
+    <value>The app will restart after selecting or creating a profile.</value>
+  </data>
+  <data name="ProfileRecoveryCreateButton" xml:space="preserve">
+    <value>New profile</value>
+  </data>
+  <data name="ProfileRecoveryUseSelectedButton" xml:space="preserve">
+    <value>Use selected profile</value>
+  </data>
+  <data name="ProfileRecoveryManagedMessage" xml:space="preserve">
+    <value>The school-managed profile cannot be used in this version. Try restoring a backup, using a compatible version of ClassFabric, or contacting your administrator.</value>
+  </data>
+  <data name="ProfileRecoveryDowngradeMessage" xml:space="preserve">
+    <value>This profile was updated by a newer version and cannot be used in the current version. Please select another profile, create a new one, or restore a backup.</value>
+  </data>
+  <data name="ProfileRecoveryIncompleteMessage" xml:space="preserve">
+    <value>Profile update was not completed, so startup cannot continue. You can select another profile, create a new one, or restore a backup.</value>
+  </data>
+  <data name="ProfileRecoveryNoOtherProfilesError" xml:space="preserve">
+    <value>No other profiles are available. You can create a new profile or restore a backup.</value>
+  </data>
+  <data name="ProfileRecoveryReadListError" xml:space="preserve">
+    <value>Unable to read the profile list. Check if the profiles folder is accessible, or exit and try again.</value>
+  </data>
+  <data name="ProfileRecoverySelectedTooNewError" xml:space="preserve">
+    <value>The selected profile also requires a newer version. Please select another profile or create a new one.</value>
+  </data>
+  <data name="ProfileRecoveryCannotUseSelectedError" xml:space="preserve">
+    <value>Unable to use the selected profile. Check whether the file is readable and settings can be saved, or choose another profile.</value>
+  </data>
+  <data name="ProfileRecoveryNewProfileFilePrefix" xml:space="preserve">
+    <value>NewProfile</value>
+  </data>
+  <data name="ProfileRecoveryCreateFailedError" xml:space="preserve">
+    <value>Unable to create a new profile or save the selection. Check available disk space and folder write permissions, then try again.</value>
+  </data>
+  <!-- ========== 身份验证窗口（AuthorizeWindow） ========== -->
+  <data name="AuthVerifyIdentityTitle" xml:space="preserve">
+    <value>Verify your identity</value>
+  </data>
+  <data name="AuthVerifyIdentityDescription" xml:space="preserve">
+    <value>To continue, verify your identity using one of the methods below.</value>
+  </data>
+  <data name="AuthEditMethodsTitle" xml:space="preserve">
+    <value>Edit authentication methods</value>
+  </data>
+  <data name="AuthEditMethodsDescription" xml:space="preserve">
+    <value>Edit the authentication methods required for this action.</value>
+  </data>
+  <data name="AuthAddMethodButton" xml:space="preserve">
+    <value>Add method</value>
+  </data>
+  <data name="AuthContinueWithFmt" xml:space="preserve">
+    <value>Continue with {0}</value>
+  </data>
+  <data name="AuthDeleteConfirmTitle" xml:space="preserve">
+    <value>Delete this authentication method?</value>
+  </data>
+  <data name="AuthDeleteConfirmDescription" xml:space="preserve">
+    <value>This action cannot be undone.</value>
+  </data>
+  <data name="AuthRequireAtLeastOneToast" xml:space="preserve">
+    <value>Please add at least one authentication method.</value>
+  </data>
+  <data name="AuthValidationFailedToast" xml:space="preserve">
+    <value>Authentication method validation failed. Please check the configuration.</value>
+  </data>
+  <!-- ========== 课表详细信息窗口（ClassPlanDetailsWindow） ========== -->
+  <data name="ClassPlanDetailsHeader" xml:space="preserve">
+    <value>Class Plan Details</value>
+  </data>
+  <data name="ClassPlanDetailsTimeColumn" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="ClassPlanDetailsSubjectColumn" xml:space="preserve">
+    <value>Subject</value>
+  </data>
+  <data name="ClassPlanDetailsAttachedTab" xml:space="preserve">
+    <value>Attached settings</value>
+  </data>
+  <data name="ClassPlanDetailsAttachedFieldLabel" xml:space="preserve">
+    <value>Attached setting to inspect</value>
+  </data>
+  <data name="ClassPlanDetailsOrderNote" xml:space="preserve">
+    <value>The attached settings below are applied in top-to-bottom order.</value>
+  </data>
+  <data name="ClassPlanDetailsBreakInitial" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="ClassPlanDetailsSummaryDefault" xml:space="preserve">
+    <value>Summary: Uses settings from [Settings] or defaults.</value>
+  </data>
+  <data name="ClassPlanDetailsSummaryTargetFmt" xml:space="preserve">
+    <value>Summary: Uses settings from the {0}.</value>
+  </data>
+  <data name="ClassPlanDetailsTargetLesson" xml:space="preserve">
+    <value>lesson</value>
+  </data>
+  <data name="ClassPlanDetailsTargetSubject" xml:space="preserve">
+    <value>subject</value>
+  </data>
+  <data name="ClassPlanDetailsTargetTimePoint" xml:space="preserve">
+    <value>time point</value>
+  </data>
+  <data name="ClassPlanDetailsTargetClassPlan" xml:space="preserve">
+    <value>class plan</value>
+  </data>
+  <data name="ClassPlanDetailsTargetTimeLayout" xml:space="preserve">
+    <value>time layout</value>
+  </data>
+  <!-- ========== 时间校准窗口（TimeAdjustmentWindow） ========== -->
+  <data name="TimeAdjustmentHeader" xml:space="preserve">
+    <value>Align with Bell</value>
+  </data>
+  <data name="TimeAdjustmentTargetTime" xml:space="preserve">
+    <value>Target time</value>
+  </data>
+  <data name="TimeAdjustmentAlignNextBellTip" xml:space="preserve">
+    <value>Align to next bell</value>
+  </data>
+  <data name="TimeAdjustmentAlignNextMinuteTip" xml:space="preserve">
+    <value>Align to next whole minute</value>
+  </data>
+  <data name="TimeAdjustmentCurrentTime" xml:space="preserve">
+    <value>Current time</value>
+  </data>
+  <data name="TimeAdjustmentOffsetLabel" xml:space="preserve">
+    <value>Time offset</value>
+  </data>
+  <data name="TimeAdjustmentOffsetUnit" xml:space="preserve">
+    <value>s</value>
+  </data>
+  <data name="TimeAdjustmentCalibrateTip" xml:space="preserve">
+    <value>Calibrate</value>
+  </data>
+  <data name="TimeAdjustmentHintLine1" xml:space="preserve">
+    <value>When the target time or corresponding bell arrives, press the button above to calibrate.</value>
+  </data>
+  <data name="TimeAdjustmentHintLine2" xml:space="preserve">
+    <value>Calibration adjusts the time offset so the current time matches the target time.</value>
+  </data>
+  <!-- ========== 日志查看窗口（AppLogsWindow） ========== -->
+  <data name="AppLogsHeader" xml:space="preserve">
+    <value>Logs</value>
+  </data>
+  <data name="AppLogsLevelCritical" xml:space="preserve">
+    <value>Critical</value>
+  </data>
+  <data name="AppLogsLevelError" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="AppLogsLevelWarning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="AppLogsLevelInfo" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="AppLogsLevelDebug" xml:space="preserve">
+    <value>Debug</value>
+  </data>
+  <data name="AppLogsLevelTrace" xml:space="preserve">
+    <value>Trace</value>
+  </data>
+  <data name="AppLogsLevelUnknown" xml:space="preserve">
+    <value>???</value>
+  </data>
+  <data name="AppLogsFilterWatermark" xml:space="preserve">
+    <value>Filter logs…</value>
+  </data>
+  <data name="AppLogsTimeColumn" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="AppLogsLevelColumn" xml:space="preserve">
+    <value>Level</value>
+  </data>
+  <data name="AppLogsCategoryColumn" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="AppLogsMessageColumn" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="AppLogsClearButton" xml:space="preserve">
+    <value>Clear logs</value>
+  </data>
+  <data name="AppLogsCopySelectedButton" xml:space="preserve">
+    <value>Copy selected</value>
+  </data>
+  <data name="AppLogsCopiedToastFmt" xml:space="preserve">
+    <value>Copied {0} log entries to the clipboard.</value>
+  </data>
+  <data name="AppLogsCopyFailedToast" xml:space="preserve">
+    <value>Unable to copy logs to the clipboard.</value>
+  </data>
+  <!-- ========== 翻新范围配置弹窗（RefreshingScopesConfigDialog） ========== -->
+  <data name="RefreshingScopesHeader" xml:space="preserve">
+    <value>Edit Refresh Scope</value>
+  </data>
+  <data name="RefreshingScopesTitle" xml:space="preserve">
+    <value>Select items to keep during refresh</value>
+  </data>
+  <data name="RefreshingScopesSubtitle" xml:space="preserve">
+    <value>The selected items below will not be deleted during refresh.</value>
+  </data>
+  <data name="RefreshingScopesClassPlansTab" xml:space="preserve">
+    <value>Class plans</value>
+  </data>
+  <data name="RefreshingScopesTimeLayoutsTab" xml:space="preserve">
+    <value>Time layouts</value>
+  </data>
+  <!-- ========== 截图助手窗口（ScreenshotHelperWindow） ========== -->
+  <data name="ScreenshotHeader" xml:space="preserve">
+    <value>Screenshot</value>
+  </data>
+  <data name="ScreenshotWindowField" xml:space="preserve">
+    <value>Window</value>
+  </data>
+  <data name="ScreenshotSaveFolderField" xml:space="preserve">
+    <value>Save folder</value>
+  </data>
+  <data name="ScreenshotScaleField" xml:space="preserve">
+    <value>Scale</value>
+  </data>
+  <data name="ScreenshotActionButton" xml:space="preserve">
+    <value>Capture</value>
+  </data>
+  <data name="ScreenshotSelectValidWindowToast" xml:space="preserve">
+    <value>Please select a valid window first.</value>
+  </data>
+</root>

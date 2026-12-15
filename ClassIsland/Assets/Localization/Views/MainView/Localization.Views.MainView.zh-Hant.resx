@@ -1,0 +1,635 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <!-- ========== 共用词条（MainView 共用） ========== -->
+  <data name="CommonCancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="CommonDelete" xml:space="preserve">
+    <value>刪除</value>
+  </data>
+  <data name="CommonCopy" xml:space="preserve">
+    <value>複製</value>
+  </data>
+  <data name="CommonEdit" xml:space="preserve">
+    <value>編輯</value>
+  </data>
+  <data name="CommonRename" xml:space="preserve">
+    <value>重新命名</value>
+  </data>
+  <data name="CommonRefresh" xml:space="preserve">
+    <value>重新整理</value>
+  </data>
+  <data name="CommonMoreOptions" xml:space="preserve">
+    <value>更多選項</value>
+  </data>
+  <data name="UnspecifiedSubject" xml:space="preserve">
+    <value>未指定科目</value>
+  </data>
+  <data name="PreviousWeek" xml:space="preserve">
+    <value>上一週</value>
+  </data>
+  <data name="NextWeek" xml:space="preserve">
+    <value>下一週</value>
+  </data>
+  <data name="ScheduleModeClassic" xml:space="preserve">
+    <value>經典</value>
+  </data>
+  <data name="ScheduleModeSchedule" xml:space="preserve">
+    <value>行程</value>
+  </data>
+  <data name="ManageSubjectsMenu" xml:space="preserve">
+    <value>管理科目…</value>
+  </data>
+  <data name="CourseInfoTitle" xml:space="preserve">
+    <value>課程資訊</value>
+  </data>
+  <data name="EndTimeMustBeAfterStartToast" xml:space="preserve">
+    <value>結束時間必須晚於開始時間。</value>
+  </data>
+  <data name="SaveCourseChangesFailedToast" xml:space="preserve">
+    <value>無法儲存課程變更</value>
+  </data>
+  <data name="CreateCourseFailedToast" xml:space="preserve">
+    <value>無法新建課程</value>
+  </data>
+  <data name="DeleteCourseFailedToast" xml:space="preserve">
+    <value>無法刪除課程</value>
+  </data>
+  <data name="DuplicateCourseFailedToast" xml:space="preserve">
+    <value>無法複製課程</value>
+  </data>
+  <data name="DeleteCourseTitle" xml:space="preserve">
+    <value>刪除課程</value>
+  </data>
+  <data name="DeleteCourseConfirmContent" xml:space="preserve">
+    <value>刪除後，此課程的所有重複安排都將被移除。</value>
+  </data>
+  <!-- ========== 主视图框架与导航（MainView） ========== -->
+  <data name="NavToday" xml:space="preserve">
+    <value>今天</value>
+  </data>
+  <data name="NavWeek" xml:space="preserve">
+    <value>本週</value>
+  </data>
+  <data name="NavMore" xml:space="preserve">
+    <value>更多</value>
+  </data>
+  <data name="MainViewEditingScheduleHeader" xml:space="preserve">
+    <value>正在編輯課表</value>
+  </data>
+  <data name="MainViewOpenPageFailedToast" xml:space="preserve">
+    <value>無法開啟此頁面，請重新選擇頁面後重試。</value>
+  </data>
+  <data name="MainViewCannotEditCourseToast" xml:space="preserve">
+    <value>目前無法編輯課程，請檢查檔案編輯權限。</value>
+  </data>
+  <data name="MainViewCannotEditProfileToast" xml:space="preserve">
+    <value>目前無法編輯檔案，請檢查檔案編輯權限。</value>
+  </data>
+  <data name="MainViewCurrentProfileMenuFmt" xml:space="preserve">
+    <value>目前檔案：{0}</value>
+  </data>
+  <data name="MainViewScheduleModeMenuFmt" xml:space="preserve">
+    <value>課程模式：{0}</value>
+  </data>
+  <data name="MainViewImportExportMenu" xml:space="preserve">
+    <value>匯入/匯出課表</value>
+  </data>
+  <!-- ========== 主视图页面（More / CommandBar / Today / Week） ========== -->
+  <data name="MoreEditProfile" xml:space="preserve">
+    <value>編輯檔案…</value>
+  </data>
+  <data name="MoreLoadTempClassPlan" xml:space="preserve">
+    <value>載入臨時課表…</value>
+  </data>
+  <data name="MoreClassSwap" xml:space="preserve">
+    <value>換課…</value>
+  </data>
+  <data name="MoreEnterEditMode" xml:space="preserve">
+    <value>編輯主介面…</value>
+  </data>
+  <data name="MoreSettings" xml:space="preserve">
+    <value>應用設定…</value>
+  </data>
+  <data name="MoreRestart" xml:space="preserve">
+    <value>重新啟動</value>
+  </data>
+  <data name="MoreExit" xml:space="preserve">
+    <value>結束</value>
+  </data>
+  <data name="CommandBarEditScheduleTip" xml:space="preserve">
+    <value>編輯課表</value>
+  </data>
+  <data name="CommandBarAddCourseTip" xml:space="preserve">
+    <value>新增課程</value>
+  </data>
+  <data name="CommandBarFinishEditingTip" xml:space="preserve">
+    <value>完成編輯</value>
+  </data>
+  <data name="TodayAdjustSelectedDateTip" xml:space="preserve">
+    <value>調整所選日期課程</value>
+  </data>
+  <data name="TodayNoLessonsHint" xml:space="preserve">
+    <value>這一天沒有課程安排</value>
+  </data>
+  <data name="WeekThisWeekButton" xml:space="preserve">
+    <value>本週</value>
+  </data>
+  <data name="WeekReturnToCurrentTip" xml:space="preserve">
+    <value>返回本週</value>
+  </data>
+  <data name="WeekEditingHint" xml:space="preserve">
+    <value>點擊課程開始編輯，長按後拖曳課程</value>
+  </data>
+  <data name="WeekCannotMoveCourseToast" xml:space="preserve">
+    <value>無法移動到此日期或時間，請檢查課程的時間與啟用範圍。</value>
+  </data>
+  <data name="WeekSaveMoveFailedToast" xml:space="preserve">
+    <value>無法儲存課程移動</value>
+  </data>
+  <data name="WeekCreateOverrideFailedToast" xml:space="preserve">
+    <value>無法建立臨時覆蓋課程，請重新選擇課程後重試。</value>
+  </data>
+  <data name="WeekCreatedOverrideToast" xml:space="preserve">
+    <value>已建立臨時覆蓋課程。</value>
+  </data>
+  <data name="WeekCreateOverrideErrorToast" xml:space="preserve">
+    <value>無法建立課程覆蓋</value>
+  </data>
+  <!-- ========== 日历与周次视图模型（Calendar & ScheduleWeek VM） ========== -->
+  <data name="CalendarDayDescriptionFmt" xml:space="preserve">
+    <value>{0:yyyy年M月d日 dddd}，{1} 節課</value>
+  </data>
+  <data name="CalendarDayTodaySuffix" xml:space="preserve">
+    <value>，今天</value>
+  </data>
+  <data name="CalendarDaySelectedSuffix" xml:space="preserve">
+    <value>，已選取</value>
+  </data>
+  <data name="CalendarLessonCountSummaryFmt" xml:space="preserve">
+    <value>共{0}節課</value>
+  </data>
+  <data name="CalendarAdjustedEmptyFmt" xml:space="preserve">
+    <value>{0}，已調課為無課</value>
+  </data>
+  <data name="CalendarAdjustedFromDateFmt" xml:space="preserve">
+    <value>{0}，已從{1:yyyy年M月d日}調課</value>
+  </data>
+  <data name="CalendarCaptionDateFormat" xml:space="preserve">
+    <value>yyyy年M月</value>
+  </data>
+  <data name="CalendarPreviousMonth" xml:space="preserve">
+    <value>上個月</value>
+  </data>
+  <data name="CalendarNextMonth" xml:space="preserve">
+    <value>下個月</value>
+  </data>
+  <data name="CalendarCollapseMonth" xml:space="preserve">
+    <value>收合月曆</value>
+  </data>
+  <data name="CalendarExpandMonth" xml:space="preserve">
+    <value>展開月曆</value>
+  </data>
+  <data name="WeekdayMon" xml:space="preserve">
+    <value>一</value>
+  </data>
+  <data name="WeekdayTue" xml:space="preserve">
+    <value>二</value>
+  </data>
+  <data name="WeekdayWed" xml:space="preserve">
+    <value>三</value>
+  </data>
+  <data name="WeekdayThu" xml:space="preserve">
+    <value>四</value>
+  </data>
+  <data name="WeekdayFri" xml:space="preserve">
+    <value>五</value>
+  </data>
+  <data name="WeekdaySat" xml:space="preserve">
+    <value>六</value>
+  </data>
+  <data name="WeekdaySun" xml:space="preserve">
+    <value>日</value>
+  </data>
+  <data name="ScheduleWeekCaptionFmt" xml:space="preserve">
+    <value>第 {0} 週</value>
+  </data>
+  <!-- ========== 课程编辑与详情（CourseEdit & CourseInfo） ========== -->
+  <data name="CourseTempOverrideTitle" xml:space="preserve">
+    <value>臨時覆蓋</value>
+  </data>
+  <data name="CourseRemoveReplacement" xml:space="preserve">
+    <value>解除替換</value>
+  </data>
+  <data name="CourseConvertToNormal" xml:space="preserve">
+    <value>轉換為一般課程</value>
+  </data>
+  <data name="CourseSubjectLabel" xml:space="preserve">
+    <value>科目</value>
+  </data>
+  <data name="CourseLocationLabel" xml:space="preserve">
+    <value>上課地點</value>
+  </data>
+  <data name="CourseLocationEmptyHint" xml:space="preserve">
+    <value>留空時將使用科目設定的上課地點。</value>
+  </data>
+  <data name="CourseStartTimeLabel" xml:space="preserve">
+    <value>開始時間</value>
+  </data>
+  <data name="CourseEndTimeLabel" xml:space="preserve">
+    <value>結束時間</value>
+  </data>
+  <data name="CourseEnableCheckBox" xml:space="preserve">
+    <value>啟用此課程</value>
+  </data>
+  <data name="CourseReplacementRemovedToast" xml:space="preserve">
+    <value>已移除替換課程，原課程已恢復。</value>
+  </data>
+  <data name="CourseRemoveReplacementFailedToast" xml:space="preserve">
+    <value>無法移除替換課程</value>
+  </data>
+  <data name="CourseConvertedToNormalToast" xml:space="preserve">
+    <value>已轉換為一般課程。</value>
+  </data>
+  <data name="CourseConvertToNormalFailedToast" xml:space="preserve">
+    <value>無法轉換為一般課程</value>
+  </data>
+  <data name="CourseForkAndReplace" xml:space="preserve">
+    <value>分叉並替換</value>
+  </data>
+  <data name="CourseDuplicatedToast" xml:space="preserve">
+    <value>已複製課程。</value>
+  </data>
+  <data name="CourseCreateDailyOverrideFailedWarning" xml:space="preserve">
+    <value>無法建立當天的課程覆蓋。</value>
+  </data>
+  <data name="CourseDailyOverrideCreatedToast" xml:space="preserve">
+    <value>已建立當天課程覆蓋。</value>
+  </data>
+  <data name="CourseSaveOverrideFailedToast" xml:space="preserve">
+    <value>無法儲存課程覆蓋</value>
+  </data>
+  <data name="CourseEditNotFoundError" xml:space="preserve">
+    <value>找不到要編輯的課程。</value>
+  </data>
+  <data name="CourseEditReplacementMissingFmt" xml:space="preserve">
+    <value>原課程已不存在（{0:yyyy年M月d日}）</value>
+  </data>
+  <data name="CourseEditReplacementFmt" xml:space="preserve">
+    <value>替換 {0:yyyy年M月d日} 的「{1}」課程</value>
+  </data>
+  <data name="CourseEditDurationFmt" xml:space="preserve">
+    <value>課程持續 {0} 小時 {1} 分鐘。</value>
+  </data>
+  <data name="CopiedToClipboardToast" xml:space="preserve">
+    <value>已複製到剪貼簿。</value>
+  </data>
+  <data name="CourseEditTodayAction" xml:space="preserve">
+    <value>編輯當天課程</value>
+  </data>
+  <data name="CourseEditAllAction" xml:space="preserve">
+    <value>編輯所有課程</value>
+  </data>
+  <data name="CourseDisableTodayAction" xml:space="preserve">
+    <value>停用當天課程</value>
+  </data>
+  <data name="CourseDisableAllAction" xml:space="preserve">
+    <value>停用所有課程</value>
+  </data>
+  <data name="CourseEnabledTodayToast" xml:space="preserve">
+    <value>已啟用當天課程。</value>
+  </data>
+  <data name="CourseDisabledTodayToast" xml:space="preserve">
+    <value>已停用當天課程。</value>
+  </data>
+  <data name="CourseForkedPrefixFmt" xml:space="preserve">
+    <value>已建立分叉課程。{0}</value>
+  </data>
+  <data name="CourseEnabledToast" xml:space="preserve">
+    <value>已啟用課程。</value>
+  </data>
+  <data name="CourseDisabledToast" xml:space="preserve">
+    <value>已停用課程。</value>
+  </data>
+  <data name="CourseForkedToast" xml:space="preserve">
+    <value>已建立分叉課程。</value>
+  </data>
+  <data name="CourseCreateDailyOverrideFailedToast" xml:space="preserve">
+    <value>無法建立當天課程覆蓋</value>
+  </data>
+  <data name="CourseEnableAction" xml:space="preserve">
+    <value>啟用</value>
+  </data>
+  <data name="CourseDisableAction" xml:space="preserve">
+    <value>停用</value>
+  </data>
+  <data name="CourseTeacherUnset" xml:space="preserve">
+    <value>未設定任課老師</value>
+  </data>
+  <data name="CourseLocationUnset" xml:space="preserve">
+    <value>未設定地點</value>
+  </data>
+  <data name="CourseInfoDurationFmt" xml:space="preserve">
+    <value>{0}小時{1}分鐘</value>
+  </data>
+  <!-- ========== 档案管理、模式与导入导出（Profile / Mode / ImportExport） ========== -->
+  <data name="ImportExportTitle" xml:space="preserve">
+    <value>匯入/匯出</value>
+  </data>
+  <data name="ImportContinueDialogTitle" xml:space="preserve">
+    <value>要繼續匯入嗎</value>
+  </data>
+  <data name="ImportContinueDialogContent" xml:space="preserve">
+    <value>您先前已經成功匯入檔案，確定還要繼續匯入嗎？</value>
+  </data>
+  <data name="ImportContinueButton" xml:space="preserve">
+    <value>繼續</value>
+  </data>
+  <data name="ImportExportFailedToast" xml:space="preserve">
+    <value>匯入/匯出失敗</value>
+  </data>
+  <data name="ImportLabel" xml:space="preserve">
+    <value>匯入</value>
+  </data>
+  <data name="ExportLabel" xml:space="preserve">
+    <value>匯出</value>
+  </data>
+  <data name="ExecuteLabel" xml:space="preserve">
+    <value>執行</value>
+  </data>
+  <data name="ProfileManagementTitle" xml:space="preserve">
+    <value>檔案管理</value>
+  </data>
+  <data name="ProfileSwitchTitle" xml:space="preserve">
+    <value>切換檔案</value>
+  </data>
+  <data name="ProfileSwitchConfirmFmt" xml:space="preserve">
+    <value>切換到「{0}」需要重新啟動應用程式。是否繼續？</value>
+  </data>
+  <data name="ProfileSwitchAndRestart" xml:space="preserve">
+    <value>切換並重啟</value>
+  </data>
+  <data name="ProfileSwitchFailedToast" xml:space="preserve">
+    <value>無法切換檔案</value>
+  </data>
+  <data name="ProfileNewMenu" xml:space="preserve">
+    <value>新建檔案</value>
+  </data>
+  <data name="ProfileOpenFolder" xml:space="preserve">
+    <value>開啟資料夾</value>
+  </data>
+  <data name="ProfileNameLabel" xml:space="preserve">
+    <value>檔案名稱</value>
+  </data>
+  <data name="ProfileCreateButton" xml:space="preserve">
+    <value>新建</value>
+  </data>
+  <data name="ProfileAlreadyExistsToast" xml:space="preserve">
+    <value>同名檔案已經存在。</value>
+  </data>
+  <data name="ProfileCreateFailedToast" xml:space="preserve">
+    <value>無法建立檔案</value>
+  </data>
+  <data name="ProfileCopySuffix" xml:space="preserve">
+    <value> - 複本.json</value>
+  </data>
+  <data name="ProfileCopyFailedToast" xml:space="preserve">
+    <value>無法複製檔案</value>
+  </data>
+  <data name="ProfileRenameTitle" xml:space="preserve">
+    <value>重新命名檔案</value>
+  </data>
+  <data name="ProfileRenameFailedToast" xml:space="preserve">
+    <value>無法重新命名檔案</value>
+  </data>
+  <data name="ProfileDeleteActiveWarningToast" xml:space="preserve">
+    <value>無法刪除目前正在使用的檔案。</value>
+  </data>
+  <data name="ProfileDeleteTitle" xml:space="preserve">
+    <value>刪除檔案</value>
+  </data>
+  <data name="ProfileDeleteConfirmFmt" xml:space="preserve">
+    <value>確定要刪除「{0}」嗎？此操作無法復原。</value>
+  </data>
+  <data name="ProfileDeleteFailedToast" xml:space="preserve">
+    <value>無法刪除檔案</value>
+  </data>
+  <data name="ScheduleModeTitle" xml:space="preserve">
+    <value>課程模式</value>
+  </data>
+  <data name="ScheduleModeWarningTitle" xml:space="preserve">
+    <value>注意！</value>
+  </data>
+  <data name="ScheduleModeClassicWarningMessage" xml:space="preserve">
+    <value>經典課程模式在行動裝置上支援有限，無法直接編輯課表。</value>
+  </data>
+  <data name="ScheduleModeSwitchedScheduleToast" xml:space="preserve">
+    <value>已切換至行程模式。</value>
+  </data>
+  <data name="ScheduleModeSwitchedClassicToast" xml:space="preserve">
+    <value>已切換至經典模式。</value>
+  </data>
+  <data name="ScheduleModeSwitchFailedToast" xml:space="preserve">
+    <value>無法切換課程模式</value>
+  </data>
+  <!-- ========== 科目管理、编辑与选择器（SubjectEdit / Management / Picker） ========== -->
+  <data name="SubjectEditTitle" xml:space="preserve">
+    <value>編輯科目</value>
+  </data>
+  <data name="SubjectNameLabel" xml:space="preserve">
+    <value>科目名稱</value>
+  </data>
+  <data name="SubjectShortNameLabel" xml:space="preserve">
+    <value>簡稱</value>
+  </data>
+  <data name="SubjectIconLabel" xml:space="preserve">
+    <value>圖示</value>
+  </data>
+  <data name="SubjectThemeColorLabel" xml:space="preserve">
+    <value>主題色</value>
+  </data>
+  <data name="SubjectTeacherLabel" xml:space="preserve">
+    <value>任課老師</value>
+  </data>
+  <data name="SubjectLocationLabel" xml:space="preserve">
+    <value>地點</value>
+  </data>
+  <data name="SubjectIsOutdoorCheckBox" xml:space="preserve">
+    <value>此科目為戶外課程</value>
+  </data>
+  <data name="SubjectSaveFailedToast" xml:space="preserve">
+    <value>無法儲存科目</value>
+  </data>
+  <data name="SubjectDuplicatedToast" xml:space="preserve">
+    <value>已複製科目。</value>
+  </data>
+  <data name="SubjectCopyFailedToast" xml:space="preserve">
+    <value>無法複製科目</value>
+  </data>
+  <data name="SubjectDeleteTitle" xml:space="preserve">
+    <value>刪除科目</value>
+  </data>
+  <data name="SubjectDeleteConfirmContent" xml:space="preserve">
+    <value>使用此科目的課程將顯示為「未指定科目」。</value>
+  </data>
+  <data name="SubjectDeleteFailedToast" xml:space="preserve">
+    <value>無法刪除科目</value>
+  </data>
+  <data name="SubjectManagementTitle" xml:space="preserve">
+    <value>科目管理</value>
+  </data>
+  <data name="SubjectManagementNewTip" xml:space="preserve">
+    <value>新建科目</value>
+  </data>
+  <data name="SubjectManagementEmptyHint" xml:space="preserve">
+    <value>還沒有科目，點擊右上角按鈕新建。</value>
+  </data>
+  <data name="SubjectPickerTitle" xml:space="preserve">
+    <value>選擇科目</value>
+  </data>
+  <data name="SubjectPickerSearchPlaceholder" xml:space="preserve">
+    <value>搜尋或新建科目</value>
+  </data>
+  <data name="SubjectPickerEmptySearchHint" xml:space="preserve">
+    <value>找不到符合條件的科目。:(</value>
+  </data>
+  <data name="SubjectPickerCreateFmt" xml:space="preserve">
+    <value>建立科目「{0}」</value>
+  </data>
+  <!-- ========== 调课反馈（ScheduleAdjustmentViewModel） ========== -->
+  <data name="ScheduleAdjustmentProfileSwitchedFeedback" xml:space="preserve">
+    <value>目前檔案已切換，請重新選擇要調課的日期。</value>
+  </data>
+  <data name="ScheduleAdjustmentCannotEditFeedback" xml:space="preserve">
+    <value>目前無法調整課程，請檢查檔案的編輯權限。</value>
+  </data>
+  <data name="ScheduleAdjustmentAppliedFmt" xml:space="preserve">
+    <value>已將 {0:M月d日} 調課為 {1:M月d日} 的課程。</value>
+  </data>
+  <data name="ScheduleAdjustmentSetEmptyFmt" xml:space="preserve">
+    <value>已將 {0:M月d日} 設為無課，可透過「移除調課」恢復。</value>
+  </data>
+  <data name="ScheduleAdjustmentRemovedFmt" xml:space="preserve">
+    <value>已移除 {0:M月d日} 的調課。</value>
+  </data>
+  <data name="ScheduleAdjustmentSaveFailedFeedback" xml:space="preserve">
+    <value>調課未能儲存，請檢查檔案是否可寫入後重試。</value>
+  </data>
+</root>

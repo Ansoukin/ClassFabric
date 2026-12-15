@@ -5,6 +5,7 @@
              xmlns:welcomePages="clr-namespace:ClassIsland.Views.WelcomePages"
              xmlns:views="clr-namespace:ClassIsland.Views"
              xmlns:ci="http://classisland.tech/schemas/xaml/core"
+             xmlns:locWlc="clr-namespace:ClassIsland.Assets.Localization.Windows.Welcome"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="ClassIsland.Views.WelcomePages.FinishPage">
     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
@@ -27,7 +28,7 @@
                 <Border VerticalAlignment="Center">
                     <StackPanel Classes="settings-container animated-intro" MaxWidth="600">
                         <Image Source="/Assets/Demo_MainMenu.png" Margin="0 0 0 4"/>
-                        <TextBlock Text="点击任务栏托盘图标可以打开应用主菜单。" 
+                        <TextBlock Text="{x:Static locWlc:Localization.FinishSlide1Text}" 
                                    HorizontalAlignment="Center"
                         />
                     </StackPanel>
@@ -35,17 +36,17 @@
                 <Border VerticalAlignment="Center">
                     <StackPanel Classes="settings-container animated-intro" MaxWidth="600">
                         <Image Source="/Assets/Demo_OpenProfileSettingsWindow.png" Margin="0 0 0 4"/>
-                        <TextBlock Text="要编辑课表和时间点，请在应用主菜单中点击【编辑档案】。" 
+                        <TextBlock Text="{x:Static locWlc:Localization.FinishSlide2Text}" 
                                    HorizontalAlignment="Center"
                         />
                     </StackPanel>
                 </Border>
                 <Border VerticalAlignment="Center">
                     <StackPanel Classes="settings-container animated-intro" MaxWidth="600">
-                        <TextBlock Text="完成" HorizontalAlignment="Center"
+                        <TextBlock Text="{x:Static locWlc:Localization.FinishSlide3Title}" HorizontalAlignment="Center"
                                    Margin="0 0 0 4"
                                    Theme="{StaticResource SubtitleTextBlockStyle}"/>
-                        <TextBlock Text="恭喜！应用的基本设置已完成，感谢您选用 ClassFabric。点击【&#xE423;】以结束设置向导。" HorizontalAlignment="Center"/>
+                        <TextBlock Text="{x:Static locWlc:Localization.FinishSlide3Description}" HorizontalAlignment="Center"/>
                     </StackPanel>
                 </Border>
             </Carousel.Items>
@@ -54,13 +55,13 @@
         
         <StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Center">
             <Button Click="ButtonPrevious_OnClick"
-                    ToolTip.Tip="上一步"
+                    ToolTip.Tip="{x:Static locWlc:Localization.CommonPreviousStep}"
                     Content="{ci:FluentIcon &#xE108;, FontSize=18}"
                     Width="48" Height="48"
                     CornerRadius="24"
                     Margin="0 8 0 0"/>
             <Button Click="ButtonNext_OnClick"
-                    ToolTip.Tip="下一步"
+                    ToolTip.Tip="{x:Static locWlc:Localization.CommonNextStep}"
                     Content="{ci:FluentIcon &#xE130;, FontSize=18}"
                     Width="48" Height="48"
                     CornerRadius="24"
@@ -75,7 +76,7 @@
                 </Button.IsVisible>
             </Button>
             <Button Command="{x:Static views:WelcomeWindow.FinishWelcomeWizardCommand}"
-                    ToolTip.Tip="完成"
+                    ToolTip.Tip="{x:Static locWlc:Localization.CommonFinish}"
                     Content="{ci:FluentIcon &#xE423;, FontSize=18}"
                     Width="48" Height="48"
                     CornerRadius="24"

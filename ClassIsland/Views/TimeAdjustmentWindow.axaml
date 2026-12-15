@@ -7,8 +7,9 @@
         xmlns:ci="http://classisland.tech/schemas/xaml/core"
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         xmlns:system="clr-namespace:System;assembly=System.Runtime"
+        xmlns:locUw="clr-namespace:ClassIsland.Assets.Localization.Windows.UtilityWindows"
         mc:Ignorable="d"
-        Header="对齐铃声" HostHeight="330" HostWidth="600"
+        Header="{x:Static locUw:Localization.TimeAdjustmentHeader}" HostHeight="330" HostWidth="600"
         HostStartupLocation="CenterOwner"
         Closed="TimeAdjustmentWindow_OnClosed"
         DataContext="{Binding RelativeSource={RelativeSource Self}}"
@@ -16,18 +17,18 @@
     <Grid RowDefinitions="0.6*,Auto,5*" ColumnDefinitions="*,Auto,*">
         <StackPanel Grid.Row="1" Grid.Column="0" HorizontalAlignment="Right">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom">
-                <TextBlock Text="目标时间" FontSize="14"
+                <TextBlock Text="{x:Static locUw:Localization.TimeAdjustmentTargetTime}" FontSize="14"
                            VerticalAlignment="Bottom"
                            HorizontalAlignment="Left"
                            Margin="0 0 4 0" />
                 <Button Content="{ci:FluentIcon &#xe02f;}"
-                        ToolTip.Tip="对齐到下个铃声"
+                        ToolTip.Tip="{x:Static locUw:Localization.TimeAdjustmentAlignNextBellTip}"
                         Margin="4 0"
                         Padding="4"
                         Click="ButtonAdjustToNextEvent_OnClick"
                         Theme="{StaticResource TransparentButton}"/>
                 <Button Content="{ci:FluentIcon &#xe846;}"
-                        ToolTip.Tip="对齐到下个整分钟"
+                        ToolTip.Tip="{x:Static locUw:Localization.TimeAdjustmentAlignNextMinuteTip}"
                         Margin="4 0"
                         Padding="4"
                         Click="ButtonAdjustToNextMinute_OnClick"
@@ -52,7 +53,7 @@
         <StackPanel Grid.Row="1" Grid.Column="2" HorizontalAlignment="Left"
                     VerticalAlignment="Bottom">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom">
-                <TextBlock Text="当前时间" FontSize="14"
+                <TextBlock Text="{x:Static locUw:Localization.TimeAdjustmentCurrentTime}" FontSize="14"
                            VerticalAlignment="Bottom"
                            HorizontalAlignment="Left"/>
             </StackPanel>
@@ -74,7 +75,7 @@
         <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" VerticalAlignment="Top"
                     HorizontalAlignment="Center"
                     Margin="0 18 0 0">
-            <ci:Field Label="时间偏移" Suffix="秒"
+            <ci:Field Label="{x:Static locUw:Localization.TimeAdjustmentOffsetLabel}" Suffix="{x:Static locUw:Localization.TimeAdjustmentOffsetUnit}"
                       HorizontalAlignment="Center">
                 <NumericUpDown MinWidth="100" HorizontalAlignment="Center"
                                FontSize="15"
@@ -85,15 +86,15 @@
                     Classes="accent"
                     HorizontalAlignment="Center"
                     Content="{ci:FluentIcon &#xe4d2;, FontSize=22}"
-                    ToolTip.Tip="校准"
+                    ToolTip.Tip="{x:Static locUw:Localization.TimeAdjustmentCalibrateTip}"
                     Click="ButtonApplyAdjustment_OnClick"/>
 
             <TextBlock HorizontalAlignment="Center"
                        FontSize="12.5" Opacity="0.75"
                        Margin="0 16 0 0"
                        TextAlignment="Center">
-                <Run Text="当到达目标时间点或对应铃声响起时，按下上方的按钮以进行校准。"/>
-                <LineBreak/><Run Text="校准后，将调整时间偏移，使当前时间更改为目标时间。"/>
+                <Run Text="{x:Static locUw:Localization.TimeAdjustmentHintLine1}"/>
+                <LineBreak/><Run Text="{x:Static locUw:Localization.TimeAdjustmentHintLine2}"/>
             </TextBlock>
         </StackPanel>
     </Grid>

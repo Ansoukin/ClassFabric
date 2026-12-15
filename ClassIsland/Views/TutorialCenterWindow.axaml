@@ -9,9 +9,10 @@
         xmlns:tutorial="clr-namespace:ClassIsland.Core.Models.Tutorial;assembly=ClassIsland.Core"
         xmlns:tutorial1="clr-namespace:ClassIsland.Controls.Tutorial;assembly=ClassIsland"
         xmlns:asyncImageLoader="clr-namespace:AsyncImageLoader;assembly=AsyncImageLoader.Avalonia"
+        xmlns:locTe="clr-namespace:ClassIsland.Assets.Localization.Windows.TutorialEditor"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="ClassIsland.Views.TutorialCenterWindow"
-        Header="教学中心" HostHeight="550" HostWidth="1240"
+        Header="{x:Static locTe:Localization.TutorialCenterTitle}" HostHeight="550" HostWidth="1240"
         d:DataContext="{d:DesignInstance views:TutorialCenterWindow}"
         Icon="/Assets/AppLogo.ico">
     <ci:ViewBase.Resources>
@@ -34,7 +35,7 @@
                         Margin="0 0 6 0">
                 <Button IsVisible="{Binding ViewModel.TutorialService.IsTutorialRunning}"
                         Click="ButtonStopCurrentTutorial_OnClick">
-                    <ci:IconText Glyph="&#xF087;" Text="停止当前教程"/>
+                    <ci:IconText Glyph="&#xF087;" Text="{x:Static locTe:Localization.StopCurrentTutorial}"/>
                 </Button>
             </StackPanel>
         </Grid>
@@ -71,16 +72,21 @@
                                                        Classes="l-instructive" />
                                             <TextBlock FontSize="13"
                                                        Classes="l-instructive">
-                                                已完成<Run Text="{Binding $parent[tutorial1:TutorialStateProvider].CompletedParagraphs}"/>/<Run Text="{Binding Paragraphs.Count}"/>个段落。
+                                                <TextBlock.Text>
+                                                    <MultiBinding StringFormat="{x:Static locTe:Localization.TutorialProgressFmt}">
+                                                        <Binding Path="$parent[tutorial1:TutorialStateProvider].CompletedParagraphs"/>
+                                                        <Binding Path="Paragraphs.Count"/>
+                                                    </MultiBinding>
+                                                </TextBlock.Text>
                                             </TextBlock>
                                             <!-- <ProgressBar Value="{Binding $parent[tutorial1:TutorialStateProvider].CompletedParagraphs, Mode=OneWay}" -->
                                             <!--              Maximum="{Binding Paragraphs.Count, Mode=OneWay}"/> -->
                                             <StackPanel Orientation="Horizontal" Spacing="8"
                                                         Classes="items-valign-center">
-                                                <Button Content="播放教程" Classes="accent"
+                                                <Button Content="{x:Static locTe:Localization.PlayTutorial}" Classes="accent"
                                                         IsEnabled="{Binding !$parent[views:TutorialCenterWindow].ViewModel.TutorialService.IsTutorialRunning}"
                                                         Click="ButtonPlaySelectedTutorial_OnClick"/>
-                                                <TextBlock Text="或者，选择下方的段落播放：" FontSize="13"
+                                                <TextBlock Text="{x:Static locTe:Localization.OrSelectParagraphHint}" FontSize="13"
                                                            Classes="l-instructive"/>
                                             </StackPanel>
                                         </StackPanel>
@@ -109,11 +115,11 @@
                                                             <TextBlock Text="{Binding Title}"
                                                                        ClipToBounds="False"
                                                                        Classes="label" />
-                                                            <TextBlock Text="已完成" Foreground="{DynamicResource AccentFillColorDefaultBrush}"
+                                                            <TextBlock Text="{x:Static locTe:Localization.ParagraphCompleted}" Foreground="{DynamicResource AccentFillColorDefaultBrush}"
                                                                        IsVisible="{Binding $parent[tutorial1:TutorialStateProvider].IsCompleted}"/>
                                                         </StackPanel>
                                                         <Button Grid.Column="1" Content="{ci:FluentIcon &#xEDB9;}"
-                                                                ToolTip.Tip="播放"
+                                                                ToolTip.Tip="{x:Static locTe:Localization.PlayParagraphTip}"
                                                                 Command="{Binding $parent[views:TutorialCenterWindow].PlaySelectedParagraphCommand}"
                                                                 CommandParameter="{Binding}"
                                                                 IsEnabled="{Binding !$parent[views:TutorialCenterWindow].ViewModel.TutorialService.IsTutorialRunning}"

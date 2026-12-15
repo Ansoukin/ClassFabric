@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -287,5 +287,47 @@
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Cancel</value>
+  </data>
+  <data name="TutorialCenterTitle" xml:space="preserve">
+    <value>Tutorial Center</value>
+  </data>
+  <data name="StopCurrentTutorial" xml:space="preserve">
+    <value>Stop current tutorial</value>
+  </data>
+  <data name="TutorialProgressFmt" xml:space="preserve">
+    <value>{0}/{1} sections completed.</value>
+  </data>
+  <data name="PlayTutorial" xml:space="preserve">
+    <value>Play tutorial</value>
+  </data>
+  <data name="OrSelectParagraphHint" xml:space="preserve">
+    <value>Or select a section below to play:</value>
+  </data>
+  <data name="ParagraphCompleted" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="PlayParagraphTip" xml:space="preserve">
+    <value>Play</value>
+  </data>
+  <data name="TutorialControllerTitle" xml:space="preserve">
+    <value>Tutorial controller</value>
+  </data>
+  <data name="TutorialInProgress" xml:space="preserve">
+    <value>Tutorial in progress…</value>
+  </data>
+  <data name="Skip" xml:space="preserve">
+    <value>Skip</value>
+  </data>
+  <data name="SkipTutorialTitle" xml:space="preserve">
+    <value>Skip tutorial</value>
+  </data>
+  <data name="SkipTutorialConfirm" xml:space="preserve">
+    <value>Are you sure you want to skip this tutorial section? You can replay it later from [Main Menu] -&gt; [Tutorials...].</value>
+  </data>
+  <data name="EditTutorialScriptTitle" xml:space="preserve">
+    <value>Edit tutorial script</value>
+  </data>
+  <data name="LuaTutorialScript" xml:space="preserve">
+    <value>Lua tutorial script</value>
   </data>
 </root>

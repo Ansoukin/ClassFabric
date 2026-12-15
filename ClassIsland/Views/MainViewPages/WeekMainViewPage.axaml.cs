@@ -1,6 +1,7 @@
 using System;
 using Avalonia.Interactivity;
 using Avalonia.VisualTree;
+using ClassIsland.Assets.Localization.Views.MainView;
 using ClassIsland.Controls;
 using ClassIsland.Controls.ScheduleWeekEdit;
 using ClassIsland.Core.Abstractions.Controls;
@@ -65,7 +66,7 @@ public partial class WeekMainViewPage : MainViewPageBase
         }
         catch (Exception exception)
         {
-            ToastsHelper.ShowErrorToast(owner, "无法新建课程", exception);
+            ToastsHelper.ShowErrorToast(owner, Localization.CreateCourseFailedToast, exception);
         }
     }
 
@@ -80,12 +81,12 @@ public partial class WeekMainViewPage : MainViewPageBase
         {
             if (!ViewModel.ApplyScheduleWeekEdit(e))
             {
-                ToastsHelper.ShowWarningToast(owner, "无法移动到该日期或时间，请检查课程的时间和启用范围。");
+                ToastsHelper.ShowWarningToast(owner, Localization.WeekCannotMoveCourseToast);
             }
         }
         catch (Exception exception)
         {
-            ToastsHelper.ShowErrorToast(owner, "无法保存课程移动", exception);
+            ToastsHelper.ShowErrorToast(owner, Localization.WeekSaveMoveFailedToast, exception);
         }
     }
 
@@ -99,10 +100,10 @@ public partial class WeekMainViewPage : MainViewPageBase
         }
         var result = await new FAContentDialog
         {
-            Title = "删除课程",
-            Content = "删除后，这门课程的所有重复安排都会被移除。",
-            PrimaryButtonText = "删除",
-            SecondaryButtonText = "取消",
+            Title = Localization.DeleteCourseTitle,
+            Content = Localization.DeleteCourseConfirmContent,
+            PrimaryButtonText = Localization.CommonDelete,
+            SecondaryButtonText = Localization.CommonCancel,
             DefaultButton = FAContentDialogButton.Primary
         }.ShowAsyncAuto();
         if (result != FAContentDialogResult.Primary)
@@ -117,7 +118,7 @@ public partial class WeekMainViewPage : MainViewPageBase
         catch (Exception exception)
         {
             ViewModel.ProfileService.Profile.ScheduleItems.Add(id, item);
-            ToastsHelper.ShowErrorToast(owner, "无法删除课程", exception);
+            ToastsHelper.ShowErrorToast(owner, Localization.DeleteCourseFailedToast, exception);
         }
     }
 
@@ -139,7 +140,7 @@ public partial class WeekMainViewPage : MainViewPageBase
         catch (Exception exception)
         {
             ViewModel.ProfileService.Profile.ScheduleItems.Remove(copyId);
-            ToastsHelper.ShowErrorToast(owner, "无法复制课程", exception);
+            ToastsHelper.ShowErrorToast(owner, Localization.DuplicateCourseFailedToast, exception);
         }
     }
 
@@ -154,18 +155,18 @@ public partial class WeekMainViewPage : MainViewPageBase
             id, e.Date.ToDateTime(TimeOnly.MinValue));
         if (newId == null)
         {
-            ToastsHelper.ShowWarningToast(owner, "无法创建临时覆盖课程，请重新选择课程后重试。");
+            ToastsHelper.ShowWarningToast(owner, Localization.WeekCreateOverrideFailedToast);
             return;
         }
         try
         {
             ViewModel.ProfileService.SaveProfile();
-            ToastsHelper.ShowToast(owner, "已创建临时覆盖课程。");
+            ToastsHelper.ShowToast(owner, Localization.WeekCreatedOverrideToast);
         }
         catch (Exception exception)
         {
             ViewModel.ProfileService.Profile.ScheduleItems.Remove(newId.Value);
-            ToastsHelper.ShowErrorToast(owner, "无法创建课程覆盖", exception);
+            ToastsHelper.ShowErrorToast(owner, Localization.WeekCreateOverrideErrorToast, exception);
         }
     }
 

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using ClassIsland.Assets.Localization.Views.MainView;
 using ClassIsland.Core;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Abstractions.Services;
@@ -51,10 +52,10 @@ public partial class ProfileManagementView : ViewBase
         {
             var result = await new FAContentDialog
             {
-                Title = "切换档案",
-                Content = $"切换到“{entry.Name}”需要重启应用。是否继续？",
-                PrimaryButtonText = "切换并重启",
-                SecondaryButtonText = "取消",
+                Title = Localization.ProfileSwitchTitle,
+                Content = string.Format(Localization.ProfileSwitchConfirmFmt, entry.Name),
+                PrimaryButtonText = Localization.ProfileSwitchAndRestart,
+                SecondaryButtonText = Localization.CommonCancel,
                 DefaultButton = FAContentDialogButton.Primary
             }.ShowAsyncAuto();
             if (result != FAContentDialogResult.Primary)
@@ -69,7 +70,7 @@ public partial class ProfileManagementView : ViewBase
         }
         catch (Exception exception)
         {
-            ToastsHelper.ShowErrorToast(this, "无法切换档案", exception);
+            ToastsHelper.ShowErrorToast(this, Localization.ProfileSwitchFailedToast, exception);
             RefreshProfiles();
         }
         finally
@@ -86,11 +87,11 @@ public partial class ProfileManagementView : ViewBase
         }
 
         var menu = new MenuFlyout();
-        var create = new MenuItem { Header = "新建档案", Icon = new FluentIcon(Core.Icons.FluentIcons.AddRegular) };
+        var create = new MenuItem { Header = Localization.ProfileNewMenu, Icon = new FluentIcon(Core.Icons.FluentIcons.AddRegular) };
         create.Click += async (_, _) => await CreateProfileAsync();
-        var refresh = new MenuItem { Header = "刷新", Icon = new FluentIcon(Core.Icons.FluentIcons.ArrowClockwiseRegular) };
+        var refresh = new MenuItem { Header = Localization.CommonRefresh, Icon = new FluentIcon(Core.Icons.FluentIcons.ArrowClockwiseRegular) };
         refresh.Click += (_, _) => RefreshProfiles();
-        var folder = new MenuItem { Header = "打开文件夹", Icon = new FluentIcon(Core.Icons.FluentIcons.FolderOpenRegular) };
+        var folder = new MenuItem { Header = Localization.ProfileOpenFolder, Icon = new FluentIcon(Core.Icons.FluentIcons.FolderOpenRegular) };
         folder.Click += (_, _) => PlatformServices.LauncherService.LaunchPath(ProfileService.ProfilePath);
         menu.Items.Add(create);
         menu.Items.Add(refresh);
@@ -104,10 +105,10 @@ public partial class ProfileManagementView : ViewBase
         var box = new TextBox();
         var result = await new FAContentDialog
         {
-            Title = "新建档案",
-            Content = new Field { Label = "档案名称", Content = box, Suffix = ".json" },
-            PrimaryButtonText = "新建",
-            SecondaryButtonText = "取消",
+            Title = Localization.ProfileNewMenu,
+            Content = new Field { Label = Localization.ProfileNameLabel, Content = box, Suffix = ".json" },
+            PrimaryButtonText = Localization.ProfileCreateButton,
+            SecondaryButtonText = Localization.CommonCancel,
             DefaultButton = FAContentDialogButton.Primary
         }.ShowAsyncAuto();
         if (result != FAContentDialogResult.Primary || string.IsNullOrWhiteSpace(box.Text))
@@ -118,7 +119,7 @@ public partial class ProfileManagementView : ViewBase
         var path = Path.Combine(ProfileService.ProfilePath, $"{box.Text.Trim()}.json");
         if (File.Exists(path))
         {
-            ToastsHelper.ShowWarningToast(this, "同名档案已经存在。");
+            ToastsHelper.ShowWarningToast(this, Localization.ProfileAlreadyExistsToast);
             return;
         }
 
@@ -131,7 +132,7 @@ public partial class ProfileManagementView : ViewBase
         }
         catch (Exception exception)
         {
-            ToastsHelper.ShowErrorToast(this, "无法创建档案", exception);
+            ToastsHelper.ShowErrorToast(this, Localization.ProfileCreateFailedToast, exception);
         }
     }
 
@@ -143,7 +144,7 @@ public partial class ProfileManagementView : ViewBase
         }
         var source = Path.Combine(ProfileService.ProfilePath, name);
         var target = Path.Combine(ProfileService.ProfilePath,
-            Path.GetFileNameWithoutExtension(name) + " - 副本.json");
+            Path.GetFileNameWithoutExtension(name) + Localization.ProfileCopySuffix);
         try
         {
             File.Copy(source, target, false);
@@ -151,7 +152,7 @@ public partial class ProfileManagementView : ViewBase
         }
         catch (Exception exception)
         {
-            ToastsHelper.ShowErrorToast(this, "无法复制档案", exception);
+            ToastsHelper.ShowErrorToast(this, Localization.ProfileCopyFailedToast, exception);
         }
         await Task.CompletedTask;
     }
@@ -165,10 +166,10 @@ public partial class ProfileManagementView : ViewBase
         var box = new TextBox { Text = Path.GetFileNameWithoutExtension(name) };
         var result = await new FAContentDialog
         {
-            Title = "重命名档案",
-            Content = new Field { Label = "档案名称", Content = box, Suffix = ".json" },
-            PrimaryButtonText = "重命名",
-            SecondaryButtonText = "取消",
+            Title = Localization.ProfileRenameTitle,
+            Content = new Field { Label = Localization.ProfileNameLabel, Content = box, Suffix = ".json" },
+            PrimaryButtonText = Localization.CommonRename,
+            SecondaryButtonText = Localization.CommonCancel,
             DefaultButton = FAContentDialogButton.Primary
         }.ShowAsyncAuto();
         if (result != FAContentDialogResult.Primary || string.IsNullOrWhiteSpace(box.Text))
@@ -180,7 +181,7 @@ public partial class ProfileManagementView : ViewBase
         var target = Path.Combine(ProfileService.ProfilePath, $"{box.Text.Trim()}.json");
         if (File.Exists(target))
         {
-            ToastsHelper.ShowWarningToast(this, "同名档案已经存在。");
+            ToastsHelper.ShowWarningToast(this, Localization.ProfileAlreadyExistsToast);
             return;
         }
         try
@@ -200,7 +201,7 @@ public partial class ProfileManagementView : ViewBase
         }
         catch (Exception exception)
         {
-            ToastsHelper.ShowErrorToast(this, "无法重命名档案", exception);
+            ToastsHelper.ShowErrorToast(this, Localization.ProfileRenameFailedToast, exception);
         }
     }
 
@@ -214,16 +215,16 @@ public partial class ProfileManagementView : ViewBase
                 StringComparison.OrdinalIgnoreCase) ||
             string.Equals(name, _settingsService.Settings.SelectedProfile, StringComparison.OrdinalIgnoreCase))
         {
-            ToastsHelper.ShowWarningToast(this, "无法删除当前正在使用的档案。");
+            ToastsHelper.ShowWarningToast(this, Localization.ProfileDeleteActiveWarningToast);
             return;
         }
 
         var result = await new FAContentDialog
         {
-            Title = "删除档案",
-            Content = $"确定要删除“{name}”吗？此操作无法撤销。",
-            PrimaryButtonText = "删除",
-            SecondaryButtonText = "取消",
+            Title = Localization.ProfileDeleteTitle,
+            Content = string.Format(Localization.ProfileDeleteConfirmFmt, name),
+            PrimaryButtonText = Localization.CommonDelete,
+            SecondaryButtonText = Localization.CommonCancel,
             DefaultButton = FAContentDialogButton.Primary
         }.ShowAsyncAuto();
         if (result != FAContentDialogResult.Primary)
@@ -238,7 +239,7 @@ public partial class ProfileManagementView : ViewBase
         }
         catch (Exception exception)
         {
-            ToastsHelper.ShowErrorToast(this, "无法删除档案", exception);
+            ToastsHelper.ShowErrorToast(this, Localization.ProfileDeleteFailedToast, exception);
         }
     }
 }

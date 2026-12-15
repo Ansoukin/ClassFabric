@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
+using ClassIsland.Assets.Localization.Views.MainView;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Controls;
@@ -81,7 +82,7 @@ public partial class CourseEditView : ViewBase
             if (!_viewModel.Commit() && e.IsCancelable)
             {
                 e.Cancel = true;
-                ToastsHelper.ShowWarningToast(this, "结束时间必须晚于开始时间。");
+                ToastsHelper.ShowWarningToast(this, Localization.EndTimeMustBeAfterStartToast);
             }
         }
         catch (Exception exception)
@@ -90,7 +91,7 @@ public partial class CourseEditView : ViewBase
             {
                 e.Cancel = true;
             }
-            ToastsHelper.ShowErrorToast(this, "无法保存课程修改", exception);
+            ToastsHelper.ShowErrorToast(this, Localization.SaveCourseChangesFailedToast, exception);
         }
     }
 
@@ -102,7 +103,7 @@ public partial class CourseEditView : ViewBase
         }
         catch (Exception exception)
         {
-            ToastsHelper.ShowErrorToast(this, "无法保存课程修改", exception);
+            ToastsHelper.ShowErrorToast(this, Localization.SaveCourseChangesFailedToast, exception);
         }
     }
 
@@ -122,13 +123,13 @@ public partial class CourseEditView : ViewBase
         {
             _isLeaving = true;
             _viewModel.Delete();
-            ToastsHelper.ShowToast(this, "已移除替换课程，原课程已恢复。");
+            ToastsHelper.ShowToast(this, Localization.CourseReplacementRemovedToast);
             await AssociatedViewHost.HideDrawer();
         }
         catch (Exception exception)
         {
             _isLeaving = false;
-            ToastsHelper.ShowErrorToast(this, "无法移除替换课程", exception);
+            ToastsHelper.ShowErrorToast(this, Localization.CourseRemoveReplacementFailedToast, exception);
         }
     }
 
@@ -137,11 +138,11 @@ public partial class CourseEditView : ViewBase
         try
         {
             _viewModel.ConvertToNormal();
-            ToastsHelper.ShowToast(this, "已转换为普通课程。");
+            ToastsHelper.ShowToast(this, Localization.CourseConvertedToNormalToast);
         }
         catch (Exception exception)
         {
-            ToastsHelper.ShowErrorToast(this, "无法转换为普通课程", exception);
+            ToastsHelper.ShowErrorToast(this, Localization.CourseConvertToNormalFailedToast, exception);
         }
     }
 
@@ -169,19 +170,19 @@ public partial class CourseEditView : ViewBase
         var menu = new MenuFlyout();
         var copy = new MenuItem
         {
-            Header = "复制",
+            Header = Localization.CommonCopy,
             Icon = new FluentIcon(ClassIsland.Core.Icons.FluentIcons.CopyRegular)
         };
         copy.Click += async (_, _) => await DuplicateAsync();
         var delete = new MenuItem
         {
-            Header = "删除",
+            Header = Localization.CommonDelete,
             Icon = new FluentIcon(ClassIsland.Core.Icons.FluentIcons.DeleteRegular)
         };
         delete.Click += async (_, _) => await DeleteAsync();
         var fork = new MenuItem
         {
-            Header = "分叉并替换",
+            Header = Localization.CourseForkAndReplace,
             Icon = new FluentIcon(ClassIsland.Core.Icons.FluentIcons.BranchForkRegular),
             IsEnabled = !_viewModel.Item.HasReplacementTarget
         };
@@ -202,11 +203,11 @@ public partial class CourseEditView : ViewBase
         try
         {
             _profileService.SaveProfile(() => _profileService.Profile.ScheduleItems.Remove(id));
-            ToastsHelper.ShowToast(this, "已复制课程。");
+            ToastsHelper.ShowToast(this, Localization.CourseDuplicatedToast);
         }
         catch (Exception exception)
         {
-            ToastsHelper.ShowErrorToast(this, "无法复制课程", exception);
+            ToastsHelper.ShowErrorToast(this, Localization.DuplicateCourseFailedToast, exception);
         }
         await Task.CompletedTask;
     }
@@ -215,10 +216,10 @@ public partial class CourseEditView : ViewBase
     {
         var result = await new FAContentDialog
         {
-            Title = "删除课程",
-            Content = "删除后，这门课程的所有重复安排都会被移除。",
-            PrimaryButtonText = "删除",
-            SecondaryButtonText = "取消",
+            Title = Localization.DeleteCourseTitle,
+            Content = Localization.DeleteCourseConfirmContent,
+            PrimaryButtonText = Localization.CommonDelete,
+            SecondaryButtonText = Localization.CommonCancel,
             DefaultButton = FAContentDialogButton.Primary
         }.ShowAsyncAuto();
         if (result != FAContentDialogResult.Primary)
@@ -235,7 +236,7 @@ public partial class CourseEditView : ViewBase
         catch (Exception exception)
         {
             _isLeaving = false;
-            ToastsHelper.ShowErrorToast(this, "无法删除课程", exception);
+            ToastsHelper.ShowErrorToast(this, Localization.DeleteCourseFailedToast, exception);
         }
     }
 
@@ -246,18 +247,18 @@ public partial class CourseEditView : ViewBase
             oldId, _viewModel.Date.ToDateTime(TimeOnly.MinValue));
         if (newId == null)
         {
-            ToastsHelper.ShowWarningToast(this, "无法创建当天的课程覆盖。");
+            ToastsHelper.ShowWarningToast(this, Localization.CourseCreateDailyOverrideFailedWarning);
             return;
         }
         try
         {
             _profileService.SaveProfile(() => _profileService.Profile.ScheduleItems.Remove(newId.Value));
-            ToastsHelper.ShowToast(this, "已创建当天课程覆盖。");
+            ToastsHelper.ShowToast(this, Localization.CourseDailyOverrideCreatedToast);
             await AssociatedViewHost!.HideDrawer();
         }
         catch (Exception exception)
         {
-            ToastsHelper.ShowErrorToast(this, "无法保存课程覆盖", exception);
+            ToastsHelper.ShowErrorToast(this, Localization.CourseSaveOverrideFailedToast, exception);
         }
     }
 }

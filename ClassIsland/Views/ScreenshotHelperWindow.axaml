@@ -4,12 +4,13 @@
           xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
           xmlns:ci="http://classisland.tech/schemas/xaml/core"
           xmlns:views="clr-namespace:ClassIsland.Views"
+          xmlns:locUw="clr-namespace:ClassIsland.Assets.Localization.Windows.UtilityWindows"
           mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
           x:Class="ClassIsland.Views.ScreenshotHelperWindow"
-          Header="截图"
+          Header="{x:Static locUw:Localization.ScreenshotHeader}"
           d:DataContext="{d:DesignInstance views:ScreenshotHelperWindow}">
     <StackPanel Spacing="4">
-        <ci:Field Label="窗口">
+        <ci:Field Label="{x:Static locUw:Localization.ScreenshotWindowField}">
             <ComboBox ItemsSource="{Binding ViewModel.Windows}"
                       SelectedItem="{Binding ViewModel.SelectedWindow}">
                 <ComboBox.ItemTemplate>
@@ -23,15 +24,15 @@
                 </ComboBox.ItemTemplate>
             </ComboBox>
         </ci:Field>
-        <ci:Field Label="保存文件夹">
+        <ci:Field Label="{x:Static locUw:Localization.ScreenshotSaveFolderField}">
             <TextBox Text="{Binding ViewModel.ImageBasePath}"/>
         </ci:Field>
-        <ci:Field Label="缩放">
+        <ci:Field Label="{x:Static locUw:Localization.ScreenshotScaleField}">
             <NumericUpDown Value="{Binding ViewModel.Scale, Converter={x:Static ci:NotNaNConverter.Instance}}"/>
         </ci:Field>
         <Grid>
-            <Button HorizontalAlignment="Left" Click="ButtonRefresh_OnClick">刷新</Button>
-            <Button HorizontalAlignment="Right" Classes="accent" Click="ButtonScreenshot_OnClick">截图</Button>
+            <Button HorizontalAlignment="Left" Click="ButtonRefresh_OnClick" Content="{x:Static locUw:Localization.CommonRefresh}"/>
+            <Button HorizontalAlignment="Right" Classes="accent" Click="ButtonScreenshot_OnClick" Content="{x:Static locUw:Localization.ScreenshotActionButton}"/>
         </Grid>
     </StackPanel>
 </ci:ViewBase>

@@ -9,6 +9,7 @@ using Avalonia.Data.Converters;
 using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
 using Avalonia.Reactive;
+using ClassIsland.Assets.Localization.Windows.UtilityWindows;
 using ClassIsland.Core;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Controls;
@@ -47,13 +48,13 @@ public partial class AppLogsWindow : ViewBase
     
     public static readonly FuncValueConverter<LogLevel, string> LogLevelToNameConverter = new(x => x switch
     {
-        LogLevel.Trace => "追踪",
-        LogLevel.Debug => "调试",
-        LogLevel.Information => "信息",
-        LogLevel.Warning => "警告",
-        LogLevel.Error => "错误",
-        LogLevel.Critical => "灾难",
-        LogLevel.None => "？？？",
+        LogLevel.Trace => Localization.AppLogsLevelTrace,
+        LogLevel.Debug => Localization.AppLogsLevelDebug,
+        LogLevel.Information => Localization.AppLogsLevelInfo,
+        LogLevel.Warning => Localization.AppLogsLevelWarning,
+        LogLevel.Error => Localization.AppLogsLevelError,
+        LogLevel.Critical => Localization.AppLogsLevelCritical,
+        LogLevel.None => Localization.AppLogsLevelUnknown,
         _ => throw new ArgumentOutOfRangeException(nameof(x), x, null)
     });
     
@@ -106,12 +107,12 @@ public partial class AppLogsWindow : ViewBase
         {
             var logs = DataGridMain.SelectedItems.Cast<object?>().Select(x => x?.ToString() ?? "").ToList();
             TopLevel.GetTopLevel(this)?.Clipboard?.SetTextAsync(string.Join(Environment.NewLine, logs));
-            this.ShowSuccessToast($"已将 {logs.Count} 条日志复制到剪贴板。");
+            this.ShowSuccessToast(string.Format(Localization.AppLogsCopiedToastFmt, logs.Count));
         }
         catch (Exception ex)
         {
             App.GetService<ILogger<AppLogsWindow>>().LogError(ex, "无法复制日志到剪切板。");
-            this.ShowErrorToast("无法复制日志到剪切板。", ex);
+            this.ShowErrorToast(Localization.AppLogsCopyFailedToast, ex);
         }
     }
 

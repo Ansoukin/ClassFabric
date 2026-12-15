@@ -572,5 +572,131 @@ namespace ClassIsland.Assets.Localization.Windows.TutorialEditor {
                 return ResourceManager.GetString("Cancel", resourceCulture);
             }
         }
-    }
+    
+        /// <summary>
+        ///   查找类似 教学中心 的本地化字符串。
+        /// </summary>
+        public static string TutorialCenterTitle {
+            get {
+                return ResourceManager.GetString("TutorialCenterTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 停止当前教程 的本地化字符串。
+        /// </summary>
+        public static string StopCurrentTutorial {
+            get {
+                return ResourceManager.GetString("StopCurrentTutorial", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 已完成{0}/{1}个段落。 的本地化字符串。
+        /// </summary>
+        public static string TutorialProgressFmt {
+            get {
+                return ResourceManager.GetString("TutorialProgressFmt", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 播放教程 的本地化字符串。
+        /// </summary>
+        public static string PlayTutorial {
+            get {
+                return ResourceManager.GetString("PlayTutorial", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 或者，选择下方的段落播放： 的本地化字符串。
+        /// </summary>
+        public static string OrSelectParagraphHint {
+            get {
+                return ResourceManager.GetString("OrSelectParagraphHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 已完成 的本地化字符串。
+        /// </summary>
+        public static string ParagraphCompleted {
+            get {
+                return ResourceManager.GetString("ParagraphCompleted", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 播放 的本地化字符串。
+        /// </summary>
+        public static string PlayParagraphTip {
+            get {
+                return ResourceManager.GetString("PlayParagraphTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 教程控制窗口 的本地化字符串。
+        /// </summary>
+        public static string TutorialControllerTitle {
+            get {
+                return ResourceManager.GetString("TutorialControllerTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 教学进行中… 的本地化字符串。
+        /// </summary>
+        public static string TutorialInProgress {
+            get {
+                return ResourceManager.GetString("TutorialInProgress", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 跳过 的本地化字符串。
+        /// </summary>
+        public static string Skip {
+            get {
+                return ResourceManager.GetString("Skip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 跳过教程 的本地化字符串。
+        /// </summary>
+        public static string SkipTutorialTitle {
+            get {
+                return ResourceManager.GetString("SkipTutorialTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 是否确定跳过本段落教程？您稍后可以在【主菜单】->【教学…】中重看本段教程。 的本地化字符串。
+        /// </summary>
+        public static string SkipTutorialConfirm {
+            get {
+                return ResourceManager.GetString("SkipTutorialConfirm", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 编辑教程脚本 的本地化字符串。
+        /// </summary>
+        public static string EditTutorialScriptTitle {
+            get {
+                return ResourceManager.GetString("EditTutorialScriptTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 Lua 教程脚本 的本地化字符串。
+        /// </summary>
+        public static string LuaTutorialScript {
+            get {
+                return ResourceManager.GetString("LuaTutorialScript", resourceCulture);
+            }
+        }
+}
 }

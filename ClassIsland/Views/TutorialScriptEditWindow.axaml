@@ -4,16 +4,17 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:ci="http://classisland.tech/schemas/xaml/core"
              xmlns:avaloniaEdit="https://github.com/avaloniaui/avaloniaedit"
+             xmlns:locTe="clr-namespace:ClassIsland.Assets.Localization.Windows.TutorialEditor"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="ClassIsland.Views.TutorialScriptEditWindow"
              HostWidth="800" HostHeight="520"
-             Header="编辑教程脚本">
+             Header="{x:Static locTe:Localization.EditTutorialScriptTitle}">
     <DockPanel>
         <StackPanel Orientation="Horizontal" DockPanel.Dock="Top"
                     Spacing="6" Classes="items-valign-center"
                     Margin="8">
-            <ci:IconText Glyph="&#xE943;" Text="Lua 教程脚本" />
-            <CheckBox Content="启用脚本"
+            <ci:IconText Glyph="&#xE943;" Text="{x:Static locTe:Localization.LuaTutorialScript}" />
+            <CheckBox Content="{x:Static locTe:Localization.EnableScript}"
                       IsChecked="{Binding TutorialSentence.IsScriptEnabled}" />
         </StackPanel>
         <avaloniaEdit:TextEditor x:Name="ScriptEditor"

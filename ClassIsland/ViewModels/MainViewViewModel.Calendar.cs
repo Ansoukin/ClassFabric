@@ -6,6 +6,7 @@ using System.Globalization;
 using System.Linq;
 using System.Reactive.Disposables;
 using System.Threading;
+using ClassIsland.Assets.Localization.Views.MainView;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Models;
 using ClassIsland.Services;
@@ -75,19 +76,30 @@ public partial class MainViewViewModel
     {
         get
         {
-            var summary = $"共{CountLessons(DisplayedClassPlan)}节课";
+            var summary = string.Format(Localization.CalendarLessonCountSummaryFmt, CountLessons(DisplayedClassPlan));
             if (!IsScheduleAdjustmentVisible
                 || !ProfileService.Profile.OrderedSchedulesV2.TryGetValue(SelectedDate, out var adjustment))
                 return summary;
-            return adjustment.SetEmpty ? $"{summary}，已调课为无课" : $"{summary}，已从{adjustment.SourceDate:yyyy年M月d日}调课";
+            return adjustment.SetEmpty
+                ? string.Format(Localization.CalendarAdjustedEmptyFmt, summary)
+                : string.Format(CultureInfo.CurrentUICulture, Localization.CalendarAdjustedFromDateFmt, summary, adjustment.SourceDate);
         }
     }
     public bool IsMonthCalendarVisible => IsCalendarPinned || IsCalendarExpanded;
-    public string CalendarCaption => (IsMonthCalendarVisible ? CalendarDisplayDate : SelectedDate).ToString("yyyy年M月", CultureInfo.InvariantCulture);
-    public string PreviousPeriodDescription => IsMonthCalendarVisible ? "上个月" : "上一周";
-    public string NextPeriodDescription => IsMonthCalendarVisible ? "下个月" : "下一周";
-    public string CalendarExpansionDescription => IsCalendarExpanded ? "收起月历" : "展开月历";
-    public static IReadOnlyList<string> WeekdayNames { get; } = ["一", "二", "三", "四", "五", "六", "日"];
+    public string CalendarCaption => (IsMonthCalendarVisible ? CalendarDisplayDate : SelectedDate).ToString(Localization.CalendarCaptionDateFormat, CultureInfo.CurrentUICulture);
+    public string PreviousPeriodDescription => IsMonthCalendarVisible ? Localization.CalendarPreviousMonth : Localization.PreviousWeek;
+    public string NextPeriodDescription => IsMonthCalendarVisible ? Localization.CalendarNextMonth : Localization.NextWeek;
+    public string CalendarExpansionDescription => IsCalendarExpanded ? Localization.CalendarCollapseMonth : Localization.CalendarExpandMonth;
+    public static IReadOnlyList<string> WeekdayNames =>
+    [
+        Localization.WeekdayMon,
+        Localization.WeekdayTue,
+        Localization.WeekdayWed,
+        Localization.WeekdayThu,
+        Localization.WeekdayFri,
+        Localization.WeekdaySat,
+        Localization.WeekdaySun
+    ];
 
     public void ActivateCalendar()
     {

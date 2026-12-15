@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -287,5 +287,47 @@
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>取消</value>
+  </data>
+  <data name="TutorialCenterTitle" xml:space="preserve">
+    <value>教學中心</value>
+  </data>
+  <data name="StopCurrentTutorial" xml:space="preserve">
+    <value>停止目前教程</value>
+  </data>
+  <data name="TutorialProgressFmt" xml:space="preserve">
+    <value>已完成{0}/{1}個段落。</value>
+  </data>
+  <data name="PlayTutorial" xml:space="preserve">
+    <value>播放教程</value>
+  </data>
+  <data name="OrSelectParagraphHint" xml:space="preserve">
+    <value>或者，選擇下方的段落播放：</value>
+  </data>
+  <data name="ParagraphCompleted" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="PlayParagraphTip" xml:space="preserve">
+    <value>播放</value>
+  </data>
+  <data name="TutorialControllerTitle" xml:space="preserve">
+    <value>教程控制視窗</value>
+  </data>
+  <data name="TutorialInProgress" xml:space="preserve">
+    <value>教學進行中…</value>
+  </data>
+  <data name="Skip" xml:space="preserve">
+    <value>略過</value>
+  </data>
+  <data name="SkipTutorialTitle" xml:space="preserve">
+    <value>略過教程</value>
+  </data>
+  <data name="SkipTutorialConfirm" xml:space="preserve">
+    <value>確定要略過此段教程嗎？您稍後可以在「主選單」-&gt;「教學…」中重看此段教程。</value>
+  </data>
+  <data name="EditTutorialScriptTitle" xml:space="preserve">
+    <value>編輯教程腳本</value>
+  </data>
+  <data name="LuaTutorialScript" xml:space="preserve">
+    <value>Lua 教程腳本</value>
   </data>
 </root>

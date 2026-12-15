@@ -1,6 +1,7 @@
 using System;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using ClassIsland.Assets.Localization.Views.MainView;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Abstractions.Controls.ProfileTransferProviders;
 using ClassIsland.Core.Abstractions.Services.Management;
@@ -52,8 +53,8 @@ public partial class ImportExportProviderView : ViewBase
             }
 
             if (_info.Type == ProfileTransferProviderType.Import && _viewModel.IsProfileTransferInvoked &&
-                !await ContentDialogHelper.ShowConfirmationDialog("要继续导入吗",
-                    "您先前已经成功地导入了档案，您还要继续导入吗？", root: TopLevel, positiveText: "继续"))
+                !await ContentDialogHelper.ShowConfirmationDialog(Localization.ImportContinueDialogTitle,
+                    Localization.ImportContinueDialogContent, root: TopLevel, positiveText: Localization.ImportContinueButton))
             {
                 return;
             }
@@ -66,7 +67,7 @@ public partial class ImportExportProviderView : ViewBase
         }
         catch (Exception exception)
         {
-            ToastsHelper.ShowErrorToast(this, "导入/导出失败", exception);
+            ToastsHelper.ShowErrorToast(this, Localization.ImportExportFailedToast, exception);
         }
         finally
         {

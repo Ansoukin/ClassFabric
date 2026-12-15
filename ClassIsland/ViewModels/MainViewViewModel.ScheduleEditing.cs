@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ClassIsland.Assets.Localization.Views.MainView;
 using ClassIsland.Controls.ScheduleWeekEdit;
 using ClassIsland.Helpers;
 using ClassIsland.Shared.Enums;
@@ -25,7 +26,7 @@ public partial class MainViewViewModel
 
     public bool CanEditProfileFeatures => ManagementService.Policy.CanEditProfile;
 
-    public string MainViewHeader => IsScheduleEditing ? "正在编辑课表" : "ClassFabric";
+    public string MainViewHeader => IsScheduleEditing ? Localization.MainViewEditingScheduleHeader : "ClassFabric";
     public bool CanStartScheduleEditing => CanEditMobileSchedule && !IsScheduleEditing;
     public bool CanAddScheduleItem => CanEditMobileSchedule && IsScheduleEditing;
     public bool IsScheduleWeekReadonly => !CanEditMobileSchedule || !IsScheduleEditing;

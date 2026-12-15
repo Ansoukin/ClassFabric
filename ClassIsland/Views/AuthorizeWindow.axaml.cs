@@ -6,6 +6,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Labs.Input;
+using ClassIsland.Assets.Localization.Windows.UtilityWindows;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Controls;
 using ClassIsland.Core.Helpers.UI;
@@ -70,7 +71,7 @@ public partial class AuthorizeWindow : ViewBase
 
         if (ViewModel.Credential.Items.Count <= 0)
         {
-            this.ShowWarningToast("请至少添加一个认证方式。");
+            this.ShowWarningToast(Localization.AuthRequireAtLeastOneToast);
             return;
         }
 
@@ -78,7 +79,7 @@ public partial class AuthorizeWindow : ViewBase
         RaiseEvent(eventArgs);
         if (eventArgs.IsError)
         {
-            this.ShowErrorToast("认证方式的设置验证失败，请检查认证方式配置。");
+            this.ShowErrorToast(Localization.AuthValidationFailedToast);
             return;
         }
         

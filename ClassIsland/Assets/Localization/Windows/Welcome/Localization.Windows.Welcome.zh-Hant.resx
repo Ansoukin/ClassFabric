@@ -1,0 +1,346 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <!-- ========== 共用词条（Welcome 向导共用） ========== -->
+  <data name="CommonPreviousStep" xml:space="preserve">
+    <value>上一步</value>
+  </data>
+  <data name="CommonNextStep" xml:space="preserve">
+    <value>下一步</value>
+  </data>
+  <data name="CommonFinish" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="CommonCancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <!-- ========== 欢迎主窗口退出确认（WelcomeWindow） ========== -->
+  <data name="ExitConfirmTitle" xml:space="preserve">
+    <value>退出 ClassFabric</value>
+  </data>
+  <data name="ExitConfirmContent" xml:space="preserve">
+    <value>您需要完成設定才能開始使用本應用程式。關閉此視窗將直接結束應用程式。</value>
+  </data>
+  <data name="ExitConfirmPrimary" xml:space="preserve">
+    <value>結束</value>
+  </data>
+  <!-- ========== 欢迎页（WelcomePage） ========== -->
+  <data name="DataMigrationLink" xml:space="preserve">
+    <value>資料遷移</value>
+  </data>
+  <data name="TroubleshootingRecoveryLink" xml:space="preserve">
+    <value>疑難排解/還原備份</value>
+  </data>
+  <data name="JoinManagementLink" xml:space="preserve">
+    <value>加入管理</value>
+  </data>
+  <data name="WelcomeToastTitle" xml:space="preserve">
+    <value>歡迎使用 ClassFabric</value>
+  </data>
+  <data name="WelcomeToastMessage" xml:space="preserve">
+    <value>ClassFabric 是開源免費的軟體，官方沒有提供任何形式的付費支援服務，原始碼倉庫位址為 https://github.com/ClassIsland/ClassIsland/。如果您透過有償協助等付費方式取得本應用程式，在遇到問題時請在與賣家約定的服務框架下，優先向賣家求助。如果賣家沒有提供您預期的服務，請退款或透過其他方式積極維護您的合法權益。</value>
+  </data>
+  <!-- ========== 许可协议页（LicensePage） ========== -->
+  <data name="LicensePageTitle" xml:space="preserve">
+    <value>同意授權條款</value>
+  </data>
+  <data name="LicensePageDescription" xml:space="preserve">
+    <value>要繼續使用 ClassFabric，您必須閱讀並同意以下授權條款。</value>
+  </data>
+  <data name="AgreeTermsPrefix" xml:space="preserve">
+    <value>我已閱讀並同意</value>
+  </data>
+  <data name="AgreeTermsSuffix" xml:space="preserve">
+    <value>。</value>
+  </data>
+  <data name="OssLicenseLinkText" xml:space="preserve">
+    <value>《ClassFabric 開源授權》</value>
+  </data>
+  <data name="PrivacyPolicyLinkText" xml:space="preserve">
+    <value>《ClassFabric 隱私政策》</value>
+  </data>
+  <data name="OssLicenseDialogTitle" xml:space="preserve">
+    <value>開放原始碼授權</value>
+  </data>
+  <data name="OssLicenseDialogClose" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="PrivacyPolicyDialogTitle" xml:space="preserve">
+    <value>隱私政策</value>
+  </data>
+  <!-- ========== 基本设置页（GeneralPage） ========== -->
+  <data name="GeneralPageTitle" xml:space="preserve">
+    <value>基本</value>
+  </data>
+  <data name="GeneralPageDescription" xml:space="preserve">
+    <value>設定 ClassFabric 的基本選項。</value>
+  </data>
+  <data name="TermStartHeader" xml:space="preserve">
+    <value>學期開始時間</value>
+  </data>
+  <data name="TermStartDescription" xml:space="preserve">
+    <value>設定學期首日，該日期將作為多週輪換課表的計算起點和每週的第一天。</value>
+  </data>
+  <data name="AnalyticsHeader" xml:space="preserve">
+    <value>匿名使用情況分析</value>
+  </data>
+  <data name="AnalyticsDescription" xml:space="preserve">
+    <value>本應用程式將透過 SentrySDK 收集使用情況與錯誤資訊，以改進本應用程式。您的資訊會匿名上傳，不會包含您的個人資訊。您可以自行啟用或停用此功能。</value>
+  </data>
+  <!-- ========== 外观设置页（AppearancePage） ========== -->
+  <data name="AppearancePageTitle" xml:space="preserve">
+    <value>外觀</value>
+  </data>
+  <data name="AppearancePageDescription" xml:space="preserve">
+    <value>調整 ClassFabric 主介面的外觀。</value>
+  </data>
+  <data name="UiScaleHeader" xml:space="preserve">
+    <value>介面縮放</value>
+  </data>
+  <data name="UiScaleDescription" xml:space="preserve">
+    <value>主介面的縮放大小。</value>
+  </data>
+  <data name="BackgroundOpacityHeader" xml:space="preserve">
+    <value>背景不透明度</value>
+  </data>
+  <data name="BackgroundOpacityDescription" xml:space="preserve">
+    <value>主介面背景的不透明度。</value>
+  </data>
+  <data name="CornerRadiusHeader" xml:space="preserve">
+    <value>圓角半徑</value>
+  </data>
+  <data name="CornerRadiusDescription" xml:space="preserve">
+    <value>主介面圓角半徑，調至最大數值時左右邊緣為半圓。</value>
+  </data>
+  <!-- ========== 颜色主题页（ColorThemePage） ========== -->
+  <data name="ColorThemePageTitle" xml:space="preserve">
+    <value>色彩主題</value>
+  </data>
+  <data name="ColorThemePageDescription" xml:space="preserve">
+    <value>設定 ClassFabric 的主題外觀。</value>
+  </data>
+  <data name="ThemeFollowSystem" xml:space="preserve">
+    <value>跟隨系統</value>
+  </data>
+  <data name="ThemeLight" xml:space="preserve">
+    <value>淺色</value>
+  </data>
+  <data name="ThemeDark" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <!-- ========== 翻新页（RefreshingPage） ========== -->
+  <data name="RefreshingPageTitle" xml:space="preserve">
+    <value>翻新</value>
+  </data>
+  <data name="RefreshingPageDescription" xml:space="preserve">
+    <value>選擇要重設的內容。選取的內容將被重設至初始狀態，重設前應用程式將建立一個備份，以便還原至重設前的狀態。</value>
+  </data>
+  <data name="RefreshScopeProfileHeader" xml:space="preserve">
+    <value>檔案</value>
+  </data>
+  <data name="RefreshScopeProfileDescription" xml:space="preserve">
+    <value>包含課表、時間表等資訊。</value>
+  </data>
+  <data name="RefreshScopeClassPlans" xml:space="preserve">
+    <value>課表</value>
+  </data>
+  <data name="RefreshScopeTimeLayouts" xml:space="preserve">
+    <value>時間表</value>
+  </data>
+  <data name="SelectReservedItemsLink" xml:space="preserve">
+    <value>選擇要保留的課表和時間表…</value>
+  </data>
+  <data name="RefreshScopeComponentsHeader" xml:space="preserve">
+    <value>元件設定</value>
+  </data>
+  <data name="RefreshScopeComponentsDescription" xml:space="preserve">
+    <value>主介面顯示的內容。</value>
+  </data>
+  <data name="RefreshScopeAutomationsHeader" xml:space="preserve">
+    <value>自動化</value>
+  </data>
+  <data name="RefreshScopeAutomationsDescription" xml:space="preserve">
+    <value>應用程式在特定情況下自動執行的內容。</value>
+  </data>
+  <data name="RefreshScopePluginsHeader" xml:space="preserve">
+    <value>外掛程式</value>
+  </data>
+  <data name="RefreshScopePluginsDescription" xml:space="preserve">
+    <value>可以擴展應用程式的功能。</value>
+  </data>
+  <data name="RefreshingInProgressText" xml:space="preserve">
+    <value>正在翻新，請稍候…</value>
+  </data>
+  <data name="RefreshSuccessToast" xml:space="preserve">
+    <value>翻新成功。</value>
+  </data>
+  <data name="RefreshFailedToast" xml:space="preserve">
+    <value>無法翻新設定</value>
+  </data>
+  <!-- ========== 系统集成页（SystemPage） ========== -->
+  <data name="SystemPageTitle" xml:space="preserve">
+    <value>系統</value>
+  </data>
+  <data name="SystemPageDescription" xml:space="preserve">
+    <value>設定 ClassFabric 的系統整合功能，這些功能可以最佳化您使用本軟體的體驗。</value>
+  </data>
+  <data name="AutoStartHeader" xml:space="preserve">
+    <value>開機自動啟動</value>
+  </data>
+  <data name="AutoStartDescription" xml:space="preserve">
+    <value>在系統啟動時自動執行本應用程式。</value>
+  </data>
+  <data name="DesktopShortcutHeader" xml:space="preserve">
+    <value>建立桌面捷徑</value>
+  </data>
+  <data name="DesktopShortcutDescription" xml:space="preserve">
+    <value>在桌面上新增軟體捷徑。</value>
+  </data>
+  <data name="StartMenuShortcutHeader" xml:space="preserve">
+    <value>建立開始功能表捷徑</value>
+  </data>
+  <data name="StartMenuShortcutDescription" xml:space="preserve">
+    <value>在開始功能表上新增軟體捷徑。</value>
+  </data>
+  <data name="RegisterUrlSchemeHeader" xml:space="preserve">
+    <value>註冊 URL 協定</value>
+  </data>
+  <data name="RegisterUrlSchemeDescription" xml:space="preserve">
+    <value>允許第三方應用程式或網頁透過 URL 協定 classisland:// 呼叫本應用程式的部分功能，詳見說明文件。</value>
+  </data>
+  <data name="ClassSwapShortcutHeader" xml:space="preserve">
+    <value>在桌面建立換課捷徑</value>
+  </data>
+  <data name="ClassSwapShortcutDescription" xml:space="preserve">
+    <value>開啟此捷徑可以一鍵開始換課。</value>
+  </data>
+  <!-- ========== 完成页（FinishPage） ========== -->
+  <data name="FinishSlide1Text" xml:space="preserve">
+    <value>點擊工作列匣圖示可以開啟應用程式主選單。</value>
+  </data>
+  <data name="FinishSlide2Text" xml:space="preserve">
+    <value>要編輯課表和時間點，請在應用程式主選單中點擊「編輯檔案」。</value>
+  </data>
+  <data name="FinishSlide3Title" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="FinishSlide3Description" xml:space="preserve">
+    <value>恭喜！應用程式的基本設定已完成，感謝您選用 ClassFabric。點擊「&#xE423;」以結束設定精靈。</value>
+  </data>
+</root>

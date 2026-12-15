@@ -3,6 +3,7 @@ using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
+using ClassIsland.Assets.Localization.Windows.UtilityWindows;
 using ClassIsland.Models.Profile;
 using ClassIsland.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -36,10 +37,10 @@ public partial class ProfileRecoveryViewModel : ObservableObject
         _logger = logger;
         CanSwitchProfile = !isManaged;
         Message = isManaged
-            ? "学校统一提供的档案无法在当前版本中使用。您可以尝试恢复备份、使用兼容的 ClassIsland 版本，或联系管理员。"
+            ? Localization.ProfileRecoveryManagedMessage
             : isDowngrade
-                ? "此档案由较新版本更新，当前版本无法使用。请选择其他档案、新建档案，或恢复备份。"
-                : "档案更新未完成，暂时无法继续启动。您可以选择其他档案、新建档案，或恢复备份。";
+                ? Localization.ProfileRecoveryDowngradeMessage
+                : Localization.ProfileRecoveryIncompleteMessage;
         if (isManaged)
             return;
 
@@ -53,12 +54,12 @@ public partial class ProfileRecoveryViewModel : ObservableObject
                     Profiles.Add(name);
             }
             if (Profiles.Count == 0)
-                ErrorMessage = "没有其他可选档案。您可以新建档案，或恢复备份。";
+                ErrorMessage = Localization.ProfileRecoveryNoOtherProfilesError;
         }
         catch (Exception exception)
         {
             _logger.LogError(exception, "无法列出恢复时可用的档案。");
-            ErrorMessage = "无法读取档案列表。请检查档案文件夹是否可以访问，或退出后重试。";
+            ErrorMessage = Localization.ProfileRecoveryReadListError;
         }
     }
 
@@ -77,12 +78,12 @@ public partial class ProfileRecoveryViewModel : ObservableObject
         catch (ProfileDowngradeException exception)
         {
             _logger.LogWarning(exception, "所选档案不支持当前版本。");
-            ErrorMessage = "所选档案也需要较新版本。请选择其他档案，或新建档案继续。";
+            ErrorMessage = Localization.ProfileRecoverySelectedTooNewError;
         }
         catch (Exception exception)
         {
             _logger.LogError(exception, "无法使用所选档案。");
-            ErrorMessage = "无法使用所选档案。请检查文件是否可读取、设置是否可保存，或选择其他档案。";
+            ErrorMessage = Localization.ProfileRecoveryCannotUseSelectedError;
         }
     }
 
@@ -93,7 +94,7 @@ public partial class ProfileRecoveryViewModel : ObservableObject
             return;
         try
         {
-            var name = $"新档案-{Guid.NewGuid():N}.json";
+            var name = $"{Localization.ProfileRecoveryNewProfileFilePrefix}-{Guid.NewGuid():N}.json";
             var path = Path.Combine(ProfileService.ProfilePath, name);
             var profile = ProfileService.CreateProfile(true);
             using (var stream = new FileStream(path, FileMode.CreateNew, FileAccess.Write))
@@ -108,7 +109,7 @@ public partial class ProfileRecoveryViewModel : ObservableObject
         catch (Exception exception)
         {
             _logger.LogError(exception, "无法新建恢复档案。");
-            ErrorMessage = "无法新建档案或保存选择。请检查剩余磁盘空间和文件夹写入权限，然后重试。";
+            ErrorMessage = Localization.ProfileRecoveryCreateFailedError;
         }
     }
 

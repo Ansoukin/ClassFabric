@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -224,5 +224,11 @@
   <data name="QuickClassChangeExportFailed"
     xml:space="preserve">
     <value>无法创建快捷换课图标</value>
+  </data>
+  <data name="SearchBoxPlaceholder" xml:space="preserve">
+    <value>在此键入搜索设置项</value>
+  </data>
+  <data name="SearchSettingsButtonTip" xml:space="preserve">
+    <value>搜索设置项</value>
   </data>
 </root>

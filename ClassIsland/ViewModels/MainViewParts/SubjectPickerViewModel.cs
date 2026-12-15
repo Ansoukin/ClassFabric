@@ -5,6 +5,7 @@ using System.Collections.Specialized;
 using System.Linq;
 using System.Reactive;
 using System.Reactive.Linq;
+using ClassIsland.Assets.Localization.Views.MainView;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.ComponentModels;
 using ClassIsland.Shared.Models.Profile;
@@ -58,7 +59,7 @@ internal sealed partial class SubjectPickerViewModel : ObservableObject, IDispos
     }
 
     public ReadOnlyObservableCollection<KeyValuePair<Guid, Subject>> Subjects => _filteredSubjects;
-    public string CreateButtonText => $"创建科目“{SearchText.Trim()}”";
+    public string CreateButtonText => string.Format(Localization.SubjectPickerCreateFmt, SearchText.Trim());
     public bool CanCreateSubject => !string.IsNullOrWhiteSpace(SearchText) &&
                                     !_subjects.List.Any(pair => string.Equals(
                                         pair.Value.Name, SearchText.Trim(), StringComparison.OrdinalIgnoreCase));

@@ -9,6 +9,7 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using Avalonia.VisualTree;
+using ClassIsland.Assets.Localization.Windows.Welcome;
 using ClassIsland.Core;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Abstractions.Services;
@@ -117,7 +118,7 @@ public partial class RefreshingPage : UserControl, IWelcomePage
             
             if (!restartRequired)
             {
-                this.ShowToast("翻新成功。");
+                this.ShowToast(Localization.RefreshSuccessToast);
                 WelcomeWindow.WelcomeNavigateForwardCommand.Execute(this);
                 return;
             }
@@ -133,7 +134,7 @@ public partial class RefreshingPage : UserControl, IWelcomePage
         }
         catch (Exception exception)
         {
-            this.ShowErrorToast("无法翻新设置", exception);
+            this.ShowErrorToast(Localization.RefreshFailedToast, exception);
             IAppHost.GetService<ILogger<RefreshingPage>>().LogError(exception, "无法翻新设置");
         }
         finally

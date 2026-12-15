@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using ClassIsland.Assets.Localization.Views.MainView;
 using ClassIsland.Controls.UI;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Abstractions.Services;
@@ -83,7 +84,7 @@ public partial class SubjectPickerView : ViewBase
         var menu = new MenuFlyout();
         var manage = new MenuItem
         {
-            Header = "管理科目…",
+            Header = Localization.ManageSubjectsMenu,
             Icon = new FluentIcon(Core.Icons.FluentIcons.BookOpenRegular)
         };
         manage.Click += async (_, _) =>

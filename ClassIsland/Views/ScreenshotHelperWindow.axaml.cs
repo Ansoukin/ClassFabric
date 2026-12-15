@@ -7,6 +7,7 @@ using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
+using ClassIsland.Assets.Localization.Windows.UtilityWindows;
 using ClassIsland.Core;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Controls;
@@ -44,7 +45,7 @@ public partial class ScreenshotHelperWindow : ViewBase
         var visual = ViewModel.SelectedWindow?.Window;
         if (visual == null)
         {
-            this.ShowWarningToast("请先选择一个有效窗口。");
+            this.ShowWarningToast(Localization.ScreenshotSelectValidWindowToast);
             return;
         }
 

@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using ClassIsland.Assets.Localization.Windows.UtilityWindows;
 using ClassIsland.Core;
 using ClassIsland.Core.Controls;
 using ClassIsland.Core.Helpers.UI;
@@ -102,8 +103,8 @@ public partial class RecoverBackupPage : UserControl
             return;
         }
 
-        var result = await ContentDialogHelper.ShowConfirmationDialog("恢复备份",
-            $"您确定要把应用配置恢复到备份 {ViewModel.SelectedBackupName} 的状态吗？此操作无法撤销。",
+        var result = await ContentDialogHelper.ShowConfirmationDialog(Localization.CommonRestoreBackup,
+            string.Format(Localization.RecoveryRestoreBackupConfirmFmt, ViewModel.SelectedBackupName),
             root: TopLevel.GetTopLevel(this));
         if (!result)
         {
@@ -117,11 +118,11 @@ public partial class RecoverBackupPage : UserControl
             ViewModel.IsWorking = true;
             await RecoverBackupAsync(backupPath);
             ViewModel.IsWorking = false;
-            this.ShowSuccessToast($"操作成功完成。");
+            this.ShowSuccessToast(Localization.CommonOperationSucceededToast);
         }
         catch (Exception exception)
         {
-            this.ShowErrorToast("无法恢复备份", exception);
+            this.ShowErrorToast(Localization.RecoveryRestoreBackupFailedToast, exception);
         }
     }
 

@@ -11,6 +11,7 @@
         xmlns:dd="urn:gong-wpf-dragdrop"
         xmlns:input="clr-namespace:Avalonia.Labs.Input;assembly=Avalonia.Labs.CommandManager"
         xmlns:fa="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+        xmlns:locUw="clr-namespace:ClassIsland.Assets.Localization.Windows.UtilityWindows"
         mc:Ignorable="d"
         HostWidth="500"
         HostStartupLocation="CenterScreen"
@@ -28,13 +29,13 @@
     <Grid Margin="16" ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,*,Auto" MinHeight="300">
         <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Margin="0 0 0 12"
                     IsVisible="{Binding !ViewModel.IsEditingMode}">
-            <TextBlock Text="验证您的身份" Theme="{StaticResource SubtitleTextBlockStyle}"/>
-            <TextBlock Text="要继续操作，请通过下列的方式验证您的身份。" TextWrapping="Wrap" Margin="0 4 0 0"/>
+            <TextBlock Text="{x:Static locUw:Localization.AuthVerifyIdentityTitle}" Theme="{StaticResource SubtitleTextBlockStyle}"/>
+            <TextBlock Text="{x:Static locUw:Localization.AuthVerifyIdentityDescription}" TextWrapping="Wrap" Margin="0 4 0 0"/>
         </StackPanel>
         <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Margin="0 0 0 12"
                     IsVisible="{Binding ViewModel.IsEditingMode}">
-            <TextBlock Text="编辑认证项目" Theme="{StaticResource SubtitleTextBlockStyle}"/>
-            <TextBlock Text="编辑进行此操作需要的认证方式。" TextWrapping="Wrap" Margin="0 4 0 0"/>
+            <TextBlock Text="{x:Static locUw:Localization.AuthEditMethodsTitle}" Theme="{StaticResource SubtitleTextBlockStyle}"/>
+            <TextBlock Text="{x:Static locUw:Localization.AuthEditMethodsDescription}" TextWrapping="Wrap" Margin="0 4 0 0"/>
         </StackPanel>
 
         <StackPanel Orientation="Horizontal"
@@ -44,7 +45,7 @@
             <Button Theme="{StaticResource TransparentButton}"
                     Click="ButtonAddAuthorizeMethod_OnClick">
                 <Button.Content>
-                    <ci:IconText Glyph="&#xe00d;" Text="添加认证方式"></ci:IconText>
+                    <ci:IconText Glyph="&#xe00d;" Text="{x:Static locUw:Localization.AuthAddMethodButton}"></ci:IconText>
                 </Button.Content>
             </Button>
             <ComboBox ItemsSource="{x:Static registry:AuthorizeProviderRegistryService.RegisteredAuthorizeProviders}" MinWidth="100"
@@ -93,9 +94,8 @@
                         <TextBlock Grid.Column="1" Grid.Row="0"
                                    VerticalAlignment="Center"
                                    FontWeight="Medium"
-                                   FontSize="14">
-                            <Run Text="用"/><Run Text="{Binding ProviderInfo.Name, Mode=OneWay}"/><Run Text="继续"/>
-                        </TextBlock>
+                                   FontSize="14"
+                                   Text="{Binding ProviderInfo.Name, Mode=OneWay, StringFormat={x:Static locUw:Localization.AuthContinueWithFmt}}"/>
                         <StackPanel Grid.Column="1" Grid.Row="0" 
                                     VerticalAlignment="Center"
                                     Margin="0 -8"
@@ -109,15 +109,15 @@
                             </StackPanel.IsVisible>
                             <ci:TouchDragThumb/>
                             <Button Theme="{StaticResource TransparentButton}"
-                                    ToolTip.Tip="删除"
+                                    ToolTip.Tip="{x:Static locUw:Localization.CommonDelete}"
                                     Content="{ci:FluentIcon &#xe671;}"
                                     Foreground="IndianRed">
                                 <Button.Flyout>
                                     <Flyout>
                                         <StackPanel Spacing="8" TextElement.Foreground="{DynamicResource TextFillColorPrimaryBrush}">
-                                            <TextBlock Text="要删除此认证方式吗？" FontWeight="Bold"/>
-                                            <TextBlock Text="此操作无法撤销。"/>
-                                            <Button Content="删除" Click="ButtonRemoveSelectedAuthProvider_OnClick"
+                                            <TextBlock Text="{x:Static locUw:Localization.AuthDeleteConfirmTitle}" FontWeight="Bold"/>
+                                            <TextBlock Text="{x:Static locUw:Localization.AuthDeleteConfirmDescription}"/>
+                                            <Button Content="{x:Static locUw:Localization.CommonDelete}" Click="ButtonRemoveSelectedAuthProvider_OnClick"
                                                     Classes="accent"/>
                                         </StackPanel>
                                     </Flyout>
@@ -140,15 +140,13 @@
               ColumnDefinitions="* *">
             <Button Grid.Column="0" Margin="0 0 2 0"
                     IsCancel="True" HorizontalAlignment="Stretch"
-                    Command="{Binding Close}">
-                取消
-            </Button>
+                    Command="{Binding Close}"
+                    Content="{x:Static locUw:Localization.CommonCancel}"/>
             <Button Grid.Column="1" Margin="2 0 0 0"
                     Click="ButtonOk_OnClick"
                     Classes="accent" HorizontalAlignment="Stretch"
-                    IsVisible="{Binding ViewModel.IsEditingMode, RelativeSource={RelativeSource FindAncestor, AncestorType=local:AuthorizeWindow}}">
-                确定
-            </Button>
+                    IsVisible="{Binding ViewModel.IsEditingMode, RelativeSource={RelativeSource FindAncestor, AncestorType=local:AuthorizeWindow}}"
+                    Content="{x:Static locUw:Localization.CommonOk}"/>
         </Grid>
     </Grid>
 </ci:ViewBase>

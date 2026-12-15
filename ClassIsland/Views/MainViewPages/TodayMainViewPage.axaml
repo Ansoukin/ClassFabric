@@ -3,6 +3,7 @@
                      xmlns:ci="http://classisland.tech/schemas/xaml/core"
                      xmlns:attachedSettings="using:ClassIsland.Core.Models.AttachedSettings"
                      xmlns:appControls="using:ClassIsland.Controls"
+                     xmlns:locMv="clr-namespace:ClassIsland.Assets.Localization.Views.MainView"
                      x:Class="ClassIsland.Views.MainViewPages.TodayMainViewPage"
                      Header="{Binding MainViewHeader}">
     <ci:MainViewPageBase.Styles>
@@ -56,7 +57,7 @@
                                    Text="{Binding DisplayedScheduleSummary}"
                                    VerticalAlignment="Center" Margin="16,0,8,0" TextWrapping="Wrap"/>
                         <Button Grid.Column="1" HorizontalAlignment="Right" Theme="{StaticResource TransparentButton}"
-                                ToolTip.Tip="调整所选日期课程" AutomationProperties.Name="调整所选日期课程"
+                                ToolTip.Tip="{x:Static locMv:Localization.TodayAdjustSelectedDateTip}" AutomationProperties.Name="{x:Static locMv:Localization.TodayAdjustSelectedDateTip}"
                                 IsVisible="{Binding IsScheduleAdjustmentVisible}"
                                 IsEnabled="{Binding CanAdjustSchedule}"
                                 Click="ButtonAdjustSchedule_OnClick">
@@ -79,7 +80,7 @@
                         </ci:LessonsListBox>
                         <Border Background="Transparent"
                                 Tapped="HomeLessonsList_OnTapped"/>
-                        <TextBlock Text="这一天没有课程安排" Margin="16,32" HorizontalAlignment="Center"
+                        <TextBlock Text="{x:Static locMv:Localization.TodayNoLessonsHint}" Margin="16,32" HorizontalAlignment="Center"
                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                    IsVisible="{Binding !HasDisplayedLessons}"/>
                     </Panel>

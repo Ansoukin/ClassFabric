@@ -2,6 +2,7 @@ using System;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using ClassIsland.Assets.Localization.Views.MainView;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Controls;
@@ -51,7 +52,7 @@ public partial class SubjectEditView : ViewBase
             {
                 e.Cancel = true;
             }
-            ToastsHelper.ShowErrorToast(this, "无法保存科目", exception);
+            ToastsHelper.ShowErrorToast(this, Localization.SubjectSaveFailedToast, exception);
         }
     }
 
@@ -63,7 +64,7 @@ public partial class SubjectEditView : ViewBase
         }
         catch (Exception exception)
         {
-            ToastsHelper.ShowErrorToast(this, "无法保存科目", exception);
+            ToastsHelper.ShowErrorToast(this, Localization.SubjectSaveFailedToast, exception);
         }
     }
 
@@ -79,13 +80,13 @@ public partial class SubjectEditView : ViewBase
         {
             var copy = new MenuItem
             {
-                Header = "复制",
+                Header = Localization.CommonCopy,
                 Icon = new FluentIcon(ClassIsland.Core.Icons.FluentIcons.CopyRegular)
             };
             copy.Click += async (_, _) => await CopyAsync();
             var delete = new MenuItem
             {
-                Header = "删除",
+                Header = Localization.CommonDelete,
                 Icon = new FluentIcon(ClassIsland.Core.Icons.FluentIcons.DeleteRegular)
             };
             delete.Click += async (_, _) => await DeleteAsync();
@@ -104,12 +105,12 @@ public partial class SubjectEditView : ViewBase
         try
         {
             _profileService.SaveProfile(() => _profileService.Profile.Subjects.Remove(id));
-            ToastsHelper.ShowToast(this, "已复制科目。");
+            ToastsHelper.ShowToast(this, Localization.SubjectDuplicatedToast);
             await AssociatedViewHost!.PushDrawerView(new SubjectEditView(id));
         }
         catch (Exception exception)
         {
-            ToastsHelper.ShowErrorToast(this, "无法复制科目", exception);
+            ToastsHelper.ShowErrorToast(this, Localization.SubjectCopyFailedToast, exception);
         }
     }
 
@@ -117,10 +118,10 @@ public partial class SubjectEditView : ViewBase
     {
         var result = await new FAContentDialog
         {
-            Title = "删除科目",
-            Content = "使用此科目的课程将显示为“未指定科目”。",
-            PrimaryButtonText = "删除",
-            SecondaryButtonText = "取消",
+            Title = Localization.SubjectDeleteTitle,
+            Content = Localization.SubjectDeleteConfirmContent,
+            PrimaryButtonText = Localization.CommonDelete,
+            SecondaryButtonText = Localization.CommonCancel,
             DefaultButton = FAContentDialogButton.Primary
         }.ShowAsyncAuto();
         if (result != FAContentDialogResult.Primary)
@@ -137,7 +138,7 @@ public partial class SubjectEditView : ViewBase
         catch (Exception exception)
         {
             _isLeaving = false;
-            ToastsHelper.ShowErrorToast(this, "无法删除科目", exception);
+            ToastsHelper.ShowErrorToast(this, Localization.SubjectDeleteFailedToast, exception);
         }
     }
 }

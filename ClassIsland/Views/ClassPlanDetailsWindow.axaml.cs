@@ -4,6 +4,7 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
 using Avalonia.Interactivity;
+using ClassIsland.Assets.Localization.Windows.UtilityWindows;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Controls;
@@ -79,7 +80,7 @@ public partial class ClassPlanDetailsWindow : ViewBase
                 case 1:
                     info.Subject = new()
                     {
-                        Initial = "休",
+                        Initial = Localization.ClassPlanDetailsBreakInitial,
                         Name = info.TimeLayoutItem.BreakNameText
                     };
                     ViewModel.Classes.Add(info);
@@ -129,7 +130,7 @@ public partial class ClassPlanDetailsWindow : ViewBase
             );
         }
 
-        ViewModel.Summary = "小结：将使用在【应用设置】中的设置或默认设置。";
+        ViewModel.Summary = Localization.ClassPlanDetailsSummaryDefault;
         foreach (var i in nodes)
         {
             if (!ProfileAnalyzeService.Nodes.TryGetValue(i.Key, out var node))
@@ -155,10 +156,17 @@ public partial class ClassPlanDetailsWindow : ViewBase
             if (IAttachedSettings.GetIsEnabled(settings))
             {
                 item.State = AttachedSettingsControlState.Enabled;
-                ViewModel.Summary = $"小结：将使用在{
-                    node.Target switch {
-                        AttachedSettingsTargets.None => "???", AttachedSettingsTargets.Lesson => "课程", AttachedSettingsTargets.Subject => "科目", AttachedSettingsTargets.TimePoint => "时间点", AttachedSettingsTargets.ClassPlan => "课表", AttachedSettingsTargets.TimeLayout => "时间表", _ => "???" }
-                }的设置。";
+                var targetName = node.Target switch
+                {
+                    AttachedSettingsTargets.None => "???",
+                    AttachedSettingsTargets.Lesson => Localization.ClassPlanDetailsTargetLesson,
+                    AttachedSettingsTargets.Subject => Localization.ClassPlanDetailsTargetSubject,
+                    AttachedSettingsTargets.TimePoint => Localization.ClassPlanDetailsTargetTimePoint,
+                    AttachedSettingsTargets.ClassPlan => Localization.ClassPlanDetailsTargetClassPlan,
+                    AttachedSettingsTargets.TimeLayout => Localization.ClassPlanDetailsTargetTimeLayout,
+                    _ => "???"
+                };
+                ViewModel.Summary = string.Format(Localization.ClassPlanDetailsSummaryTargetFmt, targetName);
             }
             else
                 item.State = AttachedSettingsControlState.Disabled;

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -197,5 +197,11 @@
   </data>
   <data name="QuickClassChangeExportFailed" xml:space="preserve">
     <value>Unable to create Quick Class Change shortcut</value>
+  </data>
+  <data name="SearchBoxPlaceholder" xml:space="preserve">
+    <value>Search settings</value>
+  </data>
+  <data name="SearchSettingsButtonTip" xml:space="preserve">
+    <value>Search settings</value>
   </data>
 </root>

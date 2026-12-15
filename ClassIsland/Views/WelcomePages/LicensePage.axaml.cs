@@ -5,6 +5,7 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using Avalonia.Platform;
+using ClassIsland.Assets.Localization.Windows.Welcome;
 using ClassIsland.Core.Controls;
 using ClassIsland.Core.Extensions;
 using ClassIsland.Core.Extensions.UI;
@@ -24,12 +25,12 @@ public partial class LicensePage : UserControl
 var license = await AssetLoader.ReadAllTextAsync(new Uri("avares://ClassIsland/Assets/LICENSE.txt"));
         await new FAContentDialog()
         {
-            Title = "开放源代码许可",
+            Title = Localization.OssLicenseDialogTitle,
             Content = new TextBlock()
             {
                 Text = license
             },
-            PrimaryButtonText = "关闭",
+            PrimaryButtonText = Localization.OssLicenseDialogClose,
             DefaultButton = FAContentDialogButton.Primary
         }.ShowAsyncAuto();
     }
@@ -39,7 +40,7 @@ var license = await AssetLoader.ReadAllTextAsync(new Uri("avares://ClassIsland/A
         var mdReader = new DocumentReaderWindow()
         {
             Source = new Uri("avares://ClassIsland/Assets/Documents/Privacy_.md"),
-            Title = "隐私政策"
+            Title = Localization.PrivacyPolicyDialogTitle
         }.ShowDialog((TopLevel.GetTopLevel(this) as Window)!);
     }
 }

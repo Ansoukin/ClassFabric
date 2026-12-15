@@ -4,15 +4,16 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:viewModels="clr-namespace:ClassIsland.ViewModels.MainViewParts"
              xmlns:ci="http://classisland.tech/schemas/xaml/core"
+             xmlns:locMv="clr-namespace:ClassIsland.Assets.Localization.Views.MainView"
              x:Class="ClassIsland.Views.MainViewParts.ProfileManagementView"
              ci:ViewHostAssist.DrawerMaxWidth="480"
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance viewModels:ProfileManagementViewModel}"
              ci:ViewHostAssist.DrawerContentHeightRatio="0.7"
-             Header="档案管理"
+             Header="{x:Static locMv:Localization.ProfileManagementTitle}"
              NavigationPage.HasBackButton="False">
     <NavigationPage.TopCommandBar>
-        <Button Theme="{StaticResource TransparentButton}" ToolTip.Tip="更多选项"
+        <Button Theme="{StaticResource TransparentButton}" ToolTip.Tip="{x:Static locMv:Localization.CommonMoreOptions}"
                 Click="MoreButton_OnClick">
             <ci:FluentIcon Glyph="{ci:FI MoreHorizontalRegular}"/>
         </Button>
@@ -40,15 +41,15 @@
                                TextTrimming="CharacterEllipsis"/>
                     <StackPanel x:Name="ProfileActions" Grid.Column="2" Orientation="Horizontal" Spacing="2">
                         <Button Theme="{StaticResource TransparentButton}" Tag="{Binding Name}"
-                                ToolTip.Tip="复制" Click="CopyButton_OnClick">
+                                ToolTip.Tip="{x:Static locMv:Localization.CommonCopy}" Click="CopyButton_OnClick">
                             <ci:FluentIcon Glyph="{ci:FI CopyRegular}"/>
                         </Button>
                         <Button Theme="{StaticResource TransparentButton}" Tag="{Binding Name}"
-                                ToolTip.Tip="重命名" Click="RenameButton_OnClick">
+                                ToolTip.Tip="{x:Static locMv:Localization.CommonRename}" Click="RenameButton_OnClick">
                             <ci:FluentIcon Glyph="{ci:FI RenameRegular}"/>
                         </Button>
                         <Button Theme="{StaticResource TransparentButton}" Tag="{Binding Name}"
-                                ToolTip.Tip="删除" Click="DeleteButton_OnClick">
+                                ToolTip.Tip="{x:Static locMv:Localization.CommonDelete}" Click="DeleteButton_OnClick">
                             <ci:FluentIcon Glyph="{ci:FI DeleteRegular}" Foreground="{DynamicResource SystemFillColorCriticalBrush}"/>
                         </Button>
                     </StackPanel>

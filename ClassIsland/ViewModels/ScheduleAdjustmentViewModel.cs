@@ -1,5 +1,7 @@
 using System;
+using System.Globalization;
 using System.Threading.Tasks;
+using ClassIsland.Assets.Localization.Views.MainView;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Abstractions.Services.Management;
 using ClassIsland.Shared.Enums;
@@ -53,11 +55,11 @@ internal partial class ScheduleAdjustmentViewModel : ObservableObject
     {
         if (!ReferenceEquals(_profileService.Profile, _profile))
         {
-            Feedback?.Invoke("当前档案已切换，请重新选择要调课的日期。");
+            Feedback?.Invoke(Localization.ScheduleAdjustmentProfileSwitchedFeedback);
             return false;
         }
         if (CanEdit(_profile, _managementService.Policy)) return true;
-        Feedback?.Invoke("当前无法调整课程，请检查档案的编辑权限。");
+        Feedback?.Invoke(Localization.ScheduleAdjustmentCannotEditFeedback);
         return false;
     }
 
@@ -65,14 +67,15 @@ internal partial class ScheduleAdjustmentViewModel : ObservableObject
 
     [RelayCommand(CanExecute = nameof(CanApplyDate))]
     private Task ApplyDateAsync() => SaveAsync(new OrderedScheduleV2 { SourceDate = SourceDate!.Value.Date },
-        $"已将 {TargetDate:M月d日} 调课为 {SourceDate:M月d日} 的课程。");
+        string.Format(CultureInfo.CurrentUICulture, Localization.ScheduleAdjustmentAppliedFmt, TargetDate, SourceDate));
 
     [RelayCommand]
     private Task SetEmptyAsync() => SaveAsync(new OrderedScheduleV2 { SetEmpty = true },
-        $"已将 {TargetDate:M月d日} 设为无课，可通过“移除调课”恢复。");
+        string.Format(CultureInfo.CurrentUICulture, Localization.ScheduleAdjustmentSetEmptyFmt, TargetDate));
 
     [RelayCommand]
-    private Task RemoveAsync() => SaveAsync(null, $"已移除 {TargetDate:M月d日} 的调课。");
+    private Task RemoveAsync() => SaveAsync(null,
+        string.Format(CultureInfo.CurrentUICulture, Localization.ScheduleAdjustmentRemovedFmt, TargetDate));
 
     private async Task SaveAsync(OrderedScheduleV2? adjustment, string message)
     {
@@ -89,7 +92,7 @@ internal partial class ScheduleAdjustmentViewModel : ObservableObject
             if (previous == null) _profile.OrderedSchedulesV2.Remove(TargetDate);
             else _profile.OrderedSchedulesV2[TargetDate] = previous;
             _logger.LogError(exception, "保存预定调课失败");
-            Feedback?.Invoke("调课未能保存，请检查档案文件是否可以写入后重试。");
+            Feedback?.Invoke(Localization.ScheduleAdjustmentSaveFailedFeedback);
             return;
         }
         OnPropertyChanged(nameof(HasAdjustment));

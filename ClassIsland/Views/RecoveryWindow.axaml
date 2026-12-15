@@ -8,10 +8,11 @@
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         xmlns:controls="clr-namespace:ClassIsland.Controls"
         xmlns:controls1="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+        xmlns:locUw="clr-namespace:ClassIsland.Assets.Localization.Windows.UtilityWindows"
         mc:Ignorable="d"
         Loaded="RecoveryWindow_OnLoaded"
         Closed="RecoveryWindow_OnClosed"
-        Header="恢复" HostHeight="600" HostWidth="450"
+        Header="{x:Static locUw:Localization.RecoveryWindowHeader}" HostHeight="600" HostWidth="450"
         HostStartupLocation="CenterScreen"
         d:DataContext="{d:DesignInstance local:RecoveryWindow}"
         Icon="/Assets/AppLogo.png">

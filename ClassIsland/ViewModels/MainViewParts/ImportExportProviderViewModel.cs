@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+using ClassIsland.Assets.Localization.Views.MainView;
 using ClassIsland.Core.Models.Profile;
 using CommunityToolkit.Mvvm.ComponentModel;
 
@@ -16,9 +17,9 @@ internal sealed class ImportExportProviderViewModel(
 
     public string InvokeButtonText => info.Type switch
     {
-        Core.Enums.Profile.ProfileTransferProviderType.Import => "导入",
-        Core.Enums.Profile.ProfileTransferProviderType.Export => "导出",
-        _ => "执行"
+        Core.Enums.Profile.ProfileTransferProviderType.Import => Localization.ImportLabel,
+        Core.Enums.Profile.ProfileTransferProviderType.Export => Localization.ExportLabel,
+        _ => Localization.ExecuteLabel
     };
 
     public bool IsBusy

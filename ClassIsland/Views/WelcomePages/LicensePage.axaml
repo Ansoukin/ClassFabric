@@ -4,29 +4,30 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:ci="http://classisland.tech/schemas/xaml/core"
              xmlns:views="clr-namespace:ClassIsland.Views"
+             xmlns:locWlc="clr-namespace:ClassIsland.Assets.Localization.Windows.Welcome"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="ClassIsland.Views.WelcomePages.LicensePage">
     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
                 Classes="settings-container animated-intro">
-        <TextBlock Text="同意许可条款" HorizontalAlignment="Center"
+        <TextBlock Text="{x:Static locWlc:Localization.LicensePageTitle}" HorizontalAlignment="Center"
                    Margin="0 0 0 4"
                    Theme="{StaticResource SubtitleTextBlockStyle}"/>
-        <TextBlock Text="要继续使用 ClassFabric，您必须阅读并同意以下许可条款。" HorizontalAlignment="Center"/>
+        <TextBlock Text="{x:Static locWlc:Localization.LicensePageDescription}" HorizontalAlignment="Center"/>
         <CheckBox x:Name="ComboBoxOssLicense">
             <TextBlock VerticalAlignment="Center" Margin="0 4 0 0" >
-                我已阅读并同意<HyperlinkButton Content="《ClassFabric 开源许可》" Margin="0 -2 0 0"
-                                        Click="ButtonShowOssLicense_OnClick"/>。
+                <Run Text="{x:Static locWlc:Localization.AgreeTermsPrefix}"/><HyperlinkButton Content="{x:Static locWlc:Localization.OssLicenseLinkText}" Margin="0 -2 0 0"
+                                        Click="ButtonShowOssLicense_OnClick"/><Run Text="{x:Static locWlc:Localization.AgreeTermsSuffix}"/>
             </TextBlock>
         </CheckBox>
         <CheckBox x:Name="ComboBoxPrivacy">
             <TextBlock VerticalAlignment="Center" Margin="0 4 0 0" >
-                我已阅读并同意<HyperlinkButton Content="《ClassFabric 隐私政策》" Margin="0 -2 0 0"
-                                        Click="ButtonShowPrivacyLicense_OnClick"/>。
+                <Run Text="{x:Static locWlc:Localization.AgreeTermsPrefix}"/><HyperlinkButton Content="{x:Static locWlc:Localization.PrivacyPolicyLinkText}" Margin="0 -2 0 0"
+                                        Click="ButtonShowPrivacyLicense_OnClick"/><Run Text="{x:Static locWlc:Localization.AgreeTermsSuffix}"/>
             </TextBlock>
         </CheckBox>
         <StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Center">
             <Button Command="{x:Static views:WelcomeWindow.WelcomeNavigateForwardCommand}"
-                    ToolTip.Tip="下一步"
+                    ToolTip.Tip="{x:Static locWlc:Localization.CommonNextStep}"
                     Content="{ci:FluentIcon &#xE130;, FontSize=18}"
                     Width="48" Height="48"
                     CornerRadius="24"

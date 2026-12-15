@@ -1,0 +1,532 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <!-- ========== 共用词条（UtilityWindows 共用） ========== -->
+  <data name="CommonOk" xml:space="preserve">
+    <value>確定</value>
+  </data>
+  <data name="CommonCancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="CommonDelete" xml:space="preserve">
+    <value>刪除</value>
+  </data>
+  <data name="CommonRefresh" xml:space="preserve">
+    <value>重新整理</value>
+  </data>
+  <data name="CommonExit" xml:space="preserve">
+    <value>結束</value>
+  </data>
+  <data name="CommonRestoreBackup" xml:space="preserve">
+    <value>還原備份</value>
+  </data>
+  <data name="CommonOperationSucceededToast" xml:space="preserve">
+    <value>操作成功完成。</value>
+  </data>
+  <!-- ========== 恢复模式（RecoveryWindow / HomePage / RecoverBackupPage） ========== -->
+  <data name="RecoveryWindowHeader" xml:space="preserve">
+    <value>還原</value>
+  </data>
+  <data name="RecoveryHomeTitle" xml:space="preserve">
+    <value>選擇一個選項</value>
+  </data>
+  <data name="RecoveryHomeDescription" xml:space="preserve">
+    <value>選擇一個操作以繼續。</value>
+  </data>
+  <data name="RecoveryContinueNormal" xml:space="preserve">
+    <value>繼續使用 ClassFabric</value>
+  </data>
+  <data name="RecoveryContinueSafe" xml:space="preserve">
+    <value>以安全模式繼續使用 ClassFabric</value>
+  </data>
+  <data name="RecoveryContinueSafeDescription" xml:space="preserve">
+    <value>停用所有外掛程式與自動化功能。</value>
+  </data>
+  <data name="RecoveryContinueDiagnostic" xml:space="preserve">
+    <value>以診斷模式繼續使用 ClassFabric</value>
+  </data>
+  <data name="RecoveryContinueDiagnosticDescription" xml:space="preserve">
+    <value>在日誌中記錄詳細資訊，並啟用主控台輸出。</value>
+  </data>
+  <data name="RecoveryOpenLogFolder" xml:space="preserve">
+    <value>開啟日誌資料夾</value>
+  </data>
+  <data name="RecoveryRestoreBackupDescription" xml:space="preserve">
+    <value>從先前的備份還原處於正常狀態的設定檔。</value>
+  </data>
+  <data name="RecoveryRollBack" xml:space="preserve">
+    <value>復原版本</value>
+  </data>
+  <data name="RecoveryRollBackDescription" xml:space="preserve">
+    <value>復原至先前的 ClassFabric 版本</value>
+  </data>
+  <data name="RecoveryCleanTempFiles" xml:space="preserve">
+    <value>清除暫存檔案</value>
+  </data>
+  <data name="RecoveryCleanTempFilesDescription" xml:space="preserve">
+    <value>刪除所有快取與暫存檔案。</value>
+  </data>
+  <data name="RecoveryResetSettings" xml:space="preserve">
+    <value>重設應用設定</value>
+  </data>
+  <data name="RecoveryResetSettingsDescription" xml:space="preserve">
+    <value>重設應用程式的設定資訊，不影響檔案、元件、自動化、外掛程式等設定。</value>
+  </data>
+  <data name="RecoveryResetConfigs" xml:space="preserve">
+    <value>重設全部設定</value>
+  </data>
+  <data name="RecoveryResetConfigsDescription" xml:space="preserve">
+    <value>重設應用程式的所有設定，包括應用設定、元件設定、自動化設定、外掛程式設定等，不影響檔案設定。</value>
+  </data>
+  <data name="RecoveryResetAll" xml:space="preserve">
+    <value>重設全部資料</value>
+  </data>
+  <data name="RecoveryResetAllDescription" xml:space="preserve">
+    <value>重設應用程式的所有資料，還原至安裝前狀態。</value>
+  </data>
+  <data name="RecoveryCheckInstallationsFailedFmt" xml:space="preserve">
+    <value>無法偵測其他安裝實例的狀態：{0}</value>
+  </data>
+  <data name="RecoveryRollbackUnavailableLine" xml:space="preserve">
+    <value>「復原版本」選項將無法使用。</value>
+  </data>
+  <data name="RecoveryCleanTempFilesConfirm" xml:space="preserve">
+    <value>此操作將刪除所有快取與暫存檔案，且無法復原。確定要清除暫存檔案嗎？</value>
+  </data>
+  <data name="RecoveryCleanTempFilesFailedToast" xml:space="preserve">
+    <value>無法清除暫存檔案</value>
+  </data>
+  <data name="RecoveryResetSettingsConfirmFmt" xml:space="preserve">
+    <value>此操作將重設應用程式的設定資訊且無法復原，不影響檔案、元件、自動化、外掛程式等設定。確定要重設應用設定嗎？{0}{0}如果您確實要重設應用設定，請在下方文字方塊輸入「{1}」。</value>
+  </data>
+  <data name="RecoveryResetSettingsPhrase" xml:space="preserve">
+    <value>我確認重設應用設定</value>
+  </data>
+  <data name="RecoveryResetSettingsFailedToast" xml:space="preserve">
+    <value>無法重設應用設定</value>
+  </data>
+  <data name="RecoveryResetConfigsConfirmFmt" xml:space="preserve">
+    <value>此操作將重設除檔案外的全部設定，包括元件、自動化等設定。確定要重設全部設定嗎？{0}{0}如果您確實要重設全部設定，請在下方文字方塊輸入「{1}」。</value>
+  </data>
+  <data name="RecoveryResetConfigsPhrase" xml:space="preserve">
+    <value>我確認重設除課表資訊外全部設定</value>
+  </data>
+  <data name="RecoveryResetAllConfirmFmt" xml:space="preserve">
+    <value>此操作將重設應用程式的所有資料並還原至安裝前狀態，包括檔案設定、應用設定、元件設定、自動化設定、外掛程式設定與已安裝外掛程式等，且無法復原。確定要重設全部資料嗎？{0}{0}如果您確實要重設全部資料，請在下方文字方塊輸入「{1}」。</value>
+  </data>
+  <data name="RecoveryResetAllPhrase" xml:space="preserve">
+    <value>我確認重設包括課表設定在內的全部資料</value>
+  </data>
+  <data name="RecoveryFeatureInDevelopmentToast" xml:space="preserve">
+    <value>此功能仍在開發中</value>
+  </data>
+  <data name="RecoveryBackTip" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="RecoverySelectBackupTitle" xml:space="preserve">
+    <value>選擇要還原的備份</value>
+  </data>
+  <data name="RecoveryModeIncremental" xml:space="preserve">
+    <value>增量還原：替換備份中已有的檔案，保留新增的檔案</value>
+  </data>
+  <data name="RecoveryModeFull" xml:space="preserve">
+    <value>完整還原：完整還原至選取的備份，不保留新增的檔案</value>
+  </data>
+  <data name="RecoveryRestoreSelectedBackupButton" xml:space="preserve">
+    <value>還原至選取的備份</value>
+  </data>
+  <data name="RecoveryRestoreBackupConfirmFmt" xml:space="preserve">
+    <value>確定要將應用程式設定還原至備份 {0} 的狀態嗎？此操作無法復原。</value>
+  </data>
+  <data name="RecoveryRestoreBackupFailedToast" xml:space="preserve">
+    <value>無法還原備份</value>
+  </data>
+  <!-- ========== 崩溃报告窗口（CrashWindow） ========== -->
+  <data name="CrashWindowHeader" xml:space="preserve">
+    <value>ClassFabric 崩潰報告</value>
+  </data>
+  <data name="CrashTitleWithKaomoji" xml:space="preserve">
+    <value>ClassFabric 發生錯誤 ヽ(*。&gt;Д&lt;)o゜</value>
+  </data>
+  <data name="CrashTitlePlain" xml:space="preserve">
+    <value>ClassFabric 發生錯誤</value>
+  </data>
+  <data name="CrashDescription" xml:space="preserve">
+    <value>ClassFabric 遇到了嚴重錯誤而無法正常執行。您可以儲存下方的錯誤資訊並向他人尋求協助。如果您認為這是軟體本身的錯誤所致，請點擊下方的「回報問題」按鈕。</value>
+  </data>
+  <data name="CrashCriticalInfoBar" xml:space="preserve">
+    <value>此例外狀況無法忽略，您需要重新啟動或結束應用程式。很抱歉造成您的不便。</value>
+  </data>
+  <data name="CrashDebugButton" xml:space="preserve">
+    <value>偵錯</value>
+  </data>
+  <data name="CrashIgnoreButton" xml:space="preserve">
+    <value>忽略</value>
+  </data>
+  <data name="CrashExitAppButton" xml:space="preserve">
+    <value>結束應用程式</value>
+  </data>
+  <data name="CrashRestartAppButton" xml:space="preserve">
+    <value>重新啟動應用程式</value>
+  </data>
+  <data name="CrashCopyButton" xml:space="preserve">
+    <value>複製</value>
+  </data>
+  <data name="CrashFeedbackButton" xml:space="preserve">
+    <value>回報問題</value>
+  </data>
+  <!-- ========== 档案恢复窗口（ProfileRecoveryWindow & ViewModel） ========== -->
+  <data name="ProfileRecoveryTitle" xml:space="preserve">
+    <value>無法載入檔案</value>
+  </data>
+  <data name="ProfileRecoveryChooseOtherLabel" xml:space="preserve">
+    <value>選擇其他檔案</value>
+  </data>
+  <data name="ProfileRecoverySelectPlaceholder" xml:space="preserve">
+    <value>請選擇檔案</value>
+  </data>
+  <data name="ProfileRecoveryRestartHint" xml:space="preserve">
+    <value>選擇或新建檔案後將重新啟動應用程式。</value>
+  </data>
+  <data name="ProfileRecoveryCreateButton" xml:space="preserve">
+    <value>新建檔案</value>
+  </data>
+  <data name="ProfileRecoveryUseSelectedButton" xml:space="preserve">
+    <value>使用所選檔案</value>
+  </data>
+  <data name="ProfileRecoveryManagedMessage" xml:space="preserve">
+    <value>學校統一提供的檔案無法在目前版本中使用。您可以嘗試還原備份、使用相容的 ClassFabric 版本，或聯繫管理員。</value>
+  </data>
+  <data name="ProfileRecoveryDowngradeMessage" xml:space="preserve">
+    <value>此檔案已由較新版本更新，目前版本無法使用。請選擇其他檔案、新建檔案，或還原備份。</value>
+  </data>
+  <data name="ProfileRecoveryIncompleteMessage" xml:space="preserve">
+    <value>檔案更新未完成，暫時無法繼續啟動。您可以選擇其他檔案、新建檔案，或還原備份。</value>
+  </data>
+  <data name="ProfileRecoveryNoOtherProfilesError" xml:space="preserve">
+    <value>沒有其他可選檔案。您可以新建檔案，或還原備份。</value>
+  </data>
+  <data name="ProfileRecoveryReadListError" xml:space="preserve">
+    <value>無法讀取檔案清單。請檢查檔案資料夾是否可存取，或結束後重試。</value>
+  </data>
+  <data name="ProfileRecoverySelectedTooNewError" xml:space="preserve">
+    <value>所選檔案同樣需要較新版本。請選擇其他檔案，或新建檔案繼續。</value>
+  </data>
+  <data name="ProfileRecoveryCannotUseSelectedError" xml:space="preserve">
+    <value>無法使用所選檔案。請檢查檔案是否可讀取、設定是否可儲存，或選擇其他檔案。</value>
+  </data>
+  <data name="ProfileRecoveryNewProfileFilePrefix" xml:space="preserve">
+    <value>新檔案</value>
+  </data>
+  <data name="ProfileRecoveryCreateFailedError" xml:space="preserve">
+    <value>無法新建檔案或儲存選擇。請檢查剩餘磁碟空間與資料夾寫入權限，然後重試。</value>
+  </data>
+  <!-- ========== 身份验证窗口（AuthorizeWindow） ========== -->
+  <data name="AuthVerifyIdentityTitle" xml:space="preserve">
+    <value>驗證您的身分</value>
+  </data>
+  <data name="AuthVerifyIdentityDescription" xml:space="preserve">
+    <value>要繼續操作，請透過下列方式驗證您的身分。</value>
+  </data>
+  <data name="AuthEditMethodsTitle" xml:space="preserve">
+    <value>編輯驗證項目</value>
+  </data>
+  <data name="AuthEditMethodsDescription" xml:space="preserve">
+    <value>編輯進行此操作所需的驗證方式。</value>
+  </data>
+  <data name="AuthAddMethodButton" xml:space="preserve">
+    <value>新增驗證方式</value>
+  </data>
+  <data name="AuthContinueWithFmt" xml:space="preserve">
+    <value>使用{0}繼續</value>
+  </data>
+  <data name="AuthDeleteConfirmTitle" xml:space="preserve">
+    <value>確定要刪除此驗證方式嗎？</value>
+  </data>
+  <data name="AuthDeleteConfirmDescription" xml:space="preserve">
+    <value>此操作無法復原。</value>
+  </data>
+  <data name="AuthRequireAtLeastOneToast" xml:space="preserve">
+    <value>請至少新增一種驗證方式。</value>
+  </data>
+  <data name="AuthValidationFailedToast" xml:space="preserve">
+    <value>驗證方式的設定檢查失敗，請檢查驗證方式設定。</value>
+  </data>
+  <!-- ========== 课表详细信息窗口（ClassPlanDetailsWindow） ========== -->
+  <data name="ClassPlanDetailsHeader" xml:space="preserve">
+    <value>課表詳細資訊</value>
+  </data>
+  <data name="ClassPlanDetailsTimeColumn" xml:space="preserve">
+    <value>時間</value>
+  </data>
+  <data name="ClassPlanDetailsSubjectColumn" xml:space="preserve">
+    <value>科目</value>
+  </data>
+  <data name="ClassPlanDetailsAttachedTab" xml:space="preserve">
+    <value>附加設定結果</value>
+  </data>
+  <data name="ClassPlanDetailsAttachedFieldLabel" xml:space="preserve">
+    <value>要檢視的附加設定</value>
+  </data>
+  <data name="ClassPlanDetailsOrderNote" xml:space="preserve">
+    <value>以下的附加設定將依由上到下的順序套用。</value>
+  </data>
+  <data name="ClassPlanDetailsBreakInitial" xml:space="preserve">
+    <value>休</value>
+  </data>
+  <data name="ClassPlanDetailsSummaryDefault" xml:space="preserve">
+    <value>小結：將使用在「應用設定」中的設定或預設設定。</value>
+  </data>
+  <data name="ClassPlanDetailsSummaryTargetFmt" xml:space="preserve">
+    <value>小結：將使用在{0}的設定。</value>
+  </data>
+  <data name="ClassPlanDetailsTargetLesson" xml:space="preserve">
+    <value>課程</value>
+  </data>
+  <data name="ClassPlanDetailsTargetSubject" xml:space="preserve">
+    <value>科目</value>
+  </data>
+  <data name="ClassPlanDetailsTargetTimePoint" xml:space="preserve">
+    <value>時間點</value>
+  </data>
+  <data name="ClassPlanDetailsTargetClassPlan" xml:space="preserve">
+    <value>課表</value>
+  </data>
+  <data name="ClassPlanDetailsTargetTimeLayout" xml:space="preserve">
+    <value>時間表</value>
+  </data>
+  <!-- ========== 时间校准窗口（TimeAdjustmentWindow） ========== -->
+  <data name="TimeAdjustmentHeader" xml:space="preserve">
+    <value>對齊鈴聲</value>
+  </data>
+  <data name="TimeAdjustmentTargetTime" xml:space="preserve">
+    <value>目標時間</value>
+  </data>
+  <data name="TimeAdjustmentAlignNextBellTip" xml:space="preserve">
+    <value>對齊至下個鈴聲</value>
+  </data>
+  <data name="TimeAdjustmentAlignNextMinuteTip" xml:space="preserve">
+    <value>對齊至下個整分鐘</value>
+  </data>
+  <data name="TimeAdjustmentCurrentTime" xml:space="preserve">
+    <value>目前時間</value>
+  </data>
+  <data name="TimeAdjustmentOffsetLabel" xml:space="preserve">
+    <value>時間偏移</value>
+  </data>
+  <data name="TimeAdjustmentOffsetUnit" xml:space="preserve">
+    <value>秒</value>
+  </data>
+  <data name="TimeAdjustmentCalibrateTip" xml:space="preserve">
+    <value>校準</value>
+  </data>
+  <data name="TimeAdjustmentHintLine1" xml:space="preserve">
+    <value>當到達目標時間點或對應鈴聲響起時，按下上方的按鈕進行校準。</value>
+  </data>
+  <data name="TimeAdjustmentHintLine2" xml:space="preserve">
+    <value>校準後，將調整時間偏移，使目前時間變更為目標時間。</value>
+  </data>
+  <!-- ========== 日志查看窗口（AppLogsWindow） ========== -->
+  <data name="AppLogsHeader" xml:space="preserve">
+    <value>日誌</value>
+  </data>
+  <data name="AppLogsLevelCritical" xml:space="preserve">
+    <value>嚴重</value>
+  </data>
+  <data name="AppLogsLevelError" xml:space="preserve">
+    <value>錯誤</value>
+  </data>
+  <data name="AppLogsLevelWarning" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="AppLogsLevelInfo" xml:space="preserve">
+    <value>資訊</value>
+  </data>
+  <data name="AppLogsLevelDebug" xml:space="preserve">
+    <value>偵錯</value>
+  </data>
+  <data name="AppLogsLevelTrace" xml:space="preserve">
+    <value>追蹤</value>
+  </data>
+  <data name="AppLogsLevelUnknown" xml:space="preserve">
+    <value>？？？</value>
+  </data>
+  <data name="AppLogsFilterWatermark" xml:space="preserve">
+    <value>篩選日誌…</value>
+  </data>
+  <data name="AppLogsTimeColumn" xml:space="preserve">
+    <value>時間</value>
+  </data>
+  <data name="AppLogsLevelColumn" xml:space="preserve">
+    <value>等級</value>
+  </data>
+  <data name="AppLogsCategoryColumn" xml:space="preserve">
+    <value>區域</value>
+  </data>
+  <data name="AppLogsMessageColumn" xml:space="preserve">
+    <value>內容</value>
+  </data>
+  <data name="AppLogsClearButton" xml:space="preserve">
+    <value>清空日誌</value>
+  </data>
+  <data name="AppLogsCopySelectedButton" xml:space="preserve">
+    <value>複製選取</value>
+  </data>
+  <data name="AppLogsCopiedToastFmt" xml:space="preserve">
+    <value>已將 {0} 筆日誌複製到剪貼簿。</value>
+  </data>
+  <data name="AppLogsCopyFailedToast" xml:space="preserve">
+    <value>無法複製日誌到剪貼簿。</value>
+  </data>
+  <!-- ========== 翻新范围配置弹窗（RefreshingScopesConfigDialog） ========== -->
+  <data name="RefreshingScopesHeader" xml:space="preserve">
+    <value>編輯翻新範圍</value>
+  </data>
+  <data name="RefreshingScopesTitle" xml:space="preserve">
+    <value>選擇翻新時要保留的內容</value>
+  </data>
+  <data name="RefreshingScopesSubtitle" xml:space="preserve">
+    <value>以下內容在翻新時不會被刪除。</value>
+  </data>
+  <data name="RefreshingScopesClassPlansTab" xml:space="preserve">
+    <value>課表</value>
+  </data>
+  <data name="RefreshingScopesTimeLayoutsTab" xml:space="preserve">
+    <value>時間表</value>
+  </data>
+  <!-- ========== 截图助手窗口（ScreenshotHelperWindow） ========== -->
+  <data name="ScreenshotHeader" xml:space="preserve">
+    <value>截圖</value>
+  </data>
+  <data name="ScreenshotWindowField" xml:space="preserve">
+    <value>視窗</value>
+  </data>
+  <data name="ScreenshotSaveFolderField" xml:space="preserve">
+    <value>儲存資料夾</value>
+  </data>
+  <data name="ScreenshotScaleField" xml:space="preserve">
+    <value>縮放</value>
+  </data>
+  <data name="ScreenshotActionButton" xml:space="preserve">
+    <value>截圖</value>
+  </data>
+  <data name="ScreenshotSelectValidWindowToast" xml:space="preserve">
+    <value>請先選擇一個有效視窗。</value>
+  </data>
+</root>

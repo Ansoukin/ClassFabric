@@ -302,5 +302,23 @@ namespace ClassIsland.Assets.Localization.Windows.SettingsWindow {
                 return ResourceManager.GetString("QuickClassChangeExportFailed", resourceCulture);
             }
         }
-    }
+    
+        /// <summary>
+        ///   查找类似 在此键入搜索设置项 的本地化字符串。
+        /// </summary>
+        public static string SearchBoxPlaceholder {
+            get {
+                return ResourceManager.GetString("SearchBoxPlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 搜索设置项 的本地化字符串。
+        /// </summary>
+        public static string SearchSettingsButtonTip {
+            get {
+                return ResourceManager.GetString("SearchSettingsButtonTip", resourceCulture);
+            }
+        }
+}
 }

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.ComponentModel;
+using ClassIsland.Assets.Localization.Views.MainView;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Abstractions.Services.Management;
 using ClassIsland.Shared.Enums;
@@ -53,10 +54,10 @@ internal sealed class CourseInfoViewModel : ObservableObject, IDisposable
     public bool CanEdit => Item != null &&
                            _profileService.Profile.ScheduleType == ScheduleType.Schedule &&
                            _managementService.Policy.CanEditProfile;
-    public string DisableButtonText => Item is { IsEnabled: false } ? "启用" : "禁用";
+    public string DisableButtonText => Item is { IsEnabled: false } ? Localization.CourseEnableAction : Localization.CourseDisableAction;
 
     public string TeacherText => string.IsNullOrWhiteSpace(Subject?.TeacherName)
-        ? "未设置科任老师"
+        ? Localization.CourseTeacherUnset
         : Subject.TeacherName;
 
     public string TimeText
@@ -92,7 +93,7 @@ internal sealed class CourseInfoViewModel : ObservableObject, IDisposable
             var location = Item != null
                 ? string.IsNullOrWhiteSpace(Item.Location) ? Subject?.Location : Item.Location
                 : _classInfo?.EffectiveLocation;
-            return string.IsNullOrWhiteSpace(location) ? "未设置地点" : location;
+            return string.IsNullOrWhiteSpace(location) ? Localization.CourseLocationUnset : location;
         }
     }
 
@@ -191,5 +192,5 @@ internal sealed class CourseInfoViewModel : ObservableObject, IDisposable
     }
 
     private static string FormatDuration(TimeSpan duration) =>
-        $"{(int)duration.TotalHours}小时{duration.Minutes}分钟";
+        string.Format(Localization.CourseInfoDurationFmt, (int)duration.TotalHours, duration.Minutes);
 }

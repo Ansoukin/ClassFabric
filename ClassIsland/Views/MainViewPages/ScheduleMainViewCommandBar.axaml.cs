@@ -3,6 +3,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.VisualTree;
+using ClassIsland.Assets.Localization.Views.MainView;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Helpers.UI;
@@ -69,7 +70,7 @@ public partial class ScheduleMainViewCommandBar : UserControl
         }
         catch (Exception exception)
         {
-            ToastsHelper.ShowErrorToast(owner, "无法新建课程", exception);
+            ToastsHelper.ShowErrorToast(owner, Localization.CreateCourseFailedToast, exception);
         }
     }
 

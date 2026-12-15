@@ -5,6 +5,7 @@
              xmlns:ci="http://classisland.tech/schemas/xaml/core"
              xmlns:views="clr-namespace:ClassIsland.Views"
              xmlns:welcomePages="clr-namespace:ClassIsland.Views.WelcomePages"
+             xmlns:locWlc="clr-namespace:ClassIsland.Assets.Localization.Windows.Welcome"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="ClassIsland.Views.WelcomePages.RefreshingPage">
     <UserControl.Styles>
@@ -16,10 +17,10 @@
                 Classes="settings-container animated-intro"
                 DataContext="{Binding RelativeSource={RelativeSource AncestorType=welcomePages:RefreshingPage}}"
                 MaxWidth="600">
-        <TextBlock Text="翻新" HorizontalAlignment="Center"
+        <TextBlock Text="{x:Static locWlc:Localization.RefreshingPageTitle}" HorizontalAlignment="Center"
                    Margin="0 0 0 4"
                    Theme="{StaticResource SubtitleTextBlockStyle}"/>
-        <TextBlock Text="选择要重置的内容。选中的内容将被重置至初始状态，重置前应用将创建一个备份，以便还原至重置前的状态。" 
+        <TextBlock Text="{x:Static locWlc:Localization.RefreshingPageDescription}" 
                    TextWrapping="Wrap"
                    TextAlignment="Center"
                    HorizontalAlignment="Center"
@@ -27,24 +28,24 @@
         
         <CheckBox IsChecked="{Binding ViewModel.RefreshingScopes.Profile}" 
                   IsEnabled="{Binding !ViewModel.IsRefreshingInProgress}">
-            <ci:Thing IconSource="{ci:FluentIconSource &#xE699;}" Header="档案"
-                      Description="包含课表、时间表等信息。"/>
+            <ci:Thing IconSource="{ci:FluentIconSource &#xE699;}" Header="{x:Static locWlc:Localization.RefreshScopeProfileHeader}"
+                      Description="{x:Static locWlc:Localization.RefreshScopeProfileDescription}"/>
         </CheckBox>
         <CheckBox Margin="22 0 0 0"
                   IsChecked="{Binding ViewModel.RefreshingScopes.ProfileClassPlans}"
                   IsVisible="{Binding !ViewModel.RefreshingScopes.Profile}"
                   IsEnabled="{Binding !ViewModel.IsRefreshingInProgress}"
                   VerticalContentAlignment="Center">
-            <ci:IconText Glyph="&#xE6B1;" Text="课表" VerticalAlignment="Center"/>
+            <ci:IconText Glyph="&#xE6B1;" Text="{x:Static locWlc:Localization.RefreshScopeClassPlans}" VerticalAlignment="Center"/>
         </CheckBox>
         <CheckBox Margin="22 0 0 0"
                   IsChecked="{Binding ViewModel.RefreshingScopes.ProfileTimeLayouts}"
                   IsVisible="{Binding !ViewModel.RefreshingScopes.Profile}"
                   IsEnabled="{Binding !ViewModel.IsRefreshingInProgress}"
                   VerticalContentAlignment="Center">
-            <ci:IconText Glyph="&#xF0EB;" Text="时间表" VerticalAlignment="Center"/>
+            <ci:IconText Glyph="&#xF0EB;" Text="{x:Static locWlc:Localization.RefreshScopeTimeLayouts}" VerticalAlignment="Center"/>
         </CheckBox>
-        <HyperlinkButton Content="选择要保留的课表和时间表…" Margin="22 0 0 0"
+        <HyperlinkButton Content="{x:Static locWlc:Localization.SelectReservedItemsLink}" Margin="22 0 0 0"
                          IsEnabled="{Binding !ViewModel.IsRefreshingInProgress}"
                          IsVisible="{Binding !ViewModel.RefreshingScopes.Profile}"
                          Click="ButtonSelectedReservedItems_OnClick"/>
@@ -57,30 +58,30 @@
         
         <CheckBox IsChecked="{Binding ViewModel.RefreshingScopes.Components}"
                   IsEnabled="{Binding !ViewModel.IsRefreshingInProgress}">
-            <ci:Thing IconSource="{ci:FluentIconSource &#xe06f;}" Header="组件配置"
-                      Description="主界面显示的内容。"/>
+            <ci:Thing IconSource="{ci:FluentIconSource &#xe06f;}" Header="{x:Static locWlc:Localization.RefreshScopeComponentsHeader}"
+                      Description="{x:Static locWlc:Localization.RefreshScopeComponentsDescription}"/>
         </CheckBox>
         
         <CheckBox IsChecked="{Binding ViewModel.RefreshingScopes.Automations}"
                   IsEnabled="{Binding !ViewModel.IsRefreshingInProgress}">
-            <ci:Thing IconSource="{ci:FluentIconSource &#xEEF1;}" Header="自动化"
-                      Description="应用在特定情况下自动执行的内容。"/>
+            <ci:Thing IconSource="{ci:FluentIconSource &#xEEF1;}" Header="{x:Static locWlc:Localization.RefreshScopeAutomationsHeader}"
+                      Description="{x:Static locWlc:Localization.RefreshScopeAutomationsDescription}"/>
         </CheckBox>
         
         <CheckBox IsChecked="{Binding ViewModel.RefreshingScopes.Plugins}"
                   IsEnabled="{Binding !ViewModel.IsRefreshingInProgress}">
-            <ci:Thing IconSource="{ci:FluentIconSource &#xE071;}" Header="插件"
-                      Description="可以扩展应用的功能。"/>
+            <ci:Thing IconSource="{ci:FluentIconSource &#xE071;}" Header="{x:Static locWlc:Localization.RefreshScopePluginsHeader}"
+                      Description="{x:Static locWlc:Localization.RefreshScopePluginsDescription}"/>
         </CheckBox>
 
         <StackPanel IsVisible="{Binding ViewModel.IsRefreshingInProgress}">
-            <TextBlock Text="正在翻新，请稍后…" />
+            <TextBlock Text="{x:Static locWlc:Localization.RefreshingInProgressText}" />
             <ProgressBar IsIndeterminate="True" />
         </StackPanel>
         
         <StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Center">
             <Button Click="ButtonNext_OnClick"
-                    ToolTip.Tip="下一步"
+                    ToolTip.Tip="{x:Static locWlc:Localization.CommonNextStep}"
                     Content="{ci:FluentIcon &#xE130;, FontSize=18}"
                     Width="48" Height="48"
                     CornerRadius="24"

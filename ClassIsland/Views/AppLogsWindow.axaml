@@ -12,8 +12,9 @@
         xmlns:controls1="clr-namespace:ClassIsland.Core.Controls;assembly=ClassIsland.Core"
         xmlns:logging="clr-namespace:Microsoft.Extensions.Logging;assembly=Microsoft.Extensions.Logging.Abstractions"
         xmlns:ci="http://classisland.tech/schemas/xaml/core"
+        xmlns:locUw="clr-namespace:ClassIsland.Assets.Localization.Windows.UtilityWindows"
         mc:Ignorable="d"
-        Header="日志" HostHeight="600" HostWidth="1200"
+        Header="{x:Static locUw:Localization.AppLogsHeader}" HostHeight="600" HostWidth="1200"
         d:DataContext="{d:DesignInstance local:AppLogsWindow}">
     <Grid RowDefinitions="Auto,*,Auto">
         <Grid Grid.Row="0">
@@ -23,26 +24,26 @@
                      Theme="{StaticResource ChipListBoxTheme}"
             >
                 <ListBoxItem IsSelected="{Binding ViewModel.IsFilteredCritical}">
-                    <controls1:IconText Glyph="&#xE84E;" Text="灾难"/>
+                    <controls1:IconText Glyph="&#xE84E;" Text="{x:Static locUw:Localization.AppLogsLevelCritical}"/>
                 </ListBoxItem>
                 <ListBoxItem IsSelected="{Binding ViewModel.IsFilteredError}">
-                    <controls1:IconText Glyph="&#xE808;" Text="错误"/>
+                    <controls1:IconText Glyph="&#xE808;" Text="{x:Static locUw:Localization.AppLogsLevelError}"/>
                 </ListBoxItem>
                 <ListBoxItem IsSelected="{Binding ViewModel.IsFilteredWarning}">
-                    <controls1:IconText Glyph="&#xF430;" Text="警告"/>
+                    <controls1:IconText Glyph="&#xF430;" Text="{x:Static locUw:Localization.AppLogsLevelWarning}"/>
                 </ListBoxItem>
                 <ListBoxItem IsSelected="{Binding ViewModel.IsFilteredInfo}">
-                    <controls1:IconText Glyph="&#xE9E4;" Text="信息"/>
+                    <controls1:IconText Glyph="&#xE9E4;" Text="{x:Static locUw:Localization.AppLogsLevelInfo}"/>
                 </ListBoxItem>
                 <ListBoxItem IsSelected="{Binding ViewModel.IsFilteredDebug}">
-                    <controls1:IconText Glyph="&#xE2C7;" Text="调试"/>
+                    <controls1:IconText Glyph="&#xE2C7;" Text="{x:Static locUw:Localization.AppLogsLevelDebug}"/>
                 </ListBoxItem>
                 <ListBoxItem IsSelected="{Binding ViewModel.IsFilteredTrace}">
-                    <controls1:IconText Glyph="&#xE50F;" Text="追踪"/>
+                    <controls1:IconText Glyph="&#xE50F;" Text="{x:Static locUw:Localization.AppLogsLevelTrace}"/>
                 </ListBoxItem>
             </ListBox>
             
-            <TextBox Watermark="筛选日志…"
+            <TextBox Watermark="{x:Static locUw:Localization.AppLogsFilterWatermark}"
                      HorizontalAlignment="Right"
                      VerticalAlignment="Center"
                      MinWidth="200"
@@ -61,7 +62,7 @@
                 </Style>
             </DataGrid.Styles>
             <DataGrid.Columns>
-                <DataGridTemplateColumn Header="时间" Width="Auto">
+                <DataGridTemplateColumn Header="{x:Static locUw:Localization.AppLogsTimeColumn}" Width="Auto">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding Time}" VerticalAlignment="Top"
@@ -69,7 +70,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
-                <DataGridTemplateColumn Header="等级" Width="Auto">
+                <DataGridTemplateColumn Header="{x:Static locUw:Localization.AppLogsLevelColumn}" Width="Auto">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Border>
@@ -135,7 +136,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
-                <DataGridTemplateColumn Header="区域" Width="Auto" MaxWidth="250">
+                <DataGridTemplateColumn Header="{x:Static locUw:Localization.AppLogsCategoryColumn}" Width="Auto" MaxWidth="250">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <SelectableTextBlock Text="{Binding CategoryName}"
@@ -145,7 +146,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
-                <DataGridTemplateColumn Header="内容" Width="*">
+                <DataGridTemplateColumn Header="{x:Static locUw:Localization.AppLogsMessageColumn}" Width="*">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <SelectableTextBlock Text="{Binding Message}"
@@ -162,7 +163,7 @@
         <WrapPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
             <Button Theme="{StaticResource TransparentButton}"
                     Click="ButtonClearLogs_OnClick">
-                <controls1:IconText Glyph="&#xE61D;" Text="清空日志"/>
+                <controls1:IconText Glyph="&#xE61D;" Text="{x:Static locUw:Localization.AppLogsClearButton}"/>
             </Button>
             <!--<Button Style="{StaticResource TransparentButton}"
                     Click="ButtonScrollToBottom_OnClick">
@@ -170,7 +171,7 @@
             </Button>-->
             <Button Theme="{StaticResource TransparentButton}"
                     Click="ButtonCopySelectedLogs_OnClick">
-                <controls1:IconText Glyph="&#xE58B;" Text="复制选中"/>
+                <controls1:IconText Glyph="&#xE58B;" Text="{x:Static locUw:Localization.AppLogsCopySelectedButton}"/>
             </Button>
         </WrapPanel>
     </Grid>

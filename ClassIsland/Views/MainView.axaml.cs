@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
+using ClassIsland.Assets.Localization.Views.MainView;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Attributes;
 using ClassIsland.Core.Controls;
@@ -47,7 +48,7 @@ public partial class MainView : ViewBase
 
             MainNavigation.MenuItems.Add(new FANavigationViewItem
             {
-                Content = info.Name,
+                Content = GetPageDisplayName(info),
                 IconSource = icon,
                 Tag = info
             });
@@ -166,14 +167,14 @@ public partial class MainView : ViewBase
 
                     if (VisualRoot != null)
                     {
-                        ToastsHelper.ShowErrorToast(this, "无法打开此页面，请重新选择页面后重试。");
+                        ToastsHelper.ShowErrorToast(this, Localization.MainViewOpenPageFailedToast);
                     }
                 }
 
                 if (page != null && ReferenceEquals(MainPageHost.CurrentPage, page))
                 {
                     _currentNavigationItem = item;
-                    MainNavigation.Header = info.HidePageTitle ? null : info.Name;
+                    MainNavigation.Header = info.HidePageTitle ? null : GetPageDisplayName(info);
                     MainNavigation.Classes.Set("full-width-title", info.UseFullWidth);
                     if (VisualRoot != null)
                     {
@@ -263,7 +264,7 @@ public partial class MainView : ViewBase
     {
         if (!ViewModel.CanEditMobileSchedule)
         {
-            ToastsHelper.ShowWarningToast(this, "当前无法编辑课程，请检查档案编辑权限。");
+            ToastsHelper.ShowWarningToast(this, Localization.MainViewCannotEditCourseToast);
             return false;
         }
         return await ViewModel.ManagementService.AuthorizeByLevel(
@@ -274,7 +275,7 @@ public partial class MainView : ViewBase
     {
         if (!ViewModel.CanEditProfileFeatures)
         {
-            ToastsHelper.ShowWarningToast(this, "当前无法编辑档案，请检查档案编辑权限。");
+            ToastsHelper.ShowWarningToast(this, Localization.MainViewCannotEditProfileToast);
             return false;
         }
         return await ViewModel.ManagementService.AuthorizeByLevel(
@@ -321,7 +322,8 @@ public partial class MainView : ViewBase
         var menu = new MenuFlyout();
         var profile = new MenuItem
         {
-            Header = $"当前档案：{System.IO.Path.GetFileName(ViewModel.ProfileService.CurrentProfilePath)}",
+            Header = string.Format(Localization.MainViewCurrentProfileMenuFmt,
+                System.IO.Path.GetFileName(ViewModel.ProfileService.CurrentProfilePath)),
             Icon = new FluentIcon(Core.Icons.FluentIcons.PersonRegular)
         };
         profile.Click += async (_, _) =>
@@ -333,7 +335,8 @@ public partial class MainView : ViewBase
         };
         var mode = new MenuItem
         {
-            Header = $"课程模式：{(ViewModel.IsScheduleMode ? "日程" : "经典")}",
+            Header = string.Format(Localization.MainViewScheduleModeMenuFmt,
+                ViewModel.IsScheduleMode ? Localization.ScheduleModeSchedule : Localization.ScheduleModeClassic),
             Icon = new FluentIcon(Core.Icons.FluentIcons.OptionsRegular)
         };
         mode.Click += async (_, _) =>
@@ -345,7 +348,7 @@ public partial class MainView : ViewBase
         };
         var transfer = new MenuItem
         {
-            Header = "导入/导出课表",
+            Header = Localization.MainViewImportExportMenu,
             Icon = new FluentIcon(Core.Icons.FluentIcons.ArrowImportRegular)
         };
         transfer.Click += async (_, _) =>
@@ -357,7 +360,7 @@ public partial class MainView : ViewBase
         };
         var subjects = new MenuItem
         {
-            Header = "管理科目…",
+            Header = Localization.ManageSubjectsMenu,
             Icon = new FluentIcon(Core.Icons.FluentIcons.BookOpenRegular)
         };
         subjects.Click += async (_, _) =>
@@ -428,4 +431,11 @@ public partial class MainView : ViewBase
         // ViewModel.IsBusy = false;
     }
 
+    private static string GetPageDisplayName(MainViewPageInfo info) => info.Id switch
+    {
+        "classisland.today" => Localization.NavToday,
+        "classisland.week" => Localization.NavWeek,
+        "classisland.more" => Localization.NavMore,
+        _ => info.Name
+    };
 }
