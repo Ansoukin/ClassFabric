@@ -250,7 +250,7 @@
     <comment>更新源-"ClassIsland 分发中心"选项</comment>
   </data>
   <data name="UpdateSourceExplanation" xml:space="preserve">
-    <value>GitHub Releases 為預設更新來源；網路不暢時可改用 Gitee 鏡像。</value>
+    <value>GitHub Releases 為預設更新來源；網路不暢時可改用 GitCode 鏡像。</value>
     <comment>更新源-补充说明</comment>
   </data>
   <data name="DistributionCenterSwitchWarning" xml:space="preserve">

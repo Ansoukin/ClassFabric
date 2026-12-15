@@ -382,11 +382,11 @@
                             <controls:FASettingsExpander.Footer>
                                 <ComboBox SelectedIndex="{Binding ViewModel.SelectedUpdateSourceIndex, Mode=TwoWay}">
                                     <ComboBoxItem Content="GitHub Releases" />
-                                    <ComboBoxItem Content="Gitee Releases" />
+                                    <ComboBoxItem Content="GitCode Releases" />
                                     <ComboBoxItem Content="{x:Static locUpd:Localization.UpdateSourceDistributionCenterCompat}" />
                                 </ComboBox>
                             </controls:FASettingsExpander.Footer>
-                            <!-- 来源说明只描述 GitHub/Gitee，分发中心源下由下方的警告替代 -->
+                            <!-- 来源说明只描述 GitHub/GitCode，分发中心源下由下方的警告替代 -->
                             <controls:FASettingsExpanderItem IsVisible="{Binding !ViewModel.IsDistributionCenterSelected}">
                                 <TextBlock Text="{x:Static locUpd:Localization.UpdateSourceExplanation}"
                                            TextWrapping="Wrap"/>

@@ -15,8 +15,8 @@ using Microsoft.Extensions.Logging;
 namespace ClassIsland.Services.AppUpdating.Sources;
 
 /// <summary>
-/// 从 GitHub Releases 获取应用更新的更新源。Gitee 的 v5 接口与本类面对的 GitHub 接口同构，
-/// 因此 Gitee 更新源直接派生自本类，只覆写宿主相关的差异点。
+/// 从 GitHub Releases 获取应用更新的更新源。GitCode 的 v5 接口与本类面对的 GitHub 接口同构，
+/// 因此 GitCode 更新源直接派生自本类，只覆写宿主相关的差异点。
 /// </summary>
 internal class GitHubUpdateSource : IUpdateSource, IDisposable
 {
@@ -154,7 +154,7 @@ internal class GitHubUpdateSource : IUpdateSource, IDisposable
 
     /// <summary>
     /// 构造本更新源的通道列表。通道 ID 使用固定的 GUID，与 <c>DistributionMetadata.Channels</c> 的键类型一致。
-    /// 该操作不需要网络请求。文案中的宿主名取自 <see cref="HostLabel"/>，Gitee 更新源继承本方法后自动显示自己的名称。
+    /// 该操作不需要网络请求。文案中的宿主名取自 <see cref="HostLabel"/>，GitCode 更新源继承本方法后自动显示自己的名称。
     /// </summary>
     public virtual UpdateSourceChannels CreateChannels() => new(
     [
@@ -180,7 +180,7 @@ internal class GitHubUpdateSource : IUpdateSource, IDisposable
             .Where(x => x.Version != null)
             .Where(x => allowPrerelease || !x.Release.Prerelease)
             .OrderByDescending(x => x.Version)
-            .ThenByDescending(x => x.Release.PublishedAt ?? DateTimeOffset.MinValue)
+            .ThenByDescending(x => x.Release.EffectivePublishedAt ?? DateTimeOffset.MinValue)
             .FirstOrDefault();
 
         if (candidate.Release == null)
@@ -197,12 +197,12 @@ internal class GitHubUpdateSource : IUpdateSource, IDisposable
         if (asset == null)
         {
             Logger?.LogWarning(
-                "GitHub 更新源命中版本 {Tag}，但没有与当前安装形态匹配的更新包（期望 {Asset}）。",
-                candidate.Release.TagName, expectedAssetName ?? "当前安装形态无对应资产");
+                "{HostLabel} 更新源命中版本 {Tag}，但没有与当前安装形态匹配的更新包（期望 {Asset}）。",
+                HostLabel, candidate.Release.TagName, expectedAssetName ?? "当前安装形态无对应资产");
         }
         else
         {
-            Logger?.LogInformation("GitHub 更新源命中版本 {Tag}，更新包 {Asset}", candidate.Release.TagName, asset.Name);
+            Logger?.LogInformation("{HostLabel} 更新源命中版本 {Tag}，更新包 {Asset}", HostLabel, candidate.Release.TagName, asset.Name);
         }
 
         IReadOnlyList<UpdatePackageAsset> assets = [];
@@ -215,7 +215,7 @@ internal class GitHubUpdateSource : IUpdateSource, IDisposable
             candidate.Version!.ToString(),
             NormalizeTag(candidate.Release.TagName),
             candidate.Release.Body ?? string.Empty,
-            candidate.Release.PublishedAt,
+            candidate.Release.EffectivePublishedAt,
             assets,
             NativeMetadata: candidate.Release);
     }
@@ -336,7 +336,7 @@ internal class GitHubUpdateSource : IUpdateSource, IDisposable
         return $"{reason}{hint}（仓库：{Repository}）{retry}。";
     }
 
-    private static GitHubRelease[] DeserializeReleases(string json)
+    private GitHubRelease[] DeserializeReleases(string json)
     {
         try
         {
@@ -344,7 +344,7 @@ internal class GitHubUpdateSource : IUpdateSource, IDisposable
         }
         catch (JsonException ex)
         {
-            throw new InvalidOperationException($"GitHub 返回的发行信息无法解析：{ex.Message}", ex);
+            throw new InvalidOperationException($"{HostLabel} 返回的发行信息无法解析：{ex.Message}", ex);
         }
     }
 
@@ -452,7 +452,11 @@ internal class GitHubUpdateSource : IUpdateSource, IDisposable
         bool Draft,
         bool Prerelease,
         [property: JsonPropertyName("published_at")] DateTimeOffset? PublishedAt,
-        GitHubAsset[] Assets);
+        [property: JsonPropertyName("created_at")] DateTimeOffset? CreatedAt,
+        GitHubAsset[] Assets)
+    {
+        public DateTimeOffset? EffectivePublishedAt => PublishedAt ?? CreatedAt;
+    }
 
     private sealed record GitHubAsset(
         string Name,

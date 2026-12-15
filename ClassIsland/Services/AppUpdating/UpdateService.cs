@@ -68,7 +68,7 @@ public class UpdateService : IHostedService, INotifyPropertyChanged
     private GitHubUpdateSource? _gitHubUpdateSource;
     private string? _gitHubUpdateSourceRepository;
 
-    private GiteeUpdateSource? _giteeUpdateSource;
+    private GitCodeUpdateSource? _gitCodeUpdateSource;
 
     internal static string UpdateCachePath { get; } = Path.Combine(CommonDirectories.AppCacheFolderPath, "Update");
 
@@ -356,8 +356,8 @@ public class UpdateService : IHostedService, INotifyPropertyChanged
             case UpdateSourceIds.PhainonDistributionCenter:
                 chain.Add(CreatePhainonUpdateSource());
                 break;
-            case UpdateSourceIds.Gitee:
-                chain.Add(GetGiteeUpdateSource());
+            case UpdateSourceIds.GitCode:
+                chain.Add(GetGitCodeUpdateSource());
                 break;
             default:
                 chain.Add(GetGitHubUpdateSource());
@@ -398,7 +398,7 @@ public class UpdateService : IHostedService, INotifyPropertyChanged
     /// </summary>
     private void EnsureReleaseAssetAvailable(IUpdateSource source, UpdateRelease? release, bool isForce)
     {
-        if (source.Kind is not (UpdateSourceKind.GitHub or UpdateSourceKind.Gitee) ||
+        if (source.Kind is not (UpdateSourceKind.GitHub or UpdateSourceKind.GitCode) ||
             release == null ||
             release.Assets.Count > 0 ||
             !IsNewerVersion(isForce, false, ParseVersionOrThrow(release.Version)))
@@ -427,11 +427,11 @@ public class UpdateService : IHostedService, INotifyPropertyChanged
 
     private PhainonUpdateSource CreatePhainonUpdateSource() => new(RequestHelper);
 
-    private GiteeUpdateSource GetGiteeUpdateSource()
+    private GitCodeUpdateSource GetGitCodeUpdateSource()
     {
-        // Gitee 更新仓库固定，不像 GitHub 那样提供设置覆盖，因此实例只需创建一次。
-        _giteeUpdateSource ??= new GiteeUpdateSource(UpdateCachePath, logger: Logger);
-        return _giteeUpdateSource;
+        // GitCode 更新仓库固定，不像 GitHub 那样提供设置覆盖，因此实例只需创建一次。
+        _gitCodeUpdateSource ??= new GitCodeUpdateSource(UpdateCachePath, logger: Logger);
+        return _gitCodeUpdateSource;
     }
 
     private void ApplyChannels(IUpdateSource source, UpdateSourceChannels channels)
@@ -500,9 +500,9 @@ public class UpdateService : IHostedService, INotifyPropertyChanged
                 ApplyChannels(source, source.CreateChannels());
                 break;
             }
-            case UpdateSourceIds.Gitee:
+            case UpdateSourceIds.GitCode:
             {
-                var source = GetGiteeUpdateSource();
+                var source = GetGitCodeUpdateSource();
                 ApplyChannels(source, source.CreateChannels());
                 break;
             }
@@ -514,7 +514,7 @@ public class UpdateService : IHostedService, INotifyPropertyChanged
     }
 
     /// <summary>
-    /// 判断通道元数据是否来自分发中心：GitHub/Gitee 通道使用固定的官方 GUID，
+    /// 判断通道元数据是否来自分发中心：GitHub/GitCode 通道使用固定的官方 GUID，
     /// 分发中心的通道 GUID 由服务端下发，二者不会重合。
     /// </summary>
     private bool LooksLikePhainonMetadata(DistributionMetadata metadata)
@@ -607,7 +607,7 @@ public class UpdateService : IHostedService, INotifyPropertyChanged
             source.Kind switch
             {
                 UpdateSourceKind.GitHub => UpdateSourceIds.GitHub,
-                UpdateSourceKind.Gitee => UpdateSourceIds.Gitee,
+                UpdateSourceKind.GitCode => UpdateSourceIds.GitCode,
                 _ => UpdateSourceIds.PhainonDistributionCenter
             },
             release.Version,
@@ -714,7 +714,7 @@ public class UpdateService : IHostedService, INotifyPropertyChanged
         try
         {
             var pendingUpdate = LoadPendingUpdate();
-            if (pendingUpdate?.SourceId is UpdateSourceIds.GitHub or UpdateSourceIds.Gitee)
+            if (pendingUpdate?.SourceId is UpdateSourceIds.GitHub or UpdateSourceIds.GitCode)
             {
                 cts = _downloadCancellationTokenSource = new CancellationTokenSource();
                 await DownloadSinglePackageUpdateAsync(pendingUpdate, cts);
@@ -1119,7 +1119,7 @@ public class UpdateService : IHostedService, INotifyPropertyChanged
         {
             Logger.LogInformation("正在部署应用更新");
             var pendingUpdate = LoadPendingUpdate();
-            if (pendingUpdate?.SourceId is UpdateSourceIds.GitHub or UpdateSourceIds.Gitee)
+            if (pendingUpdate?.SourceId is UpdateSourceIds.GitHub or UpdateSourceIds.GitCode)
             {
                 await DeploySinglePackageUpdateAsync(pendingUpdate);
                 return;

@@ -18,9 +18,14 @@ internal static class UpdateSourceIds
     public const string GitHub = "github";
 
     /// <summary>
-    /// Gitee Releases 更新源 ID。
+    /// GitCode Releases 更新源 ID。
     /// </summary>
-    public const string Gitee = "gitee";
+    public const string GitCode = "gitcode";
+
+    /// <summary>
+    /// 已废弃的 Gitee 更新源 ID，用于将 2.1.1.5 旧设置平滑迁移至 GitCode 镜像源。
+    /// </summary>
+    private const string LegacyGitee = "gitee";
 
     /// <summary>
     /// 默认的 GitHub 更新仓库。
@@ -28,9 +33,9 @@ internal static class UpdateSourceIds
     public const string DefaultGitHubRepository = "Ansoukin/ClassFabric";
 
     /// <summary>
-    /// 默认的 Gitee 更新仓库。
+    /// 默认的 GitCode 更新仓库。
     /// </summary>
-    public const string DefaultGiteeRepository = "ansoukin/ClassFabric";
+    public const string DefaultGitCodeRepository = "Ansoukin/ClassFabric";
 
     /// <summary>
     /// 默认更新源 ID。
@@ -38,13 +43,21 @@ internal static class UpdateSourceIds
     public const string Default = GitHub;
 
     private static readonly string[] Order =
-        [GitHub, Gitee, PhainonDistributionCenter];
+        [GitHub, GitCode, PhainonDistributionCenter];
 
     /// <summary>
-    /// 将任意设置值规范化到受支持的更新源 ID。已废弃的 <c>github+pdcc</c>（GitHub 主源回退分发中心）
-    /// 旧设置值不是合法 ID，会被归一为默认的 GitHub 源。
+    /// 将任意设置值规范化到受支持的更新源 ID。已废弃的 <c>gitee</c> 旧设置值会自动迁移到 <see cref="GitCode"/>，
+    /// 其他不再支持的旧设置值（如 <c>github+pdcc</c>）会归一为默认的 GitHub 源。
     /// </summary>
-    public static string Normalize(string? id) => Array.IndexOf(Order, id) >= 0 ? id! : Default;
+    public static string Normalize(string? id)
+    {
+        if (string.Equals(id, LegacyGitee, StringComparison.OrdinalIgnoreCase))
+        {
+            return GitCode;
+        }
+
+        return Array.IndexOf(Order, id) >= 0 ? id! : Default;
+    }
 
     /// <summary>
     /// 获取更新源在设置界面中的索引。
