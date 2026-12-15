@@ -956,7 +956,7 @@ public partial class AutomationPickerOverlay : UserControl
 
     private void OpenDocs_OnClick(object? sender, RoutedEventArgs e)
     {
-        UriNavigationCommands.UriNavigationCommand.Execute("https://docs.classisland.tech/app/automation.html");
+        UriNavigationCommands.UriNavigationCommand.Execute("https://cf.ansoukin.top/docs/app/automation.html");
     }
 
     // ---------- 键盘 ----------

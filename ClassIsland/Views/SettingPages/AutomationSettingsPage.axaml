@@ -41,7 +41,7 @@
                                                        Glyph="&#xE23C;"
                                                        Text="{x:Static locAut:Localization.Help}"
                                                        Command="{x:Static ci:UriNavigationCommands.UriNavigationCommand}"
-                                                       CommandParameter="https://docs.classisland.tech/app/automation.html"
+                                                       CommandParameter="https://cf.ansoukin.top/docs/app/automation.html"
                                                        Theme="{StaticResource TransparentButton}"
                                                        ToolTip.Tip="{x:Static locAut:Localization.HelpToolTip}" />
                                 <ToggleSwitch IsChecked="{Binding ViewModel.SettingsService.Settings.IsAutomationEnabled}" />
@@ -321,9 +321,9 @@
                                 <Button Margin="0 16 0 0"
                                         HorizontalAlignment="Center"
                                         Command="{x:Static ci:UriNavigationCommands.UriNavigationCommand}"
-                                        CommandParameter="https://docs.classisland.tech/app/automation.html"
+                                        CommandParameter="https://cf.ansoukin.top/docs/app/automation.html"
                                         Theme="{StaticResource TransparentButton}"
-                                        ToolTip.Tip="https://docs.classisland.tech/app/automation.html">
+                                        ToolTip.Tip="https://cf.ansoukin.top/docs/app/automation.html">
                                     <ci:IconText Glyph="&#xEC2D;"
                                                  Text="{x:Static locAut:Localization.ReadAutomationHelp}"
                                                  Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
@@ -384,9 +384,9 @@
                            Text="{x:Static locAut:Localization.AutomationWelcomeBody}" />
                 <Button Margin="0 15"
                         Command="{x:Static ci:UriNavigationCommands.UriNavigationCommand}"
-                        CommandParameter="https://docs.classisland.tech/app/automation.html"
+                        CommandParameter="https://cf.ansoukin.top/docs/app/automation.html"
                         Theme="{StaticResource TransparentButton}"
-                        ToolTip.Tip="https://docs.classisland.tech/app/automation.html">
+                        ToolTip.Tip="https://cf.ansoukin.top/docs/app/automation.html">
                     <ci:IconText Glyph="&#xEC2D;"
                                  Text="{x:Static locAut:Localization.ReadAutomationHelp}"
                                  Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />

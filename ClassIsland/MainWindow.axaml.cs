@@ -1169,7 +1169,7 @@ public partial class MainWindow : Window, ITopmostEffectPlayer
 
     private void MenuItemHelps_OnClick(object sender, EventArgs e)
     {
-        UriNavigationService.Navigate(new Uri("https://docs.classisland.tech/app/"));
+        UriNavigationService.Navigate(new Uri("https://cf.ansoukin.top/docs/"));
     }
 
     private void MenuItemUpdates_OnClick(object sender, EventArgs e)

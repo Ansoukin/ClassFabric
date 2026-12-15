@@ -302,7 +302,7 @@
             <UniformGrid x:Name="TilesGrid" Columns="4" Margin="-3 0">
                 <Button Classes="card tile" Margin="3"
                         Click="UriNavigationCommands_OnClick"
-                        CommandParameter="https://docs.classisland.tech">
+                        CommandParameter="https://cf.ansoukin.top/docs/">
                     <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
                         <Panel Width="36" Height="36" HorizontalAlignment="Left" Margin="0 0 0 10">
                             <Border CornerRadius="8" Opacity="0.16" Background="{DynamicResource AccentFillColorDefaultBrush}"/>
@@ -313,7 +313,7 @@
                                               VerticalAlignment="Top" Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                         <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Classes="card-title"
                                    Text="{x:Static locAbout:Localization.Documentation}"/>
-                        <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Classes="card-sub" Margin="0 2 0 0" Text="docs.classisland.tech"/>
+                        <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Classes="card-sub" Margin="0 2 0 0" Text="cf.ansoukin.top/docs"/>
                     </Grid>
                 </Button>
                 <Button Classes="card tile" Margin="3"

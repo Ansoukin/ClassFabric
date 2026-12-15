@@ -470,7 +470,7 @@ public partial class ProfileSettingsWindow : ViewBase
     
     private void ButtonHelp_OnClick(object? sender, RoutedEventArgs e)
     {
-        UriNavigationCommands.UriNavigationCommand.Execute("https://docs.classisland.tech/app/profile/");
+        UriNavigationCommands.UriNavigationCommand.Execute("https://cf.ansoukin.top/docs/app/profile/");
     }
 
     #endregion

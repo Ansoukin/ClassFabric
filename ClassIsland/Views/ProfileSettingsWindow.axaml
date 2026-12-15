@@ -380,7 +380,7 @@
                 <StackPanel Grid.Row="0">
                     <TextBlock Text="{x:Static locPw:Localization.ClassPlanGroupLabel}" Theme="{StaticResource SubtitleTextBlockStyle}"/>
                     <TextBlock TextWrapping="Wrap" Margin="0 6 0 0">
-                        <Run Text="{x:Static locPw:Localization.ClassPlanGroupsIntroPrefix}" /><ci:NavHyperlink NavTarget="https://docs.classisland.tech/app/profile/classplan#%E8%AF%BE%E8%A1%A8%E7%BE%A4" Content="{x:Static locPw:Localization.LearnMoreLabel}" />
+                        <Run Text="{x:Static locPw:Localization.ClassPlanGroupsIntroPrefix}" /><ci:NavHyperlink NavTarget="https://cf.ansoukin.top/docs/app/profile/classplan.html#%E8%AF%BE%E8%A1%A8%E7%BE%A4" Content="{x:Static locPw:Localization.LearnMoreLabel}" />
                     </TextBlock>
                     <StackPanel IsVisible="{Binding ViewModel.ProfileService.Profile.TempClassPlanGroupId, Converter={x:Static ObjectConverters.IsNotNull}}">
                         <Separator Margin="0 12 0 4" />
@@ -2724,7 +2724,7 @@
                         <controls:FACommandBarButton IconSource="{ci:FluentIconSource &#xee2f;}"
                                                    Label="{x:Static locPw:Localization.HelpLabel}"
                                                    Click="ButtonHelp_OnClick"
-                                                   CommandParameter="https://docs.classisland.tech/app/profile/"
+                                                   CommandParameter="https://cf.ansoukin.top/docs/app/profile/"
                                                    ToolTip.Tip="{x:Static locPw:Localization.ViewHelpTip}"/>
                     </controls:FACommandBar.PrimaryCommands>
                 </controls:FACommandBar>
