@@ -604,7 +604,11 @@ public partial class App : AppBase, IAppHost
         // 事件回调使用独立的 ExecutionContext，会回退系统语言。必须同时设置进程级默认，
         // 用户交互路径（打开设置窗口、托盘菜单等）才能使用所选语言。
         CultureInfo.DefaultThreadCurrentUICulture = uiCulture;
-        Thread.CurrentThread.CurrentCulture = new CultureInfo("zh-CN");
+        Thread.CurrentThread.CurrentCulture = uiCulture;
+        CultureInfo.DefaultThreadCurrentCulture = uiCulture;
+        // ToggleSwitch 的全局开/关文案在 Core 样式中通过 DynamicResource 引用，此处按当前界面语言写入。
+        Resources["ToggleSwitchOnContent"] = Assets.Localization.Main.Localization.ToggleSwitchOn;
+        Resources["ToggleSwitchOffContent"] = Assets.Localization.Main.Localization.ToggleSwitchOff;
     }
 
     private async Task<bool> RunStartupGateChecksAsync(ITransactionTracer transaction, ISpan spanPreInit, string startupCountFilePath)

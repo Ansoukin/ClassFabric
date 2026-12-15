@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!--
     Microsoft ResX Schema
@@ -480,5 +480,20 @@
   <data name="ElevationDialogCancel" xml:space="preserve">
     <value>取消</value>
     <comment>提权确认对话框-取消按钮</comment>
+  </data>
+  <data name="ToggleSwitchOn" xml:space="preserve">
+    <value>開</value>
+    <comment>全局开关-开</comment>
+  </data>
+  <data name="ToggleSwitchOff" xml:space="preserve">
+    <value>關</value>
+    <comment>全局开关-关</comment>
+  </data>
+  <!-- ========== SplashWindow & TopmostEffectWindow ========== -->
+  <data name="SplashWindowTitle" xml:space="preserve">
+    <value>ClassFabric 正在啟動…</value>
+  </data>
+  <data name="TopmostEffectWindowTitle" xml:space="preserve">
+    <value>頂層效果視窗</value>
   </data>
 </root>

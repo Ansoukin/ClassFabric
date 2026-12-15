@@ -251,5 +251,50 @@ namespace ClassIsland.Assets.Localization.SettingsPage.Clock {
                 return ResourceManager.GetString("AlignBell", resourceCulture);
             }
         }
-    }
+
+        /// <summary>
+        ///   查找类似 时间尚未同步。 的本地化字符串。
+        /// </summary>
+        public static string SyncStatusNotSynced {
+            get {
+                return ResourceManager.GetString("SyncStatusNotSynced", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 正在同步时间…… 的本地化字符串。
+        /// </summary>
+        public static string SyncStatusSyncing {
+            get {
+                return ResourceManager.GetString("SyncStatusSyncing", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 同步时间失败：{0} 的本地化字符串。
+        /// </summary>
+        public static string SyncStatusFailedFormat {
+            get {
+                return ResourceManager.GetString("SyncStatusFailedFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 成功地在 {0} 同步了时间（{1}） 的本地化字符串。
+        /// </summary>
+        public static string SyncStatusSuccessFormat {
+            get {
+                return ResourceManager.GetString("SyncStatusSuccessFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 ； 的本地化字符串。
+        /// </summary>
+        public static string SyncFailureSeparator {
+            get {
+                return ResourceManager.GetString("SyncFailureSeparator", resourceCulture);
+            }
+        }
+}
 }

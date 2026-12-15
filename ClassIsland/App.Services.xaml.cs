@@ -30,6 +30,7 @@ using ClassIsland.Core.Helpers;
 using ClassIsland.Core.Models.Logging;
 using ClassIsland.Core.Models.Ruleset;
 using ClassIsland.Core.Models.XamlTheme;
+using ClassIsland.Core.Services.Registry;
 using ClassIsland.Helpers.ProfileTransferHelpers;
 using ClassIsland.Models.Actions;
 using ClassIsland.Models.Automation.Triggers;
@@ -210,8 +211,8 @@ public partial class App
         services.AddMainViewPage<WeekMainViewPage>();
         services.AddMainViewPage<MoreMainViewPage>();
         // 设置页面分组
-        services.AddSettingsPageGroup("classisland.general", "\uef27", "通用");
-        services.AddSettingsPageGroup("classisland.mainwindow", "\uec85", "主界面");
+        services.AddSettingsPageGroup("classisland.general", "\uef27", Assets.Localization.SettingsPage.Localization.GroupGeneral);
+        services.AddSettingsPageGroup("classisland.mainwindow", "\uec85", Assets.Localization.SettingsPage.Localization.GroupMainWindow);
         // 设置页面
         services.AddSettingsPage<GeneralSettingsPage>();
         services.AddSettingsPage<InterfaceSettingsPage>();
@@ -246,6 +247,45 @@ public partial class App
         services.AddSettingsPage<ManagementPolicySettingsPage>();
         services.AddSettingsPage<ErrorSettingsPage>();
         services.AddSettingsPage<SettingsNavigationPage>();
+        LocalizeRegisteredSettingsPages();
+    }
+
+    private static void LocalizeRegisteredSettingsPages()
+    {
+        foreach (var info in SettingsWindowRegistryService.Registered)
+        {
+            var localized = info.Id switch
+            {
+                "general" => Assets.Localization.SettingsPage.Localization.General_string,
+                "interface" => Assets.Localization.SettingsPage.Localization.Interface_string,
+                "clock" => Assets.Localization.SettingsPage.Localization.Clock_string,
+                "storage" => Assets.Localization.SettingsPage.Localization.Storage_string,
+                "privacy" => Assets.Localization.SettingsPage.Localization.Privacy_string,
+                "refreshing" => Assets.Localization.SettingsPage.Localization.Refreshing_string,
+                "advanced" => Assets.Localization.SettingsPage.Localization.Advanced_string,
+                "realtime-notifications" => Assets.Localization.SettingsPage.Localization.RealtimeNotification_string,
+                "components" => Assets.Localization.SettingsPage.Localization.Components_string,
+                "appearance" => Assets.Localization.SettingsPage.Localization.Appearance_string,
+                "notification" => Assets.Localization.SettingsPage.Localization.Notification_string,
+                "window" => Assets.Localization.SettingsPage.Localization.Window_string,
+                "weather" => Assets.Localization.SettingsPage.Localization.Weather_string,
+                "automation" => Assets.Localization.SettingsPage.Localization.Automation_string,
+                "update" => Assets.Localization.SettingsPage.Localization.Update_string,
+                "classisland.plugins" => Assets.Localization.SettingsPage.Localization.Plugins_string,
+                "classisland.themes" => Assets.Localization.SettingsPage.Localization.Theme_string,
+                "about" => Assets.Localization.SettingsPage.Localization.About_string,
+                "management" => Assets.Localization.SettingsPage.Localization.Management_string,
+                "management.policy" => Assets.Localization.SettingsPage.Localization.ManagementPolicy_string,
+                "management.credentials" => Assets.Localization.SettingsPage.Localization.ManagementCredentials_string,
+                "_error" => Assets.Localization.SettingsPage.Localization.Error_string,
+                SettingsNavigationPage.PageId => Assets.Localization.SettingsPage.Localization.SettingsDirectory_string,
+                _ => null
+            };
+            if (!string.IsNullOrEmpty(localized))
+            {
+                info.Name = localized;
+            }
+        }
     }
 
     private void RegisterComponentsAndNotificationProviders(IServiceCollection services)

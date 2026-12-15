@@ -213,4 +213,24 @@
     <value>Align bells</value>
     <comment>时间偏移-"对齐铃声"按钮</comment>
   </data>
+  <data name="SyncStatusNotSynced" xml:space="preserve">
+    <value>Time has not been synced yet.</value>
+    <comment>精确时间-尚未同步状态</comment>
+  </data>
+  <data name="SyncStatusSyncing" xml:space="preserve">
+    <value>Syncing time…</value>
+    <comment>精确时间-正在同步状态</comment>
+  </data>
+  <data name="SyncStatusFailedFormat" xml:space="preserve">
+    <value>Failed to sync time: {0}</value>
+    <comment>精确时间-同步失败状态</comment>
+  </data>
+  <data name="SyncStatusSuccessFormat" xml:space="preserve">
+    <value>Synced time successfully at {0} ({1})</value>
+    <comment>精确时间-同步成功状态</comment>
+  </data>
+  <data name="SyncFailureSeparator" xml:space="preserve">
+    <value>; </value>
+    <comment>精确时间-失败原因分隔符</comment>
+  </data>
 </root>

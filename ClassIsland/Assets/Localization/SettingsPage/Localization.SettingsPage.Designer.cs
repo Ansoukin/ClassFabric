@@ -402,5 +402,114 @@ namespace ClassIsland.Assets.Localization.SettingsPage {
             get {
                 return ResourceManager.GetString("DebugModeEasterEgg", resourceCulture);
             }
-        }    }
+        }
+
+        /// <summary>
+        ///   查找类似 通用 的本地化字符串。
+        /// </summary>
+        public static string GroupGeneral {
+            get {
+                return ResourceManager.GetString("GroupGeneral", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 主界面 的本地化字符串。
+        /// </summary>
+        public static string GroupMainWindow {
+            get {
+                return ResourceManager.GetString("GroupMainWindow", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 时钟 的本地化字符串。
+        /// </summary>
+        public static string Clock_string {
+            get {
+                return ResourceManager.GetString("Clock_string", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 界面 的本地化字符串。
+        /// </summary>
+        public static string Interface_string {
+            get {
+                return ResourceManager.GetString("Interface_string", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 翻新与迎新 的本地化字符串。
+        /// </summary>
+        public static string Refreshing_string {
+            get {
+                return ResourceManager.GetString("Refreshing_string", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 高级 的本地化字符串。
+        /// </summary>
+        public static string Advanced_string {
+            get {
+                return ResourceManager.GetString("Advanced_string", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 实时通知 的本地化字符串。
+        /// </summary>
+        public static string RealtimeNotification_string {
+            get {
+                return ResourceManager.GetString("RealtimeNotification_string", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 集控 的本地化字符串。
+        /// </summary>
+        public static string Management_string {
+            get {
+                return ResourceManager.GetString("Management_string", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 集控策略 的本地化字符串。
+        /// </summary>
+        public static string ManagementPolicy_string {
+            get {
+                return ResourceManager.GetString("ManagementPolicy_string", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 集控凭据设置 的本地化字符串。
+        /// </summary>
+        public static string ManagementCredentials_string {
+            get {
+                return ResourceManager.GetString("ManagementCredentials_string", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 出错啦！ 的本地化字符串。
+        /// </summary>
+        public static string Error_string {
+            get {
+                return ResourceManager.GetString("Error_string", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 设置目录 的本地化字符串。
+        /// </summary>
+        public static string SettingsDirectory_string {
+            get {
+                return ResourceManager.GetString("SettingsDirectory_string", resourceCulture);
+            }
+        }
+}
 }

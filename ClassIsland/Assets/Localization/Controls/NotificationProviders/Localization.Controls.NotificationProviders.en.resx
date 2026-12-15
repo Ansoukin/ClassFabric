@@ -199,7 +199,7 @@
     <value>Lesson left</value>
   </data>
   <data name="NextLessonIs" xml:space="preserve">
-    <value>Next lesson is：</value>
+    <value>Next lesson is: </value>
   </data>
   <data name="CurrentLessonPrefix" xml:space="preserve">
     <value>Section</value>

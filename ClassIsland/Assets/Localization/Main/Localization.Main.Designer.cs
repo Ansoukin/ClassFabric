@@ -860,5 +860,41 @@ namespace ClassIsland.Assets.Localization.Main {
                 return ResourceManager.GetString("ElevationDialogCancel", resourceCulture);
             }
         }
-    }
+
+        /// <summary>
+        ///   查找类似 开 的本地化字符串。
+        /// </summary>
+        public static string ToggleSwitchOn {
+            get {
+                return ResourceManager.GetString("ToggleSwitchOn", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 关 的本地化字符串。
+        /// </summary>
+        public static string ToggleSwitchOff {
+            get {
+                return ResourceManager.GetString("ToggleSwitchOff", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 ClassFabric 正在启动… 的本地化字符串。
+        /// </summary>
+        public static string SplashWindowTitle {
+            get {
+                return ResourceManager.GetString("SplashWindowTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 顶层效果窗口 的本地化字符串。
+        /// </summary>
+        public static string TopmostEffectWindowTitle {
+            get {
+                return ResourceManager.GetString("TopmostEffectWindowTitle", resourceCulture);
+            }
+        }
+}
 }

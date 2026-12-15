@@ -187,7 +187,7 @@
     <value>Parallel Count</value>
   </data>
   <data name="EdgeTtsNetworkNote" xml:space="preserve">
-    <value>Note that：EdgeTTS requires networking and may have some delay.</value>
+    <value>Note: EdgeTTS requires an internet connection and may have some delay.</value>
   </data>
   <data name="EdgeTtsSpeaker" xml:space="preserve">
     <value>EdgeTTS Speaker</value>

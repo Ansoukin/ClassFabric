@@ -289,4 +289,52 @@
     <value>(Up up down down left left right right, start!)</value>
     <comment>实验性功能页-调试模式删除线文本（替换说明行）</comment>
   </data>
+  <data name="GroupGeneral" xml:space="preserve">
+    <value>General</value>
+    <comment>设置窗口-分组-通用</comment>
+  </data>
+  <data name="GroupMainWindow" xml:space="preserve">
+    <value>Main window</value>
+    <comment>设置窗口-分组-主界面</comment>
+  </data>
+  <data name="Clock_string" xml:space="preserve">
+    <value>Clock</value>
+    <comment>设置窗口-导航-时钟</comment>
+  </data>
+  <data name="Interface_string" xml:space="preserve">
+    <value>Interface</value>
+    <comment>设置窗口-导航-界面</comment>
+  </data>
+  <data name="Refreshing_string" xml:space="preserve">
+    <value>Refresh &amp; welcome</value>
+    <comment>设置窗口-导航-翻新与迎新</comment>
+  </data>
+  <data name="Advanced_string" xml:space="preserve">
+    <value>Advanced</value>
+    <comment>设置窗口-导航-高级</comment>
+  </data>
+  <data name="RealtimeNotification_string" xml:space="preserve">
+    <value>Real-time notifications</value>
+    <comment>设置窗口-导航-实时通知</comment>
+  </data>
+  <data name="Management_string" xml:space="preserve">
+    <value>Management</value>
+    <comment>设置窗口-导航-集控</comment>
+  </data>
+  <data name="ManagementPolicy_string" xml:space="preserve">
+    <value>Management policies</value>
+    <comment>设置窗口-导航-集控策略</comment>
+  </data>
+  <data name="ManagementCredentials_string" xml:space="preserve">
+    <value>Management credentials</value>
+    <comment>设置窗口-导航-集控凭据</comment>
+  </data>
+  <data name="Error_string" xml:space="preserve">
+    <value>Oops!</value>
+    <comment>设置窗口-导航-出错啦</comment>
+  </data>
+  <data name="SettingsDirectory_string" xml:space="preserve">
+    <value>Settings directory</value>
+    <comment>设置窗口-导航-设置目录</comment>
+  </data>
 </root>

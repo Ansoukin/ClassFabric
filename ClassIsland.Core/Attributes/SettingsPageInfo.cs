@@ -13,7 +13,7 @@ public class SettingsPageInfo : Attribute
     private readonly string _unSelectedIconExpression = DefaultUnSelectedIconExpression;
     private readonly string _selectedIconExpression = DefaultSelectedIconExpression;
 
-    public string Name { get; } = "";
+    public string Name { get; set; } = "";
     public string Id { get; } = "";
     public FAIconSource? UnSelectedIconSource =>
         IconExpressionHelper.TryParseOrNull(_unSelectedIconExpression);

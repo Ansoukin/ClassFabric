@@ -256,7 +256,7 @@
     <value>Unable to open the selected ClassFabric data file.</value>
   </data>
   <data name="ErrorInvalidEntryPath" xml:space="preserve">
-    <value>The package contains invalid path：{0}</value>
+    <value>The package contains an invalid path: {0}</value>
   </data>
   <data name="ExportDescription" xml:space="preserve">
     <value>Export is supported to file format that can be imported into other ClassFabric 2 instances.</value>

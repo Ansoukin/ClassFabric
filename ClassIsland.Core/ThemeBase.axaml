@@ -46,11 +46,15 @@
     <FontFamily x:Key="FluentIcons">avares://ClassIsland.Core/Assets/Fonts/#FluentSystemIcons-Resizable</FontFamily>
     <FontFamily x:Key="LucideIcons">avares://ClassIsland.Core/Assets/Fonts/#lucide</FontFamily>
     
+    <!-- ToggleSwitch 默认开/关文案（由主程序启动时按界面语言覆盖） -->
+    <system:String x:Key="ToggleSwitchOnContent">开</system:String>
+    <system:String x:Key="ToggleSwitchOffContent">关</system:String>
+
     <!-- DataTemplates -->
     <DataTemplate DataType="system:Boolean" x:Key="SwitcherTemplate">
         <ToggleSwitch IsChecked="{Binding Mode=TwoWay}"
-                      OnContent="开"
-                      OffContent="关"/>
+                      OnContent="{DynamicResource ToggleSwitchOnContent}"
+                      OffContent="{DynamicResource ToggleSwitchOffContent}"/>
     </DataTemplate>
     
     

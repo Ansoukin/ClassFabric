@@ -278,11 +278,11 @@
     <comment>不使用 TLS 协议获取天气-描述</comment>
   </data>
   <data name="WeatherHintNotificationPrefix" xml:space="preserve">
-    <value>To adjust weather reminder settings, go to </value>
+    <value>To adjust weather reminder settings, go to the </value>
     <comment>页尾提示前段（后接"【提醒】页面"链接）</comment>
   </data>
   <data name="WeatherHintNotificationLink" xml:space="preserve">
-    <value>【Reminders】 page</value>
+    <value>Reminders page</value>
     <comment>页尾提示-提醒设置页链接文本</comment>
   </data>
   <data name="WeatherHintNotificationSuffix" xml:space="preserve">
@@ -294,7 +294,7 @@
     <comment>页尾提示中段（后接"【组件】页面"链接）</comment>
   </data>
   <data name="WeatherHintComponentsLink" xml:space="preserve">
-    <value>【Components】 page</value>
+    <value>Components page</value>
     <comment>页尾提示-组件设置页链接文本</comment>
   </data>
   <data name="WeatherHintComponentsSuffix" xml:space="preserve">

@@ -422,9 +422,8 @@
                     Padding="12"
                     Margin="0 8 0 0">
                 <TextBlock TextWrapping="Wrap" FontSize="12" Opacity="0.8">
-                    <Run Text="{x:Static locWth:Localization.WeatherHintNotificationPrefix}"/>
-                    <ci:NavHyperlink NavTarget="classisland://app/settings/notification"><Run Text="{x:Static locWth:Localization.WeatherHintNotificationLink}"/></ci:NavHyperlink><Run Text="{x:Static locWth:Localization.WeatherHintNotificationSuffix}"/>
-                    <Run Text="{x:Static locWth:Localization.WeatherHintComponentsPrefix}"/><ci:NavHyperlink NavTarget="classisland://app/settings/components"><Run Text="{x:Static locWth:Localization.WeatherHintComponentsLink}"/></ci:NavHyperlink><Run Text="{x:Static locWth:Localization.WeatherHintComponentsSuffix}"/>
+                    <Run Text="{x:Static locWth:Localization.WeatherHintNotificationPrefix}"/><ci:NavHyperlink NavTarget="classisland://app/settings/notification" Content="{x:Static locWth:Localization.WeatherHintNotificationLink}"/><Run Text="{x:Static locWth:Localization.WeatherHintNotificationSuffix}"/>
+                    <Run Text="{x:Static locWth:Localization.WeatherHintComponentsPrefix}"/><ci:NavHyperlink NavTarget="classisland://app/settings/components" Content="{x:Static locWth:Localization.WeatherHintComponentsLink}"/><Run Text="{x:Static locWth:Localization.WeatherHintComponentsSuffix}"/>
                 </TextBlock>
             </Border>
         </StackPanel>

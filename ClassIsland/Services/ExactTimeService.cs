@@ -5,6 +5,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Threading;
+using ClassIsland.Assets.Localization.SettingsPage.Clock;
 using ClassIsland.Core;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Platforms.Abstraction;
@@ -33,7 +34,7 @@ public class ExactTimeService : ObservableRecipient, IExactTimeService
         "time.google.com",
     ];
 
-    private string _syncStatusMessage = "时间尚未同步。";
+    private string _syncStatusMessage = Localization.SyncStatusNotSynced;
 
     private DateTime PrevDateTime { get; set; } = DateTime.MinValue;
 
@@ -167,7 +168,7 @@ public class ExactTimeService : ObservableRecipient, IExactTimeService
         }
         _isSyncingTime = true;
 
-        SyncStatusMessage = $"正在同步时间……";
+        SyncStatusMessage = Localization.SyncStatusSyncing;
         var prev = NtpClock.Now.LocalDateTime;
         try
         {
@@ -194,9 +195,9 @@ public class ExactTimeService : ObservableRecipient, IExactTimeService
 
             if (synced == null)
             {
-                var failureText = string.Join("；", failures ?? []);
+                var failureText = string.Join(Localization.SyncFailureSeparator, failures ?? []);
                 Logger.LogError("所有时间源同步失败：{}", failureText);
-                SyncStatusMessage = $"同步时间失败：{failureText}";
+                SyncStatusMessage = string.Format(Localization.SyncStatusFailedFormat, failureText);
                 return;
             }
 
@@ -209,7 +210,7 @@ public class ExactTimeService : ObservableRecipient, IExactTimeService
             }
 
             Logger.LogInformation("成功地从 {} 同步了时间，现在是 {}", successServer, nowBase.ToString());
-            SyncStatusMessage = $"成功地在{nowBase}同步了时间（{successServer}）";
+            SyncStatusMessage = string.Format(Localization.SyncStatusSuccessFormat, nowBase, successServer);
         }
         finally
         {
