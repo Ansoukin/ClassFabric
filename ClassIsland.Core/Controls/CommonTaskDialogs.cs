@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using ClassIsland.Core.Assets.Localization.Controls;
 using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Core.Controls;
@@ -23,7 +24,7 @@ public static class CommonTaskDialogs
             Header = header,
             Buttons =
             {
-                new FATaskDialogButton("确定", true)
+                new FATaskDialogButton(Localization.CommonOk, true)
                 {
                     IsDefault = true,
                 }

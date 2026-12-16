@@ -4,6 +4,7 @@
              xmlns:ci="http://classisland.tech/schemas/xaml/core"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:locCore="clr-namespace:ClassIsland.Core.Assets.Localization.Controls"
              mc:Ignorable="d" d:DesignHeight="600" d:DesignWidth="1000">
 
     <!--
@@ -208,13 +209,13 @@
                         Click="Back_OnClick">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <ci:IconText Glyph="{ci:FI ArrowLeftRegular}" />
-                        <TextBlock Text="返回" />
+                        <TextBlock Text="{x:Static locCore:Localization.AutoPickerBack}" />
                     </StackPanel>
                 </Button>
                 <TextBox Grid.Column="1"
                          x:Name="SearchTextBox"
                          Classes="picker-search"
-                         Watermark="搜索…">
+                         Watermark="{x:Static locCore:Localization.AutoPickerSearchWatermark}">
                     <TextBox.InnerLeftContent>
                         <ci:IconText Glyph="{ci:FI SearchRegular}"
                                      Margin="8,0,6,0"
@@ -224,45 +225,45 @@
                 <Button Grid.Column="2"
                         Classes="picker-ghost"
                         Margin="8,0,0,0"
-                        ToolTip.Tip="视图选项">
+                        ToolTip.Tip="{x:Static locCore:Localization.AutoPickerViewOptionsTip}">
                     <ci:IconText Glyph="{ci:FI MoreHorizontalRegular}" />
                     <Button.Flyout>
                         <MenuFlyout>
                             <MenuItem x:Name="ToggleCatsItem"
-                                      Header="显示分类栏"
+                                      Header="{x:Static locCore:Localization.AutoPickerShowCategories}"
                                       ToggleType="CheckBox"
                                       IsChecked="True"
                                       Click="ToggleCats_OnClick" />
                             <MenuItem x:Name="ToggleCompactItem"
-                                      Header="紧凑列表"
+                                      Header="{x:Static locCore:Localization.AutoPickerCompactList}"
                                       ToggleType="CheckBox"
                                       Click="ToggleCompact_OnClick" />
                             <MenuItem x:Name="ToggleHintIdItem"
-                                      Header="提示栏显示注册 ID"
+                                      Header="{x:Static locCore:Localization.AutoPickerShowRegistryId}"
                                       ToggleType="CheckBox"
                                       IsChecked="True"
                                       Click="ToggleHintId_OnClick" />
                             <Separator />
-                            <MenuItem Header="打开自动化帮助文档" Click="OpenDocs_OnClick" />
+                            <MenuItem Header="{x:Static locCore:Localization.AutoPickerOpenDocs}" Click="OpenDocs_OnClick" />
                         </MenuFlyout>
                     </Button.Flyout>
                 </Button>
                 <Button Grid.Column="3"
                         Classes="picker-ghost"
                         Margin="4,0,0,0"
-                        ToolTip.Tip="选择器设置">
+                        ToolTip.Tip="{x:Static locCore:Localization.AutoPickerSettingsTip}">
                     <ci:IconText Glyph="{ci:FI SettingsRegular}" />
                     <Button.Flyout>
                         <MenuFlyout>
                             <MenuItem x:Name="ToggleClassicItem"
-                                      Header="切换为经典菜单"
+                                      Header="{x:Static locCore:Localization.AutoPickerClassicMenu}"
                                       Click="ToggleClassic_OnClick" />
                             <MenuItem x:Name="ToggleMarksItem"
-                                      Header="显示已添加标记"
+                                      Header="{x:Static locCore:Localization.AutoPickerShowAddedBadge}"
                                       ToggleType="CheckBox"
                                       IsChecked="True"
                                       Click="ToggleMarks_OnClick" />
-                            <MenuItem Header="刷新条目" Click="RefreshItems_OnClick" />
+                            <MenuItem Header="{x:Static locCore:Localization.AutoPickerRefreshItems}" Click="RefreshItems_OnClick" />
                         </MenuFlyout>
                     </Button.Flyout>
                 </Button>
@@ -305,7 +306,7 @@
                                 Click="TriggerMode_OnClick">
                             <StackPanel Classes="picker-mode-body" Spacing="6">
                                 <ci:IconText Glyph="{ci:FI FlashRegular}" HorizontalAlignment="Center" />
-                                <TextBlock x:Name="TriggerModeText" Text="触发器" FontSize="13" HorizontalAlignment="Center" />
+                                <TextBlock x:Name="TriggerModeText" Text="{x:Static locCore:Localization.AutoPickerTriggersTab}" FontSize="13" HorizontalAlignment="Center" />
                             </StackPanel>
                         </Button>
                         <Button x:Name="ActionModeButton"
@@ -313,7 +314,7 @@
                                 Click="ActionMode_OnClick">
                             <StackPanel Classes="picker-mode-body" Spacing="6">
                                 <ci:IconText Glyph="{ci:FI AirplaneTakeOffRegular}" HorizontalAlignment="Center" />
-                                <TextBlock x:Name="ActionModeText" Text="行动" FontSize="13" HorizontalAlignment="Center" />
+                                <TextBlock x:Name="ActionModeText" Text="{x:Static locCore:Localization.AutoPickerActionsTab}" FontSize="13" HorizontalAlignment="Center" />
                             </StackPanel>
                         </Button>
                     </StackPanel>

@@ -4,6 +4,7 @@
              xmlns:icons="using:ClassIsland.Core.Icons"
              xmlns:models="using:ClassIsland.Core.Models.UI"
              xmlns:converters="using:ClassIsland.Core.Converters"
+             xmlns:locCore="clr-namespace:ClassIsland.Core.Assets.Localization.Controls"
              x:Class="ClassIsland.Core.Controls.MultipleDateSelector"
              x:DataType="models:MultipleDateSelectorViewModel"
              x:CompileBindings="False">
@@ -73,7 +74,7 @@
                         </ControlTheme>
                     </Flyout.FlyoutPresenterTheme>
                     <Calendar x:Name="MonthCalendar" SelectionMode="None" Focusable="True" FocusAdorner="{x:Null}"
-                              AutomationProperties.Name="选择日期">
+                              AutomationProperties.Name="{x:Static locCore:Localization.SelectDatePlaceholder}">
                         <Calendar.Styles>
                             <Style Selector="CalendarDayButton">
                                 <Setter Property="Theme" Value="{StaticResource DayTheme}" />

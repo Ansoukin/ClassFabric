@@ -25,7 +25,7 @@ public class AttachedSettingsControlInfo(
     /// <summary>
     /// 附加设置控件名称
     /// </summary>
-    public string Name { get; } = name;
+    public string Name { get; set; } = name;
 
     /// <summary>
     /// 附加设置图标。注册信息由静态集合长期保存，因此每次读取都返回独立图标源，

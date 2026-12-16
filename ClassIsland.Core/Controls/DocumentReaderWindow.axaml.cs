@@ -10,6 +10,7 @@ using Avalonia;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Platform;
+using ClassIsland.Core.Assets.Localization.Controls;
 using ClassIsland.Core.Extensions;
 using ClassIsland.Core.Helpers;
 using ClassIsland.Core.Helpers.UI;
@@ -84,7 +85,7 @@ public partial class DocumentReaderWindow : MyWindow
         catch (Exception ex)
         {
             IAppHost.GetService<ILogger<DocumentReaderWindow>>().LogError(ex, "无法加载文档 {}", Source);
-            this.ShowErrorToast($"无法加载文档 {Source}", ex);
+            this.ShowErrorToast(string.Format(Localization.DocumentLoadFailedFmt, Source), ex);
         }
         IsLoading = false;
     }

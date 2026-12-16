@@ -1,4 +1,5 @@
 ﻿using System.Drawing;
+using ClassIsland.Core.Assets.Localization.Controls;
 using ClassIsland.Core.Helpers.UI;
 using ClassIsland.Core.Models.Plugin;
 using FluentAvalonia.UI.Controls;
@@ -21,7 +22,7 @@ public class ComponentInfo : Attribute
     /// <summary>
     /// 组件名称
     /// </summary>
-    public string Name { get; }
+    public string Name { get; set; }
 
     /// <summary>
     /// 组件图标。组件注册信息由静态集合长期保存，因此每次读取都返回独立图标源，
@@ -44,7 +45,7 @@ public class ComponentInfo : Attribute
     /// <summary>
     /// 组件描述
     /// </summary>
-    public string Description { get; }
+    public string Description { get; set; }
 
     /// <summary>
     /// 设置界面类型
@@ -81,7 +82,7 @@ public class ComponentInfo : Attribute
     /// <summary>
     /// 用于 UI 展示的来源名称。
     /// </summary>
-    public string SourceName => SourcePlugin?.Manifest.Name ?? "内置";
+    public string SourceName => SourcePlugin?.Manifest.Name ?? Localization.CommonBuiltIn;
 
     /// <inheritdoc />
     public ComponentInfo(string guid, string name, string iconSource, string description = "") : this(guid, name,

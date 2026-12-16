@@ -20,7 +20,7 @@ public class TriggerInfo(string id, string name, string iconExpression = "\uED55
     /// <summary>
     /// 触发器名称
     /// </summary>
-    public string Name { get; } = name;
+    public string Name { get; set; } = name;
 
     /// <summary>
     /// 触发器图标

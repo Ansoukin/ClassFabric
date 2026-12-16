@@ -6,6 +6,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.VisualTree;
 using ClassIsland.Core.Abstractions.Services;
+using ClassIsland.Core.Assets.Localization.Controls;
 using ClassIsland.Core.Helpers.UI;
 using ClassIsland.Core.Models.Tutorial;
 using ClassIsland.Core.Models.UI;
@@ -145,12 +146,12 @@ public class TutorialBarrier : ContentControl
         
         var hyperlinkButton = new HyperlinkButton()
         {
-            Content = "跳过教程",
+            Content = Localization.TutorialBarrierSkipButton,
         };
         var toastMessage = _currentToastMessage = new ToastMessage()
         {
-            Title = "o((>ω< ))o 这里不能点！",
-            Message = "教学正在进行中，等当前段落教学结束后再使用此功能吧。",
+            Title = Localization.TutorialBarrierBlockedTitle,
+            Message = Localization.TutorialBarrierBlockedMessage,
             ActionContent = hyperlinkButton,
             Duration = TimeSpan.FromSeconds(5),
             Severity = FAInfoBarSeverity.Warning

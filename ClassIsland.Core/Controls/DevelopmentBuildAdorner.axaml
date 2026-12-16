@@ -1,7 +1,8 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:core="clr-namespace:ClassIsland.Core"
-                    xmlns:ci="http://classisland.tech/schemas/xaml/core">
+                    xmlns:ci="http://classisland.tech/schemas/xaml/core"
+                    xmlns:locCore="clr-namespace:ClassIsland.Core.Assets.Localization.Controls">
     <ControlTemplate x:Key="DevelopmentBuildAdornerControlTemplate"
                      TargetType="ci:DevelopmentBuildAdorner">
         <Grid VerticalAlignment="Stretch"
@@ -15,7 +16,7 @@
                        FontSize="12"
                        Opacity="0.8"
                        IsVisible="{Binding IsDevelopmentBuild, RelativeSource={RelativeSource TemplatedParent}}">
-                <Run Text="开发中画面，不代表最终品质。"/><LineBreak/>
+                <Run Text="{x:Static locCore:Localization.DevBuildWatermark}"/><LineBreak/>
                 <Run Text="{x:Static core:AppBase.AppVersionLong}"/>
             </TextBlock>
             <TextBlock VerticalAlignment="Bottom"

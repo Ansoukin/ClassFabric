@@ -1,0 +1,559 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="CommonOk" xml:space="preserve">
+    <value>確定</value>
+  </data>
+  <data name="CommonClose" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="CommonRefresh" xml:space="preserve">
+    <value>重新整理</value>
+  </data>
+  <data name="CommonDelete" xml:space="preserve">
+    <value>刪除</value>
+  </data>
+  <data name="CommonDuplicate" xml:space="preserve">
+    <value>複製</value>
+  </data>
+  <data name="CommonUndo" xml:space="preserve">
+    <value>復原</value>
+  </data>
+  <data name="CommonBrowseEllipsis" xml:space="preserve">
+    <value>瀏覽…</value>
+  </data>
+  <data name="CommonBuiltIn" xml:space="preserve">
+    <value>內建</value>
+  </data>
+  <data name="CommonDetails" xml:space="preserve">
+    <value>詳細資訊</value>
+  </data>
+  <data name="CommonEmptyDefault" xml:space="preserve">
+    <value>什麼都沒有</value>
+  </data>
+  <data name="DrawerCollapseTip" xml:space="preserve">
+    <value>收合</value>
+  </data>
+  <data name="DrawerExpandTip" xml:space="preserve">
+    <value>展開</value>
+  </data>
+  <data name="CredentialAddEllipsis" xml:space="preserve">
+    <value>新增…</value>
+  </data>
+  <data name="CredentialEditEllipsis" xml:space="preserve">
+    <value>編輯…</value>
+  </data>
+  <data name="CredentialClearEllipsis" xml:space="preserve">
+    <value>清除…</value>
+  </data>
+  <data name="DevBuildWatermark" xml:space="preserve">
+    <value>開發中畫面，不代表最終品質。</value>
+  </data>
+  <data name="DocumentLoadFailedFmt" xml:space="preserve">
+    <value>無法載入文件 {0}</value>
+  </data>
+  <data name="SelectDatePlaceholder" xml:space="preserve">
+    <value>選擇日期</value>
+  </data>
+  <data name="TutorialBarrierSkipButton" xml:space="preserve">
+    <value>略過教學</value>
+  </data>
+  <data name="TutorialBarrierBlockedTitle" xml:space="preserve">
+    <value>o((&gt;ω&lt; ))o 這裡不能點！</value>
+  </data>
+  <data name="TutorialBarrierBlockedMessage" xml:space="preserve">
+    <value>教學正在進行中，等目前段落教學結束後再使用此功能吧。</value>
+  </data>
+  <data name="AttachedEnableTip" xml:space="preserve">
+    <value>是否在此處啟用特定的設定</value>
+  </data>
+  <data name="AttachedInspectInheritanceTip" xml:space="preserve">
+    <value>檢視此設定的繼承情況…</value>
+  </data>
+  <data name="AttachedTabOverridden" xml:space="preserve">
+    <value>被覆蓋</value>
+  </data>
+  <data name="AttachedOverriddenDesc" xml:space="preserve">
+    <value>以下節點的設定可能會覆蓋此處的設定。</value>
+  </data>
+  <data name="AttachedTabInherited" xml:space="preserve">
+    <value>繼承</value>
+  </data>
+  <data name="AttachedInheritedDesc" xml:space="preserve">
+    <value>此處的設定可能會覆蓋以下節點的設定。</value>
+  </data>
+  <data name="AttachedHelpTip" xml:space="preserve">
+    <value>附加設定說明…</value>
+  </data>
+  <data name="AttachedNodeUnusedToast" xml:space="preserve">
+    <value>目前節點未被任何一個課表使用，無法給出分析結果。</value>
+  </data>
+  <data name="AttachedDepClassPlanPeriodFmt" xml:space="preserve">
+    <value>課表 {0}，第 {1} 節</value>
+  </data>
+  <data name="AttachedDepClassPlanFmt" xml:space="preserve">
+    <value>課表 {0}</value>
+  </data>
+  <data name="AttachedDepTimeLayoutRangeFmt" xml:space="preserve">
+    <value>時間表 {0}，{1}-{2}</value>
+  </data>
+  <data name="AttachedDepSubjectFmt" xml:space="preserve">
+    <value>科目 {0}</value>
+  </data>
+  <data name="AttachedDepTimeLayoutFmt" xml:space="preserve">
+    <value>時間表 {0}</value>
+  </data>
+  <data name="RootAttachedDepTitle" xml:space="preserve">
+    <value>附加設定相依性</value>
+  </data>
+  <data name="RootAttachedDepDesc" xml:space="preserve">
+    <value>以下附加設定節點可能會覆蓋此處的設定。</value>
+  </data>
+  <data name="CompAdvHideByRuleHeader" xml:space="preserve">
+    <value>按規則隱藏</value>
+  </data>
+  <data name="CompAdvHideByRuleDesc" xml:space="preserve">
+    <value>在指定規則滿足時，自動隱藏此元件。注意此處的隱藏不會釋放元件資源。</value>
+  </data>
+  <data name="CompAdvEditRulesetEllipsis" xml:space="preserve">
+    <value>編輯規則集…</value>
+  </data>
+  <data name="CompAdvSectionAppearance" xml:space="preserve">
+    <value>外觀</value>
+  </data>
+  <data name="CompAdvOpacityHeader" xml:space="preserve">
+    <value>不透明度</value>
+  </data>
+  <data name="CompAdvOpacityDesc" xml:space="preserve">
+    <value>元件整體的不透明度。</value>
+  </data>
+  <data name="CompAdvCustomBgEffectHeader" xml:space="preserve">
+    <value>自訂背景效果</value>
+  </data>
+  <data name="CompAdvCustomBgEffectDesc" xml:space="preserve">
+    <value>自訂主介面的背景效果，僅在較新版本的 Windows 上可用，可能會產生額外效能開銷。</value>
+  </data>
+  <data name="CompAdvOptionInherit" xml:space="preserve">
+    <value>繼承</value>
+  </data>
+  <data name="CompAdvOptionDisable" xml:space="preserve">
+    <value>停用</value>
+  </data>
+  <data name="CompAdvOptionEnable" xml:space="preserve">
+    <value>啟用</value>
+  </data>
+  <data name="CompAdvMaterialType" xml:space="preserve">
+    <value>材質類型</value>
+  </data>
+  <data name="CompAdvMaterialAcrylic" xml:space="preserve">
+    <value>壓克力</value>
+  </data>
+  <data name="CompAdvMaterialLiquidGlass" xml:space="preserve">
+    <value>類液態玻璃</value>
+  </data>
+  <data name="CompAdvMaterialMica" xml:space="preserve">
+    <value>雲母</value>
+  </data>
+  <data name="CompAdvCustomBgColorHeader" xml:space="preserve">
+    <value>自訂背景顏色</value>
+  </data>
+  <data name="CompAdvCustomBgColorDesc" xml:space="preserve">
+    <value>目前元件背景顏色，停用時將使用上級預設值。</value>
+  </data>
+  <data name="CompAdvCustomBgOpacityHeader" xml:space="preserve">
+    <value>自訂背景不透明度</value>
+  </data>
+  <data name="CompAdvCustomBgOpacityDesc" xml:space="preserve">
+    <value>目前元件背景的不透明度，停用將使用上級預設值。</value>
+  </data>
+  <data name="CompAdvCustomCornerRadiusHeader" xml:space="preserve">
+    <value>自訂背景圓角半徑</value>
+  </data>
+  <data name="CompAdvCustomCornerRadiusDesc" xml:space="preserve">
+    <value>目前元件背景圓角半徑，調至最大數值時左右邊緣為半圓。</value>
+  </data>
+  <data name="CompAdvSectionFont" xml:space="preserve">
+    <value>字體</value>
+  </data>
+  <data name="CompAdvFontSizeHeader" xml:space="preserve">
+    <value>字體大小</value>
+  </data>
+  <data name="CompAdvFontSizeDesc" xml:space="preserve">
+    <value>調整元件上各類字體的大小，將覆蓋「外觀」設定和主介面行中設定的字體大小。</value>
+  </data>
+  <data name="CompAdvFontSecondary" xml:space="preserve">
+    <value>次級字體大小</value>
+  </data>
+  <data name="CompAdvFontSecondaryDesc" xml:space="preserve">
+    <value>時間點附加資訊等</value>
+  </data>
+  <data name="CompAdvFontBody" xml:space="preserve">
+    <value>內文字體大小</value>
+  </data>
+  <data name="CompAdvFontBodyDesc" xml:space="preserve">
+    <value>主介面預設字體大小</value>
+  </data>
+  <data name="CompAdvFontEmphasis" xml:space="preserve">
+    <value>強調字體大小</value>
+  </data>
+  <data name="CompAdvFontEmphasisDesc" xml:space="preserve">
+    <value>課程表、時鐘、提醒標題、天氣預報等內容</value>
+  </data>
+  <data name="CompAdvFontLarge" xml:space="preserve">
+    <value>大號字體大小</value>
+  </data>
+  <data name="CompAdvFontLargeDesc" xml:space="preserve">
+    <value>課程預報等內容</value>
+  </data>
+  <data name="CompAdvFontColorHeader" xml:space="preserve">
+    <value>字體顏色</value>
+  </data>
+  <data name="CompAdvFontColorDesc" xml:space="preserve">
+    <value>調整字體顏色，將覆蓋「外觀」設定和主介面行中設定的值。</value>
+  </data>
+  <data name="CompAdvSectionLayout" xml:space="preserve">
+    <value>版面配置</value>
+  </data>
+  <data name="CompAdvAlignmentHeader" xml:space="preserve">
+    <value>對齊方式</value>
+  </data>
+  <data name="CompAdvAlignmentDesc" xml:space="preserve">
+    <value>指定元件在顯示容器中對齊的方式。</value>
+  </data>
+  <data name="CompAdvAlignStretch" xml:space="preserve">
+    <value>延展</value>
+  </data>
+  <data name="CompAdvAlignLeft" xml:space="preserve">
+    <value>靠左對齊</value>
+  </data>
+  <data name="CompAdvAlignCenter" xml:space="preserve">
+    <value>置中</value>
+  </data>
+  <data name="CompAdvAlignRight" xml:space="preserve">
+    <value>靠右對齊</value>
+  </data>
+  <data name="CompAdvFixedWidthHeader" xml:space="preserve">
+    <value>固定寬度</value>
+  </data>
+  <data name="CompAdvFixedWidthDesc" xml:space="preserve">
+    <value>啟用後，元件將使用固定寬度，不會自動適應內容寬度。</value>
+  </data>
+  <data name="CompAdvWidthLimitsHeader" xml:space="preserve">
+    <value>寬度限制</value>
+  </data>
+  <data name="CompAdvWidthLimitsDesc" xml:space="preserve">
+    <value>限制控制項的最大和最小寬度。</value>
+  </data>
+  <data name="CompAdvMinWidth" xml:space="preserve">
+    <value>最小寬度</value>
+  </data>
+  <data name="CompAdvMaxWidth" xml:space="preserve">
+    <value>最大寬度</value>
+  </data>
+  <data name="CompAdvCustomMarginHeader" xml:space="preserve">
+    <value>自訂邊距</value>
+  </data>
+  <data name="CompAdvCustomMarginDesc" xml:space="preserve">
+    <value>設定此元件與其他元件的距離。</value>
+  </data>
+  <data name="IconEditorSelectTip" xml:space="preserve">
+    <value>選擇圖示</value>
+  </data>
+  <data name="IconEditorTypeName" xml:space="preserve">
+    <value>圖示類型</value>
+  </data>
+  <data name="IconEditorImageTab" xml:space="preserve">
+    <value>影像</value>
+  </data>
+  <data name="IconEditorSearchPlaceholder" xml:space="preserve">
+    <value>名稱或 Unicode 碼</value>
+  </data>
+  <data name="IconEditorSearchName" xml:space="preserve">
+    <value>按名稱或 Unicode 篩選圖示</value>
+  </data>
+  <data name="IconEditorNoMatchTitle" xml:space="preserve">
+    <value>沒有找到符合的圖示</value>
+  </data>
+  <data name="IconEditorNoMatchHint" xml:space="preserve">
+    <value>試試其他名稱或 Unicode 碼</value>
+  </data>
+  <data name="IconEditorImagePathPlaceholder" xml:space="preserve">
+    <value>圖片路徑或 URI</value>
+  </data>
+  <data name="IconEditorBrowseImageTip" xml:space="preserve">
+    <value>瀏覽圖片…</value>
+  </data>
+  <data name="IconEditorBrowseImageName" xml:space="preserve">
+    <value>瀏覽圖片</value>
+  </data>
+  <data name="IconEditorPickerUnavailableMsg" xml:space="preserve">
+    <value>暫時無法開啟檔案選擇器，請直接輸入圖片路徑。</value>
+  </data>
+  <data name="IconEditorPickerTitle" xml:space="preserve">
+    <value>選擇圖片</value>
+  </data>
+  <data name="IconEditorCannotReferenceMsg" xml:space="preserve">
+    <value>無法直接引用這張圖片。請先將它儲存到本機，再輸入圖片路徑。</value>
+  </data>
+  <data name="IconEditorCannotOpenMsg" xml:space="preserve">
+    <value>無法開啟所選圖片，請重新選擇，或直接輸入圖片路徑。</value>
+  </data>
+  <data name="RulesetStateUnknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="RulesetStateUnmatched" xml:space="preserve">
+    <value>不滿足</value>
+  </data>
+  <data name="RulesetStateMatched" xml:space="preserve">
+    <value>已滿足</value>
+  </data>
+  <data name="RulesetTitle" xml:space="preserve">
+    <value>規則集</value>
+  </data>
+  <data name="RulesetNotLabel" xml:space="preserve">
+    <value>非</value>
+  </data>
+  <data name="RulesetInvertTip" xml:space="preserve">
+    <value>反轉</value>
+  </data>
+  <data name="RulesetGroupsAny" xml:space="preserve">
+    <value>規則組任一滿足時</value>
+  </data>
+  <data name="RulesetGroupsAll" xml:space="preserve">
+    <value>規則組全部滿足時</value>
+  </data>
+  <data name="RulesetAddGroup" xml:space="preserve">
+    <value>新增組</value>
+  </data>
+  <data name="RulesetRulesAny" xml:space="preserve">
+    <value>規則任一滿足時</value>
+  </data>
+  <data name="RulesetRulesAll" xml:space="preserve">
+    <value>規則全部滿足時</value>
+  </data>
+  <data name="RulesetAddRule" xml:space="preserve">
+    <value>規則</value>
+  </data>
+  <data name="RulesetEnableTip" xml:space="preserve">
+    <value>啟用規則集</value>
+  </data>
+  <data name="RulesetRegexLabel" xml:space="preserve">
+    <value>正則</value>
+  </data>
+  <data name="AutoAddAction" xml:space="preserve">
+    <value>新增行動</value>
+  </data>
+  <data name="AutoAddTrigger" xml:space="preserve">
+    <value>新增觸發器</value>
+  </data>
+  <data name="AutoErrorLabel" xml:space="preserve">
+    <value>錯誤</value>
+  </data>
+  <data name="AutoActionLastRunErrorTip" xml:space="preserve">
+    <value>上次執行此行動時發生錯誤。</value>
+  </data>
+  <data name="AutoAdminLabel" xml:space="preserve">
+    <value>管理員</value>
+  </data>
+  <data name="AutoAdminRunTip" xml:space="preserve">
+    <value>此命令將以管理員身分執行。</value>
+  </data>
+  <data name="AutoDeleteActionTip" xml:space="preserve">
+    <value>刪除此行動。</value>
+  </data>
+  <data name="AutoUnknownActionFmt" xml:space="preserve">
+    <value>{0}（未知行動）</value>
+  </data>
+  <data name="AutoActionDeletedToastFmt" xml:space="preserve">
+    <value>已刪除行動「{0}」。</value>
+  </data>
+  <data name="AutoTriggerLabel" xml:space="preserve">
+    <value>觸發</value>
+  </data>
+  <data name="AutoTriggerActionTip" xml:space="preserve">
+    <value>觸發行動。</value>
+  </data>
+  <data name="AutoInterruptLabel" xml:space="preserve">
+    <value>中斷</value>
+  </data>
+  <data name="AutoInterruptActionTip" xml:space="preserve">
+    <value>中斷行動執行。</value>
+  </data>
+  <data name="AutoRevertLabel" xml:space="preserve">
+    <value>恢復</value>
+  </data>
+  <data name="AutoRevertActionTip" xml:space="preserve">
+    <value>觸發恢復行動。</value>
+  </data>
+  <data name="AutoPickerBack" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="AutoPickerSearchWatermark" xml:space="preserve">
+    <value>搜尋…</value>
+  </data>
+  <data name="AutoPickerViewOptionsTip" xml:space="preserve">
+    <value>檢視選項</value>
+  </data>
+  <data name="AutoPickerShowCategories" xml:space="preserve">
+    <value>顯示分類欄</value>
+  </data>
+  <data name="AutoPickerCompactList" xml:space="preserve">
+    <value>精簡清單</value>
+  </data>
+  <data name="AutoPickerShowRegistryId" xml:space="preserve">
+    <value>提示列顯示註冊 ID</value>
+  </data>
+  <data name="AutoPickerOpenDocs" xml:space="preserve">
+    <value>開啟自動化說明文件</value>
+  </data>
+  <data name="AutoPickerSettingsTip" xml:space="preserve">
+    <value>選擇器設定</value>
+  </data>
+  <data name="AutoPickerClassicMenu" xml:space="preserve">
+    <value>切換為經典選單</value>
+  </data>
+  <data name="AutoPickerShowAddedBadge" xml:space="preserve">
+    <value>顯示已新增標記</value>
+  </data>
+  <data name="AutoPickerRefreshItems" xml:space="preserve">
+    <value>重新整理項目</value>
+  </data>
+  <data name="AutoPickerTriggersTab" xml:space="preserve">
+    <value>觸發器</value>
+  </data>
+  <data name="AutoPickerActionsTab" xml:space="preserve">
+    <value>行動</value>
+  </data>
+  <data name="AutoPickerUncategorized" xml:space="preserve">
+    <value>未分類</value>
+  </data>
+  <data name="AutoPickerAllTriggers" xml:space="preserve">
+    <value>全部觸發器</value>
+  </data>
+  <data name="AutoPickerAllActions" xml:space="preserve">
+    <value>全部行動</value>
+  </data>
+  <data name="AutoPickerResultsCountFmt" xml:space="preserve">
+    <value>{0} 個結果 · {1}</value>
+  </data>
+  <data name="AutoPickerBestMatches" xml:space="preserve">
+    <value>最佳符合</value>
+  </data>
+  <data name="AutoPickerOtherResults" xml:space="preserve">
+    <value>其他結果</value>
+  </data>
+  <data name="AutoPickerAddedBadge" xml:space="preserve">
+    <value>已新增</value>
+  </data>
+  <data name="AutoPickerNotFoundFmt" xml:space="preserve">
+    <value>沒有找到「{0}」</value>
+  </data>
+  <data name="AutoPickerNotFoundHint" xml:space="preserve">
+    <value>試試更短的關鍵字，或按 Esc 返回目錄</value>
+  </data>
+  <data name="AutoPickerSearchTriggers" xml:space="preserve">
+    <value>搜尋觸發器…</value>
+  </data>
+  <data name="AutoPickerSearchActions" xml:space="preserve">
+    <value>搜尋行動…</value>
+  </data>
+  <data name="AutoCatCourseAndTime" xml:space="preserve">
+    <value>課程與時間</value>
+  </data>
+  <data name="AutoCatAppLifecycle" xml:space="preserve">
+    <value>應用程式生命週期</value>
+  </data>
+  <data name="AutoCatEventsAndIntegration" xml:space="preserve">
+    <value>事件與整合</value>
+  </data>
+  <data name="AutoCatNotificationAndDisplay" xml:space="preserve">
+    <value>提醒與顯示</value>
+  </data>
+  <data name="AutoCatAppAndSystem" xml:space="preserve">
+    <value>應用程式與系統</value>
+  </data>
+  <data name="AutoCatFlowControl" xml:space="preserve">
+    <value>流程控制</value>
+  </data>
+  <data name="AutoStepLoadFailedFmt" xml:space="preserve">
+    <value>「{0}」的設定介面載入失敗：{1}</value>
+  </data>
+  <data name="AutoStepFaultSummaryFmt" xml:space="preserve">
+    <value>載入失敗：{0}</value>
+  </data>
+  <data name="DurationUnitSeconds" xml:space="preserve">
+    <value>秒</value>
+  </data>
+  <data name="DurationUnitMinutes" xml:space="preserve">
+    <value>分鐘</value>
+  </data>
+  <data name="DurationUnitHours" xml:space="preserve">
+    <value>小時</value>
+  </data>
+  <data name="DurationFormatHoursFmt" xml:space="preserve">
+    <value>{0:0} 小時</value>
+  </data>
+  <data name="DurationFormatMinutesFmt" xml:space="preserve">
+    <value>{0:0} 分鐘</value>
+  </data>
+  <data name="DurationFormatSecondsFmt" xml:space="preserve">
+    <value>{0:0.##} 秒</value>
+  </data>
+</root>

@@ -9,6 +9,7 @@ using Avalonia.Threading;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Abstractions.Services.Management;
+using ClassIsland.Core.Assets.Localization.Controls;
 using ClassIsland.Core.Attributes;
 using ClassIsland.Core.Enums;
 using ClassIsland.Core.Helpers.UI;
@@ -208,7 +209,7 @@ public partial class AttachedSettingsControlPresenter : UserControl, INotifyProp
             ProfileAnalyzeService.Analyze();
             if (!ProfileAnalyzeService.Nodes.ContainsKey(new AttachableObjectAddress(contentId, contentIndex)))
             {
-                Dispatcher.UIThread.InvokeAsync(() => this.ShowWarningToast("当前节点未被任何一个课表使用，无法给出分析结果。"));
+                Dispatcher.UIThread.InvokeAsync(() => this.ShowWarningToast(Localization.AttachedNodeUnusedToast));
                 return;
             }
             NextItems = new ObservableCollection<AttachableObjectNode>(ProfileAnalyzeService.FindNextObjects(new AttachableObjectAddress(contentId, contentIndex),
@@ -285,7 +286,7 @@ public partial class AttachedSettingsControlPresenter : UserControl, INotifyProp
             case AttachedSettingsTargets.Lesson:
                 if (ProfileService.Profile.ClassPlans.TryGetValue(ContentId, out var classPlan))
                 {
-                    DependencyItemTitle = $"课表 {classPlan.Name}，第{ContentIndex}节";
+                    DependencyItemTitle = string.Format(Localization.AttachedDepClassPlanPeriodFmt, classPlan.Name, ContentIndex);
                 }
 
                 if (policy.DisableProfileClassPlanEditing)
@@ -296,7 +297,7 @@ public partial class AttachedSettingsControlPresenter : UserControl, INotifyProp
             case AttachedSettingsTargets.ClassPlan:
                 if (ProfileService.Profile.ClassPlans.TryGetValue(ContentId, out var classPlan2))
                 {
-                    DependencyItemTitle = $"课表 {classPlan2.Name}";
+                    DependencyItemTitle = string.Format(Localization.AttachedDepClassPlanFmt, classPlan2.Name);
                 }
                 if (policy.DisableProfileClassPlanEditing)
                 {
@@ -306,7 +307,7 @@ public partial class AttachedSettingsControlPresenter : UserControl, INotifyProp
             case AttachedSettingsTargets.TimePoint:
                 if (ProfileService.Profile.TimeLayouts.TryGetValue(ContentId, out var timeLayout) && node.Object is TimeLayoutItem item)
                 {
-                    DependencyItemTitle = $"时间表 {timeLayout.Name}，{item.StartTime:t}-{item.EndTime:t}";
+                    DependencyItemTitle = string.Format(Localization.AttachedDepTimeLayoutRangeFmt, timeLayout.Name, item.StartTime.ToString("t"), item.EndTime.ToString("t"));
                 }
                 if (policy.DisableProfileTimeLayoutEditing)
                 {
@@ -317,7 +318,7 @@ public partial class AttachedSettingsControlPresenter : UserControl, INotifyProp
             case AttachedSettingsTargets.Subject:
                 if (node.Object is Subject subject)
                 {
-                    DependencyItemTitle = $"科目 {subject.Name}";
+                    DependencyItemTitle = string.Format(Localization.AttachedDepSubjectFmt, subject.Name);
                 }
                 if (policy.DisableProfileSubjectsEditing)
                 {
@@ -327,7 +328,7 @@ public partial class AttachedSettingsControlPresenter : UserControl, INotifyProp
             case AttachedSettingsTargets.TimeLayout:
                 if (node.Object is TimeLayout item2)
                 {
-                    DependencyItemTitle = $"时间表 {item2.Name}";
+                    DependencyItemTitle = string.Format(Localization.AttachedDepTimeLayoutFmt, item2.Name);
                 }
                 if (policy.DisableProfileTimeLayoutEditing)
                 {

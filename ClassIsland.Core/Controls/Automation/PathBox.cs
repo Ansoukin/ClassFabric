@@ -8,6 +8,7 @@ using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
+using ClassIsland.Core.Assets.Localization.Controls;
 using ClassIsland.Platforms.Abstraction;
 
 namespace ClassIsland.Core.Controls.Automation;
@@ -61,7 +62,7 @@ public class PathBox : UserControl
     /// 浏览按钮上的文字。
     /// </summary>
     public static readonly StyledProperty<string> BrowseTextProperty =
-        AvaloniaProperty.Register<PathBox, string>(nameof(BrowseText), "浏览…");
+        AvaloniaProperty.Register<PathBox, string>(nameof(BrowseText), string.Empty);
 
     private readonly TextBox _box = new();
     private readonly Button _browse = new();
@@ -82,6 +83,7 @@ public class PathBox : UserControl
         grid.Children.Add(_browse);
         Content = grid;
 
+        SetCurrentValue(BrowseTextProperty, Localization.CommonBrowseEllipsis);
         _browse.Content = BrowseText;
         AutomationProperties.SetName(_browse, BrowseText);
         _box.TextChanged += (_, _) => SetCurrentValue(PathProperty, _box.Text ?? "");

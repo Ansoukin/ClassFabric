@@ -11,6 +11,7 @@ using Avalonia.Media.Transformation;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using ClassIsland.Core.Abstractions.Services;
+using ClassIsland.Core.Assets.Localization.Controls;
 using ClassIsland.Core.Commands;
 using ClassIsland.Core.Icons;
 using ClassIsland.Core.Models.Automation;
@@ -243,7 +244,21 @@ public partial class AutomationPickerOverlay : UserControl
     private static string NormalizeCategory(string? category) =>
         string.IsNullOrWhiteSpace(category) ? "未分类" : category;
 
-    private string ModeLabel => _mode == AutomationPickerKind.Trigger ? "触发器" : "行动";
+    private static string LocalizeCategory(string category) => category switch
+    {
+        "课程与时间" => Localization.AutoCatCourseAndTime,
+        "应用生命周期" => Localization.AutoCatAppLifecycle,
+        "事件与集成" => Localization.AutoCatEventsAndIntegration,
+        "提醒与显示" => Localization.AutoCatNotificationAndDisplay,
+        "应用与系统" => Localization.AutoCatAppAndSystem,
+        "流程控制" => Localization.AutoCatFlowControl,
+        "未分类" => Localization.AutoPickerUncategorized,
+        _ => category
+    };
+
+    private string ModeLabel => _mode == AutomationPickerKind.Trigger
+        ? Localization.AutoPickerTriggersTab
+        : Localization.AutoPickerActionsTab;
 
     private IEnumerable<AutomationPickerItem> SourceItems =>
         _mode == AutomationPickerKind.Trigger ? BuildTriggerItems() : BuildActionItems();
@@ -278,12 +293,12 @@ public partial class AutomationPickerOverlay : UserControl
         CatsHost.Children.Clear();
         var items = SourceItems.ToList();
 
-        AddCategoryButton(null, ModeLabel == "触发器" ? "全部触发器" : "全部行动", items.Count, null);
+        AddCategoryButton(null, _mode == AutomationPickerKind.Trigger ? Localization.AutoPickerAllTriggers : Localization.AutoPickerAllActions, items.Count, null);
         foreach (var cat in BuildCategories(items))
         {
             // 分类图标取该分类首个条目的注册图标，窄栏图标化时用它代表分类。
             var icon = items.FirstOrDefault(x => x.Category == cat)?.IconSource;
-            AddCategoryButton(cat, cat, items.Count(x => x.Category == cat), icon);
+            AddCategoryButton(cat, LocalizeCategory(cat), items.Count(x => x.Category == cat), icon);
         }
     }
 
@@ -392,7 +407,7 @@ public partial class AutomationPickerOverlay : UserControl
         var items = SourceItems.Where(x => _category == null || x.Category == _category).ToList();
         foreach (var group in GroupByCategory(items))
         {
-            AddGroupHeader(group.Category, group.Items.Count);
+            AddGroupHeader(LocalizeCategory(group.Category), group.Items.Count);
             AddRows(group.Items);
         }
     }
@@ -406,7 +421,7 @@ public partial class AutomationPickerOverlay : UserControl
 
         var meta = new TextBlock
         {
-            Text = $"{scored.Count} 个结果 · {ModeLabel}",
+            Text = string.Format(Localization.AutoPickerResultsCountFmt, scored.Count, ModeLabel),
             FontSize = 12,
             Margin = new Thickness(8, 6, 0, 8)
         };
@@ -420,7 +435,7 @@ public partial class AutomationPickerOverlay : UserControl
         }
 
         var best = scored.Aggregate((a, b) => b.Score > a.Score ? b : a).Item;
-        AddGroupHeader("最佳匹配", null, accent: true);
+        AddGroupHeader(Localization.AutoPickerBestMatches, null, accent: true);
         AddRow(best);
 
         var rest = scored.Where(x => !ReferenceEquals(x.Item, best)).Select(x => x.Item).ToList();
@@ -428,11 +443,11 @@ public partial class AutomationPickerOverlay : UserControl
         {
             return;
         }
-        AddGroupHeader("其他结果", rest.Count);
+        AddGroupHeader(Localization.AutoPickerOtherResults, rest.Count);
         // 组顺序在输入过程中保持稳定：按既定分类顺序遍历，不在命中时重排。
         foreach (var group in GroupByCategory(rest))
         {
-            AddGroupHeader(group.Category, group.Items.Count, indent: true);
+            AddGroupHeader(LocalizeCategory(group.Category), group.Items.Count, indent: true);
             AddRows(group.Items);
         }
     }
@@ -555,7 +570,7 @@ public partial class AutomationPickerOverlay : UserControl
         badge.Children.Add(badgeIcon);
         var badgeText = new TextBlock
         {
-            Text = "已添加",
+            Text = Localization.AutoPickerAddedBadge,
             FontSize = 12,
             VerticalAlignment = Va.Center
         };
@@ -606,7 +621,7 @@ public partial class AutomationPickerOverlay : UserControl
         panel.Children.Add(icon);
         var title = new TextBlock
         {
-            Text = $"没有找到「{_query}」",
+            Text = string.Format(Localization.AutoPickerNotFoundFmt, _query),
             FontSize = 14,
             Margin = new Thickness(0, 12, 0, 0),
             HorizontalAlignment = Ha.Center
@@ -615,7 +630,7 @@ public partial class AutomationPickerOverlay : UserControl
         panel.Children.Add(title);
         var sub = new TextBlock
         {
-            Text = "试试更短的关键词，或按 Esc 返回目录",
+            Text = Localization.AutoPickerNotFoundHint,
             FontSize = 12,
             Margin = new Thickness(0, 5, 0, 0),
             HorizontalAlignment = Ha.Center
@@ -791,7 +806,9 @@ public partial class AutomationPickerOverlay : UserControl
 
     private void UpdateSearchWatermark()
     {
-        SearchTextBox.Watermark = _mode == AutomationPickerKind.Trigger ? "搜索触发器…" : "搜索行动…";
+        SearchTextBox.Watermark = _mode == AutomationPickerKind.Trigger
+            ? Localization.AutoPickerSearchTriggers
+            : Localization.AutoPickerSearchActions;
     }
 
     private static void SetClass(Classes classes, string name, bool on)

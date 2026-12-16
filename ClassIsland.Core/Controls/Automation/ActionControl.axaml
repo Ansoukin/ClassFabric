@@ -8,7 +8,8 @@
              xmlns:local="clr-namespace:ClassIsland.Core.Controls.Automation"
              xmlns:automation="clr-namespace:ClassIsland.Core.Models.Automation"
              xmlns:controls="clr-namespace:ClassIsland.Core.Controls"
-             xmlns:services="clr-namespace:ClassIsland.Core.Abstractions.Services">
+             xmlns:services="clr-namespace:ClassIsland.Core.Abstractions.Services"
+             xmlns:locCore="clr-namespace:ClassIsland.Core.Assets.Localization.Controls">
 
     <UserControl.DataTemplates>
         <DataTemplate DataType="{x:Type automation:ActionMenuTreeGroup}">
@@ -54,7 +55,7 @@
                 HorizontalAlignment="Left"
                 Theme="{StaticResource TransparentButton}">
             <controls:IconText Glyph="&#xE00D;"
-                               Text="添加行动"
+                               Text="{x:Static locCore:Localization.AutoAddAction}"
                                Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
             <Button.Flyout>
                 <fa:FAMenuFlyout ItemsSource="{x:Static services:IActionService.IListActionMenuTree}" />

@@ -6,6 +6,7 @@
             xmlns:local="clr-namespace:ClassIsland.Core.Controls"
             xmlns:mdxaml="https://github.com/whistyun/Markdown.Avalonia"
             xmlns:helpers="clr-namespace:ClassIsland.Core.Helpers"
+            xmlns:locCore="clr-namespace:ClassIsland.Core.Assets.Localization.Controls"
             mc:Ignorable="d"
             d:DataContext="{d:DesignInstance local:DocumentReaderWindow}"
             Title="{Binding Source, Mode=OneWay}" 
@@ -27,7 +28,7 @@
                     HorizontalAlignment="Right"
                     Margin="0 8 0 0"
                     Click="ButtonClose_OnClick"
-                    Content="关闭">
+                    Content="{x:Static locCore:Localization.CommonClose}">
             </Button>
             <Grid Grid.Row="0"
                   Grid.RowSpan="2"

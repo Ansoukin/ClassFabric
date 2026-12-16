@@ -8,11 +8,12 @@
      xmlns:local="clr-namespace:ClassIsland.Core.Controls.Ruleset"
      xmlns:controls="clr-namespace:ClassIsland.Core.Abstractions.Controls"
      xmlns:ruleset="clr-namespace:ClassIsland.Core.Models.Ruleset"
+     xmlns:locCore="clr-namespace:ClassIsland.Core.Assets.Localization.Controls"
      mc:Ignorable="d" 
      d:DesignHeight="450" d:DesignWidth="800">
     <Grid DataContext="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=local:RulesetStringMatchingSettingsControl}}"
           ColumnDefinitions="Auto,*">
-        <CheckBox Grid.Column="0" Content="正则" IsChecked="{Binding Settings.UseRegex}"/>
+        <CheckBox Grid.Column="0" Content="{x:Static locCore:Localization.RulesetRegexLabel}" IsChecked="{Binding Settings.UseRegex}"/>
         <TextBox Grid.Column="1" Text="{Binding Settings.Text}"/>
     </Grid>
 </controls:RuleSettingsControlBase>

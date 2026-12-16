@@ -6,6 +6,7 @@ using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Layout;
 using Avalonia.Styling;
+using ClassIsland.Core.Assets.Localization.Controls;
 
 namespace ClassIsland.Core.Controls.Automation;
 
@@ -142,9 +143,9 @@ public class DurationBox : UserControl
     {
         public override string ToString() => Unit switch
         {
-            DurationUnit.Seconds => "秒",
-            DurationUnit.Minutes => "分钟",
-            _ => "小时"
+            DurationUnit.Seconds => Localization.DurationUnitSeconds,
+            DurationUnit.Minutes => Localization.DurationUnitMinutes,
+            _ => Localization.DurationUnitHours
         };
     }
 
@@ -247,8 +248,8 @@ public class DurationBox : UserControl
     private string FormatPreset(double baseValue)
     {
         var seconds = baseValue * Factor(BaseUnit);
-        if (seconds >= 3600 && seconds % 3600 == 0) return $"{seconds / 3600:0} 小时";
-        if (seconds >= 60 && seconds % 60 == 0) return $"{seconds / 60:0} 分钟";
-        return $"{seconds:0.##} 秒";
+        if (seconds >= 3600 && seconds % 3600 == 0) return string.Format(Localization.DurationFormatHoursFmt, seconds / 3600);
+        if (seconds >= 60 && seconds % 60 == 0) return string.Format(Localization.DurationFormatMinutesFmt, seconds / 60);
+        return string.Format(Localization.DurationFormatSecondsFmt, seconds);
     }
 }

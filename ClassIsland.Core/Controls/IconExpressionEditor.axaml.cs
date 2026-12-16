@@ -6,6 +6,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
 using Avalonia.VisualTree;
+using ClassIsland.Core.Assets.Localization.Controls;
 using ClassIsland.Core.Helpers.UI;
 using ClassIsland.Core.Models.UI;
 using ClassIsland.Platforms.Abstraction;
@@ -126,7 +127,7 @@ public partial class IconExpressionEditor : UserControl
         var root = TopLevel.GetTopLevel(this);
         if (root == null)
         {
-            _viewModel.Message = "暂时无法打开文件选择器，请直接输入图片路径。";
+            _viewModel.Message = Localization.IconEditorPickerUnavailableMsg;
             return;
         }
 
@@ -139,7 +140,7 @@ public partial class IconExpressionEditor : UserControl
             PopupHelper.DisableAllPopups();
             var files = await PlatformServices.FilePickerService.OpenFilesPickerAsync(new FilePickerOpenOptions
             {
-                Title = "选择图片",
+                Title = Localization.IconEditorPickerTitle,
                 AllowMultiple = false,
                 FileTypeFilter = [FilePickerFileTypes.ImageAll]
             }, root);
@@ -149,14 +150,14 @@ public partial class IconExpressionEditor : UserControl
             var path = files[0];
             if (PlatformServices.FilePickerService.IsBookmark(path) || !System.IO.Path.IsPathFullyQualified(path))
             {
-                _viewModel.Message = "无法直接引用这张图片。请先将它保存到本地，再输入图片路径。";
+                _viewModel.Message = Localization.IconEditorCannotReferenceMsg;
                 return;
             }
             _viewModel.ImagePath = path;
         }
         catch (Exception)
         {
-            _viewModel.Message = "无法打开所选图片，请重新选择，或直接输入图片路径。";
+            _viewModel.Message = Localization.IconEditorCannotOpenMsg;
         }
         finally
         {

@@ -9,6 +9,7 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Media.TextFormatting;
 using Avalonia.VisualTree;
+using ClassIsland.Core.Assets.Localization.Controls;
 using ClassIsland.Core.Models.UI;
 using Calendar = Avalonia.Controls.Calendar;
 
@@ -30,7 +31,7 @@ public partial class MultipleDateSelector : UserControl
     /// 未选择日期时的提示文字。
     /// </summary>
     public static readonly StyledProperty<string> PlaceholderTextProperty =
-        AvaloniaProperty.Register<MultipleDateSelector, string>(nameof(PlaceholderText), "选择日期");
+        AvaloniaProperty.Register<MultipleDateSelector, string>(nameof(PlaceholderText), string.Empty);
 
     /// <summary>
     /// 获取或设置已选择的日期。null 按空集合显示，首次选择时创建集合。
@@ -65,6 +66,7 @@ public partial class MultipleDateSelector : UserControl
     public MultipleDateSelector()
     {
         InitializeComponent();
+        SetCurrentValue(PlaceholderTextProperty, Localization.SelectDatePlaceholder);
         PreviewRoot.DataContext = MonthCalendar.DataContext = _viewModel;
         MonthCalendar.AddHandler(Button.ClickEvent, OnCalendarClick, RoutingStrategies.Bubble);
         MonthCalendar.AddHandler(KeyDownEvent, OnCalendarKeyDown, RoutingStrategies.Tunnel);

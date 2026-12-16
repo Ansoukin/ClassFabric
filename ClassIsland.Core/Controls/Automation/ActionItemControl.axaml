@@ -7,7 +7,8 @@
              xmlns:fa="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
              xmlns:local="clr-namespace:ClassIsland.Core.Controls.Automation"
              xmlns:automation="clr-namespace:ClassIsland.Core.Models.Automation"
-             xmlns:services="clr-namespace:ClassIsland.Core.Abstractions.Services">
+             xmlns:services="clr-namespace:ClassIsland.Core.Abstractions.Services"
+             xmlns:locCore="clr-namespace:ClassIsland.Core.Assets.Localization.Controls">
 
     <UserControl.Resources>
         <ci:ValuesToValueTupleMultiConverter x:Key="ValuesToValueTupleMultiConverter" />
@@ -71,12 +72,12 @@
                                         Orientation="Horizontal"
                                         VerticalAlignment="Center">
                                 <ci:AnimatedIconButton Glyph="&#xE809;"
-                                                       Text="错误"
+                                                       Text="{x:Static locCore:Localization.AutoErrorLabel}"
                                                        Foreground="IndianRed"
                                                        IsVisible="{Binding $parent[local:ActionItemControl].ActionItem.Exception, Converter={x:Static ObjectConverters.IsNotNull}}"
                                                        IsKeepingExpanded="{Binding $parent[local:ActionItemControl].ActionItem.Exception, Converter={x:Static ObjectConverters.IsNotNull}}"
                                                        Theme="{StaticResource TransparentButton}"
-                                                       ToolTip.Tip="上次运行此行动时发生错误。">
+                                                       ToolTip.Tip="{x:Static locCore:Localization.AutoActionLastRunErrorTip}">
                                     <ci:AnimatedIconButton.Flyout>
                                         <Flyout>
                                             <SelectableTextBlock Text="{Binding $parent[local:ActionItemControl].ActionItem.Exception, Mode=OneWay}"
@@ -86,14 +87,14 @@
                                 </ci:AnimatedIconButton>
                                 <!--  管理员标识：该命令经用户确认后以提权方式运行；IsKeepingExpanded 让它在确认瞬间从图标弹出文字  -->
                                 <ci:AnimatedIconButton Glyph="&#xEF4F;"
-                                                       Text="管理员"
+                                                       Text="{x:Static locCore:Localization.AutoAdminLabel}"
                                                        Margin="2 0"
                                                        Focusable="False"
                                                        Foreground="MediumSeaGreen"
                                                        IsVisible="{Binding $parent[local:ActionItemControl].ActionItem.IsElevated}"
                                                        IsKeepingExpanded="{Binding $parent[local:ActionItemControl].ActionItem.IsElevated}"
                                                        Theme="{StaticResource TransparentButton}"
-                                                       ToolTip.Tip="此命令将以管理员身份运行。"/>
+                                                       ToolTip.Tip="{x:Static locCore:Localization.AutoAdminRunTip}"/>
                             </StackPanel>
                             <fa:FAProgressRing
                             Height="20"
@@ -105,13 +106,13 @@
                             Margin="2 0"
                             VerticalContentAlignment="Center"
                             Glyph="&#xE671;"
-                            Text="删除"
+                            Text="{x:Static locCore:Localization.CommonDelete}"
                             Classes="circle"
                             Command="{Binding $parent[local:ActionItemControl].RemoveActionCommand}"
                             CommandParameter="{Binding}"
                             IsVisible="{Binding !$parent[local:ActionItemControl].ActionItem.IsWorking}"
                             Theme="{StaticResource TransparentButton}"
-                            ToolTip.Tip="删除该行动。" />
+                            ToolTip.Tip="{x:Static locCore:Localization.AutoDeleteActionTip}" />
                         </StackPanel>
                     </local:AutomationStepRow.Status>
                 </local:AutomationStepRow>

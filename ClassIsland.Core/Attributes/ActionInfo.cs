@@ -22,7 +22,7 @@ public class ActionInfo(string id, string name, string? iconExpression = null, b
     /// <summary>
     /// 行动提供方名称。
     /// </summary>
-    public string Name { get; } = name;
+    public string Name { get; set; } = name;
 
     /// <summary>
     /// 行动提供方图标。

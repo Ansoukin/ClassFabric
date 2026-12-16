@@ -6,6 +6,7 @@
              xmlns:local="clr-namespace:ClassIsland.Core.Controls"
              xmlns:b="http://schemas.microsoft.com/xaml/behaviors"
              xmlns:materialDesign="https://github.com/AvaloniaCommunity/Material.Avalonia"
+             xmlns:locCore="clr-namespace:ClassIsland.Core.Assets.Localization.Controls"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800"
              Width="332">
@@ -15,15 +16,15 @@
             <RowDefinition />
         </Grid.RowDefinitions>
         <StackPanel Grid.Row="0">
-            <TextBlock Text="附加设置依赖" Theme="{StaticResource SubtitleTextBlockStyle}"
+            <TextBlock Text="{x:Static locCore:Localization.RootAttachedDepTitle}" Theme="{StaticResource SubtitleTextBlockStyle}"
                            Margin="0 0 0 8" />
-            <TextBlock Text="以下附加设置节点可能会覆盖此处的设置。" />
+            <TextBlock Text="{x:Static locCore:Localization.RootAttachedDepDesc}" TextWrapping="Wrap" />
             <Button Theme="{StaticResource TransparentButton}"
                     Margin="0 4 0 8"
                     HorizontalAlignment="Left"
                     Click="ButtonRefresh_OnClick">
                 <Button.Content>
-                    <local:IconText Glyph="&#xE0B5;" Text="刷新"/>
+                    <local:IconText Glyph="&#xE0B5;" Text="{x:Static locCore:Localization.CommonRefresh}"/>
                 </Button.Content>
             </Button>
         </StackPanel>

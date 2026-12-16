@@ -1,7 +1,8 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="using:ClassIsland.Core.Controls"
-        xmlns:icons="using:ClassIsland.Core.Icons">
+        xmlns:icons="using:ClassIsland.Core.Icons"
+        xmlns:locCore="clr-namespace:ClassIsland.Core.Assets.Localization.Controls">
     <Design.PreviewWith>
         <controls:VerticalDrawer />
     </Design.PreviewWith>
@@ -64,7 +65,7 @@
                                                         Spacing="4">
                                                 <Button Theme="{StaticResource TransparentButton}"
                                                         Content="{controls:FluentIcon {x:Static icons:FluentIcons.ChevronDownRegular}}"
-                                                        ToolTip.Tip="收起"
+                                                        ToolTip.Tip="{x:Static locCore:Localization.DrawerCollapseTip}"
                                                         Command="{Binding Collapse, RelativeSource={RelativeSource TemplatedParent}}">
                                                     <Button.IsVisible>
                                                         <MultiBinding Converter="{x:Static BoolConverters.And}">
@@ -80,7 +81,7 @@
                                                 </Button>
                                                 <Button Theme="{StaticResource TransparentButton}"
                                                         Content="{controls:FluentIcon {x:Static icons:FluentIcons.ChevronUpRegular}}"
-                                                        ToolTip.Tip="展开"
+                                                        ToolTip.Tip="{x:Static locCore:Localization.DrawerExpandTip}"
                                                         Command="{Binding Open, RelativeSource={RelativeSource TemplatedParent}}">
                                                     <Button.IsVisible>
                                                         <MultiBinding Converter="{x:Static BoolConverters.And}">
@@ -96,7 +97,7 @@
                                                 </Button>
                                                 <Button Theme="{StaticResource TransparentButton}"
                                                         Content="{controls:FluentIcon {x:Static icons:FluentIcons.DismissRegular}}"
-                                                        ToolTip.Tip="关闭"
+                                                        ToolTip.Tip="{x:Static locCore:Localization.CommonClose}"
                                                         Command="{Binding Close, RelativeSource={RelativeSource TemplatedParent}}" />
                                             </StackPanel>
                                         </Grid>

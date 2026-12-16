@@ -1,0 +1,559 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="CommonOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="CommonClose" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="CommonRefresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="CommonDelete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="CommonDuplicate" xml:space="preserve">
+    <value>Duplicate</value>
+  </data>
+  <data name="CommonUndo" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="CommonBrowseEllipsis" xml:space="preserve">
+    <value>Browse…</value>
+  </data>
+  <data name="CommonBuiltIn" xml:space="preserve">
+    <value>Built-in</value>
+  </data>
+  <data name="CommonDetails" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="CommonEmptyDefault" xml:space="preserve">
+    <value>Nothing here</value>
+  </data>
+  <data name="DrawerCollapseTip" xml:space="preserve">
+    <value>Collapse</value>
+  </data>
+  <data name="DrawerExpandTip" xml:space="preserve">
+    <value>Expand</value>
+  </data>
+  <data name="CredentialAddEllipsis" xml:space="preserve">
+    <value>Add…</value>
+  </data>
+  <data name="CredentialEditEllipsis" xml:space="preserve">
+    <value>Edit…</value>
+  </data>
+  <data name="CredentialClearEllipsis" xml:space="preserve">
+    <value>Clear…</value>
+  </data>
+  <data name="DevBuildWatermark" xml:space="preserve">
+    <value>Work in progress. Does not represent final quality.</value>
+  </data>
+  <data name="DocumentLoadFailedFmt" xml:space="preserve">
+    <value>Unable to load document {0}</value>
+  </data>
+  <data name="SelectDatePlaceholder" xml:space="preserve">
+    <value>Select date</value>
+  </data>
+  <data name="TutorialBarrierSkipButton" xml:space="preserve">
+    <value>Skip tutorial</value>
+  </data>
+  <data name="TutorialBarrierBlockedTitle" xml:space="preserve">
+    <value>Hold on - cannot click here yet!</value>
+  </data>
+  <data name="TutorialBarrierBlockedMessage" xml:space="preserve">
+    <value>A tutorial is in progress. Finish this section before using this control.</value>
+  </data>
+  <data name="AttachedEnableTip" xml:space="preserve">
+    <value>Enable custom settings here</value>
+  </data>
+  <data name="AttachedInspectInheritanceTip" xml:space="preserve">
+    <value>Inspect setting inheritance…</value>
+  </data>
+  <data name="AttachedTabOverridden" xml:space="preserve">
+    <value>Overridden</value>
+  </data>
+  <data name="AttachedOverriddenDesc" xml:space="preserve">
+    <value>Settings from the nodes below may override this one.</value>
+  </data>
+  <data name="AttachedTabInherited" xml:space="preserve">
+    <value>Inherits</value>
+  </data>
+  <data name="AttachedInheritedDesc" xml:space="preserve">
+    <value>Settings here may override the nodes below.</value>
+  </data>
+  <data name="AttachedHelpTip" xml:space="preserve">
+    <value>Attached settings help…</value>
+  </data>
+  <data name="AttachedNodeUnusedToast" xml:space="preserve">
+    <value>This node is not used by any class plan, so inheritance cannot be analyzed.</value>
+  </data>
+  <data name="AttachedDepClassPlanPeriodFmt" xml:space="preserve">
+    <value>Class plan {0}, period {1}</value>
+  </data>
+  <data name="AttachedDepClassPlanFmt" xml:space="preserve">
+    <value>Class plan {0}</value>
+  </data>
+  <data name="AttachedDepTimeLayoutRangeFmt" xml:space="preserve">
+    <value>Time layout {0}, {1}-{2}</value>
+  </data>
+  <data name="AttachedDepSubjectFmt" xml:space="preserve">
+    <value>Subject {0}</value>
+  </data>
+  <data name="AttachedDepTimeLayoutFmt" xml:space="preserve">
+    <value>Time layout {0}</value>
+  </data>
+  <data name="RootAttachedDepTitle" xml:space="preserve">
+    <value>Attached setting dependencies</value>
+  </data>
+  <data name="RootAttachedDepDesc" xml:space="preserve">
+    <value>The attached setting nodes below may override this setting.</value>
+  </data>
+  <data name="CompAdvHideByRuleHeader" xml:space="preserve">
+    <value>Hide by rule</value>
+  </data>
+  <data name="CompAdvHideByRuleDesc" xml:space="preserve">
+    <value>Automatically hide this component when the specified rule matches. Resources are kept in memory.</value>
+  </data>
+  <data name="CompAdvEditRulesetEllipsis" xml:space="preserve">
+    <value>Edit ruleset…</value>
+  </data>
+  <data name="CompAdvSectionAppearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="CompAdvOpacityHeader" xml:space="preserve">
+    <value>Opacity</value>
+  </data>
+  <data name="CompAdvOpacityDesc" xml:space="preserve">
+    <value>Overall opacity of this component.</value>
+  </data>
+  <data name="CompAdvCustomBgEffectHeader" xml:space="preserve">
+    <value>Custom background effect</value>
+  </data>
+  <data name="CompAdvCustomBgEffectDesc" xml:space="preserve">
+    <value>Customize the background effect (newer Windows versions only; may increase resource usage).</value>
+  </data>
+  <data name="CompAdvOptionInherit" xml:space="preserve">
+    <value>Inherit</value>
+  </data>
+  <data name="CompAdvOptionDisable" xml:space="preserve">
+    <value>Disable</value>
+  </data>
+  <data name="CompAdvOptionEnable" xml:space="preserve">
+    <value>Enable</value>
+  </data>
+  <data name="CompAdvMaterialType" xml:space="preserve">
+    <value>Material</value>
+  </data>
+  <data name="CompAdvMaterialAcrylic" xml:space="preserve">
+    <value>Acrylic</value>
+  </data>
+  <data name="CompAdvMaterialLiquidGlass" xml:space="preserve">
+    <value>Liquid glass</value>
+  </data>
+  <data name="CompAdvMaterialMica" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+  <data name="CompAdvCustomBgColorHeader" xml:space="preserve">
+    <value>Custom background color</value>
+  </data>
+  <data name="CompAdvCustomBgColorDesc" xml:space="preserve">
+    <value>Background color for this component; inherits parent default when disabled.</value>
+  </data>
+  <data name="CompAdvCustomBgOpacityHeader" xml:space="preserve">
+    <value>Custom background opacity</value>
+  </data>
+  <data name="CompAdvCustomBgOpacityDesc" xml:space="preserve">
+    <value>Background opacity for this component; inherits parent default when disabled.</value>
+  </data>
+  <data name="CompAdvCustomCornerRadiusHeader" xml:space="preserve">
+    <value>Custom corner radius</value>
+  </data>
+  <data name="CompAdvCustomCornerRadiusDesc" xml:space="preserve">
+    <value>Background corner radius; at maximum, left and right edges become semicircles.</value>
+  </data>
+  <data name="CompAdvSectionFont" xml:space="preserve">
+    <value>Typography</value>
+  </data>
+  <data name="CompAdvFontSizeHeader" xml:space="preserve">
+    <value>Font size</value>
+  </data>
+  <data name="CompAdvFontSizeDesc" xml:space="preserve">
+    <value>Override font sizes configured in Appearance settings and main window lines.</value>
+  </data>
+  <data name="CompAdvFontSecondary" xml:space="preserve">
+    <value>Secondary size</value>
+  </data>
+  <data name="CompAdvFontSecondaryDesc" xml:space="preserve">
+    <value>Secondary info such as time point details</value>
+  </data>
+  <data name="CompAdvFontBody" xml:space="preserve">
+    <value>Body size</value>
+  </data>
+  <data name="CompAdvFontBodyDesc" xml:space="preserve">
+    <value>Default main window font size</value>
+  </data>
+  <data name="CompAdvFontEmphasis" xml:space="preserve">
+    <value>Emphasis size</value>
+  </data>
+  <data name="CompAdvFontEmphasisDesc" xml:space="preserve">
+    <value>Schedule, clock, reminder titles, and weather</value>
+  </data>
+  <data name="CompAdvFontLarge" xml:space="preserve">
+    <value>Large size</value>
+  </data>
+  <data name="CompAdvFontLargeDesc" xml:space="preserve">
+    <value>Upcoming course previews and similar text</value>
+  </data>
+  <data name="CompAdvFontColorHeader" xml:space="preserve">
+    <value>Font color</value>
+  </data>
+  <data name="CompAdvFontColorDesc" xml:space="preserve">
+    <value>Override font colors configured in Appearance settings and main window lines.</value>
+  </data>
+  <data name="CompAdvSectionLayout" xml:space="preserve">
+    <value>Layout</value>
+  </data>
+  <data name="CompAdvAlignmentHeader" xml:space="preserve">
+    <value>Alignment</value>
+  </data>
+  <data name="CompAdvAlignmentDesc" xml:space="preserve">
+    <value>Choose how this component aligns inside its container.</value>
+  </data>
+  <data name="CompAdvAlignStretch" xml:space="preserve">
+    <value>Stretch</value>
+  </data>
+  <data name="CompAdvAlignLeft" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="CompAdvAlignCenter" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="CompAdvAlignRight" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="CompAdvFixedWidthHeader" xml:space="preserve">
+    <value>Fixed width</value>
+  </data>
+  <data name="CompAdvFixedWidthDesc" xml:space="preserve">
+    <value>Use a fixed width instead of sizing automatically to content.</value>
+  </data>
+  <data name="CompAdvWidthLimitsHeader" xml:space="preserve">
+    <value>Width limits</value>
+  </data>
+  <data name="CompAdvWidthLimitsDesc" xml:space="preserve">
+    <value>Limit the minimum and maximum width of this component.</value>
+  </data>
+  <data name="CompAdvMinWidth" xml:space="preserve">
+    <value>Min width</value>
+  </data>
+  <data name="CompAdvMaxWidth" xml:space="preserve">
+    <value>Max width</value>
+  </data>
+  <data name="CompAdvCustomMarginHeader" xml:space="preserve">
+    <value>Custom margin</value>
+  </data>
+  <data name="CompAdvCustomMarginDesc" xml:space="preserve">
+    <value>Set the spacing between this component and neighboring components.</value>
+  </data>
+  <data name="IconEditorSelectTip" xml:space="preserve">
+    <value>Choose icon</value>
+  </data>
+  <data name="IconEditorTypeName" xml:space="preserve">
+    <value>Icon type</value>
+  </data>
+  <data name="IconEditorImageTab" xml:space="preserve">
+    <value>Image</value>
+  </data>
+  <data name="IconEditorSearchPlaceholder" xml:space="preserve">
+    <value>Name or Unicode</value>
+  </data>
+  <data name="IconEditorSearchName" xml:space="preserve">
+    <value>Filter icons by name or Unicode</value>
+  </data>
+  <data name="IconEditorNoMatchTitle" xml:space="preserve">
+    <value>No matching icons</value>
+  </data>
+  <data name="IconEditorNoMatchHint" xml:space="preserve">
+    <value>Try another name or Unicode code</value>
+  </data>
+  <data name="IconEditorImagePathPlaceholder" xml:space="preserve">
+    <value>Image path or URI</value>
+  </data>
+  <data name="IconEditorBrowseImageTip" xml:space="preserve">
+    <value>Browse image…</value>
+  </data>
+  <data name="IconEditorBrowseImageName" xml:space="preserve">
+    <value>Browse image</value>
+  </data>
+  <data name="IconEditorPickerUnavailableMsg" xml:space="preserve">
+    <value>File picker is unavailable. Enter the image path directly.</value>
+  </data>
+  <data name="IconEditorPickerTitle" xml:space="preserve">
+    <value>Select image</value>
+  </data>
+  <data name="IconEditorCannotReferenceMsg" xml:space="preserve">
+    <value>Unable to reference this image directly. Save it locally and enter its path.</value>
+  </data>
+  <data name="IconEditorCannotOpenMsg" xml:space="preserve">
+    <value>Unable to open the selected image. Choose another or enter its path.</value>
+  </data>
+  <data name="RulesetStateUnknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="RulesetStateUnmatched" xml:space="preserve">
+    <value>Not met</value>
+  </data>
+  <data name="RulesetStateMatched" xml:space="preserve">
+    <value>Met</value>
+  </data>
+  <data name="RulesetTitle" xml:space="preserve">
+    <value>Ruleset</value>
+  </data>
+  <data name="RulesetNotLabel" xml:space="preserve">
+    <value>NOT</value>
+  </data>
+  <data name="RulesetInvertTip" xml:space="preserve">
+    <value>Invert</value>
+  </data>
+  <data name="RulesetGroupsAny" xml:space="preserve">
+    <value>Any group matches</value>
+  </data>
+  <data name="RulesetGroupsAll" xml:space="preserve">
+    <value>All groups match</value>
+  </data>
+  <data name="RulesetAddGroup" xml:space="preserve">
+    <value>Add group</value>
+  </data>
+  <data name="RulesetRulesAny" xml:space="preserve">
+    <value>Any rule matches</value>
+  </data>
+  <data name="RulesetRulesAll" xml:space="preserve">
+    <value>All rules match</value>
+  </data>
+  <data name="RulesetAddRule" xml:space="preserve">
+    <value>Rule</value>
+  </data>
+  <data name="RulesetEnableTip" xml:space="preserve">
+    <value>Enable ruleset</value>
+  </data>
+  <data name="RulesetRegexLabel" xml:space="preserve">
+    <value>Regex</value>
+  </data>
+  <data name="AutoAddAction" xml:space="preserve">
+    <value>Add action</value>
+  </data>
+  <data name="AutoAddTrigger" xml:space="preserve">
+    <value>Add trigger</value>
+  </data>
+  <data name="AutoErrorLabel" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="AutoActionLastRunErrorTip" xml:space="preserve">
+    <value>An error occurred the last time this action ran.</value>
+  </data>
+  <data name="AutoAdminLabel" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="AutoAdminRunTip" xml:space="preserve">
+    <value>This command will run as administrator.</value>
+  </data>
+  <data name="AutoDeleteActionTip" xml:space="preserve">
+    <value>Delete this action.</value>
+  </data>
+  <data name="AutoUnknownActionFmt" xml:space="preserve">
+    <value>{0} (Unknown action)</value>
+  </data>
+  <data name="AutoActionDeletedToastFmt" xml:space="preserve">
+    <value>Deleted action "{0}".</value>
+  </data>
+  <data name="AutoTriggerLabel" xml:space="preserve">
+    <value>Trigger</value>
+  </data>
+  <data name="AutoTriggerActionTip" xml:space="preserve">
+    <value>Trigger actions.</value>
+  </data>
+  <data name="AutoInterruptLabel" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="AutoInterruptActionTip" xml:space="preserve">
+    <value>Stop running actions.</value>
+  </data>
+  <data name="AutoRevertLabel" xml:space="preserve">
+    <value>Revert</value>
+  </data>
+  <data name="AutoRevertActionTip" xml:space="preserve">
+    <value>Run revert actions.</value>
+  </data>
+  <data name="AutoPickerBack" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="AutoPickerSearchWatermark" xml:space="preserve">
+    <value>Search…</value>
+  </data>
+  <data name="AutoPickerViewOptionsTip" xml:space="preserve">
+    <value>View options</value>
+  </data>
+  <data name="AutoPickerShowCategories" xml:space="preserve">
+    <value>Show categories</value>
+  </data>
+  <data name="AutoPickerCompactList" xml:space="preserve">
+    <value>Compact list</value>
+  </data>
+  <data name="AutoPickerShowRegistryId" xml:space="preserve">
+    <value>Show registry ID in hints</value>
+  </data>
+  <data name="AutoPickerOpenDocs" xml:space="preserve">
+    <value>Open automation docs</value>
+  </data>
+  <data name="AutoPickerSettingsTip" xml:space="preserve">
+    <value>Picker settings</value>
+  </data>
+  <data name="AutoPickerClassicMenu" xml:space="preserve">
+    <value>Switch to classic menu</value>
+  </data>
+  <data name="AutoPickerShowAddedBadge" xml:space="preserve">
+    <value>Show added badge</value>
+  </data>
+  <data name="AutoPickerRefreshItems" xml:space="preserve">
+    <value>Refresh items</value>
+  </data>
+  <data name="AutoPickerTriggersTab" xml:space="preserve">
+    <value>Triggers</value>
+  </data>
+  <data name="AutoPickerActionsTab" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="AutoPickerUncategorized" xml:space="preserve">
+    <value>Uncategorized</value>
+  </data>
+  <data name="AutoPickerAllTriggers" xml:space="preserve">
+    <value>All triggers</value>
+  </data>
+  <data name="AutoPickerAllActions" xml:space="preserve">
+    <value>All actions</value>
+  </data>
+  <data name="AutoPickerResultsCountFmt" xml:space="preserve">
+    <value>{0} result(s) · {1}</value>
+  </data>
+  <data name="AutoPickerBestMatches" xml:space="preserve">
+    <value>Best matches</value>
+  </data>
+  <data name="AutoPickerOtherResults" xml:space="preserve">
+    <value>Other results</value>
+  </data>
+  <data name="AutoPickerAddedBadge" xml:space="preserve">
+    <value>Added</value>
+  </data>
+  <data name="AutoPickerNotFoundFmt" xml:space="preserve">
+    <value>No results for "{0}"</value>
+  </data>
+  <data name="AutoPickerNotFoundHint" xml:space="preserve">
+    <value>Try a shorter keyword, or press Esc to go back</value>
+  </data>
+  <data name="AutoPickerSearchTriggers" xml:space="preserve">
+    <value>Search triggers…</value>
+  </data>
+  <data name="AutoPickerSearchActions" xml:space="preserve">
+    <value>Search actions…</value>
+  </data>
+  <data name="AutoCatCourseAndTime" xml:space="preserve">
+    <value>Courses &amp; Time</value>
+  </data>
+  <data name="AutoCatAppLifecycle" xml:space="preserve">
+    <value>App Lifecycle</value>
+  </data>
+  <data name="AutoCatEventsAndIntegration" xml:space="preserve">
+    <value>Events &amp; Integration</value>
+  </data>
+  <data name="AutoCatNotificationAndDisplay" xml:space="preserve">
+    <value>Alerts &amp; Display</value>
+  </data>
+  <data name="AutoCatAppAndSystem" xml:space="preserve">
+    <value>App &amp; System</value>
+  </data>
+  <data name="AutoCatFlowControl" xml:space="preserve">
+    <value>Flow Control</value>
+  </data>
+  <data name="AutoStepLoadFailedFmt" xml:space="preserve">
+    <value>Failed to load editor for "{0}": {1}</value>
+  </data>
+  <data name="AutoStepFaultSummaryFmt" xml:space="preserve">
+    <value>Load failed: {0}</value>
+  </data>
+  <data name="DurationUnitSeconds" xml:space="preserve">
+    <value>sec</value>
+  </data>
+  <data name="DurationUnitMinutes" xml:space="preserve">
+    <value>min</value>
+  </data>
+  <data name="DurationUnitHours" xml:space="preserve">
+    <value>hr</value>
+  </data>
+  <data name="DurationFormatHoursFmt" xml:space="preserve">
+    <value>{0:0} hr</value>
+  </data>
+  <data name="DurationFormatMinutesFmt" xml:space="preserve">
+    <value>{0:0} min</value>
+  </data>
+  <data name="DurationFormatSecondsFmt" xml:space="preserve">
+    <value>{0:0.##} s</value>
+  </data>
+</root>

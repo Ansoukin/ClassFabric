@@ -6,6 +6,7 @@ using Avalonia.Interactivity;
 using Avalonia.VisualTree;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Abstractions.Services;
+using ClassIsland.Core.Assets.Localization.Controls;
 using ClassIsland.Core.Helpers.UI;
 using ClassIsland.Core.Models.Automation;
 using ClassIsland.Core.Models.UI;
@@ -75,7 +76,7 @@ public partial class ActionItemControl : UserControl
             IActionService.ActionInfos.TryGetValue(ActionItem.Id, out var actionInfo)
                 ? actionInfo.IconSource
                 : IconExpressionHelper.TryParseOrNull("\uee31");
-        ActionInfoIconText.Text = actionInfo?.Name ?? $"{ActionItem.Id}（未知行动）";
+        ActionInfoIconText.Text = actionInfo?.Name ?? string.Format(Localization.AutoUnknownActionFmt, ActionItem.Id);
 
         if (newControl != null)
         {
@@ -183,8 +184,8 @@ public partial class ActionItemControl : UserControl
             {
                 var index = ActionSet.ActionItems.IndexOf(actionItem);
 
-                var revertButton = new Button { Content = "撤销" };
-                var toastMessage = new ToastMessage($"已删除行动“{ActionInfoIconText.Text}”。")
+                var revertButton = new Button { Content = Localization.CommonUndo };
+                var toastMessage = new ToastMessage(string.Format(Localization.AutoActionDeletedToastFmt, ActionInfoIconText.Text))
                 {
                     ActionContent = revertButton,
                     Duration = TimeSpan.FromSeconds(10)

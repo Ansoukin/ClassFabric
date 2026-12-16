@@ -5,7 +5,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:ci="http://classisland.tech/schemas/xaml/core"
              xmlns:local="clr-namespace:ClassIsland.Core.Controls.Automation"
-             xmlns:enums="clr-namespace:ClassIsland.Shared.Enums;assembly=ClassIsland.Shared">
+             xmlns:enums="clr-namespace:ClassIsland.Shared.Enums;assembly=ClassIsland.Shared"
+             xmlns:locCore="clr-namespace:ClassIsland.Core.Assets.Localization.Controls">
     <StackPanel Orientation="Horizontal">
         <StackPanel.Styles>
             <Style Selector="StackPanel > ci|AnimatedIconButton">
@@ -15,9 +16,9 @@
         </StackPanel.Styles>
 
         <ci:AnimatedIconButton Glyph="&#xEDBF;"
-                               Text="触发"
+                               Text="{x:Static locCore:Localization.AutoTriggerLabel}"
                                Command="{Binding $parent[local:ActionSetRunningControl].InvokeActionCommand}"
-                               ToolTip.Tip="触发行动。">
+                               ToolTip.Tip="{x:Static locCore:Localization.AutoTriggerActionTip}">
             <Classes.foreground-accent>
                 <Binding Path="$parent[local:ActionSetRunningControl].ActionSet.Status"
                          Converter="{x:Static ObjectConverters.Equal}"
@@ -42,9 +43,9 @@
         </ci:AnimatedIconButton>
 
         <ci:AnimatedIconButton Glyph="&#xEE67;"
-                               Text="中断"
+                               Text="{x:Static locCore:Localization.AutoInterruptLabel}"
                                Command="{Binding $parent[local:ActionSetRunningControl].InterruptActionCommand}"
-                               ToolTip.Tip="中断行动运行。">
+                               ToolTip.Tip="{x:Static locCore:Localization.AutoInterruptActionTip}">
             <Classes.foreground-accent>
                 <Binding Path="$self.IsKeepingExpanded" />
             </Classes.foreground-accent>
@@ -58,9 +59,9 @@
         </ci:AnimatedIconButton>
 
         <ci:AnimatedIconButton Glyph="&#xE101;"
-                               Text="恢复"
+                               Text="{x:Static locCore:Localization.AutoRevertLabel}"
                                Command="{Binding $parent[local:ActionSetRunningControl].RevertActionCommand}"
-                               ToolTip.Tip="触发恢复行动。"
+                               ToolTip.Tip="{x:Static locCore:Localization.AutoRevertActionTip}"
                                IsVisible="{Binding $parent[local:ActionSetRunningControl].IsRevertButtonVisible}">
             <Classes.foreground-accent>
                 <Binding Path="$parent[local:ActionSetRunningControl].ActionSet.Status"

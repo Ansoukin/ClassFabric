@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
+using ClassIsland.Core.Assets.Localization.Controls;
 using FluentAvalonia.UI.Controls;
 
 namespace ClassIsland.Core.Controls;
@@ -21,6 +22,7 @@ public class Empty : TemplatedControl
         {
             FontSize = 64
         });
+        SetCurrentValue(TextProperty, Localization.CommonEmptyDefault);
     }
 
     public FAIconSource Icon
@@ -30,7 +32,7 @@ public class Empty : TemplatedControl
     }
 
     public static readonly StyledProperty<string> TextProperty = AvaloniaProperty.Register<Empty, string>(
-        nameof(Text), "啥都没有");
+        nameof(Text), string.Empty);
 
     public string Text
     {

@@ -9,6 +9,7 @@
              xmlns:services="clr-namespace:ClassIsland.Core.Abstractions.Services"
              xmlns:controls1="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
              xmlns:automation="clr-namespace:ClassIsland.Core.Controls.Automation"
+             xmlns:locCore="clr-namespace:ClassIsland.Core.Assets.Localization.Controls"
              mc:Ignorable="d"
              d:DesignHeight="450" d:DesignWidth="800">
     <StackPanel DataContext="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=automation:TriggerSettingsControl}}">
@@ -30,7 +31,7 @@
                             <automation:TriggerStepRow.Leading>
                                 <Button Theme="{StaticResource TransparentButton}"
                                         Classes="circle"
-                                        ToolTip.Tip="删除"
+                                        ToolTip.Tip="{x:Static locCore:Localization.CommonDelete}"
                                         Command="{Binding RemoveTriggerCommand, RelativeSource={RelativeSource AncestorType=automation:TriggerSettingsControl}}"
                                         CommandParameter="{Binding}"
                                         Margin="0 0 2 0"
@@ -79,7 +80,7 @@
                 Click="ButtonAddTrigger_OnClick"
                 HorizontalAlignment="Left">
             <controls:IconText Glyph="&#xE00D;"
-                               Text="添加触发器"
+                               Text="{x:Static locCore:Localization.AutoAddTrigger}"
                                Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
         </Button>
     </StackPanel>

@@ -4,6 +4,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using ClassIsland.Core.Abstractions.Controls;
+using ClassIsland.Core.Assets.Localization.Controls;
 using ClassIsland.Core.Icons;
 
 namespace ClassIsland.Core.Controls.Automation;
@@ -102,7 +103,7 @@ public class AutomationStepRow : TemplatedControl
     public static Control CreateFault(string? kindId, Exception ex) => new NoticeBox
     {
         Level = NoteLevel.Error,
-        Text = $"「{kindId}」的设置界面加载失败：{ex.Message}"
+        Text = string.Format(Localization.AutoStepLoadFailedFmt, kindId, ex.Message)
     };
 
     /// <inheritdoc />
@@ -171,7 +172,7 @@ public class AutomationStepRow : TemplatedControl
         if (_card == null) return;
         Fault = _card.Fault;
         var faulted = !string.IsNullOrEmpty(_card.Fault);
-        Summary = faulted ? $"加载失败：{_card.Fault}" : _card.Summary;
+        Summary = faulted ? string.Format(Localization.AutoStepFaultSummaryFmt, _card.Fault) : _card.Summary;
         Glyph = _card.Glyph;
         IsInvalid = faulted || _card.IsInvalid;
         HeaderContent = faulted ? null : _card.HeaderContent;

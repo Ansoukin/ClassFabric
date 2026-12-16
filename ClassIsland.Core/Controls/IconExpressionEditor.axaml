@@ -4,13 +4,14 @@
              xmlns:icons="using:ClassIsland.Core.Icons"
              xmlns:models="using:ClassIsland.Core.Models.UI"
              xmlns:fa="using:FluentAvalonia.UI.Controls"
+             xmlns:locCore="clr-namespace:ClassIsland.Core.Assets.Localization.Controls"
              x:Class="ClassIsland.Core.Controls.IconExpressionEditor"
              x:DataType="models:IconExpressionEditorViewModel"
              x:CompileBindings="True">
     <Grid x:Name="EditorRoot">
         <Button x:Name="EditorButton" Width="56" Height="32" Padding="7,4"
-                HorizontalAlignment="Left" ToolTip.Tip="选择图标"
-                AutomationProperties.Name="选择图标">
+                HorizontalAlignment="Left" ToolTip.Tip="{x:Static locCore:Localization.IconEditorSelectTip}"
+                AutomationProperties.Name="{x:Static locCore:Localization.IconEditorSelectTip}">
             <Grid ColumnDefinitions="20,8,12">
                 <fa:FAIconSourceElement IconSource="{Binding Preview}" Width="20" Height="20"
                                         Classes="repair-fontsize" TextElement.FontSize="20" />
@@ -32,7 +33,7 @@
                                                     Classes="repair-fontsize" TextElement.FontSize="32" />
                             <TabStrip Grid.Column="2" Theme="{StaticResource TabStripStyle}" Classes="compact"
                                       HorizontalAlignment="Stretch" SelectedIndex="{Binding SelectedType, Mode=TwoWay}"
-                                      AutomationProperties.Name="图标类型">
+                                      AutomationProperties.Name="{x:Static locCore:Localization.IconEditorTypeName}">
                                 <TabStrip.ItemsPanel>
                                     <ItemsPanelTemplate>
                                         <UniformGrid Rows="1" />
@@ -40,13 +41,13 @@
                                 </TabStrip.ItemsPanel>
                                 <TabStripItem Content="Fluent" />
                                 <TabStripItem Content="Lucide" />
-                                <TabStripItem Content="图像" />
+                                <TabStripItem Content="{x:Static locCore:Localization.IconEditorImageTab}" />
                             </TabStrip>
                         </Grid>
                         <StackPanel IsVisible="{Binding !IsImage}" Spacing="8">
                             <Grid>
                                 <TextBox x:Name="SearchBox" Text="{Binding Query}" Height="32" Padding="36,5,8,5"
-                                         PlaceholderText="名称或 Unicode 码" AutomationProperties.Name="按名称或 Unicode 筛选图标"
+                                         PlaceholderText="{x:Static locCore:Localization.IconEditorSearchPlaceholder}" AutomationProperties.Name="{x:Static locCore:Localization.IconEditorSearchName}"
                                          KeyDown="OnSearchKeyDown" />
                                 <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.SearchRegular}" FontSize="16"
                                                Width="16" Margin="12,0,0,0" HorizontalAlignment="Left"
@@ -100,18 +101,18 @@
                                     <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.SearchRegular}" FontSize="28"
                                                    Width="28" Height="28" HorizontalAlignment="Center"
                                                    Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-                                    <TextBlock Text="没有找到匹配的图标" HorizontalAlignment="Center" />
-                                    <TextBlock Text="试试其他名称或 Unicode 码" TextWrapping="Wrap" TextAlignment="Center"
+                                    <TextBlock Text="{x:Static locCore:Localization.IconEditorNoMatchTitle}" HorizontalAlignment="Center" />
+                                    <TextBlock Text="{x:Static locCore:Localization.IconEditorNoMatchHint}" TextWrapping="Wrap" TextAlignment="Center"
                                                Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
                                 </StackPanel>
                             </Panel>
                         </StackPanel>
                         <Grid IsVisible="{Binding IsImage}" ColumnDefinitions="*,8,32">
-                            <TextBox Text="{Binding ImagePath}" PlaceholderText="图片路径或 URI" MinHeight="32"
-                                     AutomationProperties.Name="图片路径或 URI" />
+                            <TextBox Text="{Binding ImagePath}" PlaceholderText="{x:Static locCore:Localization.IconEditorImagePathPlaceholder}" MinHeight="32"
+                                     AutomationProperties.Name="{x:Static locCore:Localization.IconEditorImagePathPlaceholder}" />
                             <Button Grid.Column="2" Width="32" Height="32" Padding="5" Click="OnBrowseClick"
                                     IsEnabled="{Binding !IsBrowsing}" Theme="{StaticResource TransparentButton}"
-                                    ToolTip.Tip="浏览图片…" AutomationProperties.Name="浏览图片">
+                                    ToolTip.Tip="{x:Static locCore:Localization.IconEditorBrowseImageTip}" AutomationProperties.Name="{x:Static locCore:Localization.IconEditorBrowseImageName}">
                                 <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.FolderOpenRegular}" FontSize="20" />
                             </Button>
                         </Grid>
