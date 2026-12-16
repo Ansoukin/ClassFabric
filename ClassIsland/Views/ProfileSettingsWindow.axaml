@@ -2061,7 +2061,7 @@
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
-                                        <DataGridCheckBoxColumn Header="{x:Static locPw:Localization.EnabledColumnHeader}" Width="60"
+                                        <DataGridCheckBoxColumn Header="{x:Static locPw:Localization.EnabledColumnHeader}" Width="74"
                                                                 Binding="{Binding Value.IsEnabled, Mode=TwoWay}"/>
                                                                                 <DataGridTemplateColumn Header="{x:Static locPw:Localization.SubjectLabel}" Width="*" MinWidth="140">
 

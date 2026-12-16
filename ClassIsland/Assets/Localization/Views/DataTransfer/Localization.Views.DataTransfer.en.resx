@@ -130,7 +130,7 @@
     <value>Export</value>
   </data>
   <data name="ExportInfoBarMessage" xml:space="preserve">
-    <value>Data export here is mainly used to transfer data between different ClassFabric instances. To export diagnostic information, go to 'Application Settings->[More Options…]->'Export Diagnostic Data;Use 'Application Settings'->General' to backup your app data.</value>
+    <value>Data export here transfers data between ClassFabric instances. To export diagnostics, go to [Settings] -&gt; [More Options…] -&gt; [Export Diagnostic Data]; to back up app data, use [Settings] -&gt; [General] -&gt; [Storage].</value>
   </data>
   <data name="SelectDataToImport" xml:space="preserve">
     <value>Select data to import</value>
@@ -145,16 +145,16 @@
     <value>Select information to export</value>
   </data>
   <data name="ProfileDataHeader" xml:space="preserve">
-    <value>Table Configuration</value>
+    <value>Profile Data</value>
   </data>
   <data name="ProfileDataDescription" xml:space="preserve">
-    <value>Include information about course content, schedule, definition of an account, etc.</value>
+    <value>Includes class plans, time layouts, subject definitions, and related data.</value>
   </data>
   <data name="SettingsDataHeader" xml:space="preserve">
     <value>App settings</value>
   </data>
   <data name="SettingsDataDescription" xml:space="preserve">
-    <value>Include applied preferences, such as Hidden Settings, Color Settings, Alerts/Ringtones Settings, Weather Messages, etc.</value>
+    <value>Includes app preferences such as hiding rules, colors, reminders/sounds, and weather.</value>
   </data>
   <data name="OtherConfigHeader" xml:space="preserve">
     <value>Other Configuration</value>
@@ -196,10 +196,10 @@
     <value>Exporting</value>
   </data>
   <data name="ImportingDescription" xml:space="preserve">
-    <value>Please sit and relax and import will be completed soon.</value>
+    <value>Please wait; the import will finish shortly.</value>
   </data>
   <data name="ExportingDescription" xml:space="preserve">
-    <value>Please sit and relax and export will be completed soon.</value>
+    <value>Please wait; the export will finish shortly.</value>
   </data>
   <data name="ImportCompleteTitle" xml:space="preserve">
     <value>Import completed</value>
@@ -271,7 +271,7 @@
     <value>Support for importing all forms information and most assignments from Class Widgets 1.</value>
   </data>
   <data name="PickerTitleFromClassWidgets" xml:space="preserve">
-    <value>Browse the folder or its data directory for Class Widgets Installation (UPL ClassWidgets[.exe]</value>
+    <value>Select the Class Widgets installation folder (containing ClassWidgets.exe) or its data directory</value>
   </data>
   <data name="RestartToContinueApplyContent" xml:space="preserve">
     <value>App needs to be restarted to fully apply import operations. Do you want to continue?</value>

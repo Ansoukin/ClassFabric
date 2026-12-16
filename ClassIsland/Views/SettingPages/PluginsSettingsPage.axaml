@@ -381,7 +381,7 @@
                                     <DataGridTextColumn Width="*"
                                                         Binding="{Binding Id}"
                                                         Header="{x:Static locPlg:Localization.PluginIdColumnHeader}"/>
-                                    <DataGridCheckBoxColumn Width="80"
+                                    <DataGridCheckBoxColumn Width="88"
                                                             Binding="{Binding IsRequired}"
                                                             Header="{x:Static locPlg:Localization.RequiredColumnHeader}"/>
                                 </DataGrid.Columns>

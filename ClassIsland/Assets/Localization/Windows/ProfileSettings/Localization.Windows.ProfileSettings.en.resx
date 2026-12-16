@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="ProfileEditorHeader" xml:space="preserve">
-    <value>File Edit</value>
+    <value>Profile Editor</value>
   </data>
   <data name="ClassPlansTabHeader" xml:space="preserve">
     <value>Class Plans</value>
@@ -130,22 +130,22 @@
     <value>Banned</value>
   </data>
   <data name="AdjustmentTabHeader" xml:space="preserve">
-    <value>Instruction</value>
+    <value>Swap</value>
   </data>
   <data name="ClassPlanInfoHeader" xml:space="preserve">
-    <value>Course Table Information</value>
+    <value>Class Plan Info</value>
   </data>
   <data name="TimeLayoutInfoHeader" xml:space="preserve">
-    <value>Time Layout Information</value>
+    <value>Time Layout Info</value>
   </data>
   <data name="ManageProfilesHeader" xml:space="preserve">
     <value>Manage Profiles</value>
   </data>
   <data name="ManageProfilesDescription" xml:space="preserve">
-    <value>Manage and toggle saved files. Changing files requires restarting the app.</value>
+    <value>Manage and switch saved profiles. Switching profiles requires restarting the app.</value>
   </data>
   <data name="CurrentClassPlanHeader" xml:space="preserve">
-    <value>Table currently enabled</value>
+    <value>Active class plan</value>
   </data>
   <data name="WeekOffsetHeader" xml:space="preserve">
     <value>Multi-week rotation offset</value>
@@ -157,25 +157,25 @@
     <value>Edit Course Info</value>
   </data>
   <data name="EditSubjectInfoHeader" xml:space="preserve">
-    <value>Edit Account Information</value>
+    <value>Edit Subject</value>
   </data>
   <data name="ClassPlanGroupLabel" xml:space="preserve">
-    <value>Table Group</value>
+    <value>Class Plan Group</value>
   </data>
   <data name="TempClassPlanGroupLabel" xml:space="preserve">
-    <value>Temporary Table Group</value>
+    <value>Temp Class Plan Group</value>
   </data>
   <data name="TempClassPlanLabel" xml:space="preserve">
-    <value>Temporary Course Table</value>
+    <value>Temp Class Plan</value>
   </data>
   <data name="OverlayLabel" xml:space="preserve">
-    <value>Temporary Layer</value>
+    <value>Temp Layer</value>
   </data>
   <data name="ProfileMigrationsDebugHeader" xml:space="preserve">
     <value>Migration information (debugging)</value>
   </data>
   <data name="ProfileMigrationsDebugDescription" xml:space="preserve">
-    <value>Edit the migration record of the current file directly in the same way as other files modified.</value>
+    <value>Edit migration records of the current profile directly; saved together with other profile changes.</value>
   </data>
   <data name="NameLabel" xml:space="preserve">
     <value>Name</value>
@@ -184,7 +184,7 @@
     <value>Time Layout</value>
   </data>
   <data name="SubjectLabel" xml:space="preserve">
-    <value>Account</value>
+    <value>Subjects</value>
   </data>
   <data name="TypeLabel" xml:space="preserve">
     <value>Type</value>
@@ -205,13 +205,13 @@
     <value>Copy</value>
   </data>
   <data name="CreateLabel" xml:space="preserve">
-    <value>Create New</value>
+    <value>Create</value>
   </data>
   <data name="CreateDuplicateLabel" xml:space="preserve">
     <value>Create a copy</value>
   </data>
   <data name="NewLabel" xml:space="preserve">
-    <value>Create New</value>
+    <value>New</value>
   </data>
   <data name="DeleteLabel" xml:space="preserve">
     <value>Delete</value>
@@ -244,10 +244,10 @@
     <value>Clear</value>
   </data>
   <data name="ClearOverlayLabel" xml:space="preserve">
-    <value>Clear temporary layer</value>
+    <value>Clear temp layer</value>
   </data>
   <data name="ClearTempClassPlanLabel" xml:space="preserve">
-    <value>Clear temporary forms</value>
+    <value>Clear temp class plan</value>
   </data>
   <data name="CreateProfileLabel" xml:space="preserve">
     <value>New Profile</value>
@@ -259,22 +259,22 @@
     <value>Details</value>
   </data>
   <data name="DetailsDashboardLabel" xml:space="preserve">
-    <value>Detailed board</value>
+    <value>Details Board</value>
   </data>
   <data name="CreateOverlayHeader" xml:space="preserve">
-    <value>Create temporary layer</value>
+    <value>Create temp layer</value>
   </data>
   <data name="ChangeClassHeader" xml:space="preserve">
-    <value>Modify Course</value>
+    <value>Replace Course</value>
   </data>
   <data name="SwapClassesLabel" xml:space="preserve">
-    <value>Exchange Courses</value>
+    <value>Swap Courses</value>
   </data>
   <data name="CompleteSwapLabel" xml:space="preserve">
-    <value>Finish Exchange</value>
+    <value>Finish Swap</value>
   </data>
   <data name="TempSwapModeLabel" xml:space="preserve">
-    <value>Change Lesson permanently</value>
+    <value>Permanent swap</value>
   </data>
   <data name="ThisWeekLabel" xml:space="preserve">
     <value>This Week</value>
@@ -295,16 +295,16 @@
     <value>Redo History</value>
   </data>
   <data name="GoToTimeLayoutsButton" xml:space="preserve">
-    <value>Go to scheduling</value>
+    <value>Edit time layouts</value>
   </data>
   <data name="GoToSetTimeLayoutButton" xml:space="preserve">
-    <value>Go to Settings Schedule</value>
+    <value>Set time layout</value>
   </data>
   <data name="RestartNowButton" xml:space="preserve">
     <value>Restart now</value>
   </data>
   <data name="NewClassPlanButton" xml:space="preserve">
-    <value>New Table</value>
+    <value>New Class Plan</value>
   </data>
   <data name="TrustProfileButton" xml:space="preserve">
     <value>Trust this profile</value>
@@ -328,13 +328,13 @@
     <value>day</value>
   </data>
   <data name="CurrentProfileNoneLabel" xml:space="preserve">
-    <value>(No)</value>
+    <value>(None)</value>
   </data>
   <data name="LearnMoreLabel" xml:space="preserve">
-    <value>Learn more about…</value>
+    <value>Learn more…</value>
   </data>
   <data name="AdjustWeekOffsetLabel" xml:space="preserve">
-    <value>Adjust weeks of rotation offset…</value>
+    <value>Adjust rotation offset…</value>
   </data>
   <data name="OverrideLabel" xml:space="preserve">
     <value>Overwrite</value>
@@ -349,7 +349,7 @@
     <value>exp_calendar</value>
   </data>
   <data name="NoClassPlanSelected" xml:space="preserve">
-    <value>No Table Selected</value>
+    <value>No class plan selected</value>
   </data>
   <data name="ListViewToolTip" xml:space="preserve">
     <value>List View</value>
@@ -367,79 +367,79 @@
     <value>Trigger Rule</value>
   </data>
   <data name="CreateProfileTip" xml:space="preserve">
-    <value>Create a new file.</value>
+    <value>Create a new profile.</value>
   </data>
   <data name="OpenProfileFolderTip" xml:space="preserve">
     <value>Open profile folder.</value>
   </data>
   <data name="RefreshProfilesTip" xml:space="preserve">
-    <value>Reload the list of files.</value>
+    <value>Reload the profile list.</value>
   </data>
   <data name="CreateClassPlanGroupTip" xml:space="preserve">
-    <value>Create a new class of lessons.</value>
+    <value>Create a new class plan group.</value>
   </data>
   <data name="CreateClassPlanTip" xml:space="preserve">
-    <value>Create a new table.</value>
+    <value>Create a new class plan.</value>
   </data>
   <data name="DuplicateClassPlanTip" xml:space="preserve">
-    <value>Copy a copy of the currently selected course.</value>
+    <value>Duplicate the selected class plan.</value>
   </data>
   <data name="DeleteClassPlanTip" xml:space="preserve">
-    <value>Delete this table.</value>
+    <value>Delete this class plan.</value>
   </data>
   <data name="ViewClassPlanDetailsTip" xml:space="preserve">
-    <value>View and edit the basic information about the course.</value>
+    <value>View and edit class plan details.</value>
   </data>
   <data name="DetailsDashboardTip" xml:space="preserve">
-    <value>View inheritance of all time points in the table with additional settings.</value>
+    <value>Inspect attached setting inheritance across all time points in this class plan.</value>
   </data>
   <data name="CreateOverlayTip" xml:space="preserve">
-    <value>Create temporary class layer.</value>
+    <value>Create a temporary layer class plan.</value>
   </data>
   <data name="ClearOverlayTip" xml:space="preserve">
-    <value>Clear the temporary level of lessons.</value>
+    <value>Clear the temporary layer class plan.</value>
   </data>
   <data name="ClearTempClassPlanTip" xml:space="preserve">
-    <value>Clear the selected temporary forms and revert to the normal course schedule.</value>
+    <value>Clear the temporary class plan and restore the regular schedule.</value>
   </data>
   <data name="CreateTimeLayoutTip" xml:space="preserve">
-    <value>Create a new schedule.</value>
+    <value>Create a new time layout.</value>
   </data>
   <data name="DuplicateTimeLayoutTip" xml:space="preserve">
     <value>Duplicate the selected time layout.</value>
   </data>
   <data name="TimeLayoutActiveTip" xml:space="preserve">
-    <value>This schedule is active.</value>
+    <value>This time layout is currently active.</value>
   </data>
   <data name="AddOnClassTimePointTip" xml:space="preserve">
-    <value>Add Course Time Point.</value>
+    <value>Add a class time point.</value>
   </data>
   <data name="AddBreakTimePointTip" xml:space="preserve">
-    <value>Add a break point for the course.</value>
+    <value>Add a break time point.</value>
   </data>
   <data name="AddSeparatorTip" xml:space="preserve">
-    <value>Add split line.</value>
+    <value>Add a separator.</value>
   </data>
   <data name="AddActionTimePointTip" xml:space="preserve">
-    <value>Add action time point.</value>
+    <value>Add an action time point.</value>
   </data>
   <data name="DuplicateTimePointTip" xml:space="preserve">
     <value>Create a copy of the selected time point.</value>
   </data>
   <data name="UndoStepToolTip" xml:space="preserve">
-    <value>Undo (Ctrl+Z single step)</value>
+    <value>Undo (Ctrl+Z)</value>
   </data>
   <data name="RedoStepToolTip" xml:space="preserve">
-    <value>Redo (Ctrl+Y Step</value>
+    <value>Redo (Ctrl+Y)</value>
   </data>
   <data name="DeleteTimePointTip" xml:space="preserve">
     <value>Delete selected time points.</value>
   </data>
   <data name="ResortTimePointsTip" xml:space="preserve">
-    <value>Reorder the time point in this time layout.</value>
+    <value>Sort time points in this time layout.</value>
   </data>
   <data name="ViewTimeLayoutDetailsTip" xml:space="preserve">
-    <value>View and edit the basic information about the schedule.</value>
+    <value>View and edit time layout details.</value>
   </data>
   <data name="DeleteTimeLayoutTip" xml:space="preserve">
     <value>Delete this time layout.</value>
@@ -454,7 +454,7 @@
     <value>Zoom in</value>
   </data>
   <data name="LocateSelectedTimePointTip" xml:space="preserve">
-    <value>Locate to selected time point</value>
+    <value>Locate selected time point</value>
   </data>
   <data name="CreateScheduleTip" xml:space="preserve">
     <value>Create a new course.</value>
@@ -472,25 +472,25 @@
     <value>Select date to jump to week</value>
   </data>
   <data name="PreviousWeekTip" xml:space="preserve">
-    <value>Last week</value>
+    <value>Previous week</value>
   </data>
   <data name="NextWeekTip" xml:space="preserve">
     <value>Next week</value>
   </data>
   <data name="CreateSubjectTip" xml:space="preserve">
-    <value>Create a new account.</value>
+    <value>Create a new subject.</value>
   </data>
   <data name="DuplicateSubjectTip" xml:space="preserve">
-    <value>Duplicate Selected Accounts.</value>
+    <value>Duplicate selected subjects.</value>
   </data>
   <data name="DeleteSubjectTip" xml:space="preserve">
-    <value>Delete selected items.</value>
+    <value>Delete selected subjects.</value>
   </data>
   <data name="CurrentProfileTip" xml:space="preserve">
     <value>Currently enabled profile</value>
   </data>
   <data name="EnableTempClassPlanTip" xml:space="preserve">
-    <value>Enable temporary classes</value>
+    <value>Enable temporary class plan</value>
   </data>
   <data name="SaveProfileTip" xml:space="preserve">
     <value>Save the current profile file.</value>
@@ -499,13 +499,13 @@
     <value>Import external course information, or export current profile information.</value>
   </data>
   <data name="ViewHelpTip" xml:space="preserve">
-    <value>View File Editor Help</value>
+    <value>Open Profile Editor help</value>
   </data>
   <data name="UntrustedProfileTip" xml:space="preserve">
-    <value>The current file is not trusted and some features are limited.</value>
+    <value>This profile is untrusted; some features are restricted.</value>
   </data>
   <data name="ChangeClassToSelectorLabel" xml:space="preserve">
-    <value>Exchange to…</value>
+    <value>Replace with…</value>
   </data>
   <data name="ExpireDateLabel" xml:space="preserve">
     <value>Expiration date</value>
@@ -517,19 +517,19 @@
     <value>Enabled Date</value>
   </data>
   <data name="ManageClassPlanGroupsLabel" xml:space="preserve">
-    <value>Manage Table Groups</value>
+    <value>Manage Groups</value>
   </data>
   <data name="CreateClassPlanGroupLabel" xml:space="preserve">
-    <value>New Table Group</value>
+    <value>New Group</value>
   </data>
   <data name="TimePointDurationHeader" xml:space="preserve">
-    <value>Time Duration</value>
+    <value>Duration</value>
   </data>
   <data name="DefaultOnClassDurationLabel" xml:space="preserve">
-    <value>Default Course Duration</value>
+    <value>Default class duration</value>
   </data>
   <data name="DefaultBreakDurationLabel" xml:space="preserve">
-    <value>Default hour duration</value>
+    <value>Default break duration</value>
   </data>
   <data name="StartTimeLabel" xml:space="preserve">
     <value>Start Time</value>
@@ -547,28 +547,28 @@
     <value>This subject is an outdoor course</value>
   </data>
   <data name="AlsoCreateTempTimeLayout" xml:space="preserve">
-    <value>Also create a temporary schedule</value>
+    <value>Also create a temporary time layout</value>
   </data>
   <data name="AutoEnable" xml:space="preserve">
-    <value>Auto Enabled</value>
+    <value>Auto-enable</value>
   </data>
   <data name="AutoMoveNextAfterSubjectSelected" xml:space="preserve">
-    <value>Enjoy your account automatically to next course</value>
+    <value>Move to next course automatically</value>
   </data>
   <data name="BreakNameLabel" xml:space="preserve">
-    <value>Class Name</value>
+    <value>Break Name</value>
   </data>
   <data name="OnClassLabel" xml:space="preserve">
     <value>Class</value>
   </data>
   <data name="BreakLabel" xml:space="preserve">
-    <value>Classroom</value>
+    <value>Break</value>
   </data>
   <data name="BreakRestLabel" xml:space="preserve">
-    <value>Breaks</value>
+    <value>Break</value>
   </data>
   <data name="SeparatorLabel" xml:space="preserve">
-    <value>Split Line</value>
+    <value>Separator</value>
   </data>
   <data name="ActionLabel" xml:space="preserve">
     <value>Action</value>
@@ -577,16 +577,16 @@
     <value>Default Course</value>
   </data>
   <data name="IconLabel" xml:space="preserve">
-    <value>Icons</value>
+    <value>Icon</value>
   </data>
   <data name="SubjectNameLabel" xml:space="preserve">
-    <value>Account Name</value>
+    <value>Subject</value>
   </data>
   <data name="ShortNameLabel" xml:space="preserve">
-    <value>Abbreviations</value>
+    <value>Short</value>
   </data>
   <data name="ThemeColorLabel" xml:space="preserve">
-    <value>Theme color</value>
+    <value>Color</value>
   </data>
   <data name="TeacherLabel" xml:space="preserve">
     <value>Teacher</value>
@@ -601,7 +601,7 @@
     <value>Time</value>
   </data>
   <data name="IsOutdoorColumnHeader" xml:space="preserve">
-    <value>Outdoor courses?</value>
+    <value>Outdoor</value>
   </data>
   <data name="MigrationIdColumnHeader" xml:space="preserve">
     <value>Migration ID</value>
@@ -613,64 +613,64 @@
     <value>Remove on downgrade</value>
   </data>
   <data name="ClassPlanOverlayInfoBarMessage" xml:space="preserve">
-    <value>This is a temporary layer table that will be deleted automatically after use.</value>
+    <value>This is a temporary layer class plan and will be removed automatically after use.</value>
   </data>
   <data name="OverlayIgnoresTriggerRulesDescription" xml:space="preserve">
-    <value>Temporary Layouts will ignore triggering rule force enabled.</value>
+    <value>Temporary layer class plans override trigger rules and take effect immediately.</value>
   </data>
   <data name="AutoEnableByTriggerRulesDescription" xml:space="preserve">
-    <value>This table will be automatically enabled under trigger rules.</value>
+    <value>This class plan is enabled automatically when its trigger rules match.</value>
   </data>
   <data name="ManualEnableOnlyDescription" xml:space="preserve">
-    <value>This form will not be automatically enabled, it can only be enabled manually via temporary tabs or temporary layers.</value>
+    <value>This class plan will not activate automatically; enable it manually as a temporary class plan or temporary layer.</value>
   </data>
   <data name="OverlayPriorityDescription" xml:space="preserve">
-    <value>A temporary layer of course will take precedence over a temporary course's application. The temporary layer tables will be automatically cleared when the course expires.</value>
+    <value>A temporary layer takes priority over a temporary class plan and clears automatically once expired.</value>
   </data>
   <data name="TempClassPlanDescription" xml:space="preserve">
-    <value>If there is a change in the course schedule for the day, you can temporarily select a table for the day. This setting is valid only on the same day.</value>
+    <value>Select a temporary class plan for today if the schedule changes. Applies to today only.</value>
   </data>
   <data name="TempClassPlanCoveredByOverlayDescription" xml:space="preserve">
-    <value>Temporary sessions are overwritten by temporary layer tables. To use temporary forms, please temporarily disable or clear the temporary level of lessons.</value>
+    <value>Overridden by a temporary layer class plan. Disable or clear the temporary layer to use a temporary class plan.</value>
   </data>
   <data name="ClassPlanGroupsIntroPrefix" xml:space="preserve">
-    <value>You can group your tables through the class and enable a set of tables flexibly.</value>
+    <value>Organize class plans into groups to activate a set of plans flexibly. </value>
   </data>
   <data name="NoTimeLayoutWarningMessage" xml:space="preserve">
-    <value>Before setting the schedule, you need to schedule the schedule in the 'Time' page based on the interest schedule of the school.</value>
+    <value>Before configuring class plans, set up a time layout on the [Time Layout] tab based on your school timetable.</value>
   </data>
   <data name="EmptyTimeLayoutWarningMessage" xml:space="preserve">
-    <value>You have not set a schedule for this course. Before scheduling this course, you need to set a schedule in the [details].</value>
+    <value>No time layout is assigned to this class plan yet. Assign one in [Details] before editing courses.</value>
   </data>
   <data name="CannotBeUndoneDescription" xml:space="preserve">
     <value>This action cannot be undone.</value>
   </data>
   <data name="DeleteClassPlanConfirmPrefix" xml:space="preserve">
-    <value>To delete the table</value>
+    <value>Delete class plan</value>
   </data>
   <data name="DeleteClassPlanConfirmSuffix" xml:space="preserve">
-    <value>Are you sure?</value>
+    <value>?</value>
   </data>
   <data name="SwapClassesIntroPrefix" xml:space="preserve">
-    <value>Exchange course. Select with</value>
+    <value>Swapping courses. Select a course to swap with</value>
   </data>
   <data name="SwapClassesIntroSuffix" xml:space="preserve">
-    <value>Exchange courses and then click 'Finish'.</value>
+    <value>, then click [Finish Swap].</value>
   </data>
   <data name="HideByDefaultDescription" xml:space="preserve">
-    <value>If a point of time is hidden by default, this point will only be displayed if it is at this point of time.</value>
+    <value>When hidden by default, this time point is shown only while it is currently active.</value>
   </data>
   <data name="UntrustedProfileTitle" xml:space="preserve">
-    <value>Untrusted files</value>
+    <value>Untrusted profile</value>
   </data>
   <data name="UntrustedProfileInfoBarMessage" xml:space="preserve">
-    <value>The current file is not trusted, the action time point will not run automatically.</value>
+    <value>This profile is untrusted; action time points will not run automatically.</value>
   </data>
   <data name="ProfileEditingDisabledByPolicy" xml:space="preserve">
-    <value>File editing is disabled for your organization.</value>
+    <value>Profile editing is disabled by your organization.</value>
   </data>
   <data name="ExperimentalFeatureWarning" xml:space="preserve">
-    <value>Experimental functionality, which is being developed, does not guarantee full backward compatibility of data, please use the final version.</value>
+    <value>Experimental feature under active development; full backward compatibility is not guaranteed.</value>
   </data>
   <data name="TransferImportLabel" xml:space="preserve">
     <value>Import</value>
@@ -679,22 +679,22 @@
     <value>Export</value>
   </data>
   <data name="TransferExecuteLabel" xml:space="preserve">
-    <value>Implementation</value>
+    <value>Run</value>
   </data>
   <data name="TransferMigrateLabel" xml:space="preserve">
     <value>Migrate</value>
   </data>
   <data name="UntrustedProfileDialogContent" xml:space="preserve">
-    <value>The current file is not trusted, some features (e.g. action time points) will be disabled. If you trust this file and wish to enable these restricted features, set this to trust.</value>
+    <value>This profile is untrusted, so restricted features (such as action time points) are disabled. If you trust this profile and want to enable them, mark it as trusted.</value>
   </data>
   <data name="ProfileSavedToPathFmt" xml:space="preserve">
     <value>Saved to {0}.</value>
   </data>
   <data name="SaveProfileFailedToast" xml:space="preserve">
-    <value>Unable to save file</value>
+    <value>Unable to save profile</value>
   </data>
   <data name="ProfileNameLabel" xml:space="preserve">
-    <value>File Name</value>
+    <value>Profile Name</value>
   </data>
   <data name="RenameProfileConflictToast" xml:space="preserve">
     <value>Could not rename the profile because a profile with the same name already exists.</value>
@@ -703,94 +703,94 @@
     <value>Rename Profile</value>
   </data>
   <data name="CannotDeleteLoadedProfileToast" xml:space="preserve">
-    <value>Could not delete file that has been loaded or is about to be loaded.</value>
+    <value>Cannot delete the currently loaded or pending profile.</value>
   </data>
   <data name="DeleteProfileTitle" xml:space="preserve">
     <value>Delete Profile</value>
   </data>
   <data name="DeleteProfileConfirmFmt" xml:space="preserve">
-    <value>Are you sure you want to delete the {0} ? This cannot be undone. The course tables, schedules, subjects, etc. in the file will be deleted!</value>
+    <value>Delete profile "{0}"? This cannot be undone and will remove all class plans, time layouts, and subjects inside.</value>
   </data>
   <data name="RestartRequiredTitle" xml:space="preserve">
     <value>Restart required</value>
   </data>
   <data name="SwitchProfileRestartMessage" xml:space="preserve">
-    <value>Changing files requires a restart of the app to take effect.</value>
+    <value>Switching profiles requires restarting the app to take effect.</value>
   </data>
   <data name="OverlayAlreadyExistsToast" xml:space="preserve">
-    <value>A temporary layer table already exists on this date and cannot create a new temporary layer table.</value>
+    <value>A temporary layer class plan already exists for this day.</value>
   </data>
   <data name="WeeklyEntryCompletedToast" xml:space="preserve">
-    <value>Entries have been completed on this week's course.</value>
+    <value>Finished entering courses for this week.</value>
   </data>
   <data name="JumpedToNextDayToast" xml:space="preserve">
-    <value>Skipped to the next day course.</value>
+    <value>Moved to the next day's class plan.</value>
   </data>
   <data name="ClassPlanEntryCompletedToast" xml:space="preserve">
-    <value>Course with this form completed is entered.</value>
+    <value>Finished entering courses for this class plan.</value>
   </data>
   <data name="TimeLayoutInUseToast" xml:space="preserve">
     <value>A class plan is still using this time layout. Delete all class plans using it before deleting this time layout.</value>
   </data>
   <data name="DeleteTimeLayoutConfirmFmt" xml:space="preserve">
-    <value>Delete schedule "{0}"? This cannot be undone.</value>
+    <value>Delete time layout "{0}"? This cannot be undone.</value>
   </data>
   <data name="AddUndoDescriptionFmt" xml:space="preserve">
-    <value>Add{0}</value>
+    <value>Add {0}</value>
   </data>
   <data name="DeleteUndoDescriptionFmt" xml:space="preserve">
-    <value>Delete{0}</value>
+    <value>Delete {0}</value>
   </data>
   <data name="NoRoomToInsertTimePointToast" xml:space="preserve">
-    <value>There are no suitable locations to insert new time points.</value>
+    <value>Not enough space to insert a new time point.</value>
   </data>
   <data name="InsertedBeforeToast" xml:space="preserve">
-    <value>A new point of time has been inserted forward.</value>
+    <value>Inserted a new time point before the current position.</value>
   </data>
   <data name="InsertShrunkToast" xml:space="preserve">
-    <value>There is not enough space to fully insert this point in time, which has been shortened.</value>
+    <value>Not enough space for the full duration; the inserted time point was shortened.</value>
   </data>
   <data name="SeparatorExistsToast" xml:space="preserve">
-    <value>Here is already a split line.</value>
+    <value>A separator already exists here.</value>
   </data>
   <data name="ActionExistsToast" xml:space="preserve">
     <value>There is already an action here.</value>
   </data>
   <data name="NoRoomToDuplicateTimePointToast" xml:space="preserve">
-    <value>There is not enough space to copy the time point.</value>
+    <value>Not enough space to duplicate this time point.</value>
   </data>
   <data name="NoRoomBeforeToDuplicateTimePointToast" xml:space="preserve">
-    <value>There are no suitable locations for copying time points.</value>
+    <value>Not enough space before this position to duplicate the time point.</value>
   </data>
   <data name="DuplicateShrunkToast" xml:space="preserve">
-    <value>There is not enough space to fully replicate this time point, which has been shortened.</value>
+    <value>Not enough space for the full duration; the duplicated time point was shortened.</value>
   </data>
   <data name="TimePointDuplicatedToast" xml:space="preserve">
     <value>A copy of the time point was created.</value>
   </data>
   <data name="CannotMoveScheduleItemToast" xml:space="preserve">
-    <value>Unable to move to that date or time. Please check the time and the scope of the course on the right side.</value>
+    <value>Cannot move to that date or time. Check the course time and active range on the right.</value>
   </data>
   <data name="DeletedClassItemsFmt" xml:space="preserve">
-    <value>Deleted {0} schedules.</value>
+    <value>Deleted {0} course(s).</value>
   </data>
   <data name="DeletedSubjectsFmt" xml:space="preserve">
-    <value>Deleted {0} items.</value>
+    <value>Deleted {0} subject(s).</value>
   </data>
   <data name="InvalidClassSelectionToast" xml:space="preserve">
-    <value>Invalid choice of course area.</value>
+    <value>Invalid course selection.</value>
   </data>
   <data name="ContinueTransferConfirmTitleFmt" xml:space="preserve">
-    <value>Continue{0}</value>
+    <value>Continue {0}?</value>
   </data>
   <data name="ContinueTransferConfirmMessageFmt" xml:space="preserve">
     <value>You have already successfully {0}ed the profile. Do you want to continue {0}ing?</value>
   </data>
   <data name="LoadClassPlanToggle" xml:space="preserve">
-    <value>Load Table</value>
+    <value>Load Class Plan</value>
   </data>
   <data name="EnableOverlayToggle" xml:space="preserve">
-    <value>Enable temporary layer</value>
+    <value>Enable Temp Layer</value>
   </data>
   <data name="RefreshCurrentViewTip" xml:space="preserve">
     <value>Refresh the current view.</value>
@@ -808,7 +808,7 @@
     <value>Schedule mode</value>
   </data>
   <data name="EditCourseTabHeader" xml:space="preserve">
-    <value>Edit course</value>
+    <value>Edit Course</value>
   </data>
   <data name="ClassLocationLabel" xml:space="preserve">
     <value>Location</value>

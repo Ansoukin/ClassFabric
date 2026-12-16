@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="IncompatibleApiVersionFmt" xml:space="preserve">
-    <value>Incompatible API version {0}. The plugin's API version must be at least 2.0.0.0 to be loaded by the current version of ClassIsland.</value>
+    <value>Incompatible API version {0}. The plugin's API version must be at least 2.0.0.0 to be loaded by the current version of ClassFabric.</value>
   </data>
   <data name="PluginIncompatibleDefault" xml:space="preserve">
     <value>Incompatible plugin</value>

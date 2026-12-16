@@ -276,7 +276,7 @@
     <value>Time</value>
   </data>
   <data name="ScheduleDataGridEmptyClassPlanHint" xml:space="preserve">
-    <value>No class plan here yet. Click "New class plan" above to create one.</value>
+    <value>No class plan here yet. Click "+ New" above to create one.</value>
   </data>
   <data name="ScheduleDataGridNeedTimeLayoutHint" xml:space="preserve">
     <value>You need to set up a time layout before creating a class plan.</value>
@@ -309,7 +309,7 @@
     <value>Create</value>
   </data>
   <data name="ScheduleDataGridNewClassPlanButton" xml:space="preserve">
-    <value>New class plan</value>
+    <value>New</value>
   </data>
   <data name="ScheduleDataGridSelectValidTimeLayoutToast" xml:space="preserve">
     <value>Please select a valid time layout.</value>

@@ -338,7 +338,7 @@
                                         Header="{x:Static locG:Localization.AnimationLevel}"
                                         Description="{x:Static locG:Localization.AnimationLevelDescription}">
                 <controls3:FASettingsExpander.Footer>
-                    <ComboBox Width="120"
+                    <ComboBox MinWidth="120"
                               VerticalAlignment="Center"
                               SelectedIndex="{Binding ViewModel.SettingsService.Settings.AnimationLevel}">
                         <ComboBoxItem Content="{x:Static locG:Localization.AnimationLevelDisabled}" />

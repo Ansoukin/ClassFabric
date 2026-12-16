@@ -238,7 +238,7 @@
     <comment>鸣谢-特别感谢（中段）</comment>
   </data>
   <data name="SpecialThanksSuffix" xml:space="preserve">
-    <value> plugin, which provided an important reference for extending the built-in capabilities of ClassIsland.</value>
+    <value> plugin, which provided an important reference for extending the built-in capabilities of ClassFabric.</value>
     <comment>鸣谢-特别感谢（后段）</comment>
   </data>
   <data name="OtherCredits" xml:space="preserve">
@@ -306,7 +306,7 @@
     <comment>对话框内容：调试菜单被策略禁用</comment>
   </data>
   <data name="DebugMenuWarningText" xml:space="preserve">
-    <value>You are enabling the development-only debug menu in a release build of ClassIsland. Note that this feature is intended for development and debugging only. The ClassFabric developers are not responsible for any consequences caused by using the features on this page for non-development purposes, and do not accept bug reports from such use.</value>
+    <value>You are enabling the development-only debug menu in a release build of ClassFabric. Note that this feature is intended for development and debugging only. The ClassFabric developers are not responsible for any consequences caused by using the features on this page for non-development purposes, and do not accept bug reports from such use.</value>
     <comment>对话框内容：发布版本启用调试菜单警告</comment>
   </data>
   <data name="DebugMenuDialogTitle" xml:space="preserve">

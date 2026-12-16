@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="WindowTitle" xml:space="preserve">
-    <value>Change Lesson</value>
+    <value>Swap Courses</value>
   </data>
   <data name="Replace" xml:space="preserve">
     <value>Replace</value>
@@ -127,52 +127,52 @@
     <value>Swap</value>
   </data>
   <data name="ChangeToLabel" xml:space="preserve">
-    <value>Exchange to…</value>
+    <value>Replace with…</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Cancel</value>
   </data>
   <data name="CancelToolTip" xml:space="preserve">
-    <value>Cancel course replacement.</value>
+    <value>Cancel course swap.</value>
   </data>
   <data name="PreviousStep" xml:space="preserve">
-    <value>Previous step</value>
+    <value>Previous</value>
   </data>
   <data name="PreviousStepToolTip" xml:space="preserve">
     <value>Go back to previous step.</value>
   </data>
   <data name="AdvancedClassChanging" xml:space="preserve">
-    <value>Advanced course...</value>
+    <value>Advanced…</value>
   </data>
   <data name="AdvancedClassChangingToolTip" xml:space="preserve">
-    <value>Open the Tall Interface to support cross-day options and more complex moderation programs.</value>
+    <value>Open the schedule adjustment view for cross-day swaps and advanced changes.</value>
   </data>
   <data name="NextStep" xml:space="preserve">
-    <value>Next step</value>
+    <value>Next</value>
   </data>
   <data name="NextStepToolTip" xml:space="preserve">
     <value>Go to the next step.</value>
   </data>
   <data name="PermanentChange" xml:space="preserve">
-    <value>Change Lesson permanently</value>
+    <value>Permanent swap</value>
   </data>
   <data name="PermanentChangeToolTip" xml:space="preserve">
-    <value>If selected, temporary layer tables will not be created during the shift and will be applied directly to the original course.</value>
+    <value>Apply directly to the original class plan without creating a temporary layer.</value>
   </data>
   <data name="ConfirmChange" xml:space="preserve">
-    <value>Confirm Course Exchange</value>
+    <value>Confirm Swap</value>
   </data>
   <data name="ConfirmChangeToolTip" xml:space="preserve">
-    <value>Confirm and apply for tutorials.</value>
+    <value>Confirm and apply the course swap.</value>
   </data>
   <data name="TemporaryClassPlanToolTip" xml:space="preserve">
-    <value>Table of lessons to change</value>
+    <value>Class plan to modify</value>
   </data>
   <data name="StepSelectSource" xml:space="preserve">
-    <value>Select courses to replace.</value>
+    <value>Select the course to modify.</value>
   </data>
   <data name="StepSelectTarget" xml:space="preserve">
-    <value>Select a course to switch to a newly selected course. Click the checkbox to switch the transfer mode.</value>
+    <value>Select the target course to swap with. Toggle the option below to change swap mode.</value>
   </data>
   <data name="InvalidSelectedClass" xml:space="preserve">
     <value>The selected course is invalid.</value>
@@ -181,7 +181,7 @@
     <value>Overwrite current temporary layer</value>
   </data>
   <data name="OverwriteTempLayerContent" xml:space="preserve">
-    <value>There is a temporary layer table that will be overwritten if you continue to change lessons. Continue?</value>
+    <value>A temporary layer class plan already exists and will be overwritten. Continue?</value>
   </data>
   <data name="Continue" xml:space="preserve">
     <value>Continue</value>
