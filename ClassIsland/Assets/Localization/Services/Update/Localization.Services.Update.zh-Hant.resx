@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -176,5 +176,50 @@
   </data>
   <data name="UpdatePackageStructureInvalid" xml:space="preserve">
     <value>更新套件結構無效：未找到應用程式部署目錄。</value>
+  </data>
+  <data name="ChannelStableName" xml:space="preserve">
+    <value>正式版</value>
+  </data>
+  <data name="ChannelStableDescFmt" xml:space="preserve">
+    <value>僅取得 {0} 上標記為正式發布的版本。</value>
+  </data>
+  <data name="ChannelPreviewName" xml:space="preserve">
+    <value>預覽版</value>
+  </data>
+  <data name="ChannelPreviewDescFmt" xml:space="preserve">
+    <value>包含 {0} 上標記為預先發布的版本，可能不穩定，請謹慎使用。</value>
+  </data>
+  <data name="GitHubAnonymousRateLimitHint" xml:space="preserve">
+    <value>，匿名存取的速率限制為每小時 60 次</value>
+  </data>
+  <data name="UpdateSourceRateLimitBackoffFmt" xml:space="preserve">
+    <value>{0} 介面仍在限流退避期（儲存庫：{1}），請在 {2} 後重試。</value>
+  </data>
+  <data name="UpdateSourceConnectFailedFmt" xml:space="preserve">
+    <value>無法連線至 {0} 取得更新資訊，請檢查網路連線後重試。</value>
+  </data>
+  <data name="UpdateSourceRepoNotFoundFmt" xml:space="preserve">
+    <value>{0} 上不存在儲存庫 {1}（或該儲存庫未公開），請檢查更新來源設定。</value>
+  </data>
+  <data name="UpdateSourceUnexpectedHttpFmt" xml:space="preserve">
+    <value>{0} 回傳了意外的回應（HTTP {1} {2}）。</value>
+  </data>
+  <data name="UpdateSourceRateLimit429Fmt" xml:space="preserve">
+    <value>{0} 介面存取過於頻繁（HTTP 429）</value>
+  </data>
+  <data name="UpdateSourceRateLimit403Fmt" xml:space="preserve">
+    <value>{0} 拒絕了本次請求（HTTP 403）</value>
+  </data>
+  <data name="UpdateSourceRetryAfterMinutesFmt" xml:space="preserve">
+    <value>，請在 {0} 分鐘後重試</value>
+  </data>
+  <data name="UpdateSourceRetryLaterSuffix" xml:space="preserve">
+    <value>，請稍後重試</value>
+  </data>
+  <data name="UpdateSourceRateLimitSummaryFmt" xml:space="preserve">
+    <value>{0}{1}（儲存庫：{2}）{3}。</value>
+  </data>
+  <data name="UpdateSourceParseFailedFmt" xml:space="preserve">
+    <value>{0} 回傳的發行資訊無法解析：{1}</value>
   </data>
 </root>

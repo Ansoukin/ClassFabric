@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -176,5 +176,50 @@
   </data>
   <data name="UpdatePackageStructureInvalid" xml:space="preserve">
     <value>Invalid update package structure: application deployment directory not found.</value>
+  </data>
+  <data name="ChannelStableName" xml:space="preserve">
+    <value>Stable</value>
+  </data>
+  <data name="ChannelStableDescFmt" xml:space="preserve">
+    <value>Only receive official stable releases from {0}.</value>
+  </data>
+  <data name="ChannelPreviewName" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="ChannelPreviewDescFmt" xml:space="preserve">
+    <value>Includes pre-releases from {0}. May be unstable; use with caution.</value>
+  </data>
+  <data name="GitHubAnonymousRateLimitHint" xml:space="preserve">
+    <value> (anonymous requests are limited to 60/hour)</value>
+  </data>
+  <data name="UpdateSourceRateLimitBackoffFmt" xml:space="preserve">
+    <value>{0} API is in rate-limit backoff (repo: {1}). Retry after {2}.</value>
+  </data>
+  <data name="UpdateSourceConnectFailedFmt" xml:space="preserve">
+    <value>Unable to connect to {0} to check for updates. Check your network and try again.</value>
+  </data>
+  <data name="UpdateSourceRepoNotFoundFmt" xml:space="preserve">
+    <value>Repository {1} was not found on {0} (or is private). Check your update source settings.</value>
+  </data>
+  <data name="UpdateSourceUnexpectedHttpFmt" xml:space="preserve">
+    <value>{0} returned an unexpected response (HTTP {1} {2}).</value>
+  </data>
+  <data name="UpdateSourceRateLimit429Fmt" xml:space="preserve">
+    <value>{0} API rate limit exceeded (HTTP 429)</value>
+  </data>
+  <data name="UpdateSourceRateLimit403Fmt" xml:space="preserve">
+    <value>{0} rejected the request (HTTP 403)</value>
+  </data>
+  <data name="UpdateSourceRetryAfterMinutesFmt" xml:space="preserve">
+    <value>; retry in {0} minute(s)</value>
+  </data>
+  <data name="UpdateSourceRetryLaterSuffix" xml:space="preserve">
+    <value>; please try again later</value>
+  </data>
+  <data name="UpdateSourceRateLimitSummaryFmt" xml:space="preserve">
+    <value>{0}{1} (repo: {2}){3}.</value>
+  </data>
+  <data name="UpdateSourceParseFailedFmt" xml:space="preserve">
+    <value>Unable to parse release data from {0}: {1}</value>
   </data>
 </root>

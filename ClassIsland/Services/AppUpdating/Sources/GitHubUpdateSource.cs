@@ -10,6 +10,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
+using ClassIsland.Assets.Localization.Services.Update;
 using Microsoft.Extensions.Logging;
 
 namespace ClassIsland.Services.AppUpdating.Sources;
@@ -117,7 +118,7 @@ internal class GitHubUpdateSource : IUpdateSource, IDisposable
     /// <summary>
     /// 限流提示中关于匿名访问配额的说明；宿主没有对应配额时返回空串。
     /// </summary>
-    protected virtual string AnonymousRateLimitHint => "，匿名访问的速率限制为每小时 60 次";
+    protected virtual string AnonymousRateLimitHint => Localization.GitHubAnonymousRateLimitHint;
 
     /// <summary>
     /// 将持久化的通道 GUID 转换为更新源通道 ID。
@@ -158,8 +159,8 @@ internal class GitHubUpdateSource : IUpdateSource, IDisposable
     /// </summary>
     public virtual UpdateSourceChannels CreateChannels() => new(
     [
-        new(StableChannelGuid.ToString(), "正式版", $"仅获取 {HostLabel} 上标记为正式发布的版本。"),
-        new(PreviewChannelGuid.ToString(), "预览版", $"包含 {HostLabel} 上标记为预发布的版本，可能不稳定，请谨慎使用。")
+        new(StableChannelGuid.ToString(), Localization.ChannelStableName, string.Format(Localization.ChannelStableDescFmt, HostLabel)),
+        new(PreviewChannelGuid.ToString(), Localization.ChannelPreviewName, string.Format(Localization.ChannelPreviewDescFmt, HostLabel))
     ], StableChannelGuid.ToString());
 
     /// <inheritdoc />
@@ -255,7 +256,7 @@ internal class GitHubUpdateSource : IUpdateSource, IDisposable
             }
 
             throw new InvalidOperationException(
-                $"{HostLabel} 接口仍在限流退避期（仓库：{Repository}），请在 {_rateLimitedUntil.ToLocalTime():HH:mm} 后重试。");
+                string.Format(Localization.UpdateSourceRateLimitBackoffFmt, HostLabel, Repository, _rateLimitedUntil.ToLocalTime().ToString("HH:mm")));
         }
 
         using var request = new HttpRequestMessage(HttpMethod.Get, $"repos/{Repository}/releases?per_page=20");
@@ -278,7 +279,7 @@ internal class GitHubUpdateSource : IUpdateSource, IDisposable
         catch (Exception ex)
         {
             Logger?.LogWarning(ex, "获取 {HostLabel} 发行信息失败。", HostLabel);
-            throw new InvalidOperationException($"无法连接 {HostLabel} 获取更新信息，请检查网络连接后重试。", ex);
+            throw new InvalidOperationException(string.Format(Localization.UpdateSourceConnectFailedFmt, HostLabel), ex);
         }
 
         using (response)
@@ -305,8 +306,8 @@ internal class GitHubUpdateSource : IUpdateSource, IDisposable
             if (!response.IsSuccessStatusCode)
             {
                 var message = response.StatusCode == HttpStatusCode.NotFound
-                    ? $"{HostLabel} 上不存在仓库 {Repository}（或该仓库未公开），请检查更新源设置。"
-                    : $"{HostLabel} 返回了意外的响应（HTTP {(int)response.StatusCode} {response.ReasonPhrase}）。";
+                    ? string.Format(Localization.UpdateSourceRepoNotFoundFmt, HostLabel, Repository)
+                    : string.Format(Localization.UpdateSourceUnexpectedHttpFmt, HostLabel, (int)response.StatusCode, response.ReasonPhrase);
                 throw new InvalidOperationException(message);
             }
 
@@ -323,17 +324,17 @@ internal class GitHubUpdateSource : IUpdateSource, IDisposable
     private string BuildRateLimitMessage(HttpResponseMessage response)
     {
         var reason = (int)response.StatusCode == 429
-            ? $"{HostLabel} 接口访问过于频繁（HTTP 429）"
-            : $"{HostLabel} 拒绝了本次请求（HTTP 403）";
+            ? string.Format(Localization.UpdateSourceRateLimit429Fmt, HostLabel)
+            : string.Format(Localization.UpdateSourceRateLimit403Fmt, HostLabel);
         var remaining = response.Headers.TryGetValues("X-RateLimit-Remaining", out var values)
             ? values.FirstOrDefault()
             : null;
         var hint = remaining == "0" ? AnonymousRateLimitHint : "";
         var retryAfter = response.Headers.RetryAfter?.Delta;
         var retry = retryAfter is { TotalSeconds: > 0 }
-            ? $"，请在 {Math.Max(1, Math.Ceiling(retryAfter.Value.TotalMinutes))} 分钟后重试"
-            : "，请稍后重试";
-        return $"{reason}{hint}（仓库：{Repository}）{retry}。";
+            ? string.Format(Localization.UpdateSourceRetryAfterMinutesFmt, Math.Max(1, Math.Ceiling(retryAfter.Value.TotalMinutes)))
+            : Localization.UpdateSourceRetryLaterSuffix;
+        return string.Format(Localization.UpdateSourceRateLimitSummaryFmt, reason, hint, Repository, retry);
     }
 
     private GitHubRelease[] DeserializeReleases(string json)
@@ -344,7 +345,7 @@ internal class GitHubUpdateSource : IUpdateSource, IDisposable
         }
         catch (JsonException ex)
         {
-            throw new InvalidOperationException($"{HostLabel} 返回的发行信息无法解析：{ex.Message}", ex);
+            throw new InvalidOperationException(string.Format(Localization.UpdateSourceParseFailedFmt, HostLabel, ex.Message), ex);
         }
     }
 

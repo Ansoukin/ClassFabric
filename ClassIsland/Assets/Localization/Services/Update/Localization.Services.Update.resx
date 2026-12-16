@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -196,5 +196,50 @@
   <data name="UpdatePackageStructureInvalid"
     xml:space="preserve">
     <value>更新包结构无效：未找到应用部署目录。</value>
+  </data>
+  <data name="ChannelStableName" xml:space="preserve">
+    <value>正式版</value>
+  </data>
+  <data name="ChannelStableDescFmt" xml:space="preserve">
+    <value>仅获取 {0} 上标记为正式发布的版本。</value>
+  </data>
+  <data name="ChannelPreviewName" xml:space="preserve">
+    <value>预览版</value>
+  </data>
+  <data name="ChannelPreviewDescFmt" xml:space="preserve">
+    <value>包含 {0} 上标记为预发布的版本，可能不稳定，请谨慎使用。</value>
+  </data>
+  <data name="GitHubAnonymousRateLimitHint" xml:space="preserve">
+    <value>，匿名访问的速率限制为每小时 60 次</value>
+  </data>
+  <data name="UpdateSourceRateLimitBackoffFmt" xml:space="preserve">
+    <value>{0} 接口仍在限流退避期（仓库：{1}），请在 {2} 后重试。</value>
+  </data>
+  <data name="UpdateSourceConnectFailedFmt" xml:space="preserve">
+    <value>无法连接 {0} 获取更新信息，请检查网络连接后重试。</value>
+  </data>
+  <data name="UpdateSourceRepoNotFoundFmt" xml:space="preserve">
+    <value>{0} 上不存在仓库 {1}（或该仓库未公开），请检查更新源设置。</value>
+  </data>
+  <data name="UpdateSourceUnexpectedHttpFmt" xml:space="preserve">
+    <value>{0} 返回了意外的响应（HTTP {1} {2}）。</value>
+  </data>
+  <data name="UpdateSourceRateLimit429Fmt" xml:space="preserve">
+    <value>{0} 接口访问过于频繁（HTTP 429）</value>
+  </data>
+  <data name="UpdateSourceRateLimit403Fmt" xml:space="preserve">
+    <value>{0} 拒绝了本次请求（HTTP 403）</value>
+  </data>
+  <data name="UpdateSourceRetryAfterMinutesFmt" xml:space="preserve">
+    <value>，请在 {0} 分钟后重试</value>
+  </data>
+  <data name="UpdateSourceRetryLaterSuffix" xml:space="preserve">
+    <value>，请稍后重试</value>
+  </data>
+  <data name="UpdateSourceRateLimitSummaryFmt" xml:space="preserve">
+    <value>{0}{1}（仓库：{2}）{3}。</value>
+  </data>
+  <data name="UpdateSourceParseFailedFmt" xml:space="preserve">
+    <value>{0} 返回的发行信息无法解析：{1}</value>
   </data>
 </root>
