@@ -4,6 +4,7 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
+using ClassIsland.Assets.Localization.Controls.AutomationActions;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Models.Actions.SystemTools;
 
@@ -11,6 +12,9 @@ namespace ClassIsland.Controls.ActionSettingsControls.SystemTools;
 
 public class CopySettingsControl : ActionSettingsControlBase<CopySettings>
 {
+    private const string TypeFile = "文件";
+    private const string TypeFolder = "文件夹";
+
     private readonly ComboBox _typeComboBox;
     private readonly TextBox _sourcePathBox;
     private readonly TextBox _destinationPathBox;
@@ -21,7 +25,7 @@ public class CopySettingsControl : ActionSettingsControlBase<CopySettings>
 
         panel.Children.Add(new TextBlock
         {
-            Text = "复制文件或文件夹",
+            Text = Localization.CopyTitle,
             FontWeight = FontWeight.Bold,
             FontSize = 14
         });
@@ -29,36 +33,40 @@ public class CopySettingsControl : ActionSettingsControlBase<CopySettings>
         var typePanel = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10 };
         typePanel.Children.Add(new TextBlock
         {
-            Text = "操作类型:",
+            Text = Localization.OperationTypeLabel,
             VerticalAlignment = VerticalAlignment.Center
         });
         _typeComboBox = new ComboBox
         {
             Width = 100,
-            ItemsSource = new[] { "文件", "文件夹" }
+            Items =
+            {
+                new ComboBoxItem { Content = Localization.OptionFile, Tag = TypeFile },
+                new ComboBoxItem { Content = Localization.OptionFolder, Tag = TypeFolder }
+            }
         };
         _typeComboBox.SelectionChanged += (_, _) =>
         {
-            Settings.OperationType = _typeComboBox.SelectedItem?.ToString() ?? "文件";
+            Settings.OperationType = (_typeComboBox.SelectedItem as ComboBoxItem)?.Tag as string ?? TypeFile;
         };
         typePanel.Children.Add(_typeComboBox);
         panel.Children.Add(typePanel);
 
         panel.Children.Add(new TextBlock
         {
-            Text = "从:",
+            Text = Localization.FromLabel,
             FontWeight = FontWeight.Bold,
             Margin = new(0, 10, 0, 0)
         });
         _sourcePathBox = new TextBox
         {
-            PlaceholderText = "源文件/文件夹路径"
+            PlaceholderText = Localization.SourcePathPlaceholder
         };
         _sourcePathBox.TextChanged += (_, _) => Settings.SourcePath = _sourcePathBox.Text ?? "";
         panel.Children.Add(_sourcePathBox);
         var sourceBrowseButton = new Button
         {
-            Content = "浏览...",
+            Content = Localization.BrowseEllipsis,
             Width = 100,
             HorizontalAlignment = HorizontalAlignment.Left
         };
@@ -67,19 +75,19 @@ public class CopySettingsControl : ActionSettingsControlBase<CopySettings>
 
         panel.Children.Add(new TextBlock
         {
-            Text = "到:",
+            Text = Localization.ToLabel,
             FontWeight = FontWeight.Bold,
             Margin = new(0, 10, 0, 0)
         });
         _destinationPathBox = new TextBox
         {
-            PlaceholderText = "目标文件夹路径"
+            PlaceholderText = Localization.DestinationPathPlaceholder
         };
         _destinationPathBox.TextChanged += (_, _) => Settings.DestinationPath = _destinationPathBox.Text ?? "";
         panel.Children.Add(_destinationPathBox);
         var destBrowseButton = new Button
         {
-            Content = "浏览...",
+            Content = Localization.BrowseEllipsis,
             Width = 100,
             HorizontalAlignment = HorizontalAlignment.Left
         };
@@ -93,7 +101,7 @@ public class CopySettingsControl : ActionSettingsControlBase<CopySettings>
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnAttachedToVisualTree(e);
-        _typeComboBox.SelectedItem = Settings.OperationType;
+        _typeComboBox.SelectedIndex = Settings.OperationType == TypeFolder ? 1 : 0;
         _sourcePathBox.Text = Settings.SourcePath;
         _destinationPathBox.Text = Settings.DestinationPath;
     }
@@ -104,13 +112,13 @@ public class CopySettingsControl : ActionSettingsControlBase<CopySettings>
         if (topLevel == null) return;
 
         // 源路径跟随操作类型选文件还是文件夹；目标路径一律按文件夹处理。
-        var isFolder = isSource ? Settings.OperationType == "文件夹" : true;
+        var isFolder = isSource ? Settings.OperationType == TypeFolder : true;
 
         if (isFolder)
         {
             var options = new FolderPickerOpenOptions
             {
-                Title = isSource ? "选择源文件夹" : "选择目标文件夹"
+                Title = isSource ? Localization.SelectSourceFolderTitle : Localization.SelectDestFolderTitle
             };
             var result = await topLevel.StorageProvider.OpenFolderPickerAsync(options);
             if (result?.Count > 0)
@@ -133,8 +141,8 @@ public class CopySettingsControl : ActionSettingsControlBase<CopySettings>
         {
             var options = new FilePickerOpenOptions
             {
-                Title = "选择源文件",
-                FileTypeFilter = new[] { new FilePickerFileType("所有文件") { Patterns = new[] { "*" } } }
+                Title = Localization.SelectSourceFileTitle,
+                FileTypeFilter = new[] { new FilePickerFileType(Localization.AllFilesFilter) { Patterns = new[] { "*" } } }
             };
             var result = await topLevel.StorageProvider.OpenFilePickerAsync(options);
             if (result?.Count > 0)

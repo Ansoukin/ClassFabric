@@ -6,6 +6,7 @@
                      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                      xmlns:ci="http://classisland.tech/schemas/xaml/core"
                      xmlns:systemTools="clr-namespace:ClassIsland.Models.Actions.SystemTools"
+                     xmlns:locAa="clr-namespace:ClassIsland.Assets.Localization.Controls.AutomationActions"
                      mc:Ignorable="d"
                      d:DesignHeight="320"
                      d:DesignWidth="600">
@@ -16,24 +17,24 @@
         <ci:ModeStrip x:Name="TypeTabs" SelectedIndex="0">
             <TabStripItem>
                 <ci:AnimatedIconButton Glyph="{ci:FI DocumentRegular}"
-                                       Text="删除文件"
+                                       Text="{x:Static locAa:Localization.DeleteModeFile}"
                                        Classes="display-role"
                                        IsKeepingExpanded="True" />
             </TabStripItem>
             <TabStripItem>
                 <ci:AnimatedIconButton Glyph="{ci:FI FolderRegular}"
-                                       Text="删除文件夹"
+                                       Text="{x:Static locAa:Localization.DeleteModeFolder}"
                                        Classes="display-role"
                                        IsKeepingExpanded="True" />
             </TabStripItem>
         </ci:ModeStrip>
 
         <StackPanel Spacing="4">
-            <TextBlock x:Name="PathLabel" Classes="card-caption" Text="目标文件路径" />
+            <TextBlock x:Name="PathLabel" Classes="card-caption" Text="{x:Static locAa:Localization.DeleteFilePathLabel}" />
             <ci:PathBox x:Name="TargetPathInput"
                         Kind="File"
-                        Title="选择要删除的文件"
-                        Watermark="请选择或输入要删除的文件路径" />
+                        Title="{x:Static locAa:Localization.DeleteSelectFileTitle}"
+                        Watermark="{x:Static locAa:Localization.DeleteFileWatermark}" />
         </StackPanel>
 
         <!--  文件/文件夹类型不匹配时给出错误告示与一键切换按钮  -->
@@ -43,7 +44,7 @@
             <ci:NoticeBox.Actions>
                 <StackPanel Orientation="Horizontal" Spacing="6">
                     <Button x:Name="SwitchModeButton"
-                            Content="切换删除类型"
+                            Content="{x:Static locAa:Localization.DeleteSwitchMode}"
                             Click="SwitchModeButton_OnClick" />
                 </StackPanel>
             </ci:NoticeBox.Actions>

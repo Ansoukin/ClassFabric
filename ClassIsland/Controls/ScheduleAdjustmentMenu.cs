@@ -5,6 +5,7 @@ using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Layout;
 using Avalonia.Media;
+using ClassIsland.Assets.Localization.Controls.Common;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Abstractions.Services.Management;
 using ClassIsland.Core.Controls;
@@ -26,7 +27,7 @@ internal static class ScheduleAdjustmentMenu
         var menu = new MenuFlyout();
         var dateItem = new MenuItem
         {
-            Header = "调课为某日…", Icon = new FluentIcon(FluentIcons.CalendarArrowRightRegular) { FontSize = 16 }
+            Header = Localization.AdjustToDateMenu, Icon = new FluentIcon(FluentIcons.CalendarArrowRightRegular) { FontSize = 16 }
         };
         dateItem.Click += (_, _) =>
         {
@@ -36,12 +37,12 @@ internal static class ScheduleAdjustmentMenu
         menu.Items.Add(dateItem);
         menu.Items.Add(new MenuItem
         {
-            Header = "调课为无课…", Icon = new FluentIcon(FluentIcons.CalendarEmptyRegular) { FontSize = 16 },
+            Header = Localization.AdjustToNoClassMenu, Icon = new FluentIcon(FluentIcons.CalendarEmptyRegular) { FontSize = 16 },
             Command = viewModel.SetEmptyCommand
         });
         menu.Items.Add(new MenuItem
         {
-            Header = "移除调课", Icon = new FluentIcon(FluentIcons.ArrowUndoRegular) { FontSize = 16 },
+            Header = Localization.RemoveAdjustmentMenu, Icon = new FluentIcon(FluentIcons.ArrowUndoRegular) { FontSize = 16 },
             IsEnabled = viewModel.HasAdjustment, Command = viewModel.RemoveCommand
         });
         viewModel.Feedback += message => owner.ShowToast(message);
@@ -61,14 +62,15 @@ internal static class ScheduleAdjustmentMenu
         {
             Source = viewModel, Mode = BindingMode.TwoWay
         });
-        var cancel = new Button { Content = new IconText { Glyph = FluentIcons.DismissRegular, Text = "取消" } };
+        var cancel = new Button { Content = new IconText { Glyph = FluentIcons.DismissRegular, Text = Localization.Cancel } };
         cancel.Click += (_, _) => flyout.Hide();
+        var formattedDate = viewModel.TargetDate.ToString(Localization.AdjustDateFormat, System.Globalization.CultureInfo.CurrentUICulture);
         flyout.Content = new StackPanel
         {
             Spacing = 12,
             Children =
             {
-                new TextBlock { Text = $"将 {viewModel.TargetDate:yyyy年M月d日} 的课程调课为", FontWeight = Avalonia.Media.FontWeight.SemiBold },
+                new TextBlock { Text = string.Format(Localization.AdjustScheduleTitleFmt, formattedDate), FontWeight = Avalonia.Media.FontWeight.SemiBold },
                 calendar,
                 new StackPanel
                 {
@@ -79,7 +81,7 @@ internal static class ScheduleAdjustmentMenu
                         cancel,
                         new Button
                         {
-                            Content = new IconText { Glyph = FluentIcons.CheckmarkRegular, Text = "确定" },
+                            Content = new IconText { Glyph = FluentIcons.CheckmarkRegular, Text = Localization.Confirm },
                             Classes = { "accent" }, Command = viewModel.ApplyDateCommand
                         }
                     }

@@ -1,5 +1,6 @@
 using System.Linq;
 using Avalonia.Interactivity;
+using ClassIsland.Assets.Localization.Controls.AutomationTriggers;
 using ClassIsland.Core.Controls.Automation;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Icons;
@@ -53,25 +54,25 @@ public partial class SignalTriggerSettingsControl : TriggerEditorBase<SignalTrig
         // 空名称是新建条目的常态：摘要保持中姓引导色，不标红制造焦虑。
         if (string.IsNullOrEmpty(name))
         {
-            Card.Summary = "收到信号时";
+            Card.Summary = Localization.SignalSummaryEmpty;
             Card.IsInvalid = false;
             Note.Set(null);
             return;
         }
 
-        Card.Summary = $"收到信号「{name}」";
+        Card.Summary = string.Format(Localization.SignalSummaryFmt, name);
         if (name != name.Trim())
         {
             Card.IsInvalid = true;
-            Note.Set("名称前后有空格，发送方需要写得完全一致。", NoteLevel.Warning);
+            Note.Set(Localization.SignalWhitespaceWarn, NoteLevel.Warning);
             return;
         }
 
         Card.IsInvalid = false;
         var senders = _catalog.SendersOf(name, Settings);
         Note.Set(senders.Count > 0
-            ? $"当前由 {string.Join("、", senders.Select(x => $"「{x}」"))} 发出"
-            : "当前配置里没有自动化发送这个信号，触发器暂时不会被触发。名称区分大小写。",
+            ? string.Format(Localization.SignalSendersFmt, string.Join(Localization.CronListJoiner, senders.Select(x => string.Format(Localization.SignalSenderQuoteFmt, x))))
+            : Localization.SignalNoSenderWarn,
             senders.Count > 0 ? NoteLevel.Info : NoteLevel.Warning);
     }
 }

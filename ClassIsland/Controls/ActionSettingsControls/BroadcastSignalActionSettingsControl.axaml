@@ -4,14 +4,15 @@
                               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                               xmlns:ci="http://classisland.tech/schemas/xaml/core"
                               xmlns:auto="using:ClassIsland.Core.Controls.Automation"
-                              xmlns:triggers="clr-namespace:ClassIsland.Models.Automation.Triggers">
+                              xmlns:triggers="clr-namespace:ClassIsland.Models.Automation.Triggers"
+                              xmlns:locAa="clr-namespace:ClassIsland.Assets.Localization.Controls.AutomationActions">
     <!--  一个名字输入说明一切：参数行 + 仅在有问题时出现的提示。  -->
     <StackPanel Spacing="6">
         <StackPanel Orientation="Horizontal" Spacing="8">
-            <TextBlock Text="广播名为" VerticalAlignment="Center"/>
-            <AutoCompleteBox x:Name="NameBox" Width="220" Watermark="信号名称"
+            <TextBlock Text="{x:Static locAa:Localization.BroadcastPrefix}" VerticalAlignment="Center"/>
+            <AutoCompleteBox x:Name="NameBox" Width="220" Watermark="{x:Static locAa:Localization.SignalNameWatermark}"
                              FilterMode="Contains" VerticalAlignment="Center"/>
-            <TextBlock Text="的信号" VerticalAlignment="Center"/>
+            <TextBlock Text="{x:Static locAa:Localization.BroadcastSuffix}" VerticalAlignment="Center"/>
         </StackPanel>
         <auto:InlineNote x:Name="Note"/>
     </StackPanel>

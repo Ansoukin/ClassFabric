@@ -6,27 +6,28 @@
                               xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                               xmlns:ci="http://classisland.tech/schemas/xaml/core"
                               xmlns:local="clr-namespace:ClassIsland.Controls.ActionSettingsControls"
-                              xmlns:actionSettings="clr-namespace:ClassIsland.Models.Actions">
+                              xmlns:actionSettings="clr-namespace:ClassIsland.Models.Actions"
+                              xmlns:locAa="clr-namespace:ClassIsland.Assets.Localization.Controls.AutomationActions">
     <Panel>
         <Grid ColumnDefinitions="Auto * Auto"
               RowDefinitions="Auto Auto">
             <ComboBox Margin="0 0 3 0"
                       SelectedIndex="{Binding Settings.RunType}">
                 <ci:IconText Glyph="&#xF4B1;"
-                             Text="应用程序" />
+                             Text="{x:Static locAa:Localization.RunTypeApplication}" />
                 <ci:IconText Glyph="&#xE508;">
                     <ci:IconText.Text>
-                        <OnPlatform Default="终端命令">
-                            <On Options="Windows" Content="cmd 命令" />
+                        <OnPlatform Default="{x:Static locAa:Localization.RunTypeTerminal}">
+                            <On Options="Windows" Content="{x:Static locAa:Localization.RunTypeCmd}" />
                         </OnPlatform>
                     </ci:IconText.Text>
                 </ci:IconText>
                 <ci:IconText Glyph="&#xE687;"
-                             Text="文件" />
+                             Text="{x:Static locAa:Localization.OptionFile}" />
                 <ci:IconText Glyph="&#xE875;"
-                             Text="文件夹" />
+                             Text="{x:Static locAa:Localization.OptionFolder}" />
                 <ci:IconText Glyph="&#xE905;"
-                             Text="Url 链接" />
+                             Text="{x:Static locAa:Localization.RunTypeUrl}" />
             </ComboBox>
             <TextBox Grid.Row="0"
                      Grid.Column="1"
@@ -50,17 +51,17 @@
                                    VerticalAlignment="Stretch"
                                    VerticalContentAlignment="Center"
                                    Glyph="&#xE88D;"
-                                   Text="选择…"
+                                   Text="{x:Static locAa:Localization.SelectEllipsis}"
                                    IsVisible="{Binding $parent[local:RunActionSettingsControl].IsFileSelector}"
                                    Theme="{StaticResource TransparentButton}"
                                    Click="FileSelectorButton_OnClick"
-                                   ToolTip.Tip="{Binding $parent[local:RunActionSettingsControl].Watermark, StringFormat='选择{0}…'}" />
+                                   ToolTip.Tip="{Binding $parent[local:RunActionSettingsControl].SelectToolTip}" />
             <TextBox Grid.Row="1"
                      Grid.Column="1"
                      Text="{Binding Settings.Args, Mode=TwoWay}"
                      IsVisible="{Binding $parent[local:RunActionSettingsControl].IsApplication}"
-                     Watermark="（可选）应用程序启动参数"
-                     ToolTip.Tip="（可选）应用程序启动参数" />
+                     Watermark="{x:Static locAa:Localization.RunArgsWatermark}"
+                     ToolTip.Tip="{x:Static locAa:Localization.RunArgsWatermark}" />
         </Grid>
     </Panel>
 </ci:ActionSettingsControlBase>

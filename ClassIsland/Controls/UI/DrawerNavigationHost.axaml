@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:ci="http://classisland.tech/schemas/xaml/core"
+             xmlns:locCommon="clr-namespace:ClassIsland.Assets.Localization.Controls.Common"
              x:Class="ClassIsland.Controls.UI.DrawerNavigationHost">
     <ci:VerticalDrawer x:Name="PART_Drawer"
                        RequestedWidth="{Binding Bounds.Width, RelativeSource={RelativeSource Self}}"
@@ -16,7 +17,7 @@
                         Theme="{StaticResource TransparentButton}"
                         Content="{ci:FluentIcon {ci:FI ArrowLeftRegular}}"
                         VerticalAlignment="Center"
-                        ToolTip.Tip="返回"
+                        ToolTip.Tip="{x:Static locCommon:Localization.Back}"
                         Click="BackButton_OnClick"/>
                 <ContentPresenter x:Name="PART_TitlePresenter"
                                   Grid.Column="1"

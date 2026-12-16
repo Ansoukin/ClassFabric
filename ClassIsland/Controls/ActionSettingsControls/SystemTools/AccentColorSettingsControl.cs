@@ -2,6 +2,7 @@
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
+using ClassIsland.Assets.Localization.Controls.AutomationActions;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Models.Actions.SystemTools;
 
@@ -17,7 +18,7 @@ public class AccentColorSettingsControl : ActionSettingsControlBase<AccentColorS
         var panel = new StackPanel { Spacing = 10, Margin = new(10) };
         panel.Children.Add(new TextBlock
         {
-            Text = "切换系统强调色",
+            Text = Localization.AccentColorTitle,
             FontSize = 14,
             FontWeight = FontWeight.Bold
         });
@@ -33,14 +34,12 @@ public class AccentColorSettingsControl : ActionSettingsControlBase<AccentColorS
 
         panel.Children.Add(new TextBlock
         {
-            Text = "选择系统的“颜色 / 强调色”。仅切换强调色本身并立即生效，无需重启资源管理器；" +
-                   "不会开启“在开始菜单和任务栏上显示强调色”或“在标题栏和窗口边框上显示强调色”，" +
-                   "任务栏与窗口边框外观保持你原有的设置。",
+            Text = Localization.AccentColorDescription,
             TextWrapping = TextWrapping.Wrap,
             Foreground = Brushes.Gray
         });
 
-        _notifyCheckBox = new CheckBox { Content = "当执行时发出提醒" };
+        _notifyCheckBox = new CheckBox { Content = Localization.NotifyOnExecute };
         _notifyCheckBox.IsCheckedChanged += (_, _) => Settings.NotifyOnExecute = _notifyCheckBox.IsChecked ?? false;
         panel.Children.Add(_notifyCheckBox);
 

@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using ClassIsland.Assets.Localization.Controls.SpeechProviderSettingsControls;
 using ClassIsland.Core;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Models;
@@ -35,7 +36,7 @@ public partial class GptSovitsSpeechServiceSettingsControl : SpeechProviderContr
     public static readonly GptSoVitsSpeechSettingsList InternalGptSoVitsSpeechPresets = [
         new GptSoVitsSpeechSettings
         {
-            PresetName = "派蒙（原神）",
+            PresetName = Localization.PresetPaimon,
             GptSoVitsVoiceName = "paimon",
             IsInternal = true,
             GptSoVitsServerIp = "paimon.tts.wez.ink",
@@ -46,7 +47,7 @@ public partial class GptSovitsSpeechServiceSettingsControl : SpeechProviderContr
         },
         new GptSoVitsSpeechSettings
         {
-            PresetName = "可莉（原神）",
+            PresetName = Localization.PresetKlee,
             GptSoVitsVoiceName = "klee",
             IsInternal = true,
             GptSoVitsServerIp = "klee.tts.wez.ink",
@@ -57,7 +58,7 @@ public partial class GptSovitsSpeechServiceSettingsControl : SpeechProviderContr
         },
         new GptSoVitsSpeechSettings
         {
-            PresetName = "神里绫华（原神）",
+            PresetName = Localization.PresetAyaka,
             GptSoVitsVoiceName = "ayaka",
             IsInternal = true,
             GptSoVitsServerIp = "ayaka.tts.wez.ink",
@@ -68,7 +69,7 @@ public partial class GptSovitsSpeechServiceSettingsControl : SpeechProviderContr
         },
         new GptSoVitsSpeechSettings
         {
-            PresetName = "爱莉希雅（崩坏3）",
+            PresetName = Localization.PresetElysia,
             GptSoVitsVoiceName = "elysia",
             IsInternal = true,
             GptSoVitsServerIp = "elysia.tts.wez.ink",
@@ -79,7 +80,7 @@ public partial class GptSovitsSpeechServiceSettingsControl : SpeechProviderContr
         },
         new GptSoVitsSpeechSettings
         {
-            PresetName = "钟离（原神）",
+            PresetName = Localization.PresetZhongli,
             GptSoVitsVoiceName = "zhongli",
             IsInternal = true,
             GptSoVitsServerIp = "zhongli.tts.wez.ink",
@@ -90,7 +91,7 @@ public partial class GptSovitsSpeechServiceSettingsControl : SpeechProviderContr
         },
         new GptSoVitsSpeechSettings
         {
-            PresetName = "流萤（崩坏：星穹铁道）",
+            PresetName = Localization.PresetFirefly,
             GptSoVitsVoiceName = "firefly",
             IsInternal = true,
             GptSoVitsServerIp = "firefly.tts.wez.ink",
@@ -101,7 +102,7 @@ public partial class GptSovitsSpeechServiceSettingsControl : SpeechProviderContr
         },
         new GptSoVitsSpeechSettings
         {
-            PresetName = "高考听力男声",
+            PresetName = Localization.PresetGaokaoMale,
             GptSoVitsVoiceName = "highexam-male",
             IsInternal = true,
             GptSoVitsServerIp = "highexam-male.tts.wez.ink",
@@ -113,7 +114,7 @@ public partial class GptSovitsSpeechServiceSettingsControl : SpeechProviderContr
         ,
         new GptSoVitsSpeechSettings
         {
-            PresetName = "三月七（崩坏：星穹铁道）",
+            PresetName = Localization.PresetMarch7th,
             GptSoVitsVoiceName = "march7th",
             IsInternal = true,
             GptSoVitsServerIp = "march7th.tts.wez.ink",

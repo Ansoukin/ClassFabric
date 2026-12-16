@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
+using ClassIsland.Assets.Localization.Controls.AutomationTriggers;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Controls.Automation;
@@ -57,10 +58,10 @@ public partial class UriTriggerSettingsControl : TriggerEditorBase<UriTriggerSet
         if (string.IsNullOrEmpty(raw))
         {
             if (writeBack) Settings.UriSuffix = "";
-            Card.Summary = "尚未设置 Uri 后缀";
+            Card.Summary = Localization.UriSummaryEmpty;
             Card.IsInvalid = false;
-            Echo.Set("请设置触发路径后缀", $"外部程序或快捷方式访问 {RunPrefix}… 即可触发");
-            Note.Set("支持多段路径（如 classroom/bell），区分大小写。");
+            Echo.Set(Localization.UriEchoEmptyTitle, string.Format(Localization.UriEchoEmptyDescFmt, RunPrefix));
+            Note.Set(Localization.UriNoteEmpty);
             Footer.IsVisible = false;
             return;
         }
@@ -69,12 +70,12 @@ public partial class UriTriggerSettingsControl : TriggerEditorBase<UriTriggerSet
         if (TryExtractFromFullUri(raw, out var extracted))
         {
             _extractableSuffix = extracted;
-            Card.Summary = "Uri 路径格式无效";
+            Card.Summary = Localization.UriSummaryInvalid;
             Card.IsInvalid = true;
-            Echo.Set("这里只需填写后缀，不需要完整链接", "当前草稿未保存，原有配置不受影响", NoteLevel.Error);
+            Echo.Set(Localization.UriEchoPrefixTitle, Localization.UriEchoDraftUnsaved, NoteLevel.Error);
             PrefixNotice.Text = string.IsNullOrEmpty(extracted)
-                ? "检测到完整的协议前缀，请仅填写前缀后面的自定义后缀。"
-                : $"检测到完整链接，可一键提取路径后缀为「{extracted}」。";
+                ? Localization.UriPrefixOnlyNotice
+                : string.Format(Localization.UriPrefixExtractableNoticeFmt, extracted);
             ExtractSuffixButton.IsVisible = !string.IsNullOrEmpty(extracted);
             PrefixNotice.IsVisible = true;
             Note.Set(null);
@@ -86,10 +87,10 @@ public partial class UriTriggerSettingsControl : TriggerEditorBase<UriTriggerSet
         if (error != null)
         {
             // 无效输入不写回 Settings，保留上一次有效值。
-            Card.Summary = "Uri 路径格式无效";
+            Card.Summary = Localization.UriSummaryInvalid;
             Card.IsInvalid = true;
-            Echo.Set(error, "当前草稿未保存，修正后自动生效", NoteLevel.Error);
-            Note.Set("后缀不能包含空格、问号（?）、井号（#）或首尾斜杠（/）。", NoteLevel.Warning);
+            Echo.Set(error, Localization.UriEchoFixHint, NoteLevel.Error);
+            Note.Set(Localization.UriNoteInvalidChars, NoteLevel.Warning);
             Footer.IsVisible = false;
             return;
         }
@@ -98,10 +99,10 @@ public partial class UriTriggerSettingsControl : TriggerEditorBase<UriTriggerSet
         var runUri = RunPrefix + raw;
         var revertUri = RevertPrefix + raw;
 
-        Card.Summary = $"Uri：{raw}";
+        Card.Summary = string.Format(Localization.UriSummaryValidFmt, raw);
         Card.IsInvalid = false;
-        Echo.Set($"收到「{raw}」调用时触发", $"执行链接：{runUri}");
-        Note.Set($"如需通过链接触发恢复分支，请访问：{revertUri}");
+        Echo.Set(string.Format(Localization.UriEchoValidTitleFmt, raw), string.Format(Localization.UriEchoValidDescFmt, runUri));
+        Note.Set(string.Format(Localization.UriNoteRevertFmt, revertUri));
         RunUriText.Text = runUri;
         ToolTip.SetTip(RunUriText, runUri);
         Footer.IsVisible = true;
@@ -134,13 +135,13 @@ public partial class UriTriggerSettingsControl : TriggerEditorBase<UriTriggerSet
     private static string? ValidateSuffix(string value)
     {
         if (value.Any(char.IsWhiteSpace))
-            return "路径后缀不能包含空格或换行";
+            return Localization.UriErrWhitespace;
         if (value.Contains('?') || value.Contains('#'))
-            return "路径后缀不能包含 ? 或 #（导航器不会匹配查询参数与片段）";
+            return Localization.UriErrQueryOrFragment;
         if (value.StartsWith('/') || value.EndsWith('/') || value.Contains("//", StringComparison.Ordinal))
-            return "请不要以斜杠开头/结尾，或包含连续斜杠";
+            return Localization.UriErrSlashes;
         if (value.Contains('\\'))
-            return "请使用正斜杠（/）分隔路径段，不要使用反斜杠";
+            return Localization.UriErrBackslash;
         return null;
     }
 
@@ -153,20 +154,20 @@ public partial class UriTriggerSettingsControl : TriggerEditorBase<UriTriggerSet
     private async void CopyRunButton_OnClick(object? sender, RoutedEventArgs e)
     {
         if (string.IsNullOrEmpty(Settings.UriSuffix)) return;
-        await CopyWithFeedbackAsync(RunPrefix + Settings.UriSuffix, CopyRunIconText, "复制");
+        await CopyWithFeedbackAsync(RunPrefix + Settings.UriSuffix, CopyRunIconText, Localization.UriCopy);
     }
 
     private async void CopyRevertButton_OnClick(object? sender, RoutedEventArgs e)
     {
         if (string.IsNullOrEmpty(Settings.UriSuffix)) return;
-        await CopyWithFeedbackAsync(RevertPrefix + Settings.UriSuffix, CopyRevertIconText, "复制恢复链接");
+        await CopyWithFeedbackAsync(RevertPrefix + Settings.UriSuffix, CopyRevertIconText, Localization.UriCopyRevert);
     }
 
     private async Task CopyWithFeedbackAsync(string text, ClassIsland.Core.Controls.IconText iconText, string defaultLabel)
     {
         if (TopLevel.GetTopLevel(this)?.Clipboard is not { } clipboard) return;
         await clipboard.SetTextAsync(text);
-        iconText.Text = "已复制";
+        iconText.Text = Localization.UriCopied;
         await Task.Delay(1500);
         iconText.Text = defaultLabel;
     }

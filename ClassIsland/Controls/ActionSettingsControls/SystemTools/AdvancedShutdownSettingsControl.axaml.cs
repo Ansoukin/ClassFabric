@@ -1,4 +1,5 @@
 using System;
+using ClassIsland.Assets.Localization.Controls.AutomationActions;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Controls.Automation;
 using ClassIsland.Core.Icons;
@@ -56,18 +57,18 @@ public partial class AdvancedShutdownSettingsControl : ActionEditorBase<Advanced
 
         string? error = null;
         if (double.IsNaN(minutesValue))
-            error = "请填写初始倒计时";
+            error = Localization.AdvShutdownErrEmpty;
         else if (minutesValue < MinShutdownMinutes || minutesValue > MaxShutdownMinutes)
-            error = "倒计时需在 1 分钟至 24 小时（1440 分钟）之间";
+            error = Localization.AdvShutdownErrRange;
         else if (Math.Abs(minutesValue - Math.Round(minutesValue)) > 1e-9)
-            error = "初始倒计时必须为整分钟";
+            error = Localization.AdvShutdownErrWholeMin;
 
         if (error != null)
         {
             // 无效输入不写回 Settings.Minutes，保留上一次有效值。
-            Card.Summary = "关机倒计时无效";
+            Card.Summary = Localization.AdvShutdownSummaryInvalid;
             Card.IsInvalid = true;
-            Echo.Set(error, $"当前草稿未保存，仍按上次有效值（{FormatDuration(Math.Max(MinShutdownMinutes, Settings.Minutes))}）执行", NoteLevel.Error);
+            Echo.Set(error, string.Format(Localization.DraftUnsavedFallbackFmt, FormatDuration(Math.Max(MinShutdownMinutes, Settings.Minutes))), NoteLevel.Error);
             Note.Set(null);
             return;
         }
@@ -80,22 +81,22 @@ public partial class AdvancedShutdownSettingsControl : ActionEditorBase<Advanced
 
         if (autoShutdown)
         {
-            Card.Summary = $"{durationText}后自动关机";
-            Echo.Set($"{durationText}后自动关机", "弹出可交互倒计时窗口，倒计时结束且无操作时将自动执行关机");
+            Card.Summary = string.Format(Localization.AdvShutdownAutoSummaryFmt, durationText);
+            Echo.Set(string.Format(Localization.AdvShutdownAutoSummaryFmt, durationText), Localization.AdvShutdownAutoEchoDesc);
         }
         else
         {
-            Card.Summary = $"{durationText}倒计时（无操作不关机）";
-            Echo.Set($"倒计时 {durationText}，无人操作时不关机", "弹出倒计时窗口，仅在点击“已阅”“延迟”或“立即关机”后执行关机");
+            Card.Summary = string.Format(Localization.AdvShutdownManualSummaryFmt, durationText);
+            Echo.Set(string.Format(Localization.AdvShutdownManualEchoTitleFmt, durationText), Localization.AdvShutdownManualEchoDesc);
         }
 
         if (!OperatingSystem.IsWindows())
         {
-            Note.Set("此行动依赖 Windows 的关机命令，在当前操作系统上会自动跳过。", NoteLevel.Warning);
+            Note.Set(Localization.AdvShutdownNonWinWarn, NoteLevel.Warning);
         }
         else if (autoShutdown && minutes == 1)
         {
-            Note.Set("已启用无人操作自动关机且倒计时仅 1 分钟，建议适当延长以便师生保存文件。", NoteLevel.Warning);
+            Note.Set(Localization.AdvShutdownShortAutoWarn, NoteLevel.Warning);
         }
         else
         {
@@ -105,12 +106,12 @@ public partial class AdvancedShutdownSettingsControl : ActionEditorBase<Advanced
 
     private static string FormatDuration(int totalMinutes)
     {
-        if (totalMinutes <= 0) return "0 分钟";
+        if (totalMinutes <= 0) return Localization.DurationZeroMinutes;
         var hours = totalMinutes / 60;
         var minutes = totalMinutes % 60;
 
-        if (hours > 0 && minutes == 0) return $"{hours} 小时";
-        if (hours > 0) return $"{hours} 小时 {minutes} 分钟";
-        return $"{minutes} 分钟";
+        if (hours > 0 && minutes == 0) return string.Format(Localization.DurationHoursFmt, hours);
+        if (hours > 0) return string.Format(Localization.DurationHoursMinutesFmt, hours, minutes);
+        return string.Format(Localization.DurationMinutesFmt, minutes);
     }
 }

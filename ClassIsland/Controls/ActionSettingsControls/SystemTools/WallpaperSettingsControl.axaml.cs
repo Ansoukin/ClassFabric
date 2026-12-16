@@ -5,6 +5,7 @@ using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
+using ClassIsland.Assets.Localization.Controls.AutomationActions;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Controls.Automation;
 using ClassIsland.Core.Icons;
@@ -24,21 +25,21 @@ public partial class WallpaperSettingsControl : ActionEditorBase<WallpaperSettin
     // 顺序对应 FitStyle 0-5，与平台服务 SetWallpaperImage 的取值约定一致。
     private static readonly FitOption[] FitOptions =
     [
-        new("平铺", 0),
-        new("居中", 1),
-        new("拉伸", 2),
-        new("填充", 3),
-        new("适应", 4),
-        new("跨区", 5)
+        new(Localization.WallpaperFitTile, 0),
+        new(Localization.WallpaperFitCenter, 1),
+        new(Localization.WallpaperFitStretch, 2),
+        new(Localization.WallpaperFitFill, 3),
+        new(Localization.WallpaperFitFit, 4),
+        new(Localization.WallpaperFitSpan, 5)
     ];
 
     private static readonly FilePickerFileType[] ImageFileTypes =
     [
-        new("图片文件")
+        new(Localization.ImageFilesFilter)
         {
             Patterns = ["*.jpg", "*.jpeg", "*.png", "*.bmp", "*.gif", "*.tiff", "*.webp"]
         },
-        new("所有文件")
+        new(Localization.AllFilesFilter)
         {
             Patterns = ["*"]
         }
@@ -161,17 +162,17 @@ public partial class WallpaperSettingsControl : ActionEditorBase<WallpaperSettin
         var rawPath = (ImagePathInput.Path ?? "").Trim();
         var fitLabel = (FitChips.SelectedItem as FitOption)?.Label
                        ?? FitOptions.FirstOrDefault(x => x.FitStyle == Settings.FitStyle)?.Label
-                       ?? "填充";
+                       ?? Localization.WallpaperFitFill;
 
         if (string.IsNullOrEmpty(rawPath))
         {
             if (writeBack) Settings.ImagePath = "";
-            Card.Summary = "尚未选择壁纸图片";
+            Card.Summary = Localization.WallpaperEmptySummary;
             Card.IsInvalid = false;
-            Echo.Set("请选择一张壁纸图片", "支持 JPG、PNG、BMP、WebP 等常见格式");
+            Echo.Set(Localization.WallpaperEmptyEchoTitle, Localization.WallpaperEmptyEchoDesc);
             Note.Set(OperatingSystem.IsWindows()
                 ? null
-                : "壁纸切换功能当前仅在 Windows 桌面端生效。",
+                : Localization.WallpaperWinOnlyWarn,
                 OperatingSystem.IsWindows() ? NoteLevel.Info : NoteLevel.Warning);
             return;
         }
@@ -179,10 +180,10 @@ public partial class WallpaperSettingsControl : ActionEditorBase<WallpaperSettin
         if (Directory.Exists(rawPath))
         {
             // 输入了文件夹而不是图片文件：无效不写回。
-            Card.Summary = "壁纸路径无效";
+            Card.Summary = Localization.WallpaperInvalidPathSummary;
             Card.IsInvalid = true;
-            Echo.Set("所选路径是文件夹，请选择具体的图片文件", "当前修改未保存，保留上次有效路径", NoteLevel.Error);
-            Note.Set("可以点击右侧“浏览…”按钮直接选取图片文件。", NoteLevel.Error);
+            Echo.Set(Localization.WallpaperFolderErrTitle, Localization.WallpaperFolderErrDesc, NoteLevel.Error);
+            Note.Set(Localization.WallpaperBrowseHint, NoteLevel.Error);
             return;
         }
 
@@ -191,17 +192,17 @@ public partial class WallpaperSettingsControl : ActionEditorBase<WallpaperSettin
         var fileName = Path.GetFileName(rawPath);
         if (string.IsNullOrEmpty(fileName)) fileName = rawPath;
 
-        Card.Summary = $"图片壁纸 · {fileName}（{fitLabel}）";
+        Card.Summary = string.Format(Localization.WallpaperImageSummaryFmt, fileName, fitLabel);
         Card.IsInvalid = false;
-        Echo.Set($"切换为图片壁纸（{fitLabel}）", rawPath);
+        Echo.Set(string.Format(Localization.WallpaperImageEchoFmt, fitLabel), rawPath);
 
         if (!OperatingSystem.IsWindows())
         {
-            Note.Set("壁纸切换功能当前仅在 Windows 桌面端生效。", NoteLevel.Warning);
+            Note.Set(Localization.WallpaperWinOnlyWarn, NoteLevel.Warning);
         }
         else if (!File.Exists(rawPath))
         {
-            Note.Set("当前电脑上找不到该图片文件，触发执行时如果文件仍不存在将会失败。", NoteLevel.Warning);
+            Note.Set(Localization.WallpaperMissingFileWarn, NoteLevel.Warning);
         }
         else
         {
@@ -215,10 +216,10 @@ public partial class WallpaperSettingsControl : ActionEditorBase<WallpaperSettin
         if (!TryParseColor(raw, out var color))
         {
             // 无效颜色不写回 Settings.SolidColor，保留上一次有效值。
-            Card.Summary = "壁纸颜色格式无效";
+            Card.Summary = Localization.WallpaperColorInvalidSummary;
             Card.IsInvalid = true;
-            Echo.Set("纯色颜色格式无效", "当前输入未保存，请输入有效的 #RRGGBB 或 R,G,B 颜色值", NoteLevel.Error);
-            Note.Set("可使用左侧取色器选择，或手动输入 6 位十六进制颜色代码 / R,G,B 数值。", NoteLevel.Error);
+            Echo.Set(Localization.WallpaperColorInvalidTitle, Localization.WallpaperColorInvalidDesc, NoteLevel.Error);
+            Note.Set(Localization.WallpaperColorInvalidNote, NoteLevel.Error);
             return;
         }
 
@@ -234,13 +235,13 @@ public partial class WallpaperSettingsControl : ActionEditorBase<WallpaperSettin
             }
         }
 
-        Card.Summary = $"纯色壁纸 · {normalizedHex}";
+        Card.Summary = string.Format(Localization.WallpaperSolidSummaryFmt, normalizedHex);
         Card.IsInvalid = false;
-        Echo.Set($"切换为纯色壁纸（{normalizedHex}）", $"RGB({color.R}, {color.G}, {color.B})");
+        Echo.Set(string.Format(Localization.WallpaperSolidEchoFmt, normalizedHex), $"RGB({color.R}, {color.G}, {color.B})");
 
         if (!OperatingSystem.IsWindows())
         {
-            Note.Set("壁纸切换功能当前仅在 Windows 桌面端生效。", NoteLevel.Warning);
+            Note.Set(Localization.WallpaperWinOnlyWarn, NoteLevel.Warning);
         }
         else
         {

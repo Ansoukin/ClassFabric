@@ -317,4 +317,19 @@
     xml:space="preserve">
     <value>后天</value>
   </data>
+  <data name="ClassInfoDisplayHeader" xml:space="preserve">
+    <value>课程信息显示</value>
+  </data>
+  <data name="ClassInfoDisplayDescription" xml:space="preserve">
+    <value>设置要在即将上课和课间提醒中要显示的课程信息。</value>
+  </data>
+  <data name="ShowClassTime" xml:space="preserve">
+    <value>显示课程起止时间</value>
+  </data>
+  <data name="ShowTeacherShort" xml:space="preserve">
+    <value>显示教师名</value>
+  </data>
+  <data name="ShowLocation" xml:space="preserve">
+    <value>显示上课地点</value>
+  </data>
 </root>

@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:ci="http://classisland.tech/schemas/xaml/core"
              xmlns:icons="using:ClassIsland.Core.Icons"
+             xmlns:locCommon="clr-namespace:ClassIsland.Assets.Localization.Controls.Common"
              Width="580"
              SizeToContent="Height"
              WindowStartupLocation="CenterScreen"
@@ -13,7 +14,7 @@
              CanResize="False"
              CanMaximize="False"
              CanMinimize="False"
-             Title="ClassFabric - 高级计时关机">
+             Title="{x:Static locCommon:Localization.AdvancedShutdownWindowTitle}">
 
     <Grid Margin="20" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="12">
         <Grid Grid.Row="0"
@@ -27,12 +28,12 @@
                            VerticalAlignment="Center"
                            Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
             <TextBlock Grid.Column="1"
-                       Text="即将关机…"
+                       Text="{x:Static locCommon:Localization.ShuttingDownSoon}"
                        FontSize="18"
                        FontWeight="SemiBold"
                        VerticalAlignment="Center" />
             <TextBlock Grid.Column="2"
-                       Text="ClassFabric · 高级计时关机"
+                       Text="{x:Static locCommon:Localization.AdvancedShutdownHeaderBrand}"
                        FontSize="12"
                        VerticalAlignment="Center"
                        Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
@@ -48,7 +49,7 @@
                 <TextBlock x:Name="CountdownTextBlockElement"
                            FontSize="18"
                            FontWeight="SemiBold"
-                           Text="距离关机还有2分00秒" />
+                           Text="{x:Static locCommon:Localization.ShutdownCountdownInitial}" />
                 <ProgressBar x:Name="CountdownProgressBarElement"
                              Height="4"
                              Minimum="0"
@@ -60,7 +61,7 @@
 
         <TextBlock x:Name="DescriptionTextBlockElement"
                    Grid.Row="2"
-                   Text="即将关闭计算机。请及时保存您的工作或选择其他操作。"
+                   Text="{x:Static locCommon:Localization.ShutdownWarningDescription}"
                    TextWrapping="Wrap"
                    FontSize="13"
                    Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
@@ -74,7 +75,7 @@
                     Classes="accent"
                     IsDefault="True">
                 <ci:IconText Glyph="{x:Static icons:FluentIcons.CheckmarkFilled}"
-                             Text="已阅"
+                             Text="{x:Static locCommon:Localization.Acknowledge}"
                              Spacing="6"
                              FontSize="14"
                              Foreground="{DynamicResource TextOnAccentFillColorSelectedTextBrush}" />
@@ -86,7 +87,7 @@
                     MinWidth="104"
                     Margin="0,0,8,0">
                 <ci:IconText Glyph="{x:Static icons:FluentIcons.PowerRegular}"
-                             Text="立即关机"
+                             Text="{x:Static locCommon:Localization.ShutDownNow}"
                              Spacing="6"
                              FontSize="14" />
             </Button>
@@ -97,7 +98,7 @@
                     MinWidth="104"
                     Margin="0,0,8,0">
                 <ci:IconText Glyph="{x:Static icons:FluentIcons.CalendarClockRegular}"
-                             Text="延迟关机"
+                             Text="{x:Static locCommon:Localization.DelayShutdown}"
                              Spacing="6"
                              FontSize="14" />
             </Button>
@@ -107,7 +108,7 @@
                     Height="32"
                     MinWidth="124">
                 <ci:IconText Glyph="{x:Static icons:FluentIcons.ClockDismissRegular}"
-                             Text="取消关机计划"
+                             Text="{x:Static locCommon:Localization.CancelShutdownPlan}"
                              Spacing="6"
                              FontSize="14" />
             </Button>

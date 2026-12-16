@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Platform.Storage;
+using ClassIsland.Assets.Localization.Services.ProfileTransfer;
 using ClassIsland.Core;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Abstractions.Controls.ProfileTransferProviders;
@@ -29,10 +30,10 @@ public partial class CsesImportProvider : GenericImportProviderBase
     
     public CsesImportProvider() : base()
     {
-        ImportFileHeader = "CESE 文件路径";
+        ImportFileHeader = Localization.CsesFilePathHeader;
         FileTypes =
         [
-            new FilePickerFileType("CSES 课表文件")
+            new FilePickerFileType(Localization.CsesFileType)
             {
                 Patterns = ["*.yml", "*.yaml"]
             }
@@ -45,7 +46,7 @@ public partial class CsesImportProvider : GenericImportProviderBase
         {
             var topLevel = TopLevel.GetTopLevel(this) ?? AppBase.Current.GetRootWindow();
             using var file = await PlatformServices.FilePickerService.GetFileAsync(SourceFilePath, topLevel)
-                             ?? throw new FileNotFoundException("无法打开所选 CSES 文件。", SourceFilePath);
+                             ?? throw new FileNotFoundException(Localization.CannotOpenSelectedCsesFile, SourceFilePath);
             await using var stream = await file.OpenReadAsync();
             using var reader = new StreamReader(stream);
             var csesProfile = CsesLoader.LoadFromYamlString(await reader.ReadToEndAsync());
@@ -57,19 +58,19 @@ public partial class CsesImportProvider : GenericImportProviderBase
                 var path = System.IO.Path.Combine(Services.ProfileService.ProfilePath, NewProfileName + ".json");
                 if (File.Exists(path))
                 {
-                    throw new InvalidOperationException($"无法导入课表：{path} 已存在。");
+                    throw new InvalidOperationException(string.Format(Localization.ProfileAlreadyExistsFmt, path));
                 }
                 ConfigureFileHelper.SaveConfig(path, profile);
             }
 
-            this.ShowSuccessToast("导入成功。");
+            this.ShowSuccessToast(Localization.ImportSuccess);
             return true;
         }
         catch (Exception exception)
         {
             var logger = IAppHost.GetService<ILogger<CsesImportProvider>>();
             logger.LogError(exception, "导入 CSES 课表失败");
-            this.ShowErrorToast($"无法导入 CSES 课表", exception);
+            this.ShowErrorToast(Localization.ErrorImportCsesFailed, exception);
             return false;
         }
     }

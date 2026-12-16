@@ -1,0 +1,935 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="NotifyOnExecute" xml:space="preserve">
+    <value>当执行时发出提醒</value>
+  </data>
+  <data name="NotifyOnExecuteDetailed" xml:space="preserve">
+    <value>执行时发送提醒通知</value>
+  </data>
+  <data name="BrowseEllipsis" xml:space="preserve">
+    <value>浏览...</value>
+  </data>
+  <data name="AllFilesFilter" xml:space="preserve">
+    <value>所有文件</value>
+  </data>
+  <data name="OptionFile" xml:space="preserve">
+    <value>文件</value>
+  </data>
+  <data name="OptionFolder" xml:space="preserve">
+    <value>文件夹</value>
+  </data>
+  <data name="ListJoiner" xml:space="preserve">
+    <value>、</value>
+  </data>
+  <data name="ConfirmButton" xml:space="preserve">
+    <value>确定</value>
+  </data>
+  <data name="ApplyChanges" xml:space="preserve">
+    <value>应用修改</value>
+  </data>
+  <data name="AddButton" xml:space="preserve">
+    <value>新增</value>
+  </data>
+  <data name="DeleteButton" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="SecondsUnit" xml:space="preserve">
+    <value>秒</value>
+  </data>
+  <data name="DelayPlaceholder" xml:space="preserve">
+    <value>延迟(ms)</value>
+  </data>
+  <data name="DelayLabel" xml:space="preserve">
+    <value>延迟</value>
+  </data>
+  <data name="ActionTypeLabel" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="RecordingWindowsOnlyTip" xml:space="preserve">
+    <value>录制功能仅在 Windows 上可用</value>
+  </data>
+  <data name="SilentRestart" xml:space="preserve">
+    <value>静默重启</value>
+  </data>
+  <data name="BroadcastPrefix" xml:space="preserve">
+    <value>广播名为</value>
+  </data>
+  <data name="SignalNameWatermark" xml:space="preserve">
+    <value>信号名称</value>
+  </data>
+  <data name="BroadcastSuffix" xml:space="preserve">
+    <value>的信号</value>
+  </data>
+  <data name="BroadcastListenersFmt" xml:space="preserve">
+    <value>将触发 {0} 里的“收到信号时”</value>
+  </data>
+  <data name="BroadcastListenerQuoteFmt" xml:space="preserve">
+    <value>「{0}」</value>
+  </data>
+  <data name="BroadcastNoListenersWarn" xml:space="preserve">
+    <value>没有任何“收到信号时”在监听这个信号，发出后不会有人响应。</value>
+  </data>
+  <data name="SelectAppSettingTitle" xml:space="preserve">
+    <value>选择应用设置</value>
+  </data>
+  <data name="SearchAppSettingsWatermark" xml:space="preserve">
+    <value>搜索应用设置…</value>
+  </data>
+  <data name="NoAppSettingsFound" xml:space="preserve">
+    <value>找不到应用设置。</value>
+  </data>
+  <data name="SelectEllipsis" xml:space="preserve">
+    <value>选择…</value>
+  </data>
+  <data name="ChangeToLabel" xml:space="preserve">
+    <value>修改为</value>
+  </data>
+  <data name="CurrentValueLabel" xml:space="preserve">
+    <value>当前值</value>
+  </data>
+  <data name="FillCurrentValueTip" xml:space="preserve">
+    <value>填入当前值</value>
+  </data>
+  <data name="PreviewBoolOn" xml:space="preserve">
+    <value>开</value>
+  </data>
+  <data name="PreviewBoolOff" xml:space="preserve">
+    <value>关</value>
+  </data>
+  <data name="InputValueUninitialized" xml:space="preserve">
+    <value>[未初始化]</value>
+  </data>
+  <data name="NotificationSettingsTitle" xml:space="preserve">
+    <value>提醒设置</value>
+  </data>
+  <data name="NotificationTitleLabel" xml:space="preserve">
+    <value>标题内容</value>
+  </data>
+  <data name="NotificationTitleDurationLabel" xml:space="preserve">
+    <value>标题持续时间</value>
+  </data>
+  <data name="EnableTitleLeftIcon" xml:space="preserve">
+    <value>启用标题左侧图标</value>
+  </data>
+  <data name="TitleLeftIconName" xml:space="preserve">
+    <value>标题左侧图标</value>
+  </data>
+  <data name="EnableTitleRightIcon" xml:space="preserve">
+    <value>启用标题右侧图标</value>
+  </data>
+  <data name="TitleRightIconName" xml:space="preserve">
+    <value>标题右侧图标</value>
+  </data>
+  <data name="NotificationBodyLabel" xml:space="preserve">
+    <value>正文内容</value>
+  </data>
+  <data name="OptionalWatermark" xml:space="preserve">
+    <value>选填</value>
+  </data>
+  <data name="NotificationBodyDurationLabel" xml:space="preserve">
+    <value>正文持续时间</value>
+  </data>
+  <data name="EnableTitleSpeech" xml:space="preserve">
+    <value>启用标题语音</value>
+  </data>
+  <data name="EnableBodySpeech" xml:space="preserve">
+    <value>启用正文语音</value>
+  </data>
+  <data name="WaitForNotificationEnd" xml:space="preserve">
+    <value>等待提醒结束</value>
+  </data>
+  <data name="WaitForNotificationEndTip" xml:space="preserve">
+    <value>启用后，行动将等待此提醒直至提醒结束。</value>
+  </data>
+  <data name="EnableAdvancedSettings" xml:space="preserve">
+    <value>启用高级设置</value>
+  </data>
+  <data name="TopmostNotification" xml:space="preserve">
+    <value>置顶提醒</value>
+  </data>
+  <data name="EnableNotificationEffect" xml:space="preserve">
+    <value>启用提醒特效</value>
+  </data>
+  <data name="OverrideNotificationEffect" xml:space="preserve">
+    <value>覆盖提醒特效</value>
+  </data>
+  <data name="NotificationEffectName" xml:space="preserve">
+    <value>提醒特效</value>
+  </data>
+  <data name="EnableNotificationSound" xml:space="preserve">
+    <value>启用提醒音效</value>
+  </data>
+  <data name="CustomNotificationSound" xml:space="preserve">
+    <value>自定义提醒音效</value>
+  </data>
+  <data name="DefaultSoundWatermark" xml:space="preserve">
+    <value>（默认音效）</value>
+  </data>
+  <data name="NotificationSettingsButton" xml:space="preserve">
+    <value>提醒设置…</value>
+  </data>
+  <data name="ActionNameShowNotification" xml:space="preserve">
+    <value>显示提醒</value>
+  </data>
+  <data name="ActionNameShowNotificationWait" xml:space="preserve">
+    <value>显示提醒，并等待提醒结束</value>
+  </data>
+  <data name="RunTypeApplication" xml:space="preserve">
+    <value>应用程序</value>
+  </data>
+  <data name="RunTypeTerminal" xml:space="preserve">
+    <value>终端命令</value>
+  </data>
+  <data name="RunTypeCmd" xml:space="preserve">
+    <value>cmd 命令</value>
+  </data>
+  <data name="RunTypeUrl" xml:space="preserve">
+    <value>Url 链接</value>
+  </data>
+  <data name="RunSelectFmt" xml:space="preserve">
+    <value>选择{0}…</value>
+  </data>
+  <data name="RunArgsWatermark" xml:space="preserve">
+    <value>（可选）应用程序启动参数</value>
+  </data>
+  <data name="ActionNameRun" xml:space="preserve">
+    <value>运行</value>
+  </data>
+  <data name="ActionNameOpen" xml:space="preserve">
+    <value>打开</value>
+  </data>
+  <data name="SleepErrEmpty" xml:space="preserve">
+    <value>请填写等待时长。</value>
+  </data>
+  <data name="SleepErrNegative" xml:space="preserve">
+    <value>时长不能为负数。</value>
+  </data>
+  <data name="SleepWarnZero" xml:space="preserve">
+    <value>等待 0 秒等于没有等待，可以直接删掉这一步。</value>
+  </data>
+  <data name="SleepWarnLong" xml:space="preserve">
+    <value>等待超过 10 分钟，期间这个自动化会一直处于运行中。</value>
+  </data>
+  <data name="SleepNoteFmt" xml:space="preserve">
+    <value>等待 {0}后继续执行下一步。</value>
+  </data>
+  <data name="SleepDescMinFmt" xml:space="preserve">
+    <value>{0:0} 分钟</value>
+  </data>
+  <data name="SleepDescSecFmt" xml:space="preserve">
+    <value>{0:0.##} 秒</value>
+  </data>
+  <data name="WeatherKindThreeDayForecast" xml:space="preserve">
+    <value>三天天气预报</value>
+  </data>
+  <data name="WeatherKindAlert" xml:space="preserve">
+    <value>气象预警</value>
+  </data>
+  <data name="WeatherKindHourlyForecast" xml:space="preserve">
+    <value>逐小时天气预报</value>
+  </data>
+  <data name="AccentColorTitle" xml:space="preserve">
+    <value>切换系统强调色</value>
+  </data>
+  <data name="AccentColorDescription" xml:space="preserve">
+    <value>选择系统的“颜色 / 强调色”。仅切换强调色本身并立即生效，无需重启资源管理器；不会开启“在开始菜单和任务栏上显示强调色”或“在标题栏和窗口边框上显示强调色”，任务栏与窗口边框外观保持你原有的设置。</value>
+  </data>
+  <data name="BrightnessLabel" xml:space="preserve">
+    <value>设置屏幕亮度百分比</value>
+  </data>
+  <data name="PercentInputPlaceholder" xml:space="preserve">
+    <value>输入 0-100 的整数</value>
+  </data>
+  <data name="BrightnessScaleHint" xml:space="preserve">
+    <value>0 = 最暗, 100 = 最亮</value>
+  </data>
+  <data name="BrightnessWmiNote" xml:space="preserve">
+    <value>注意: 此功能使用 WMI 调用，需要显示器支持亮度调整。台式机外接显示器通常不支持此功能。在某些设备上可能需要管理员权限。</value>
+  </data>
+  <data name="AdvShutdownInitialCaption" xml:space="preserve">
+    <value>初始倒计时</value>
+  </data>
+  <data name="AdvShutdownAutoCheck" xml:space="preserve">
+    <value>无人操作时自动关机</value>
+  </data>
+  <data name="AdvShutdownAutoHint" xml:space="preserve">
+    <value>启用后，倒计时结束且未进行任何操作时将自动执行关机；关闭时，若始终未操作提示窗口，倒计时结束后将直接关闭窗口而不关机。</value>
+  </data>
+  <data name="AdvShutdownFooter" xml:space="preserve">
+    <value>触发时弹出独立倒计时窗口，支持已阅、延迟、取消或立即关机</value>
+  </data>
+  <data name="AdvShutdownErrEmpty" xml:space="preserve">
+    <value>请填写初始倒计时</value>
+  </data>
+  <data name="AdvShutdownErrRange" xml:space="preserve">
+    <value>倒计时需在 1 分钟至 24 小时（1440 分钟）之间</value>
+  </data>
+  <data name="AdvShutdownErrWholeMin" xml:space="preserve">
+    <value>初始倒计时必须为整分钟</value>
+  </data>
+  <data name="AdvShutdownSummaryInvalid" xml:space="preserve">
+    <value>关机倒计时无效</value>
+  </data>
+  <data name="DraftUnsavedFallbackFmt" xml:space="preserve">
+    <value>当前草稿未保存，仍按上次有效值（{0}）执行</value>
+  </data>
+  <data name="AdvShutdownAutoSummaryFmt" xml:space="preserve">
+    <value>{0}后自动关机</value>
+  </data>
+  <data name="AdvShutdownAutoEchoDesc" xml:space="preserve">
+    <value>弹出可交互倒计时窗口，倒计时结束且无操作时将自动执行关机</value>
+  </data>
+  <data name="AdvShutdownManualSummaryFmt" xml:space="preserve">
+    <value>{0}倒计时（无操作不关机）</value>
+  </data>
+  <data name="AdvShutdownManualEchoTitleFmt" xml:space="preserve">
+    <value>倒计时 {0}，无人操作时不关机</value>
+  </data>
+  <data name="AdvShutdownManualEchoDesc" xml:space="preserve">
+    <value>弹出倒计时窗口，仅在点击“已阅”“延迟”或“立即关机”后执行关机</value>
+  </data>
+  <data name="AdvShutdownNonWinWarn" xml:space="preserve">
+    <value>此行动依赖 Windows 的关机命令，在当前操作系统上会自动跳过。</value>
+  </data>
+  <data name="AdvShutdownShortAutoWarn" xml:space="preserve">
+    <value>已启用无人操作自动关机且倒计时仅 1 分钟，建议适当延长以便师生保存文件。</value>
+  </data>
+  <data name="DurationZeroMinutes" xml:space="preserve">
+    <value>0 分钟</value>
+  </data>
+  <data name="DurationHoursFmt" xml:space="preserve">
+    <value>{0} 小时</value>
+  </data>
+  <data name="DurationHoursMinutesFmt" xml:space="preserve">
+    <value>{0} 小时 {1} 分钟</value>
+  </data>
+  <data name="DurationMinutesFmt" xml:space="preserve">
+    <value>{0} 分钟</value>
+  </data>
+  <data name="AudioTitle" xml:space="preserve">
+    <value>后台播放音频</value>
+  </data>
+  <data name="AudioPathPlaceholder" xml:space="preserve">
+    <value>点击“浏览...”选择音频文件</value>
+  </data>
+  <data name="AudioAsciiHint" xml:space="preserve">
+    <value>提示：不允许使用中文路径或中文文件名。</value>
+  </data>
+  <data name="AudioWaitCompleted" xml:space="preserve">
+    <value>播放后等待播放完成</value>
+  </data>
+  <data name="AudioPickerTitle" xml:space="preserve">
+    <value>选择音频文件</value>
+  </data>
+  <data name="AudioFileType" xml:space="preserve">
+    <value>音频文件</value>
+  </data>
+  <data name="AudioAsciiError" xml:space="preserve">
+    <value>不支持中文路径或中文文件名，请重新选择。</value>
+  </data>
+  <data name="CopyTitle" xml:space="preserve">
+    <value>复制文件或文件夹</value>
+  </data>
+  <data name="MoveTitle" xml:space="preserve">
+    <value>移动文件或文件夹</value>
+  </data>
+  <data name="OperationTypeLabel" xml:space="preserve">
+    <value>操作类型:</value>
+  </data>
+  <data name="FromLabel" xml:space="preserve">
+    <value>从:</value>
+  </data>
+  <data name="SourcePathPlaceholder" xml:space="preserve">
+    <value>源文件/文件夹路径</value>
+  </data>
+  <data name="ToLabel" xml:space="preserve">
+    <value>到:</value>
+  </data>
+  <data name="DestinationPathPlaceholder" xml:space="preserve">
+    <value>目标文件夹路径</value>
+  </data>
+  <data name="SelectSourceFolderTitle" xml:space="preserve">
+    <value>选择源文件夹</value>
+  </data>
+  <data name="SelectDestFolderTitle" xml:space="preserve">
+    <value>选择目标文件夹</value>
+  </data>
+  <data name="SelectSourceFileTitle" xml:space="preserve">
+    <value>选择源文件</value>
+  </data>
+  <data name="DeleteModeFile" xml:space="preserve">
+    <value>删除文件</value>
+  </data>
+  <data name="DeleteModeFolder" xml:space="preserve">
+    <value>删除文件夹</value>
+  </data>
+  <data name="DeleteFilePathLabel" xml:space="preserve">
+    <value>目标文件路径</value>
+  </data>
+  <data name="DeleteFolderPathLabel" xml:space="preserve">
+    <value>目标文件夹路径</value>
+  </data>
+  <data name="DeleteSelectFileTitle" xml:space="preserve">
+    <value>选择要删除的文件</value>
+  </data>
+  <data name="DeleteSelectFolderTitle" xml:space="preserve">
+    <value>选择要删除的文件夹</value>
+  </data>
+  <data name="DeleteFileWatermark" xml:space="preserve">
+    <value>请选择或输入要删除的文件路径</value>
+  </data>
+  <data name="DeleteFolderWatermark" xml:space="preserve">
+    <value>请选择或输入要删除的文件夹路径</value>
+  </data>
+  <data name="DeleteSwitchMode" xml:space="preserve">
+    <value>切换删除类型</value>
+  </data>
+  <data name="DeleteSwitchToFolder" xml:space="preserve">
+    <value>切换为删除文件夹</value>
+  </data>
+  <data name="DeleteSwitchToFile" xml:space="preserve">
+    <value>切换为删除文件</value>
+  </data>
+  <data name="DeleteSummaryEmpty" xml:space="preserve">
+    <value>尚未选择删除目标</value>
+  </data>
+  <data name="DeleteEchoEmptyFileTitle" xml:space="preserve">
+    <value>请选择要删除的文件</value>
+  </data>
+  <data name="DeleteEchoEmptyFolderTitle" xml:space="preserve">
+    <value>请选择要删除的文件夹</value>
+  </data>
+  <data name="DeleteEchoEmptyDesc" xml:space="preserve">
+    <value>永久删除不会移入回收站，操作无法恢复</value>
+  </data>
+  <data name="DeleteFolderNonWinWarn" xml:space="preserve">
+    <value>文件夹删除依赖 Windows 的 rmdir 命令，当前操作系统暂不支持。</value>
+  </data>
+  <data name="DeleteSummaryInvalid" xml:space="preserve">
+    <value>删除路径无效</value>
+  </data>
+  <data name="DeleteInvalidCharsTitle" xml:space="preserve">
+    <value>路径包含非法字符</value>
+  </data>
+  <data name="DeleteInvalidCharsDesc" xml:space="preserve">
+    <value>当前修改未保存，请检查路径拼写</value>
+  </data>
+  <data name="DeleteInvalidCharsNote" xml:space="preserve">
+    <value>路径中不能包含引号、尖括号或控制字符。</value>
+  </data>
+  <data name="DeleteSummaryRoot" xml:space="preserve">
+    <value>不能删除根目录</value>
+  </data>
+  <data name="DeleteRootTitle" xml:space="preserve">
+    <value>不能删除磁盘或共享根目录</value>
+  </data>
+  <data name="DeleteRootDesc" xml:space="preserve">
+    <value>当前修改未保存，请选择具体的子文件或子文件夹</value>
+  </data>
+  <data name="DeleteRootNote" xml:space="preserve">
+    <value>为了防止误删整盘数据，系统禁止将磁盘根目录设为删除目标。</value>
+  </data>
+  <data name="DeleteSummaryMismatch" xml:space="preserve">
+    <value>目标类型不匹配</value>
+  </data>
+  <data name="DeleteMismatchIsFolderTitle" xml:space="preserve">
+    <value>该路径是文件夹，但当前模式为“删除文件”</value>
+  </data>
+  <data name="DeleteMismatchIsFolderDesc" xml:space="preserve">
+    <value>当前修改未保存，可切换为“删除文件夹”模式</value>
+  </data>
+  <data name="DeleteMismatchIsFolderNotice" xml:space="preserve">
+    <value>检测到目标是一个文件夹，按“删除文件”执行会直接失败。</value>
+  </data>
+  <data name="DeleteMismatchIsFileTitle" xml:space="preserve">
+    <value>该路径是文件，但当前模式为“删除文件夹”</value>
+  </data>
+  <data name="DeleteMismatchIsFileDesc" xml:space="preserve">
+    <value>当前修改未保存，可切换为“删除文件”模式</value>
+  </data>
+  <data name="DeleteMismatchIsFileNotice" xml:space="preserve">
+    <value>检测到目标是一个普通文件，按“删除文件夹”执行会直接失败。</value>
+  </data>
+  <data name="DeleteSummaryFileFmt" xml:space="preserve">
+    <value>删除文件：{0}</value>
+  </data>
+  <data name="DeleteSummaryFolderFmt" xml:space="preserve">
+    <value>删除文件夹：{0}</value>
+  </data>
+  <data name="DeleteEchoFileFmt" xml:space="preserve">
+    <value>永久删除文件「{0}」</value>
+  </data>
+  <data name="DeleteEchoFolderFmt" xml:space="preserve">
+    <value>永久删除文件夹「{0}」</value>
+  </data>
+  <data name="DeleteRiskSystemPath" xml:space="preserve">
+    <value>目标位于系统关键目录，永久删除可能导致系统或已安装软件无法正常工作，请务必反复核对路径。</value>
+  </data>
+  <data name="DeleteRiskFolderRecursive" xml:space="preserve">
+    <value>将永久递归删除此文件夹及其中全部内容，不会移入回收站，无法撤销。</value>
+  </data>
+  <data name="DeleteFolderNonWinExecWarn" xml:space="preserve">
+    <value>文件夹删除依赖 Windows 的 rmdir 命令，在当前操作系统上执行会失败。</value>
+  </data>
+  <data name="DeleteMissingFileWarn" xml:space="preserve">
+    <value>当前电脑上未找到该文件；如果触发时目标仍不存在，行动将会报错。</value>
+  </data>
+  <data name="DeleteMissingFolderWarn" xml:space="preserve">
+    <value>当前电脑上未找到该文件夹；如果触发时目标仍不存在，行动将会报错。</value>
+  </data>
+  <data name="DeleteConfirmSafeNote" xml:space="preserve">
+    <value>删除操作不会进入回收站，请确认目标不再需要。</value>
+  </data>
+  <data name="DeviceIdLabel" xml:space="preserve">
+    <value>设备ID:</value>
+  </data>
+  <data name="DeviceIdPlaceholder" xml:space="preserve">
+    <value>输入设备实例路径</value>
+  </data>
+  <data name="DeviceIdGuide" xml:space="preserve">
+    <value>查询设备ID方法：
+1. 打开设备管理器
+2. 找到目标设备
+3. 右键 → 属性 → 详细信息
+4. 选择"设备实例路径"
+5. 复制属性值</value>
+  </data>
+  <data name="KillProcessTitle" xml:space="preserve">
+    <value>退出进程</value>
+  </data>
+  <data name="ProcessNameLabel" xml:space="preserve">
+    <value>进程名:</value>
+  </data>
+  <data name="ProcessNamePlaceholder" xml:space="preserve">
+    <value>输入进程名（如: notepad）</value>
+  </data>
+  <data name="KillProcessWarning" xml:space="preserve">
+    <value>警告：请勿终止系统重要进程 如 explorer.exe、System 等</value>
+  </data>
+  <data name="ViewRunningProcesses" xml:space="preserve">
+    <value>查看正在运行的进程</value>
+  </data>
+  <data name="ProcessListErrorTitle" xml:space="preserve">
+    <value>获取进程列表失败</value>
+  </data>
+  <data name="ProcessListNonWindows" xml:space="preserve">
+    <value>查看进程列表依赖 tasklist，仅在 Windows 上可用。</value>
+  </data>
+  <data name="ProcessListStartFailed" xml:space="preserve">
+    <value>无法启动 tasklist 进程</value>
+  </data>
+  <data name="RunningProcessesWindowTitle" xml:space="preserve">
+    <value>正在运行的进程</value>
+  </data>
+  <data name="CopyAll" xml:space="preserve">
+    <value>复制全部</value>
+  </data>
+  <data name="ScreenShotTitle" xml:space="preserve">
+    <value>屏幕截图</value>
+  </data>
+  <data name="ScreenShotPathPlaceholder" xml:space="preserve">
+    <value>点击"浏览..."以选择保存文件夹</value>
+  </data>
+  <data name="ScreenShotPickerTitle" xml:space="preserve">
+    <value>选择截图保存文件夹</value>
+  </data>
+  <data name="SetVolumeLabel" xml:space="preserve">
+    <value>设置音量百分比</value>
+  </data>
+  <data name="VolumeScaleHint" xml:space="preserve">
+    <value>0 = 静音, 100 = 最大音量</value>
+  </data>
+  <data name="ShutdownCountdownCaption" xml:space="preserve">
+    <value>关机倒计时</value>
+  </data>
+  <data name="ShutdownShowPromptCheck" xml:space="preserve">
+    <value>执行前显示系统关机提示弹窗</value>
+  </data>
+  <data name="ShutdownDangerNotice" xml:space="preserve">
+    <value>当前设置为立即关机且跳过系统提示，触发后电脑将立刻开始关机，未保存的课件与文档可能丢失。</value>
+  </data>
+  <data name="ShutdownSafePresetBtn" xml:space="preserve">
+    <value>改为 1 分钟并保留提示</value>
+  </data>
+  <data name="ShutdownFooterHint" xml:space="preserve">
+    <value>中途取消计划可在终端运行 shutdown -a</value>
+  </data>
+  <data name="ShutdownErrEmpty" xml:space="preserve">
+    <value>请填写关机倒计时</value>
+  </data>
+  <data name="ShutdownErrRange" xml:space="preserve">
+    <value>倒计时需在 0 秒至 24 小时（86400 秒）之间</value>
+  </data>
+  <data name="ShutdownErrWholeSec" xml:space="preserve">
+    <value>关机倒计时必须为整秒</value>
+  </data>
+  <data name="ShutdownImmediateLabel" xml:space="preserve">
+    <value>立即关机</value>
+  </data>
+  <data name="ShutdownInFmt" xml:space="preserve">
+    <value>{0}后关机</value>
+  </data>
+  <data name="ShutdownPromptDetail" xml:space="preserve">
+    <value>执行前弹出系统倒计时提示</value>
+  </data>
+  <data name="ShutdownSilentDetail" xml:space="preserve">
+    <value>自动确认跳过系统关机提示</value>
+  </data>
+  <data name="ShutdownNotifyAppend" xml:space="preserve">
+    <value>，同时发送应用内提醒</value>
+  </data>
+  <data name="ShutdownSilentSummaryFmt" xml:space="preserve">
+    <value>{0}（无提示）</value>
+  </data>
+  <data name="ShutdownNonWinWarn" xml:space="preserve">
+    <value>此行动调用 Windows 的 shutdown 命令，在当前操作系统上会自动跳过。</value>
+  </data>
+  <data name="ShutdownZeroPromptWarn" xml:space="preserve">
+    <value>倒计时为 0 秒会立即触发关机流程，请确认执行时机。</value>
+  </data>
+  <data name="ShutdownSkipPromptEnterWarn" xml:space="preserve">
+    <value>跳过系统提示时会在命令执行后模拟一次回车，请避免同时弹出其他确认框。</value>
+  </data>
+  <data name="ShutdownShortWarn" xml:space="preserve">
+    <value>倒计时较短，建议至少预留 30 秒以上以便师生保存文件。</value>
+  </data>
+  <data name="DurationZeroSeconds" xml:space="preserve">
+    <value>0 秒</value>
+  </data>
+  <data name="DurationHoursMinSecFmt" xml:space="preserve">
+    <value>{0} 小时 {1} 分 {2} 秒</value>
+  </data>
+  <data name="DurationMinSecFmt" xml:space="preserve">
+    <value>{0} 分 {1} 秒</value>
+  </data>
+  <data name="DurationSecondsFmt" xml:space="preserve">
+    <value>{0} 秒</value>
+  </data>
+  <data name="StartRecordKeyboard" xml:space="preserve">
+    <value>开始录制键盘输入</value>
+  </data>
+  <data name="StopRecordingBtn" xml:space="preserve">
+    <value>结束录制</value>
+  </data>
+  <data name="VirtualKeyCodePlaceholder" xml:space="preserve">
+    <value>虚拟键码</value>
+  </data>
+  <data name="KeyNamePlaceholder" xml:space="preserve">
+    <value>按键名称</value>
+  </data>
+  <data name="KeyCodeLabel" xml:space="preserve">
+    <value>键码</value>
+  </data>
+  <data name="NameLabel" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="KeyComboHint" xml:space="preserve">
+    <value>设置要同时按下的按键。点击“录入”后按下一个键即可保存。</value>
+  </data>
+  <data name="AddMoreKeyBtn" xml:space="preserve">
+    <value>添加更多键</value>
+  </data>
+  <data name="KeySlotLabelFmt" xml:space="preserve">
+    <value>按键 {0}</value>
+  </data>
+  <data name="KeyNotCapturedPlaceholder" xml:space="preserve">
+    <value>未录入</value>
+  </data>
+  <data name="KeyCapturingBtn" xml:space="preserve">
+    <value>录入中…</value>
+  </data>
+  <data name="KeyCaptureBtn" xml:space="preserve">
+    <value>录入</value>
+  </data>
+  <data name="MouseSimTitle" xml:space="preserve">
+    <value>模拟鼠标操作（支持左键/右键/拖动/滚轮）</value>
+  </data>
+  <data name="StartRecordMouse" xml:space="preserve">
+    <value>开始录制鼠标行为</value>
+  </data>
+  <data name="MouseRecordingEsc" xml:space="preserve">
+    <value>正在录制...按下 Esc 停止</value>
+  </data>
+  <data name="ScrollPlaceholder" xml:space="preserve">
+    <value>滚动</value>
+  </data>
+  <data name="DragEndCheckbox" xml:space="preserve">
+    <value>拖动结束</value>
+  </data>
+  <data name="CoordsLabel" xml:space="preserve">
+    <value>坐标</value>
+  </data>
+  <data name="ScrollLabel" xml:space="preserve">
+    <value>滚动</value>
+  </data>
+  <data name="MouseActionLeftClickFmt" xml:space="preserve">
+    <value>左键点击 ({0}, {1})</value>
+  </data>
+  <data name="MouseActionRightClickFmt" xml:space="preserve">
+    <value>右键点击 ({0}, {1})</value>
+  </data>
+  <data name="MouseActionMiddleClickFmt" xml:space="preserve">
+    <value>中键点击 ({0}, {1})</value>
+  </data>
+  <data name="MouseActionScrollFmt" xml:space="preserve">
+    <value>滚动 {0} ({1}, {2})</value>
+  </data>
+  <data name="MouseActionDragFmt" xml:space="preserve">
+    <value>拖动 ({0}, {1})</value>
+  </data>
+  <data name="MouseDragEndTag" xml:space="preserve">
+    <value> [结束]</value>
+  </data>
+  <data name="ThemeTitle" xml:space="preserve">
+    <value>切换主题色</value>
+  </data>
+  <data name="ThemeSelectLabel" xml:space="preserve">
+    <value>选择主题:</value>
+  </data>
+  <data name="ThemeLight" xml:space="preserve">
+    <value>浅色</value>
+  </data>
+  <data name="ThemeDark" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="TypeContentLabel" xml:space="preserve">
+    <value>要键入的内容:</value>
+  </data>
+  <data name="TypeContentPlaceholder" xml:space="preserve">
+    <value>输入要粘贴的文本内容</value>
+  </data>
+  <data name="WallpaperTabImage" xml:space="preserve">
+    <value>图片壁纸</value>
+  </data>
+  <data name="WallpaperTabSolid" xml:space="preserve">
+    <value>纯色壁纸</value>
+  </data>
+  <data name="WallpaperImageCaption" xml:space="preserve">
+    <value>壁纸图片</value>
+  </data>
+  <data name="WallpaperPickerTitle" xml:space="preserve">
+    <value>选择壁纸图片</value>
+  </data>
+  <data name="WallpaperPathWatermark" xml:space="preserve">
+    <value>请选择或输入图片文件路径</value>
+  </data>
+  <data name="WallpaperFitCaption" xml:space="preserve">
+    <value>契合度</value>
+  </data>
+  <data name="WallpaperColorLabel" xml:space="preserve">
+    <value>壁纸颜色</value>
+  </data>
+  <data name="WallpaperColorName" xml:space="preserve">
+    <value>壁纸纯色颜色</value>
+  </data>
+  <data name="ColorCodeName" xml:space="preserve">
+    <value>颜色代码</value>
+  </data>
+  <data name="ColorHexPlaceholder" xml:space="preserve">
+    <value>#RRGGBB 或 R,G,B</value>
+  </data>
+  <data name="WallpaperFitTile" xml:space="preserve">
+    <value>平铺</value>
+  </data>
+  <data name="WallpaperFitCenter" xml:space="preserve">
+    <value>居中</value>
+  </data>
+  <data name="WallpaperFitStretch" xml:space="preserve">
+    <value>拉伸</value>
+  </data>
+  <data name="WallpaperFitFill" xml:space="preserve">
+    <value>填充</value>
+  </data>
+  <data name="WallpaperFitFit" xml:space="preserve">
+    <value>适应</value>
+  </data>
+  <data name="WallpaperFitSpan" xml:space="preserve">
+    <value>跨区</value>
+  </data>
+  <data name="ImageFilesFilter" xml:space="preserve">
+    <value>图片文件</value>
+  </data>
+  <data name="WallpaperEmptySummary" xml:space="preserve">
+    <value>尚未选择壁纸图片</value>
+  </data>
+  <data name="WallpaperEmptyEchoTitle" xml:space="preserve">
+    <value>请选择一张壁纸图片</value>
+  </data>
+  <data name="WallpaperEmptyEchoDesc" xml:space="preserve">
+    <value>支持 JPG、PNG、BMP、WebP 等常见格式</value>
+  </data>
+  <data name="WallpaperWinOnlyWarn" xml:space="preserve">
+    <value>壁纸切换功能当前仅在 Windows 桌面端生效。</value>
+  </data>
+  <data name="WallpaperInvalidPathSummary" xml:space="preserve">
+    <value>壁纸路径无效</value>
+  </data>
+  <data name="WallpaperFolderErrTitle" xml:space="preserve">
+    <value>所选路径是文件夹，请选择具体的图片文件</value>
+  </data>
+  <data name="WallpaperFolderErrDesc" xml:space="preserve">
+    <value>当前修改未保存，保留上次有效路径</value>
+  </data>
+  <data name="WallpaperBrowseHint" xml:space="preserve">
+    <value>可以点击右侧“浏览…”按钮直接选取图片文件。</value>
+  </data>
+  <data name="WallpaperImageSummaryFmt" xml:space="preserve">
+    <value>图片壁纸 · {0}（{1}）</value>
+  </data>
+  <data name="WallpaperImageEchoFmt" xml:space="preserve">
+    <value>切换为图片壁纸（{0}）</value>
+  </data>
+  <data name="WallpaperMissingFileWarn" xml:space="preserve">
+    <value>当前电脑上找不到该图片文件，触发执行时如果文件仍不存在将会失败。</value>
+  </data>
+  <data name="WallpaperColorInvalidSummary" xml:space="preserve">
+    <value>壁纸颜色格式无效</value>
+  </data>
+  <data name="WallpaperColorInvalidTitle" xml:space="preserve">
+    <value>纯色颜色格式无效</value>
+  </data>
+  <data name="WallpaperColorInvalidDesc" xml:space="preserve">
+    <value>当前输入未保存，请输入有效的 #RRGGBB 或 R,G,B 颜色值</value>
+  </data>
+  <data name="WallpaperColorInvalidNote" xml:space="preserve">
+    <value>可使用左侧取色器选择，或手动输入 6 位十六进制颜色代码 / R,G,B 数值。</value>
+  </data>
+  <data name="WallpaperSolidSummaryFmt" xml:space="preserve">
+    <value>纯色壁纸 · {0}</value>
+  </data>
+  <data name="WallpaperSolidEchoFmt" xml:space="preserve">
+    <value>切换为纯色壁纸（{0}）</value>
+  </data>
+  <data name="WindowOpPrompt" xml:space="preserve">
+    <value>请选择对于活动窗口的操作：</value>
+  </data>
+  <data name="WindowOpMaximize" xml:space="preserve">
+    <value>最大化</value>
+  </data>
+  <data name="WindowOpMinimize" xml:space="preserve">
+    <value>最小化</value>
+  </data>
+  <data name="WindowOpRestore" xml:space="preserve">
+    <value>向下还原</value>
+  </data>
+  <data name="WindowOpClose" xml:space="preserve">
+    <value>关闭窗口</value>
+  </data>
+</root>

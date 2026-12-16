@@ -8,6 +8,7 @@
              xmlns:automation="clr-namespace:ClassIsland.Core.Controls.Automation;assembly=ClassIsland.Core"
              xmlns:tutorial1="clr-namespace:ClassIsland.Core.Models.Tutorial;assembly=ClassIsland.Core"
              xmlns:views="clr-namespace:ClassIsland.Views"
+             xmlns:locTe="clr-namespace:ClassIsland.Assets.Localization.Windows.TutorialEditor"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="ClassIsland.Controls.TutorialEditor.TutorialActionsEditControl">
     <UserControl.Styles>
@@ -29,13 +30,13 @@
                     Classes="items-valign-center"
                     Spacing="4">
             <ci:AnimatedIconButton Glyph="&#xE00D;"
-                                   Text="添加"
+                                   Text="{x:Static locTe:Localization.Add}"
                                    Click="ButtonAdd_OnClick"/>
             <ci:AnimatedIconButton Glyph="&#xE58B;"
-                                   Text="复制"
+                                   Text="{x:Static locTe:Localization.Duplicate}"
                                    Click="ButtonDuplicate_OnClick"/>
             <ci:AnimatedIconButton Glyph="&#xE61D;"
-                                   Text="删除"
+                                   Text="{x:Static locTe:Localization.Delete}"
                                    Foreground="IndianRed"
                                    Click="ButtonDelete_OnClick"/>
         </StackPanel>
@@ -51,15 +52,15 @@
                         <ComboBox Grid.Row="0" Grid.Column="1"
                                   SelectionChanged="SelectingItemsControl_OnSelectionChanged"
                                   SelectedIndex="{Binding Kind, Converter={x:Static views:TutorialEditorWindow.TutorialActionKindToIntConverter}}">
-                            <ComboBoxItem>无</ComboBoxItem>
-                            <ComboBoxItem>下一句</ComboBoxItem>
-                            <ComboBoxItem>上一句</ComboBoxItem>
-                            <ComboBoxItem>下一段</ComboBoxItem>
-                            <ComboBoxItem>上一段</ComboBoxItem>
-                            <ComboBoxItem>跳转到段落</ComboBoxItem>
-                            <ComboBoxItem>停止</ComboBoxItem>
-                            <ComboBoxItem>执行行动</ComboBoxItem>
-                            <ComboBoxItem>执行 Uri</ComboBoxItem>
+                            <ComboBoxItem Content="{x:Static locTe:Localization.ActionKindNone}"/>
+                            <ComboBoxItem Content="{x:Static locTe:Localization.ActionKindNextSentence}"/>
+                            <ComboBoxItem Content="{x:Static locTe:Localization.ActionKindPreviousSentence}"/>
+                            <ComboBoxItem Content="{x:Static locTe:Localization.ActionKindNextParagraph}"/>
+                            <ComboBoxItem Content="{x:Static locTe:Localization.ActionKindPreviousParagraph}"/>
+                            <ComboBoxItem Content="{x:Static locTe:Localization.ActionKindJumpParagraph}"/>
+                            <ComboBoxItem Content="{x:Static locTe:Localization.ActionKindStop}"/>
+                            <ComboBoxItem Content="{x:Static locTe:Localization.ActionKindInvokeActionSet}"/>
+                            <ComboBoxItem Content="{x:Static locTe:Localization.ActionKindInvokeUri}"/>
                         </ComboBox>
                         <TextBox Grid.Row="0" Grid.Column="2" Text="{Binding StringParameter}">
                             <TextBox.IsVisible>

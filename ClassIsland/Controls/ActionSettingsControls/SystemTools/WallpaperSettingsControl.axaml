@@ -6,6 +6,7 @@
                      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                      xmlns:ci="http://classisland.tech/schemas/xaml/core"
                      xmlns:systemTools="clr-namespace:ClassIsland.Models.Actions.SystemTools"
+                     xmlns:locAa="clr-namespace:ClassIsland.Assets.Localization.Controls.AutomationActions"
                      mc:Ignorable="d"
                      d:DesignHeight="360"
                      d:DesignWidth="600">
@@ -16,13 +17,13 @@
         <ci:ModeStrip x:Name="ModeTabs" SelectedIndex="0">
             <TabStripItem>
                 <ci:AnimatedIconButton Glyph="{ci:FI ImageRegular}"
-                                       Text="图片壁纸"
+                                       Text="{x:Static locAa:Localization.WallpaperTabImage}"
                                        Classes="display-role"
                                        IsKeepingExpanded="True" />
             </TabStripItem>
             <TabStripItem>
                 <ci:AnimatedIconButton Glyph="{ci:FI ColorRegular}"
-                                       Text="纯色壁纸"
+                                       Text="{x:Static locAa:Localization.WallpaperTabSolid}"
                                        Classes="display-role"
                                        IsKeepingExpanded="True" />
             </TabStripItem>
@@ -31,15 +32,15 @@
         <!--  图片壁纸参数区  -->
         <StackPanel x:Name="ImagePanel" Spacing="8">
             <StackPanel Spacing="4">
-                <TextBlock Classes="card-caption" Text="壁纸图片" />
+                <TextBlock Classes="card-caption" Text="{x:Static locAa:Localization.WallpaperImageCaption}" />
                 <ci:PathBox x:Name="ImagePathInput"
                             Kind="File"
-                            Title="选择壁纸图片"
-                            Watermark="请选择或输入图片文件路径" />
+                            Title="{x:Static locAa:Localization.WallpaperPickerTitle}"
+                            Watermark="{x:Static locAa:Localization.WallpaperPathWatermark}" />
             </StackPanel>
 
             <StackPanel Spacing="4">
-                <TextBlock Classes="card-caption" Text="契合度" />
+                <TextBlock Classes="card-caption" Text="{x:Static locAa:Localization.WallpaperFitCaption}" />
                 <ci:ChipGroup x:Name="FitChips" />
             </StackPanel>
         </StackPanel>
@@ -47,23 +48,23 @@
         <!--  纯色壁纸参数区  -->
         <StackPanel x:Name="SolidColorPanel" Spacing="8" IsVisible="False">
             <StackPanel Orientation="Horizontal" Spacing="8">
-                <TextBlock Text="壁纸颜色" VerticalAlignment="Center" />
+                <TextBlock Text="{x:Static locAa:Localization.WallpaperColorLabel}" VerticalAlignment="Center" />
                 <ColorPicker x:Name="SolidColorPicker"
                              IsAlphaEnabled="False"
                              IsAlphaVisible="False"
                              VerticalAlignment="Center"
-                             AutomationProperties.Name="壁纸纯色颜色" />
+                             AutomationProperties.Name="{x:Static locAa:Localization.WallpaperColorName}" />
                 <TextBox x:Name="ColorHexInput"
                          Width="140"
                          FontFamily="Consolas"
-                         PlaceholderText="#RRGGBB 或 R,G,B"
+                         PlaceholderText="{x:Static locAa:Localization.ColorHexPlaceholder}"
                          VerticalAlignment="Center"
-                         AutomationProperties.Name="颜色代码" />
+                         AutomationProperties.Name="{x:Static locAa:Localization.ColorCodeName}" />
             </StackPanel>
         </StackPanel>
 
         <CheckBox x:Name="NotifyCheck"
-                  Content="执行时发送提醒通知" />
+                  Content="{x:Static locAa:Localization.NotifyOnExecuteDetailed}" />
 
         <ci:InlineNote x:Name="Note" />
     </StackPanel>

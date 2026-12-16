@@ -1,0 +1,675 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="CronTabMinute" xml:space="preserve">
+    <value>Min</value>
+  </data>
+  <data name="CronTabHourly" xml:space="preserve">
+    <value>Hourly</value>
+  </data>
+  <data name="CronTabDaily" xml:space="preserve">
+    <value>Daily</value>
+  </data>
+  <data name="CronTabWeekly" xml:space="preserve">
+    <value>Weekly</value>
+  </data>
+  <data name="CronTabYearly" xml:space="preserve">
+    <value>Yearly</value>
+  </data>
+  <data name="CronEveryPrefix" xml:space="preserve">
+    <value>Every</value>
+  </data>
+  <data name="CronMinutesTriggerSuffix" xml:space="preserve">
+    <value>min</value>
+  </data>
+  <data name="CronHourPrefix" xml:space="preserve">
+    <value>At minute</value>
+  </data>
+  <data name="CronHourMinuteSuffix" xml:space="preserve">
+    <value>of each hour</value>
+  </data>
+  <data name="CronWeekDayHeader" xml:space="preserve">
+    <value>On days:</value>
+  </data>
+  <data name="CronQuickSelect" xml:space="preserve">
+    <value>Quick select</value>
+  </data>
+  <data name="CronWorkdays" xml:space="preserve">
+    <value>Weekdays</value>
+  </data>
+  <data name="CronWeekends" xml:space="preserve">
+    <value>Weekends</value>
+  </data>
+  <data name="CronEveryDay" xml:space="preserve">
+    <value>Every day</value>
+  </data>
+  <data name="CronDateLabel" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="CronRepeatYearly" xml:space="preserve">
+    <value>Repeats yearly</value>
+  </data>
+  <data name="CronLeapDayHint" xml:space="preserve">
+    <value>Feb 29 only occurs in leap years (about once every 4 years).</value>
+  </data>
+  <data name="CronTimeLabel" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="CronExpressionLabel" xml:space="preserve">
+    <value>Cron expression</value>
+  </data>
+  <data name="CronDayWeekBothNotice" xml:space="preserve">
+    <value>Both day and weekday must match (e.g. the 13th and Friday only triggers on Friday the 13th).</value>
+  </data>
+  <data name="CronKeepExpression" xml:space="preserve">
+    <value>Keep expression</value>
+  </data>
+  <data name="CronUseQuickSetup" xml:space="preserve">
+    <value>Use quick setup</value>
+  </data>
+  <data name="CronNoPreviewHint" xml:space="preserve">
+    <value>No upcoming triggers to preview</value>
+  </data>
+  <data name="CronUndoReplace" xml:space="preserve">
+    <value>Undo replace</value>
+  </data>
+  <data name="CronRevertChanges" xml:space="preserve">
+    <value>Revert</value>
+  </data>
+  <data name="CronCopyExpressionTip" xml:space="preserve">
+    <value>Copy expression</value>
+  </data>
+  <data name="CronChipMinutesFmt" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="CronChipOnTheHour" xml:space="preserve">
+    <value>:00</value>
+  </data>
+  <data name="CronChipMinutesOfHourFmt" xml:space="preserve">
+    <value>:{0}</value>
+  </data>
+  <data name="WeekdayShortMon" xml:space="preserve">
+    <value>Mon</value>
+  </data>
+  <data name="WeekdayShortTue" xml:space="preserve">
+    <value>Tue</value>
+  </data>
+  <data name="WeekdayShortWed" xml:space="preserve">
+    <value>Wed</value>
+  </data>
+  <data name="WeekdayShortThu" xml:space="preserve">
+    <value>Thu</value>
+  </data>
+  <data name="WeekdayShortFri" xml:space="preserve">
+    <value>Fri</value>
+  </data>
+  <data name="WeekdayShortSat" xml:space="preserve">
+    <value>Sat</value>
+  </data>
+  <data name="WeekdayShortSun" xml:space="preserve">
+    <value>Sun</value>
+  </data>
+  <data name="CronErrorPrefix" xml:space="preserve">
+    <value>Invalid expression: </value>
+  </data>
+  <data name="CronErrorUnrecognized" xml:space="preserve">
+    <value>unrecognized syntax</value>
+  </data>
+  <data name="CronErrorFallbackRunningFmt" xml:space="preserve">
+    <value>Still running last valid config: {0}</value>
+  </data>
+  <data name="CronErrorWontTrigger" xml:space="preserve">
+    <value>This trigger won't fire until fixed</value>
+  </data>
+  <data name="CronErrorWontTriggerPeriod" xml:space="preserve">
+    <value>This trigger won't fire until fixed.</value>
+  </data>
+  <data name="CronMinuteResetsWarningFmt" xml:space="preserve">
+    <value>Resets every hour. After :{0}, the next run is at :00 ({1} min later).</value>
+  </data>
+  <data name="CronSummaryInvalid" xml:space="preserve">
+    <value>Invalid expression</value>
+  </data>
+  <data name="CronPreviewTitle" xml:space="preserve">
+    <value>Next 3 runs</value>
+  </data>
+  <data name="CronPreviewTitleFallback" xml:space="preserve">
+    <value>Next 3 runs (last valid config)</value>
+  </data>
+  <data name="CronPendingReplaceFmt" xml:space="preserve">
+    <value>Quick setup cannot represent this expression. Switch to "{0}"?</value>
+  </data>
+  <data name="CronReturnQuickSetup" xml:space="preserve">
+    <value>Quick setup</value>
+  </data>
+  <data name="CronEditManually" xml:space="preserve">
+    <value>Edit expression</value>
+  </data>
+  <data name="CronPreviewDateFormat" xml:space="preserve">
+    <value>MMM d, ddd</value>
+  </data>
+  <data name="CronNextDateTimeFormat" xml:space="preserve">
+    <value>MMM d, HH:mm</value>
+  </data>
+  <data name="CronSpanDaysFmt" xml:space="preserve">
+    <value>{0}d</value>
+  </data>
+  <data name="CronSpanHoursMinutesFmt" xml:space="preserve">
+    <value>{0}h {1}m</value>
+  </data>
+  <data name="CronSpanMinutesFmt" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="CronSpanSecondsFmt" xml:space="preserve">
+    <value>{0}s</value>
+  </data>
+  <data name="CronNextTextFmt" xml:space="preserve">
+    <value>Next run: {0} (in {1})</value>
+  </data>
+  <data name="CronRelSecondsFmt" xml:space="preserve">
+    <value>in {0}s</value>
+  </data>
+  <data name="CronRelMinutesFmt" xml:space="preserve">
+    <value>in {0} min</value>
+  </data>
+  <data name="CronRelHoursFmt" xml:space="preserve">
+    <value>in ~{0}h</value>
+  </data>
+  <data name="CronRelDaysFmt" xml:space="preserve">
+    <value>in {0}d</value>
+  </data>
+  <data name="CronFieldSecond" xml:space="preserve">
+    <value>Sec</value>
+  </data>
+  <data name="CronFieldMinute" xml:space="preserve">
+    <value>Min</value>
+  </data>
+  <data name="CronFieldHour" xml:space="preserve">
+    <value>Hour</value>
+  </data>
+  <data name="CronFieldDay" xml:space="preserve">
+    <value>Day</value>
+  </data>
+  <data name="CronFieldMonth" xml:space="preserve">
+    <value>Mon</value>
+  </data>
+  <data name="CronFieldWeekday" xml:space="preserve">
+    <value>Week</value>
+  </data>
+  <data name="CronFieldYear" xml:space="preserve">
+    <value>Year</value>
+  </data>
+  <data name="CronErrQuestionMark" xml:space="preserve">
+    <value>"?" is only valid in Day or Week</value>
+  </data>
+  <data name="CronErrStepInteger" xml:space="preserve">
+    <value>step must be a positive integer</value>
+  </data>
+  <data name="CronErrBadRange" xml:space="preserve">
+    <value>invalid range syntax</value>
+  </data>
+  <data name="CronErrUnrecognizedTokenFmt" xml:space="preserve">
+    <value>"{0}" is unrecognized</value>
+  </data>
+  <data name="CronErrOutOfRangeFmt" xml:space="preserve">
+    <value>{0} is out of range ({1}-{2})</value>
+  </data>
+  <data name="CronErrRangeStartGreater" xml:space="preserve">
+    <value>range start exceeds end</value>
+  </data>
+  <data name="CronErrEmpty" xml:space="preserve">
+    <value>expression is empty</value>
+  </data>
+  <data name="CronErrUnknownMacroFmt" xml:space="preserve">
+    <value>unknown macro "{0}"</value>
+  </data>
+  <data name="CronErrSegmentCountFmt" xml:space="preserve">
+    <value>expected 5 fields (min hour day mon week), got {0}</value>
+  </data>
+  <data name="CronErrSegmentDetailFmt" xml:space="preserve">
+    <value>field {0} ({1}): {2}</value>
+  </data>
+  <data name="CronPartNeedsFix" xml:space="preserve">
+    <value>Needs fix</value>
+  </data>
+  <data name="CronDescEveryMinute" xml:space="preserve">
+    <value>Every minute</value>
+  </data>
+  <data name="CronDescEveryNMinutesFmt" xml:space="preserve">
+    <value>Every {0} min</value>
+  </data>
+  <data name="CronDescHourlyOnHour" xml:space="preserve">
+    <value>Hourly at :00</value>
+  </data>
+  <data name="CronDescHourlyAtMinFmt" xml:space="preserve">
+    <value>Hourly at :{0:00}</value>
+  </data>
+  <data name="CronDescDailyAtFmt" xml:space="preserve">
+    <value>Daily at {0}</value>
+  </data>
+  <data name="CronDescWeeklyAtFmt" xml:space="preserve">
+    <value>{0} at {1}</value>
+  </data>
+  <data name="CronDescYearlyAtFmt" xml:space="preserve">
+    <value>Yearly on {0}/{1} at {2}</value>
+  </data>
+  <data name="CronHeadlineEveryMinFmt" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="CronHeadlineWithSpaceFmt" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="CronHeadlineTightFmt" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="CronFieldEveryFmt" xml:space="preserve">
+    <value>Every {0}</value>
+  </data>
+  <data name="CronFieldStepFmt" xml:space="preserve">
+    <value>Every {0} {1}</value>
+  </data>
+  <data name="CronFieldListFmt" xml:space="preserve">
+    <value>{1} {0}</value>
+  </data>
+  <data name="CronFieldAdvanced" xml:space="preserve">
+    <value>Advanced</value>
+  </data>
+  <data name="CronListJoiner" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="CronWeekNameSun" xml:space="preserve">
+    <value>Sun</value>
+  </data>
+  <data name="CronWeekNameMon" xml:space="preserve">
+    <value>Mon</value>
+  </data>
+  <data name="CronWeekNameTue" xml:space="preserve">
+    <value>Tue</value>
+  </data>
+  <data name="CronWeekNameWed" xml:space="preserve">
+    <value>Wed</value>
+  </data>
+  <data name="CronWeekNameThu" xml:space="preserve">
+    <value>Thu</value>
+  </data>
+  <data name="CronWeekNameFri" xml:space="preserve">
+    <value>Fri</value>
+  </data>
+  <data name="CronWeekNameSat" xml:space="preserve">
+    <value>Sat</value>
+  </data>
+  <data name="CronWeekRangeFmt" xml:space="preserve">
+    <value>{0}-{1}</value>
+  </data>
+  <data name="CronWeekWorkdays" xml:space="preserve">
+    <value>Mon-Fri</value>
+  </data>
+  <data name="CronWeekWeekends" xml:space="preserve">
+    <value>Weekends</value>
+  </data>
+  <data name="CronWeekEachFmt" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="CronTimeEveryNSecondsFmt" xml:space="preserve">
+    <value>Every {0}s</value>
+  </data>
+  <data name="CronTimeHoursRangeMinFmt" xml:space="preserve">
+    <value>Every {2} min during {0}:00-{1}:59</value>
+  </data>
+  <data name="CronTimeHoursListMinFmt" xml:space="preserve">
+    <value>Every {1} min at hours {0}</value>
+  </data>
+  <data name="CronSentenceCustom" xml:space="preserve">
+    <value>Runs on custom schedule</value>
+  </data>
+  <data name="CronSentenceCustomShort" xml:space="preserve">
+    <value>Custom schedule</value>
+  </data>
+  <data name="CronSentenceAndWeekdayPrefix" xml:space="preserve">
+    <value> on </value>
+  </data>
+  <data name="CronSentenceWithScheduleFmt" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="HotkeyClickToRecord" xml:space="preserve">
+    <value>Click to record hotkey</value>
+  </data>
+  <data name="HotkeyPressKeys" xml:space="preserve">
+    <value>Press hotkey...</value>
+  </data>
+  <data name="HotkeyRecorderTip" xml:space="preserve">
+    <value>Click above to record a hotkey.
+Supports Ctrl/Alt/Shift/Win + key,
+or any single non-modifier key.</value>
+  </data>
+  <data name="HotkeyCurrentFmt" xml:space="preserve">
+    <value>Current hotkey: {0}</value>
+  </data>
+  <data name="HotkeyNotSet" xml:space="preserve">
+    <value>Not set</value>
+  </data>
+  <data name="HotkeySetFmt" xml:space="preserve">
+    <value>Set: {0}</value>
+  </data>
+  <data name="LongIdleMinutesLabel" xml:space="preserve">
+    <value>Idle duration (min):</value>
+  </data>
+  <data name="LongIdleDescription" xml:space="preserve">
+    <value>Triggers after no mouse or keyboard input for the set time.
+If revert is enabled, it reverts when input resumes.</value>
+  </data>
+  <data name="TimeStateOnClass" xml:space="preserve">
+    <value>Class</value>
+  </data>
+  <data name="TimeStateBreaking" xml:space="preserve">
+    <value>Break</value>
+  </data>
+  <data name="TimeStateAfterSchool" xml:space="preserve">
+    <value>After school</value>
+  </data>
+  <data name="PreTimePointBefore" xml:space="preserve">
+    <value>before</value>
+  </data>
+  <data name="PreTimePointFallbackTarget" xml:space="preserve">
+    <value>this time slot</value>
+  </data>
+  <data name="PreTimePointErrEmpty" xml:space="preserve">
+    <value>Please enter a duration.</value>
+  </data>
+  <data name="PreTimePointErrNegative" xml:space="preserve">
+    <value>Duration cannot be negative.</value>
+  </data>
+  <data name="PreTimePointWarnZeroFmt" xml:space="preserve">
+    <value>0s triggers right at {0}.</value>
+  </data>
+  <data name="PreTimePointWarnOverHourFmt" xml:space="preserve">
+    <value>Over 1 hour ahead; may precede the previous {0}.</value>
+  </data>
+  <data name="PreTimePointNoteFmt" xml:space="preserve">
+    <value>Triggers {1} before {0}.</value>
+  </data>
+  <data name="PreTimePointDescMinFmt" xml:space="preserve">
+    <value>{0:0} min</value>
+  </data>
+  <data name="PreTimePointDescSecFmt" xml:space="preserve">
+    <value>{0:0.##}s</value>
+  </data>
+  <data name="SignalPrefix" xml:space="preserve">
+    <value>When signal</value>
+  </data>
+  <data name="SignalNameWatermark" xml:space="preserve">
+    <value>Signal name</value>
+  </data>
+  <data name="SignalSuffix" xml:space="preserve">
+    <value>is received</value>
+  </data>
+  <data name="SignalSummaryEmpty" xml:space="preserve">
+    <value>On signal</value>
+  </data>
+  <data name="SignalSummaryFmt" xml:space="preserve">
+    <value>On signal "{0}"</value>
+  </data>
+  <data name="SignalWhitespaceWarn" xml:space="preserve">
+    <value>Leading or trailing spaces detected; senders must match exactly.</value>
+  </data>
+  <data name="SignalSendersFmt" xml:space="preserve">
+    <value>Sent by {0}</value>
+  </data>
+  <data name="SignalSenderQuoteFmt" xml:space="preserve">
+    <value>"{0}"</value>
+  </data>
+  <data name="SignalNoSenderWarn" xml:space="preserve">
+    <value>No automation currently sends this signal yet. Case-sensitive.</value>
+  </data>
+  <data name="TrayMenuHeaderWatermark" xml:space="preserve">
+    <value>(Menu item label)</value>
+  </data>
+  <data name="RevertCheckbox" xml:space="preserve">
+    <value>Revert</value>
+  </data>
+  <data name="UriPathSuffixLabel" xml:space="preserve">
+    <value>Trigger path suffix</value>
+  </data>
+  <data name="UriSuffixPlaceholder" xml:space="preserve">
+    <value>e.g. bell/ring or class-end</value>
+  </data>
+  <data name="UriExtractSuffix" xml:space="preserve">
+    <value>Extract suffix</value>
+  </data>
+  <data name="UriCopyRevertTip" xml:space="preserve">
+    <value>Copy full revert link</value>
+  </data>
+  <data name="UriCopyRevert" xml:space="preserve">
+    <value>Copy revert URI</value>
+  </data>
+  <data name="UriCopyRunTip" xml:space="preserve">
+    <value>Copy full trigger link</value>
+  </data>
+  <data name="UriCopy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="UriCopied" xml:space="preserve">
+    <value>Copied</value>
+  </data>
+  <data name="UriSummaryEmpty" xml:space="preserve">
+    <value>No URI suffix set</value>
+  </data>
+  <data name="UriEchoEmptyTitle" xml:space="preserve">
+    <value>Set a trigger path suffix</value>
+  </data>
+  <data name="UriEchoEmptyDescFmt" xml:space="preserve">
+    <value>Triggers when external apps or shortcuts open {0}…</value>
+  </data>
+  <data name="UriNoteEmpty" xml:space="preserve">
+    <value>Supports multi-segment paths (e.g. classroom/bell). Case-sensitive.</value>
+  </data>
+  <data name="UriSummaryInvalid" xml:space="preserve">
+    <value>Invalid URI path</value>
+  </data>
+  <data name="UriEchoPrefixTitle" xml:space="preserve">
+    <value>Enter only the suffix, not the full URI</value>
+  </data>
+  <data name="UriEchoDraftUnsaved" xml:space="preserve">
+    <value>Draft not saved; existing config unchanged</value>
+  </data>
+  <data name="UriPrefixOnlyNotice" xml:space="preserve">
+    <value>Full URI prefix detected. Enter only the custom suffix after it.</value>
+  </data>
+  <data name="UriPrefixExtractableNoticeFmt" xml:space="preserve">
+    <value>Full URI detected. Extract suffix "{0}".</value>
+  </data>
+  <data name="UriEchoFixHint" xml:space="preserve">
+    <value>Draft not saved; applies once fixed</value>
+  </data>
+  <data name="UriNoteInvalidChars" xml:space="preserve">
+    <value>Suffix cannot contain spaces, ?, #, or leading/trailing /.</value>
+  </data>
+  <data name="UriSummaryValidFmt" xml:space="preserve">
+    <value>URI: {0}</value>
+  </data>
+  <data name="UriEchoValidTitleFmt" xml:space="preserve">
+    <value>Triggers on "{0}"</value>
+  </data>
+  <data name="UriEchoValidDescFmt" xml:space="preserve">
+    <value>Run URI: {0}</value>
+  </data>
+  <data name="UriNoteRevertFmt" xml:space="preserve">
+    <value>To trigger revert via link, open: {0}</value>
+  </data>
+  <data name="UriErrWhitespace" xml:space="preserve">
+    <value>Suffix cannot contain spaces or line breaks</value>
+  </data>
+  <data name="UriErrQueryOrFragment" xml:space="preserve">
+    <value>Suffix cannot contain ? or # (queries and fragments are ignored)</value>
+  </data>
+  <data name="UriErrSlashes" xml:space="preserve">
+    <value>Do not start/end with / or use consecutive slashes</value>
+  </data>
+  <data name="UriErrBackslash" xml:space="preserve">
+    <value>Use forward slashes (/) instead of backslashes</value>
+  </data>
+  <data name="UsbOnlyStorageLabel" xml:space="preserve">
+    <value>USB drives only</value>
+  </data>
+  <data name="UsbOnlyStorageHint" xml:space="preserve">
+    <value>Trigger only when a USB flash drive is plugged in.</value>
+  </data>
+  <data name="WeatherFuzzyMatch" xml:space="preserve">
+    <value>Similar weather</value>
+  </data>
+  <data name="WeatherFuzzyMatchTip" xml:space="preserve">
+    <value>When enabled, broad categories like Rain or Snow automatically match all specific variants (e.g. Light Rain, Moderate Snow).</value>
+  </data>
+  <data name="RainStart" xml:space="preserve">
+    <value>Starts</value>
+  </data>
+  <data name="RainEnd" xml:space="preserve">
+    <value>Ends</value>
+  </data>
+  <data name="MinutesSuffix" xml:space="preserve">
+    <value>min</value>
+  </data>
+  <data name="Sunrise" xml:space="preserve">
+    <value>Sunrise</value>
+  </data>
+  <data name="Sunset" xml:space="preserve">
+    <value>Sunset</value>
+  </data>
+  <data name="TimeStateNone" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="TimeStatePreparingUnavailable" xml:space="preserve">
+    <value>Preparing (unavailable)</value>
+  </data>
+  <data name="TimeStateAfterSchoolEnded" xml:space="preserve">
+    <value>After school</value>
+  </data>
+  <data name="WindowNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="WindowMaximized" xml:space="preserve">
+    <value>Maximized</value>
+  </data>
+  <data name="WindowMinimized" xml:space="preserve">
+    <value>Minimized</value>
+  </data>
+  <data name="WindowFullscreen" xml:space="preserve">
+    <value>Fullscreen</value>
+  </data>
+</root>

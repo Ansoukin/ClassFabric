@@ -5,6 +5,7 @@ using System.Runtime.InteropServices;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Threading;
+using ClassIsland.Assets.Localization.Controls.AutomationActions;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Models.Actions.SystemTools;
 
@@ -42,9 +43,9 @@ public class SimulateKeyboardSettingsControl : ActionSettingsControlBase<Keyboar
         var panel = new StackPanel { Spacing = 10, Margin = new(10) };
         var buttonPanel = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10 };
 
-        _startButton = new Button { Content = "开始录制键盘输入", Width = 150 };
+        _startButton = new Button { Content = Localization.StartRecordKeyboard, Width = 150 };
         _startButton.Click += (_, _) => StartRecording();
-        _stopButton = new Button { Content = "结束录制", Width = 100, IsVisible = false };
+        _stopButton = new Button { Content = Localization.StopRecordingBtn, Width = 100, IsVisible = false };
         _stopButton.Click += (_, _) => StopRecording();
         buttonPanel.Children.Add(_startButton);
         buttonPanel.Children.Add(_stopButton);
@@ -56,27 +57,27 @@ public class SimulateKeyboardSettingsControl : ActionSettingsControlBase<Keyboar
 
         var editor = new StackPanel { Spacing = 6 };
         _typeBox = new ComboBox { ItemsSource = Enum.GetValues<KeyboardAction.ActionType>(), SelectedIndex = 0, MinWidth = 120 };
-        _keyCodeBox = new TextBox { PlaceholderText = "虚拟键码", Width = 90 };
-        _keyNameBox = new TextBox { PlaceholderText = "按键名称", Width = 120 };
-        _intervalBox = new TextBox { PlaceholderText = "延迟(ms)", Width = 90 };
+        _keyCodeBox = new TextBox { PlaceholderText = Localization.VirtualKeyCodePlaceholder, Width = 90 };
+        _keyNameBox = new TextBox { PlaceholderText = Localization.KeyNamePlaceholder, Width = 120 };
+        _intervalBox = new TextBox { PlaceholderText = Localization.DelayPlaceholder, Width = 90 };
         var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
-        row.Children.Add(new TextBlock { Text = "操作", VerticalAlignment = VerticalAlignment.Center });
+        row.Children.Add(new TextBlock { Text = Localization.ActionTypeLabel, VerticalAlignment = VerticalAlignment.Center });
         row.Children.Add(_typeBox);
-        row.Children.Add(new TextBlock { Text = "键码", VerticalAlignment = VerticalAlignment.Center });
+        row.Children.Add(new TextBlock { Text = Localization.KeyCodeLabel, VerticalAlignment = VerticalAlignment.Center });
         row.Children.Add(_keyCodeBox);
-        row.Children.Add(new TextBlock { Text = "名称", VerticalAlignment = VerticalAlignment.Center });
+        row.Children.Add(new TextBlock { Text = Localization.NameLabel, VerticalAlignment = VerticalAlignment.Center });
         row.Children.Add(_keyNameBox);
-        row.Children.Add(new TextBlock { Text = "延迟", VerticalAlignment = VerticalAlignment.Center });
+        row.Children.Add(new TextBlock { Text = Localization.DelayLabel, VerticalAlignment = VerticalAlignment.Center });
         row.Children.Add(_intervalBox);
         editor.Children.Add(row);
 
         var editButtons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
-        AddButton(editButtons, "应用修改", ApplySelectedAction);
-        AddButton(editButtons, "新增", AddActionFromEditor);
-        AddButton(editButtons, "删除", DeleteSelectedAction);
+        AddButton(editButtons, Localization.ApplyChanges, ApplySelectedAction);
+        AddButton(editButtons, Localization.AddButton, AddActionFromEditor);
+        AddButton(editButtons, Localization.DeleteButton, DeleteSelectedAction);
         editor.Children.Add(editButtons);
         panel.Children.Add(editor);
-        _notifyCheckBox = new CheckBox { Content = "当执行时发出提醒" };
+        _notifyCheckBox = new CheckBox { Content = Localization.NotifyOnExecute };
         _notifyCheckBox.IsCheckedChanged += (s, e) => { Settings.NotifyOnExecute = _notifyCheckBox.IsChecked ?? false; };
         panel.Children.Add(_notifyCheckBox);
 
@@ -86,7 +87,7 @@ public class SimulateKeyboardSettingsControl : ActionSettingsControlBase<Keyboar
         if (!OperatingSystem.IsWindows())
         {
             _startButton.IsEnabled = false;
-            ToolTip.SetTip(_startButton, "录制功能仅在 Windows 上可用");
+            ToolTip.SetTip(_startButton, Localization.RecordingWindowsOnlyTip);
         }
     }
 

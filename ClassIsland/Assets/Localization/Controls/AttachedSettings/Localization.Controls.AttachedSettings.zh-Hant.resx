@@ -1,0 +1,282 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ControlNameAfterSchoolNotification" xml:space="preserve">
+    <value>放學提醒設定</value>
+  </data>
+  <data name="ControlNameClassNotification" xml:space="preserve">
+    <value>上課提醒設定</value>
+  </data>
+  <data name="ControlNameLessonControl" xml:space="preserve">
+    <value>課程顯示設定</value>
+  </data>
+  <data name="ControlNameRealtimeNotification" xml:space="preserve">
+    <value>即時通知設定</value>
+  </data>
+  <data name="ControlNameWeatherNotification" xml:space="preserve">
+    <value>天氣提醒設定</value>
+  </data>
+  <data name="EnableAfterSchoolNotification" xml:space="preserve">
+    <value>啟用放學提醒。</value>
+  </data>
+  <data name="AfterSchoolNotificationText" xml:space="preserve">
+    <value>放學提醒文字</value>
+  </data>
+  <data name="TabPreparingClass" xml:space="preserve">
+    <value>準備上課</value>
+  </data>
+  <data name="TabClassOn" xml:space="preserve">
+    <value>上課</value>
+  </data>
+  <data name="TabBreak" xml:space="preserve">
+    <value>課間休息</value>
+  </data>
+  <data name="TabDisplay" xml:space="preserve">
+    <value>顯示</value>
+  </data>
+  <data name="EnablePreparingNotification" xml:space="preserve">
+    <value>啟用準備上課提醒。</value>
+  </data>
+  <data name="SecondsUnit" xml:space="preserve">
+    <value>秒</value>
+  </data>
+  <data name="PreparingNotifyTime" xml:space="preserve">
+    <value>準備上課提醒時間</value>
+  </data>
+  <data name="PreparingMaskText" xml:space="preserve">
+    <value>準備上課遮罩文字</value>
+  </data>
+  <data name="PreparingNotifyText" xml:space="preserve">
+    <value>準備上課提醒文字</value>
+  </data>
+  <data name="DisabledWatermark" xml:space="preserve">
+    <value>（停用）</value>
+  </data>
+  <data name="EnableClassOnNotification" xml:space="preserve">
+    <value>啟用上課提醒。</value>
+  </data>
+  <data name="ClassOnMaskText" xml:space="preserve">
+    <value>上課遮罩文字</value>
+  </data>
+  <data name="EnableClassOffNotification" xml:space="preserve">
+    <value>啟用下課提醒。</value>
+  </data>
+  <data name="ClassOffNotifyText" xml:space="preserve">
+    <value>下課提醒文字</value>
+  </data>
+  <data name="ShowClassTime" xml:space="preserve">
+    <value>顯示課程起止時間</value>
+  </data>
+  <data name="ShowTeacherName" xml:space="preserve">
+    <value>顯示教師姓名</value>
+  </data>
+  <data name="ShowLocation" xml:space="preserve">
+    <value>顯示上課地點</value>
+  </data>
+  <data name="ShowExtraInfoOnTimePoint" xml:space="preserve">
+    <value>顯示時間點附加資訊</value>
+  </data>
+  <data name="ExtraInfoToDisplay" xml:space="preserve">
+    <value>要顯示的附加資訊</value>
+  </data>
+  <data name="ExtraInfoDuration" xml:space="preserve">
+    <value>時間點持續時間</value>
+  </data>
+  <data name="ExtraInfoElapsedOverDuration" xml:space="preserve">
+    <value>經過時間/持續時間</value>
+  </data>
+  <data name="ExtraInfoRemainingOverDuration" xml:space="preserve">
+    <value>剩餘時間/持續時間</value>
+  </data>
+  <data name="ExtraInfoElapsedPercent" xml:space="preserve">
+    <value>經過時間百分比</value>
+  </data>
+  <data name="ExtraInfoRemainingTime" xml:space="preserve">
+    <value>剩餘時間</value>
+  </data>
+  <data name="ExtraInfoCountdown" xml:space="preserve">
+    <value>倒數計時</value>
+  </data>
+  <data name="ShowExactCountdownDuration" xml:space="preserve">
+    <value>顯示精確倒數計時時長</value>
+  </data>
+  <data name="RemainingPrefix" xml:space="preserve">
+    <value>剩餘</value>
+  </data>
+  <data name="SecondsSuffixWhen" xml:space="preserve">
+    <value>秒時</value>
+  </data>
+  <data name="TimePointEndCountdown" xml:space="preserve">
+    <value>時間點結束倒數計時</value>
+  </data>
+  <data name="UseFuzzyCountdown" xml:space="preserve">
+    <value>使用模糊倒數計時</value>
+  </data>
+  <data name="ShowCurrentLessonOnly" xml:space="preserve">
+    <value>上課時僅顯示目前課程</value>
+  </data>
+  <data name="TabUpcomingClass" xml:space="preserve">
+    <value>即將上課</value>
+  </data>
+  <data name="TabCurrentClassInfo" xml:space="preserve">
+    <value>課程持續資訊</value>
+  </data>
+  <data name="EnableUpcomingRealtimeNotification" xml:space="preserve">
+    <value>啟用即將上課即時通知</value>
+  </data>
+  <data name="LeadTime" xml:space="preserve">
+    <value>提前提醒時長</value>
+  </data>
+  <data name="MinutesUnit" xml:space="preserve">
+    <value>分鐘</value>
+  </data>
+  <data name="DisplayedContent" xml:space="preserve">
+    <value>顯示的內容</value>
+  </data>
+  <data name="ContentSubjectName" xml:space="preserve">
+    <value>課程名稱</value>
+  </data>
+  <data name="ContentTimeRange" xml:space="preserve">
+    <value>持續時間</value>
+  </data>
+  <data name="ContentLocation" xml:space="preserve">
+    <value>上課地點</value>
+  </data>
+  <data name="ContentTeacherName" xml:space="preserve">
+    <value>上課教師</value>
+  </data>
+  <data name="EnableCurrentClassRealtimeNotification" xml:space="preserve">
+    <value>啟用課程持續即時通知</value>
+  </data>
+  <data name="AlertShowMode" xml:space="preserve">
+    <value>氣象預警提醒模式</value>
+  </data>
+  <data name="ForecastShowMode" xml:space="preserve">
+    <value>天氣預報提醒模式</value>
+  </data>
+  <data name="ModeDisableHere" xml:space="preserve">
+    <value>在此處停用</value>
+  </data>
+  <data name="ModeEnableHere" xml:space="preserve">
+    <value>在此處啟用</value>
+  </data>
+  <data name="ModeInheritGlobal" xml:space="preserve">
+    <value>繼承全域設定</value>
+  </data>
+</root>

@@ -6,6 +6,7 @@
                                 xmlns:local="using:ClassIsland.Controls.AttachedSettingsControls"
                                 xmlns:attachedSettings="using:ClassIsland.Models.AttachedSettings"
                                 xmlns:fa="using:FluentAvalonia.UI.Controls"
+                                xmlns:locAtt="using:ClassIsland.Assets.Localization.Controls.AttachedSettings"
                                 x:DataType="local:RealtimeNotificationAttachedSettingsControl"
                                 x:CompileBindings="True">
     <UserControl.Styles>
@@ -17,37 +18,37 @@
                 DataContext="{Binding $parent[local:RealtimeNotificationAttachedSettingsControl].Settings}"
                 x:DataType="attachedSettings:RealtimeNotificationAttachedSettings">
         <TabControl Classes="compact" Padding="0">
-            <TabItem Header="即将上课">
+            <TabItem Header="{x:Static locAtt:Localization.TabUpcomingClass}">
                 <StackPanel Spacing="4">
-                    <CheckBox Content="启用即将上课实时通知"
+                    <CheckBox Content="{x:Static locAtt:Localization.EnableUpcomingRealtimeNotification}"
                               IsChecked="{Binding IsUpcomingClassRealtimeNotificationEnabled, Mode=TwoWay}" />
-                    <ci:Field Label="提前提醒时长" Suffix="分钟">
+                    <ci:Field Label="{x:Static locAtt:Localization.LeadTime}" Suffix="{x:Static locAtt:Localization.MinutesUnit}">
                         <fa:FANumberBox Minimum="0" Maximum="1440" SmallChange="1" LargeChange="10"
                                          SpinButtonPlacementMode="Compact"
                                          Value="{Binding UpcomingClassRealtimeNotificationLeadMinutes, Mode=TwoWay, Converter={x:Static ci:NotNaNConverter.Instance}}" />
                     </ci:Field>
-                    <ci:Field Label="显示的内容">
+                    <ci:Field Label="{x:Static locAtt:Localization.DisplayedContent}">
                         <WrapPanel>
-                            <CheckBox Content="课程名" IsChecked="{Binding UpcomingClassRealtimeNotificationShowSubjectName, Mode=TwoWay}" />
-                            <CheckBox Content="剩余时间" IsChecked="{Binding UpcomingClassRealtimeNotificationShowRemainingTime, Mode=TwoWay}" />
-                            <CheckBox Content="持续时间" IsChecked="{Binding UpcomingClassRealtimeNotificationShowTimeRange, Mode=TwoWay}" />
-                            <CheckBox Content="上课地点" IsChecked="{Binding UpcomingClassRealtimeNotificationShowLocation, Mode=TwoWay}" />
-                            <CheckBox Content="上课教师" IsChecked="{Binding UpcomingClassRealtimeNotificationShowTeacherName, Mode=TwoWay}" />
+                            <CheckBox Content="{x:Static locAtt:Localization.ContentSubjectName}" IsChecked="{Binding UpcomingClassRealtimeNotificationShowSubjectName, Mode=TwoWay}" />
+                            <CheckBox Content="{x:Static locAtt:Localization.ExtraInfoRemainingTime}" IsChecked="{Binding UpcomingClassRealtimeNotificationShowRemainingTime, Mode=TwoWay}" />
+                            <CheckBox Content="{x:Static locAtt:Localization.ContentTimeRange}" IsChecked="{Binding UpcomingClassRealtimeNotificationShowTimeRange, Mode=TwoWay}" />
+                            <CheckBox Content="{x:Static locAtt:Localization.ContentLocation}" IsChecked="{Binding UpcomingClassRealtimeNotificationShowLocation, Mode=TwoWay}" />
+                            <CheckBox Content="{x:Static locAtt:Localization.ContentTeacherName}" IsChecked="{Binding UpcomingClassRealtimeNotificationShowTeacherName, Mode=TwoWay}" />
                         </WrapPanel>
                     </ci:Field>
                 </StackPanel>
             </TabItem>
-            <TabItem Header="课程持续信息">
+            <TabItem Header="{x:Static locAtt:Localization.TabCurrentClassInfo}">
                 <StackPanel Spacing="4">
-                    <CheckBox Content="启用课程持续实时通知"
+                    <CheckBox Content="{x:Static locAtt:Localization.EnableCurrentClassRealtimeNotification}"
                               IsChecked="{Binding IsCurrentClassRealtimeNotificationEnabled, Mode=TwoWay}" />
-                    <ci:Field Label="显示的内容">
+                    <ci:Field Label="{x:Static locAtt:Localization.DisplayedContent}">
                         <WrapPanel>
-                            <CheckBox Content="课程名" IsChecked="{Binding CurrentClassRealtimeNotificationShowSubjectName, Mode=TwoWay}" />
-                            <CheckBox Content="剩余时间" IsChecked="{Binding CurrentClassRealtimeNotificationShowRemainingTime, Mode=TwoWay}" />
-                            <CheckBox Content="持续时间" IsChecked="{Binding CurrentClassRealtimeNotificationShowTimeRange, Mode=TwoWay}" />
-                            <CheckBox Content="上课地点" IsChecked="{Binding CurrentClassRealtimeNotificationShowLocation, Mode=TwoWay}" />
-                            <CheckBox Content="上课教师" IsChecked="{Binding CurrentClassRealtimeNotificationShowTeacherName, Mode=TwoWay}" />
+                            <CheckBox Content="{x:Static locAtt:Localization.ContentSubjectName}" IsChecked="{Binding CurrentClassRealtimeNotificationShowSubjectName, Mode=TwoWay}" />
+                            <CheckBox Content="{x:Static locAtt:Localization.ExtraInfoRemainingTime}" IsChecked="{Binding CurrentClassRealtimeNotificationShowRemainingTime, Mode=TwoWay}" />
+                            <CheckBox Content="{x:Static locAtt:Localization.ContentTimeRange}" IsChecked="{Binding CurrentClassRealtimeNotificationShowTimeRange, Mode=TwoWay}" />
+                            <CheckBox Content="{x:Static locAtt:Localization.ContentLocation}" IsChecked="{Binding CurrentClassRealtimeNotificationShowLocation, Mode=TwoWay}" />
+                            <CheckBox Content="{x:Static locAtt:Localization.ContentTeacherName}" IsChecked="{Binding CurrentClassRealtimeNotificationShowTeacherName, Mode=TwoWay}" />
                         </WrapPanel>
                     </ci:Field>
                 </StackPanel>

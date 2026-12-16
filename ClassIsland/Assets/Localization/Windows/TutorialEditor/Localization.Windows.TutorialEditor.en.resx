@@ -157,28 +157,28 @@
     <value>Content</value>
   </data>
   <data name="HeroImage" xml:space="preserve">
-    <value>Header Graph</value>
+    <value>Hero Image</value>
   </data>
   <data name="WatermarkDisabled" xml:space="preserve">
     <value>(Disabled)</value>
   </data>
   <data name="Icon" xml:space="preserve">
-    <value>Icons</value>
+    <value>Icon</value>
   </data>
   <data name="TargetSelectorLabel" xml:space="preserve">
-    <value>Destination Control Selector</value>
+    <value>Target Control Selector</value>
   </data>
   <data name="TeachingTipPlacement" xml:space="preserve">
-    <value>Tutorial Flow Mode</value>
+    <value>Tip Placement</value>
   </data>
   <data name="PointToTarget" xml:space="preserve">
-    <value>Targeting Target</value>
+    <value>Point to target</value>
   </data>
   <data name="HighlightTarget" xml:space="preserve">
     <value>Highlight target</value>
   </data>
   <data name="ModalTarget" xml:space="preserve">
-    <value>Makes the goal mockwise</value>
+    <value>Make target modal</value>
   </data>
   <data name="WaitForNextCommand" xml:space="preserve">
     <value>Waiting for external push</value>
@@ -214,7 +214,7 @@
     <value>Edit Script…</value>
   </data>
   <data name="FileMenu" xml:space="preserve">
-    <value>Documentation</value>
+    <value>File</value>
   </data>
   <data name="Open" xml:space="preserve">
     <value>Open…</value>
@@ -226,7 +226,7 @@
     <value>Save as…</value>
   </data>
   <data name="ChapterInfo" xml:space="preserve">
-    <value>Book section information…</value>
+    <value>Chapter info…</value>
   </data>
   <data name="RunMenu" xml:space="preserve">
     <value>Run</value>
@@ -262,7 +262,7 @@
     <value>Unable to open selected tutorial file.</value>
   </data>
   <data name="OpenedToast" xml:space="preserve">
-    <value>On {0}</value>
+    <value>Opened {0}</value>
   </data>
   <data name="ReplacedGroupToast" xml:space="preserve">
     <value>Replaced the tutorial group with ID {0} and enabled hot reload.</value>
@@ -329,5 +329,32 @@
   </data>
   <data name="LuaTutorialScript" xml:space="preserve">
     <value>Lua tutorial script</value>
+  </data>
+  <data name="ActionKindNone" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="ActionKindNextSentence" xml:space="preserve">
+    <value>Next sentence</value>
+  </data>
+  <data name="ActionKindPreviousSentence" xml:space="preserve">
+    <value>Previous sentence</value>
+  </data>
+  <data name="ActionKindNextParagraph" xml:space="preserve">
+    <value>Next paragraph</value>
+  </data>
+  <data name="ActionKindPreviousParagraph" xml:space="preserve">
+    <value>Previous paragraph</value>
+  </data>
+  <data name="ActionKindJumpParagraph" xml:space="preserve">
+    <value>Jump to paragraph</value>
+  </data>
+  <data name="ActionKindStop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="ActionKindInvokeActionSet" xml:space="preserve">
+    <value>Run action</value>
+  </data>
+  <data name="ActionKindInvokeUri" xml:space="preserve">
+    <value>Open URI</value>
   </data>
 </root>

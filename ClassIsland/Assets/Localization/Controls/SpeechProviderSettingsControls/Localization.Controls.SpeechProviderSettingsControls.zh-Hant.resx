@@ -192,4 +192,28 @@
   <data name="EdgeTtsSpeaker" xml:space="preserve">
     <value>EdgeTTS說話人</value>
   </data>
+  <data name="PresetPaimon" xml:space="preserve">
+    <value>派蒙（原神）</value>
+  </data>
+  <data name="PresetKlee" xml:space="preserve">
+    <value>可莉（原神）</value>
+  </data>
+  <data name="PresetAyaka" xml:space="preserve">
+    <value>神里綾華（原神）</value>
+  </data>
+  <data name="PresetElysia" xml:space="preserve">
+    <value>愛莉希雅（崩壞3）</value>
+  </data>
+  <data name="PresetZhongli" xml:space="preserve">
+    <value>鍾離（原神）</value>
+  </data>
+  <data name="PresetFirefly" xml:space="preserve">
+    <value>流螢（崩壞：星穹鐵道）</value>
+  </data>
+  <data name="PresetGaokaoMale" xml:space="preserve">
+    <value>高考聽力男聲</value>
+  </data>
+  <data name="PresetMarch7th" xml:space="preserve">
+    <value>三月七（崩壞：星穹鐵道）</value>
+  </data>
 </root>

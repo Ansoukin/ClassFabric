@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using Avalonia.Controls.Selection;
 using Avalonia.Threading;
+using ClassIsland.Assets.Localization.Controls.AutomationTriggers;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Models.Automation.Triggers;
 using ClassIsland.Services.Automation.Triggers;
@@ -43,10 +44,24 @@ public class CronEditorViewModel : ObservableObject
     private List<int> _days = [1, 2, 3, 4, 5];
 
     public IReadOnlyList<Chip> MinutePresets { get; } =
-        new[] { 1, 5, 10, 15, 20, 30 }.Select(x => new Chip(x, $"{x} 分钟")).ToList();
+        new[] { 1, 5, 10, 15, 20, 30 }.Select(x => new Chip(x, string.Format(Localization.CronChipMinutesFmt, x))).ToList();
     public IReadOnlyList<Chip> HourPresets { get; } =
-        [new(0, "整点"), new(15, "15 分"), new(30, "30 分"), new(45, "45 分")];
-    public IReadOnlyList<Chip> WeekDays { get; } = [new(1, "一"), new(2, "二"), new(3, "三"), new(4, "四"), new(5, "五"), new(6, "六"), new(0, "日")];
+    [
+        new(0, Localization.CronChipOnTheHour),
+        new(15, string.Format(Localization.CronChipMinutesOfHourFmt, 15)),
+        new(30, string.Format(Localization.CronChipMinutesOfHourFmt, 30)),
+        new(45, string.Format(Localization.CronChipMinutesOfHourFmt, 45))
+    ];
+    public IReadOnlyList<Chip> WeekDays { get; } =
+    [
+        new(1, Localization.WeekdayShortMon),
+        new(2, Localization.WeekdayShortTue),
+        new(3, Localization.WeekdayShortWed),
+        new(4, Localization.WeekdayShortThu),
+        new(5, Localization.WeekdayShortFri),
+        new(6, Localization.WeekdayShortSat),
+        new(0, Localization.WeekdayShortSun)
+    ];
     public SelectionModel<Chip> DaySelection { get; }
 
     public CronEditorViewModel()
@@ -171,13 +186,13 @@ public class CronEditorViewModel : ObservableObject
             }
             else
             {
-                // 权威判定失败的英文异常不给用户看，按段中文自检定位到"第 N 段「时」…"。
+                // 权威判定失败的英文异常不给用户看，按段自检定位到出错段。
                 var (reason, _) = ValidateSegments(_draft);
-                ErrorText = "表达式无效：" + (reason ?? "这种写法无法识别");
+                ErrorText = Localization.CronErrorPrefix + (reason ?? Localization.CronErrorUnrecognized);
                 if (TryParse(_settings.CronExpression, out _))
-                    ErrorText += Environment.NewLine + "仍按上一次有效配置运行：" + Sentence(_settings.CronExpression);
+                    ErrorText += Environment.NewLine + string.Format(Localization.CronErrorFallbackRunningFmt, Sentence(_settings.CronExpression));
                 else
-                    ErrorText += Environment.NewLine + "修正之前这个触发器不会触发";
+                    ErrorText += Environment.NewLine + Localization.CronErrorWontTrigger;
             }
             Refresh();
             Raise();
@@ -207,7 +222,7 @@ public class CronEditorViewModel : ObservableObject
             if (_interval is not { } n || n <= 0)
                 return "";
             var last = Math.Floor(59 / n) * n;
-            return $"每个整点会重新计数。:{last:00} 之后的下一次是 :00，只隔 {60 - last} 分钟。";
+            return string.Format(Localization.CronMinuteResetsWarningFmt, $"{last:00}", 60 - last);
         }
     }
     public bool IsLeapDay => ShowYear && _month == 1 && _dayIndex == 28;
@@ -221,17 +236,25 @@ public class CronEditorViewModel : ObservableObject
         get
         {
             var expr = EffectiveExpression;
-            return TryRead(expr, out var q)
-                ? Describe(q) + (q.Mode <= 1 ? (q.Mode == 0 ? "触发一次" : "触发") : " 触发")
-                : Sentence(expr);
+            if (TryRead(expr, out var q))
+            {
+                var desc = Describe(q);
+                return q.Mode switch
+                {
+                    0 => string.Format(Localization.CronHeadlineEveryMinFmt, desc),
+                    1 => string.Format(Localization.CronHeadlineTightFmt, desc),
+                    _ => string.Format(Localization.CronHeadlineWithSpaceFmt, desc),
+                };
+            }
+            return Sentence(expr);
         }
     }
 
-    public string Summary => HasError ? "表达式无效" : TryRead(Expression, out var q) ? Describe(q) : ShortSentence(Expression);
+    public string Summary => HasError ? Localization.CronSummaryInvalid : TryRead(Expression, out var q) ? Describe(q) : ShortSentence(Expression);
 
     /// <summary>摘要短句：去掉"触发"尾缀。</summary>
     private static string ShortSentence(string expression) =>
-        Sentence(expression).Replace("触发一次", "").Replace("触发", "").TrimEnd();
+        SentenceCore(expression, includeTriggerVerb: false);
 
     public IReadOnlyList<NextItem> Next { get; private set; } = [];
     public bool HasPreview => Next.Count > 0;
@@ -249,7 +272,7 @@ public class CronEditorViewModel : ObservableObject
     public bool HasNextText => NextText.Length > 0;
 
     /// <summary>预览区标题：正常态与回退态文案不同。</summary>
-    public string PreviewTitle { get; private set; } = "接下来 3 次触发";
+    public string PreviewTitle { get; private set; } = Localization.CronPreviewTitle;
 
     /// <summary>手动模式日与周同时限定时的提醒（快捷模板表达不了这种写法）。</summary>
     public bool HasDayWeekBoth
@@ -267,9 +290,9 @@ public class CronEditorViewModel : ObservableObject
 
     /// <summary>确认框文案：快捷配置无法表示当前草稿时，告知替换后将变成什么。</summary>
     public string PendingReplaceText =>
-        $"快捷配置无法表示当前内容。继续会改为「{Describe(new Quick(_mode, (int)(_minute ?? 0), (_time ?? new TimeSpan(8, 0, 0)).Hours, (int)(_interval ?? 1), _days.ToArray(), _month + 1, _dayIndex + 1))}」。";
+        string.Format(Localization.CronPendingReplaceFmt, Describe(new Quick(_mode, (int)(_minute ?? 0), (_time ?? new TimeSpan(8, 0, 0)).Hours, (int)(_interval ?? 1), _days.ToArray(), _month + 1, _dayIndex + 1)));
 
-    public string ManualText => IsManual ? "返回快捷配置" : "手动编辑表达式";
+    public string ManualText => IsManual ? Localization.CronReturnQuickSetup : Localization.CronEditManually;
 
     /// <summary>手动模式切换按钮的图标字符：手动态为齿轮（设置），快捷态为代码。</summary>
     public string ManualToggleIcon => char.ConvertFromUtf32(IsManual ? 0xEF27 : 0xE508);
@@ -419,7 +442,7 @@ public class CronEditorViewModel : ObservableObject
         else
         {
             var (reason, _) = ValidateSegments(expr);
-            ErrorText = "表达式无效：" + (reason ?? "这种写法无法识别") + Environment.NewLine + "修正之前这个触发器不会触发";
+            ErrorText = Localization.CronErrorPrefix + (reason ?? Localization.CronErrorUnrecognized) + Environment.NewLine + Localization.CronErrorWontTrigger;
         }
         if (ok && TryRead(expr, out var q))
         {
@@ -517,7 +540,8 @@ public class CronEditorViewModel : ObservableObject
                 // 稀疏表达式（如 2 月 30 日）库内部可能溢出，视为无预览。
             }
         }
-        var items = list.Select((x, i) => new NextItem(x.ToString("M月d日 ddd", new CultureInfo("zh-CN")),
+        var uiCulture = CultureInfo.CurrentUICulture;
+        var items = list.Select((x, i) => new NextItem(x.ToString(Localization.CronPreviewDateFormat, uiCulture),
             x.ToString(x.Second == 0 ? "HH:mm" : "HH:mm:ss"), RelativeText(x - now), i == 0)).ToList();
         if (!items.SequenceEqual(Next))
             Next = items;
@@ -525,18 +549,18 @@ public class CronEditorViewModel : ObservableObject
         if (!TryParse(shown, out _))
         {
             var (reason, _) = ValidateSegments(shown);
-            InvalidHeadline = "表达式无效：" + (reason ?? "这种写法无法识别");
+            InvalidHeadline = Localization.CronErrorPrefix + (reason ?? Localization.CronErrorUnrecognized);
             InvalidHint = TryParse(_opened, out _)
-                ? "仍按上一次有效配置运行：" + Sentence(_opened)
-                : "修正之前，这个触发器不会触发。";
+                ? string.Format(Localization.CronErrorFallbackRunningFmt, Sentence(_opened))
+                : Localization.CronErrorWontTriggerPeriod;
             // 预览标题说明现在展示的是回退表达式的触发时间。
-            PreviewTitle = TryParse(_opened, out _) ? "上一次有效配置的接下来 3 次触发" : "接下来 3 次触发";
+            PreviewTitle = TryParse(_opened, out _) ? Localization.CronPreviewTitleFallback : Localization.CronPreviewTitle;
         }
         else
         {
             InvalidHeadline = "";
             InvalidHint = "";
-            PreviewTitle = "接下来 3 次触发";
+            PreviewTitle = Localization.CronPreviewTitle;
         }
         if (list.Count == 0)
         {
@@ -544,17 +568,19 @@ public class CronEditorViewModel : ObservableObject
             return;
         }
         var d = list[0] - now;
-        var left = d.TotalDays >= 1 ? $"{(int)d.TotalDays} 天" : d.TotalHours >= 1 ? $"{(int)d.TotalHours} 小时 {d.Minutes} 分"
-            : d.TotalMinutes >= 1 ? $"{d.Minutes} 分钟" : $"{d.Seconds} 秒";
-        NextText = $"下次触发：{list[0]:M月d日 HH:mm}（{left}后）";
+        var left = d.TotalDays >= 1 ? string.Format(Localization.CronSpanDaysFmt, (int)d.TotalDays)
+            : d.TotalHours >= 1 ? string.Format(Localization.CronSpanHoursMinutesFmt, (int)d.TotalHours, d.Minutes)
+            : d.TotalMinutes >= 1 ? string.Format(Localization.CronSpanMinutesFmt, d.Minutes)
+            : string.Format(Localization.CronSpanSecondsFmt, d.Seconds);
+        NextText = string.Format(Localization.CronNextTextFmt, list[0].ToString(Localization.CronNextDateTimeFormat, uiCulture), left);
     }
 
     /// <summary>距下一次触发的相对时间（预览卡第三行）。</summary>
     private static string RelativeText(TimeSpan d) =>
-        d.TotalSeconds < 60 ? $"{Math.Max(1, (int)Math.Round(d.TotalSeconds))} 秒后"
-        : d.TotalMinutes < 60 ? $"{Math.Ceiling(d.TotalMinutes)} 分钟后"
-        : d.TotalHours < 24 ? $"约 {Math.Round(d.TotalHours)} 小时后"
-        : $"{(int)Math.Round(d.TotalDays)} 天后";
+        d.TotalSeconds < 60 ? string.Format(Localization.CronRelSecondsFmt, Math.Max(1, (int)Math.Round(d.TotalSeconds)))
+        : d.TotalMinutes < 60 ? string.Format(Localization.CronRelMinutesFmt, Math.Ceiling(d.TotalMinutes))
+        : d.TotalHours < 24 ? string.Format(Localization.CronRelHoursFmt, Math.Round(d.TotalHours))
+        : string.Format(Localization.CronRelDaysFmt, (int)Math.Round(d.TotalDays));
 
     private static bool TryParse(string e, out Crontab? c)
     {
@@ -573,15 +599,15 @@ public class CronEditorViewModel : ObservableObject
     private static List<int> DaysOf(int month) => Enumerable.Range(1, DateTime.DaysInMonth(2024, month)).ToList();
 
     // ---- 段名与取值范围（逐段解释、错误定位共用）----
-    private static readonly (string Key, string Label, int Lo, int Hi)[] FieldDefs =
+    private static (string Key, string Label, int Lo, int Hi)[] FieldDefs =>
     [
-        ("s", "秒", 0, 59),
-        ("m", "分", 0, 59),
-        ("h", "时", 0, 23),
-        ("dom", "日", 1, 31),
-        ("mon", "月", 1, 12),
-        ("dow", "周", 0, 7),
-        ("y", "年", 1970, 2999),
+        ("s", Localization.CronFieldSecond, 0, 59),
+        ("m", Localization.CronFieldMinute, 0, 59),
+        ("h", Localization.CronFieldHour, 0, 23),
+        ("dom", Localization.CronFieldDay, 1, 31),
+        ("mon", Localization.CronFieldMonth, 1, 12),
+        ("dow", Localization.CronFieldWeekday, 0, 7),
+        ("y", Localization.CronFieldYear, 1970, 2999),
     ];
 
     private static string[]? FieldKeysOf(int count) => count switch
@@ -633,52 +659,52 @@ public class CronEditorViewModel : ObservableObject
             if (item == "?")
             {
                 if (key is not ("dom" or "dow"))
-                    return "「?」只能用在日或周";
+                    return Localization.CronErrQuestionMark;
                 continue;
             }
             var parts = item.Split('/');
             if (parts.Length > 2 || (parts.Length == 2 && !int.TryParse(parts[1], out var step)))
-                return "步长必须是正整数";
+                return Localization.CronErrStepInteger;
             var rangePart = parts[0];
             if (rangePart == "*")
                 continue;
             var tokens = rangePart.Split('-');
             if (tokens.Length > 2)
-                return "范围写法有误";
+                return Localization.CronErrBadRange;
             if (!ReadFieldValue(tokens[0], key, out var a))
-                return $"「{tokens[0]}」无法识别";
+                return string.Format(Localization.CronErrUnrecognizedTokenFmt, tokens[0]);
             if (a < lo || a > hi)
-                return $"{a} 超出范围 {lo}-{hi}";
+                return string.Format(Localization.CronErrOutOfRangeFmt, a, lo, hi);
             if (tokens.Length == 2)
             {
                 if (!ReadFieldValue(tokens[1], key, out var b))
-                    return $"「{tokens[1]}」无法识别";
+                    return string.Format(Localization.CronErrUnrecognizedTokenFmt, tokens[1]);
                 if (b < lo || b > hi)
-                    return $"{b} 超出范围 {lo}-{hi}";
+                    return string.Format(Localization.CronErrOutOfRangeFmt, b, lo, hi);
                 if (b < a)
-                    return "范围起点大于终点";
+                    return Localization.CronErrRangeStartGreater;
             }
         }
         return null;
     }
 
-    /// <summary>按段做中文检查并定位出错段（TimeCrontab 的异常是英文技术信息，不直接给用户）。</summary>
+    /// <summary>按段做本地化检查并定位出错段（TimeCrontab 的异常是英文技术信息，不直接给用户）。</summary>
     private (string? Error, int BadSegment) ValidateSegments(string expression)
     {
         var text = expression.Trim();
         if (text.Length == 0)
-            return ("还没有填写内容", -1);
+            return (Localization.CronErrEmpty, -1);
         if (text[0] == '@')
-            return (MacroNames.Contains(text) ? null : $"没有「{text}」这个快捷写法", -1);
+            return (MacroNames.Contains(text) ? null : string.Format(Localization.CronErrUnknownMacroFmt, text), -1);
         var fields = text.Split(' ', StringSplitOptions.RemoveEmptyEntries);
         var keys = FieldKeysOf(fields.Length);
         if (keys is null)
-            return ($"需要 5 段（分 时 日 月 周），现在是 {fields.Length} 段", -1);
+            return (string.Format(Localization.CronErrSegmentCountFmt, fields.Length), -1);
         for (var i = 0; i < fields.Length; i++)
         {
             var err = CheckField(fields[i], keys[i]);
             if (err is not null)
-                return ($"第 {i + 1} 段「{FieldDef(keys[i]).Label}」{err}", i);
+                return (string.Format(Localization.CronErrSegmentDetailFmt, i + 1, FieldDef(keys[i]).Label, err), i);
         }
         return (null, -1);
     }
@@ -704,7 +730,7 @@ public class CronEditorViewModel : ObservableObject
             var parts = new List<CronFieldPart>(fields.Length);
             for (var i = 0; i < fields.Length; i++)
             {
-                var meaning = i == bad ? "需修改" : FieldText(fields[i], keys[i]);
+                var meaning = i == bad ? Localization.CronPartNeedsFix : FieldText(fields[i], keys[i]);
                 parts.Add(new CronFieldPart(FieldDef(keys[i]).Label, fields[i], meaning, i == bad));
             }
             return parts;
@@ -799,11 +825,11 @@ public class CronEditorViewModel : ObservableObject
         var t = $"{q.Hour:00}:{q.Minute:00}";
         return q.Mode switch
         {
-            0 => q.N == 1 ? "每分钟" : $"每 {q.N} 分钟",
-            1 => q.Minute == 0 ? "每小时整点" : $"每小时的第 {q.Minute} 分",
-            2 => $"每天 {t}",
-            3 => $"{DaysText(q.Days!)} {t}",
-            _ => $"每年 {q.Month} 月 {q.Day} 日 {t}"
+            0 => q.N == 1 ? Localization.CronDescEveryMinute : string.Format(Localization.CronDescEveryNMinutesFmt, q.N),
+            1 => q.Minute == 0 ? Localization.CronDescHourlyOnHour : string.Format(Localization.CronDescHourlyAtMinFmt, q.Minute),
+            2 => string.Format(Localization.CronDescDailyAtFmt, t),
+            3 => string.Format(Localization.CronDescWeeklyAtFmt, DaysText(q.Days!), t),
+            _ => string.Format(Localization.CronDescYearlyAtFmt, q.Month, q.Day, t)
         };
     }
 
@@ -811,27 +837,36 @@ public class CronEditorViewModel : ObservableObject
     private static string FieldText(string field, string key)
     {
         if (field is "*" or "?")
-            return "每" + FieldDef(key).Label;
+            return string.Format(Localization.CronFieldEveryFmt, FieldDef(key).Label);
         var step = System.Text.RegularExpressions.Regex.Match(field, @"^\*/(\d+)$");
         if (step.Success)
-            return $"每 {step.Groups[1].Value} {FieldDef(key).Label}";
+            return string.Format(Localization.CronFieldStepFmt, step.Groups[1].Value, FieldDef(key).Label);
         if (key == "dow")
         {
             var items = field.Split(',').Select(t =>
             {
                 var tokens = t.Split('-');
                 if (tokens.Length == 2 && ReadFieldValue(tokens[0], "dow", out var a0) && ReadFieldValue(tokens[1], "dow", out var b0))
-                    return $"周{WeekChar(a0)}至周{WeekChar(b0)}";
+                    return string.Format(Localization.CronWeekRangeFmt, WeekName(a0), WeekName(b0));
                 return WeekText(ExpandWeekToken(t));
             });
-            return string.Join("、", items);
+            return string.Join(Localization.CronListJoiner, items);
         }
         if (field.Split(',').All(t => ReadFieldValue(t, key, out _)))
-            return field.Replace(",", "、") + " " + FieldDef(key).Label;
-        return "高级写法";
+            return string.Format(Localization.CronFieldListFmt, field.Replace(",", Localization.CronListJoiner), FieldDef(key).Label);
+        return Localization.CronFieldAdvanced;
     }
 
-    private static char WeekChar(int day) => "日一二三四五六"[day % 7];
+    private static string WeekName(int day) => (day % 7) switch
+    {
+        0 => Localization.CronWeekNameSun,
+        1 => Localization.CronWeekNameMon,
+        2 => Localization.CronWeekNameTue,
+        3 => Localization.CronWeekNameWed,
+        4 => Localization.CronWeekNameThu,
+        5 => Localization.CronWeekNameFri,
+        _ => Localization.CronWeekNameSat,
+    };
 
     private static List<int> ExpandWeekToken(string token)
     {
@@ -846,20 +881,20 @@ public class CronEditorViewModel : ObservableObject
     {
         var ordered = days.Select(d => d % 7).OrderBy(Order).ToList();
         if (ordered.Count == 7)
-            return "每天";
+            return Localization.CronEveryDay;
         if (ordered.SequenceEqual(new[] { 1, 2, 3, 4, 5 }))
-            return "周一至周五";
+            return Localization.CronWeekWorkdays;
         if (ordered.SequenceEqual(new[] { 6, 0 }))
-            return "每周末";
+            return Localization.CronWeekWeekends;
         if (ordered.Count > 2 && Order(ordered[^1]) - Order(ordered[0]) == ordered.Count - 1)
-            return $"周{WeekChar(ordered[0])}至周{WeekChar(ordered[^1])}";
+            return string.Format(Localization.CronWeekRangeFmt, WeekName(ordered[0]), WeekName(ordered[^1]));
         if (ordered.Count == 1)
-            return "周" + WeekChar(ordered[0]);
-        return "每" + string.Join("、", ordered.Select(d => "周" + WeekChar(d)));
+            return WeekName(ordered[0]);
+        return string.Format(Localization.CronWeekEachFmt, string.Join(Localization.CronListJoiner, ordered.Select(WeekName)));
     }
 
     /// <summary>时间部分的自然语言描述；组合不出来返回 null（外层用回退句）。</summary>
-    private static string? TimeText(string[] fields, string[] keys)
+    private static (string Text, bool IsInterval)? TimeText(string[] fields, string[] keys)
     {
         var raw = new Dictionary<string, string>();
         for (var i = 0; i < fields.Length; i++)
@@ -869,13 +904,13 @@ public class CronEditorViewModel : ObservableObject
         {
             var stepSec = System.Text.RegularExpressions.Regex.Match(raw["s"], @"^\*/(\d+)$");
             if (stepSec.Success && raw["m"] == "*" && raw["h"] == "*")
-                return $"每 {stepSec.Groups[1].Value} 秒";
+                return (string.Format(Localization.CronTimeEveryNSecondsFmt, stepSec.Groups[1].Value), true);
             return null;
         }
 
         var stepMin = System.Text.RegularExpressions.Regex.Match(raw["m"], @"^\*/(\d+)$");
         if (stepMin.Success && raw["h"] == "*")
-            return $"每 {stepMin.Groups[1].Value} 分钟";
+            return (string.Format(Localization.CronDescEveryNMinutesFmt, stepMin.Groups[1].Value), true);
         if (stepMin.Success)
         {
             // 小时段可以是单值、范围（8-17）或列表（8,12,17），都可能限定触发窗口。
@@ -883,18 +918,21 @@ public class CronEditorViewModel : ObservableObject
             var tokens = hourField.Split('-');
             if (tokens.Length == 2 && int.TryParse(tokens[0], out var hA) && int.TryParse(tokens[1], out var hB)
                 && hA >= 0 && hA <= 23 && hB >= hA && hB <= 23)
-                return $"{hA}-{hB} 时内每 {stepMin.Groups[1].Value} 分钟";
+                return (string.Format(Localization.CronTimeHoursRangeMinFmt, hA, hB, stepMin.Groups[1].Value), true);
             if (hourField.Split(',').All(t => int.TryParse(t, out var hv) && hv >= 0 && hv <= 23))
-                return $"{hourField.Replace(",", "、")} 时内每 {stepMin.Groups[1].Value} 分钟";
+                return (string.Format(Localization.CronTimeHoursListMinFmt, hourField.Replace(",", Localization.CronListJoiner), stepMin.Groups[1].Value), true);
             return null;
         }
         if (int.TryParse(raw["m"], out _) && int.TryParse(raw["h"], out _))
-            return $"{int.Parse(raw["h"]):00}:{int.Parse(raw["m"]):00}";
+            return ($"{int.Parse(raw["h"]):00}:{int.Parse(raw["m"]):00}", false);
         return null;
     }
 
     /// <summary>复杂表达式（快捷模板之外）的自然语言描述；组合不出来用回退句，不猜。</summary>
-    public static string Sentence(string expression)
+    public static string Sentence(string expression) =>
+        SentenceCore(expression, includeTriggerVerb: true);
+
+    private static string SentenceCore(string expression, bool includeTriggerVerb)
     {
         var text = expression.Trim();
         if (text.Length > 0 && text[0] == '@')
@@ -907,16 +945,23 @@ public class CronEditorViewModel : ObservableObject
                 _ => text
             };
             if (expanded == text && text != "@secondly")
-                return "按自定义计划触发";
+                return includeTriggerVerb ? Localization.CronSentenceCustom : Localization.CronSentenceCustomShort;
             text = expanded == text ? "* * * * * *" : expanded;
         }
         if (TryRead(text, out var q))
-            return Describe(q);
+        {
+            var desc = Describe(q);
+            if (!includeTriggerVerb)
+                return desc;
+            return q.Mode == 0
+                ? string.Format(Localization.CronHeadlineEveryMinFmt, desc)
+                : string.Format(Localization.CronHeadlineTightFmt, desc);
+        }
 
         var fields = text.Split(' ', StringSplitOptions.RemoveEmptyEntries);
         var keys = FieldKeysOf(fields.Length);
         if (keys is null)
-            return "按自定义计划触发";
+            return includeTriggerVerb ? Localization.CronSentenceCustom : Localization.CronSentenceCustomShort;
 
         var raw = new Dictionary<string, string>();
         for (var i = 0; i < fields.Length; i++)
@@ -931,30 +976,31 @@ public class CronEditorViewModel : ObservableObject
         if (!anyDom)
             datePart += (datePart.Length > 0 ? " " : "") + FieldText(raw["dom"], "dom");
         if (!anyDow)
-            datePart += (anyDom ? "" : " 且为") + FieldText(raw["dow"], "dow");
+            datePart += (anyDom ? "" : Localization.CronSentenceAndWeekdayPrefix) + FieldText(raw["dow"], "dow");
 
         var timePart = TimeText(fields, keys);
         if (timePart is null)
-            return "按自定义计划触发";
+            return includeTriggerVerb ? Localization.CronSentenceCustom : Localization.CronSentenceCustomShort;
 
-        var dateHead = datePart.Length > 0 ? datePart : "每天";
-        var sentence = $"{dateHead} {timePart} 触发".Replace("每天 每", "每");
-        if (sentence.EndsWith("分钟 触发") || sentence.EndsWith("秒 触发"))
-            sentence = sentence.Replace(" 触发", "触发一次");
-        else
-            sentence = sentence.Replace(" 触发", "触发");
-        return sentence;
+        var (timeText, isInterval) = timePart.Value;
+        var schedule = datePart.Length == 0 && isInterval
+            ? timeText
+            : string.Format(Localization.CronSentenceWithScheduleFmt, datePart.Length > 0 ? datePart : Localization.CronEveryDay, timeText);
+        if (!includeTriggerVerb)
+            return schedule;
+        return isInterval
+            ? string.Format(Localization.CronHeadlineEveryMinFmt, schedule)
+            : string.Format(Localization.CronHeadlineTightFmt, schedule);
     }
 
     private static string DaysText(int[] d)
     {
-        static string N(int x) => "周" + "日一二三四五六"[x];
         if (d.Length == 7)
-            return "每天";
+            return Localization.CronEveryDay;
         if (d.SequenceEqual(new[] { 6, 0 }))
-            return "每周末";
+            return Localization.CronWeekWeekends;
         if (d.Length >= 3 && Order(d[^1]) - Order(d[0]) == d.Length - 1)
-            return $"{N(d[0])}至{N(d[^1])}";
-        return "每" + string.Join("、", d.Select(N));
+            return string.Format(Localization.CronWeekRangeFmt, WeekName(d[0]), WeekName(d[^1]));
+        return string.Format(Localization.CronWeekEachFmt, string.Join(Localization.CronListJoiner, d.Select(WeekName)));
     }
 }

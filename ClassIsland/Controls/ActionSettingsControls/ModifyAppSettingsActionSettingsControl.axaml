@@ -7,7 +7,8 @@
                               xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                               xmlns:ci="http://classisland.tech/schemas/xaml/core"
                               xmlns:local="clr-namespace:ClassIsland.Controls.ActionSettingsControls"
-                              xmlns:actionSettings="clr-namespace:ClassIsland.Models.Actions">
+                              xmlns:actionSettings="clr-namespace:ClassIsland.Models.Actions"
+                              xmlns:locAa="clr-namespace:ClassIsland.Assets.Localization.Controls.AutomationActions">
     <ci:ActionSettingsControlBase.Resources>
         <Panel x:Key="Drawer"
                d:DataContext="{d:DesignInstance local:ModifyAppSettingsActionSettingsControl}"
@@ -20,12 +21,12 @@
             <Grid Classes="animated-intro"
                   RowDefinitions="Auto Auto *">
                 <TextBlock Margin="0 0 0 8"
-                           Text="选择应用设置"
+                           Text="{x:Static locAa:Localization.SelectAppSettingTitle}"
                            Theme="{StaticResource SubtitleTextBlockStyle}" />
                 <TextBox x:Name="SearchSettingsTextBox"
                          Grid.Row="1"
                          TextChanged="SearchSettingsTextBox_OnTextChanged"
-                         Watermark="搜索应用设置…" />
+                         Watermark="{x:Static locAa:Localization.SearchAppSettingsWatermark}" />
                 <ListBox Grid.Row="2"
                          Margin="0 8 0 0"
                          AutoScrollToSelectedItem="True"
@@ -73,7 +74,7 @@
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"
                             IsVisible="{Binding !!!ViewModel.SettingsSearchResults.Count}">
-                    <ci:Empty Text="找不到应用设置。" />
+                    <ci:Empty Text="{x:Static locAa:Localization.NoAppSettingsFound}" />
                 </StackPanel>
             </Grid>
         </Panel>
@@ -128,13 +129,13 @@
                     Click="SelectorButton_OnClick">
                 <ci:IconText MinHeight="23"
                              Glyph="{Binding #This.ViewModel.CurrentSettingsInfo.Glyph, FallbackValue=&#xE7C9;}"
-                             Text="{Binding #This.ViewModel.CurrentSettingsInfo.Name, FallbackValue=选择…}" />
+                             Text="{Binding #This.ViewModel.CurrentSettingsInfo.Name, FallbackValue={x:Static locAa:Localization.SelectEllipsis}}" />
             </Button>
 
             <TextBlock Grid.Column="1"
                        Margin="5 0"
                        VerticalAlignment="Center"
-                       Text="修改为"
+                       Text="{x:Static locAa:Localization.ChangeToLabel}"
                        IsVisible="{Binding #This.ViewModel.ControlTemplateName, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
 
             <ContentPresenter x:Name="InputerContentPresenter1"
@@ -149,10 +150,10 @@
                                    VerticalAlignment="Stretch"
                                    VerticalContentAlignment="Stretch"
                                    Glyph="&#xE47C;"
-                                   Text="当前值"
+                                   Text="{x:Static locAa:Localization.CurrentValueLabel}"
                                    Click="FillCurrentValueButton_OnClick"
                                    Theme="{StaticResource TransparentButton}"
-                                   ToolTip.Tip="填入当前值" />
+                                   ToolTip.Tip="{x:Static locAa:Localization.FillCurrentValueTip}" />
         </Grid>
         <ContentPresenter x:Name="InputerContentPresenter2"
                           IsVisible="{Binding #This.ViewModel.IsInContentPresenter2}" />

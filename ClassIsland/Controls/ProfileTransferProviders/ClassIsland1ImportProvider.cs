@@ -3,6 +3,7 @@ using System.IO;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Platform.Storage;
+using ClassIsland.Assets.Localization.Services.ProfileTransfer;
 using ClassIsland.Core;
 using ClassIsland.Core.Abstractions.Controls.ProfileTransferProviders;
 using ClassIsland.Core.Abstractions.Services;
@@ -22,10 +23,10 @@ public class ClassIsland1ImportProvider : GenericImportProviderBase
     
     public ClassIsland1ImportProvider() : base()
     {
-        ImportFileHeader = "ClassIsland 1.x 课表文件路径";
+        ImportFileHeader = Localization.ClassIsland1FilePathHeader;
         FileTypes =
         [
-            new FilePickerFileType("ClassIsland 1.x 课表文件")
+            new FilePickerFileType(Localization.ClassIsland1FileType)
             {
                 Patterns = ["*.json"]
             }
@@ -38,7 +39,7 @@ public class ClassIsland1ImportProvider : GenericImportProviderBase
         {
             var topLevel = TopLevel.GetTopLevel(this) ?? AppBase.Current.GetRootWindow();
             using var file = await PlatformServices.FilePickerService.GetFileAsync(SourceFilePath, topLevel)
-                             ?? throw new FileNotFoundException("无法打开所选课表文件。", SourceFilePath);
+                             ?? throw new FileNotFoundException(Localization.CannotOpenSelectedScheduleFile, SourceFilePath);
             await using var stream = await file.OpenReadAsync();
             var profile = ClassIslandV1ProfileTransferHelper.TransferClassIslandV1ProfileToClassIslandProfile(stream);
             if (ImportType == 1)
@@ -46,19 +47,19 @@ public class ClassIsland1ImportProvider : GenericImportProviderBase
                 var path = Path.Combine(Services.ProfileService.ProfilePath, NewProfileName + ".json");
                 if (File.Exists(path))
                 {
-                    throw new InvalidOperationException($"无法导入课表：{path} 已存在。");
+                    throw new InvalidOperationException(string.Format(Localization.ProfileAlreadyExistsFmt, path));
                 }
                 ConfigureFileHelper.SaveConfig(path, profile);
             }
 
-            this.ShowSuccessToast("导入成功。");
+            this.ShowSuccessToast(Localization.ImportSuccess);
             return true;
         }
         catch (Exception exception)
         {
             var logger = IAppHost.GetService<ILogger<CsesImportProvider>>();
             logger.LogError(exception, "导入 ClassIsland 1.x 课表失败");
-            this.ShowErrorToast($"无法导入 ClassIsland 1.x 课表", exception);
+            this.ShowErrorToast(Localization.ErrorImportClassIsland1Failed, exception);
             return false;
         }
     }

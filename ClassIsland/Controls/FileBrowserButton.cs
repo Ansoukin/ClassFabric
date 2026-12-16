@@ -5,6 +5,7 @@ using System.Windows;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Platform.Storage;
+using ClassIsland.Assets.Localization.Controls.Common;
 using ClassIsland.Core;
 using ClassIsland.Core.Helpers.UI;
 using ClassIsland.Platforms.Abstraction;
@@ -103,7 +104,7 @@ public class FileBrowserButton : Button
 
 
 
-    public static readonly FilePickerFileType TypeApplication = new("应用程序")
+    public static readonly FilePickerFileType TypeApplication = new(Localization.FileTypeApplications)
     {
         Patterns =
             OperatingSystem.IsWindows() ? ["*.exe", "*.bat", "*.cmd"] :
@@ -114,7 +115,7 @@ public class FileBrowserButton : Button
         MimeTypes = ["application/exe", "application/x-executable", "application/x-msdownload", "text/x-shellscript"]
     };
 
-    public static readonly FilePickerFileType TypeAll = new("所有文件")
+    public static readonly FilePickerFileType TypeAll = new(Localization.FileTypeAllFiles)
     {
         Patterns = ["*.*"],
         AppleUniformTypeIdentifiers = ["public.item"],

@@ -606,4 +606,85 @@
   <data name="TomorrowLabel" xml:space="preserve">
     <value>明天</value>
   </data>
+  <data name="SubjectIconSection" xml:space="preserve">
+    <value>圖示</value>
+  </data>
+  <data name="SubjectIconDescription" xml:space="preserve">
+    <value>顯示科目圖示。</value>
+  </data>
+  <data name="ReplaceCollapsedIcon" xml:space="preserve">
+    <value>取代摺疊圖示</value>
+  </data>
+  <data name="ShowWhenExpanded" xml:space="preserve">
+    <value>在展開時顯示</value>
+  </data>
+  <data name="SubjectIconScale" xml:space="preserve">
+    <value>圖示縮放</value>
+  </data>
+  <data name="ComponentName_ClockComponent" xml:space="preserve">
+    <value>時鐘</value>
+  </data>
+  <data name="ComponentDesc_ClockComponent" xml:space="preserve">
+    <value>顯示現在的時間，支援精確到秒。</value>
+  </data>
+  <data name="ComponentName_CountDownComponent" xml:space="preserve">
+    <value>倒數計時</value>
+  </data>
+  <data name="ComponentDesc_CountDownComponent" xml:space="preserve">
+    <value>顯示距離某一天的倒數計時。</value>
+  </data>
+  <data name="ComponentName_DateComponent" xml:space="preserve">
+    <value>日期</value>
+  </data>
+  <data name="ComponentDesc_DateComponent" xml:space="preserve">
+    <value>顯示今天的日期和星期。</value>
+  </data>
+  <data name="ComponentName_GroupComponent" xml:space="preserve">
+    <value>分組容器</value>
+  </data>
+  <data name="ComponentDesc_GroupComponent" xml:space="preserve">
+    <value>將多個組件組合到一個組件中顯示。</value>
+  </data>
+  <data name="ComponentName_RollingComponent" xml:space="preserve">
+    <value>捲動容器</value>
+  </data>
+  <data name="ComponentDesc_RollingComponent" xml:space="preserve">
+    <value>捲動顯示組件內的內容。</value>
+  </data>
+  <data name="ComponentName_ScheduleComponent" xml:space="preserve">
+    <value>課表</value>
+  </data>
+  <data name="ComponentDesc_ScheduleComponent" xml:space="preserve">
+    <value>顯示目前的課表資訊。</value>
+  </data>
+  <data name="ComponentName_SeparatorComponent" xml:space="preserve">
+    <value>分隔線</value>
+  </data>
+  <data name="ComponentDesc_SeparatorComponent" xml:space="preserve">
+    <value>顯示一條分隔線，從視覺上將組件分組。</value>
+  </data>
+  <data name="ComponentName_SlideComponent" xml:space="preserve">
+    <value>輪播容器</value>
+  </data>
+  <data name="ComponentDesc_SlideComponent" xml:space="preserve">
+    <value>輪播多個組件。</value>
+  </data>
+  <data name="ComponentName_StackComponent" xml:space="preserve">
+    <value>堆疊容器</value>
+  </data>
+  <data name="ComponentDesc_StackComponent" xml:space="preserve">
+    <value>將多個容器堆疊顯示。</value>
+  </data>
+  <data name="ComponentName_TextComponent" xml:space="preserve">
+    <value>文字</value>
+  </data>
+  <data name="ComponentDesc_TextComponent" xml:space="preserve">
+    <value>顯示自訂文字。</value>
+  </data>
+  <data name="ComponentName_WeatherComponent" xml:space="preserve">
+    <value>天氣簡報</value>
+  </data>
+  <data name="ComponentDesc_WeatherComponent" xml:space="preserve">
+    <value>顯示目前的天氣概況和氣象預警。</value>
+  </data>
 </root>

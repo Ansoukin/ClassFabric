@@ -7,6 +7,7 @@ using Avalonia.Controls;
 using Avalonia.Data.Converters;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
+using ClassIsland.Assets.Localization.Controls.AutomationActions;
 using ClassIsland.Core;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Helpers.UI;
@@ -49,32 +50,33 @@ public partial class RunActionSettingsControl : ActionSettingsControlBase<RunAct
             case RunActionSettings.RunActionRunType.Application:
                 IsApplication = IsFileSelector = true;
                 FileTypes = [FileBrowserButton.TypeApplication, FileBrowserButton.TypeAll];
-                Watermark = "应用程序";
-                ChangeActionName("运行");
+                Watermark = Localization.RunTypeApplication;
+                ChangeActionName(Localization.ActionNameRun);
                 break;
             case File:
                 IsFileSelector = true;
                 FileTypes = [FileBrowserButton.TypeAll];
-                Watermark = "文件";
-                ChangeActionName("打开");
+                Watermark = Localization.OptionFile;
+                ChangeActionName(Localization.ActionNameOpen);
                 break;
             case Folder:
                 IsFileSelector = IsFolder = true;
-                Watermark = "文件夹";
-                ChangeActionName("打开");
+                Watermark = Localization.OptionFolder;
+                ChangeActionName(Localization.ActionNameOpen);
                 break;
             case Url:
-                Watermark = "Url 链接";
-                ChangeActionName("打开");
+                Watermark = Localization.RunTypeUrl;
+                ChangeActionName(Localization.ActionNameOpen);
                 break;
             case Command:
-                Watermark = OperatingSystem.IsWindows() ? "cmd 命令" : "终端命令";
-                ChangeActionName("运行");
+                Watermark = OperatingSystem.IsWindows() ? Localization.RunTypeCmd : Localization.RunTypeTerminal;
+                ChangeActionName(Localization.ActionNameRun);
                 break;
             default:
                 Watermark = "";
                 break;
         }
+        SelectToolTip = string.IsNullOrEmpty(Watermark) ? "" : string.Format(Localization.RunSelectFmt, Watermark);
     }
 
     async void FileSelectorButton_OnClick(object? sender, RoutedEventArgs e)
@@ -123,6 +125,18 @@ public partial class RunActionSettingsControl : ActionSettingsControlBase<RunAct
         {
             if (value == _watermark) return;
             _watermark = value;
+            OnPropertyChanged();
+        }
+    }
+
+    string _selectToolTip = "";
+    public string SelectToolTip
+    {
+        get => _selectToolTip;
+        set
+        {
+            if (value == _selectToolTip) return;
+            _selectToolTip = value;
             OnPropertyChanged();
         }
     }

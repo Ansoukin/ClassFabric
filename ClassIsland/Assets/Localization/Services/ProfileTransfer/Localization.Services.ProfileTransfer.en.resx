@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -251,5 +251,86 @@
   </data>
   <data name="WarningInvalidResolvedTime" xml:space="preserve">
     <value>Schedule entries with invalid start or end times after applying overrides will be skipped</value>
+  </data>
+  <data name="CannotOpenSelectedScheduleFile" xml:space="preserve">
+    <value>Unable to open the selected schedule file.</value>
+  </data>
+  <data name="ProfileAlreadyExistsFmt" xml:space="preserve">
+    <value>Cannot import schedule: {0} already exists.</value>
+  </data>
+  <data name="ImportSuccess" xml:space="preserve">
+    <value>Import succeeded.</value>
+  </data>
+  <data name="ClassIsland1FilePathHeader" xml:space="preserve">
+    <value>ClassIsland 1.x schedule path</value>
+  </data>
+  <data name="ClassIsland1FileType" xml:space="preserve">
+    <value>ClassIsland 1.x schedule</value>
+  </data>
+  <data name="ErrorImportClassIsland1Failed" xml:space="preserve">
+    <value>Unable to import ClassIsland 1.x schedule</value>
+  </data>
+  <data name="ClassWidgets1FilePathHeader" xml:space="preserve">
+    <value>Class Widgets 1 schedule path</value>
+  </data>
+  <data name="ClassWidgets1FileType" xml:space="preserve">
+    <value>Class Widgets 1 schedule</value>
+  </data>
+  <data name="ErrorImportClassWidgets1Failed" xml:space="preserve">
+    <value>Unable to import Class Widgets 1 schedule</value>
+  </data>
+  <data name="ClassWidgets2FilePathHeader" xml:space="preserve">
+    <value>Class Widgets 2 schedule path</value>
+  </data>
+  <data name="ClassWidgets2FileType" xml:space="preserve">
+    <value>Class Widgets 2 schedule</value>
+  </data>
+  <data name="CannotOpenSelectedCw2File" xml:space="preserve">
+    <value>Unable to open the selected Class Widgets 2 schedule file.</value>
+  </data>
+  <data name="EnterNewProfileName" xml:space="preserve">
+    <value>Please enter a new profile name.</value>
+  </data>
+  <data name="Cw2SyncedOversizedCycle" xml:space="preserve">
+    <value>Term start date synced; kept current multi-week rotation because the cycle exceeds 9 weeks.</value>
+  </data>
+  <data name="Cw2SyncedWeekSettings" xml:space="preserve">
+    <value>Term start date and multi-week rotation settings synced.</value>
+  </data>
+  <data name="Cw2IgnoredItemsFmt" xml:space="preserve">
+    <value>Ignored {0} incompatible item(s).</value>
+  </data>
+  <data name="Cw2ImportSuccessNoIgnoredFmt" xml:space="preserve">
+    <value>Import succeeded. {0}</value>
+  </data>
+  <data name="Cw2ImportSuccessWithIgnoredFmt" xml:space="preserve">
+    <value>Import succeeded. {0} {1}</value>
+  </data>
+  <data name="ErrorImportClassWidgets2Failed" xml:space="preserve">
+    <value>Unable to import Class Widgets 2 schedule</value>
+  </data>
+  <data name="Cw2WarningDialogDescription" xml:space="preserve">
+    <value>This schedule contains content incompatible with ClassFabric. Continuing will ignore the items below and import the rest:</value>
+  </data>
+  <data name="Cw2WarningDialogTitle" xml:space="preserve">
+    <value>Incompatible schedule content</value>
+  </data>
+  <data name="ContinueImport" xml:space="preserve">
+    <value>Continue</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="CsesFilePathHeader" xml:space="preserve">
+    <value>CSES file path</value>
+  </data>
+  <data name="CsesFileType" xml:space="preserve">
+    <value>CSES schedule</value>
+  </data>
+  <data name="CannotOpenSelectedCsesFile" xml:space="preserve">
+    <value>Unable to open the selected CSES file.</value>
+  </data>
+  <data name="ErrorImportCsesFailed" xml:space="preserve">
+    <value>Unable to import CSES schedule</value>
   </data>
 </root>

@@ -5,6 +5,7 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
+using ClassIsland.Assets.Localization.Controls.AutomationActions;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Models.Actions.SystemTools;
 using ClassIsland.Shared;
@@ -24,7 +25,7 @@ public class BackgroundPlayAudioSettingsControl : ActionSettingsControlBase<Back
 
         panel.Children.Add(new TextBlock
         {
-            Text = "后台播放音频",
+            Text = Localization.AudioTitle,
             FontWeight = FontWeight.Bold,
             FontSize = 14
         });
@@ -33,7 +34,7 @@ public class BackgroundPlayAudioSettingsControl : ActionSettingsControlBase<Back
 
         _audioPathBox = new TextBox
         {
-            PlaceholderText = "点击“浏览...”选择音频文件",
+            PlaceholderText = Localization.AudioPathPlaceholder,
             Width = 320,
             IsReadOnly = true
         };
@@ -41,7 +42,7 @@ public class BackgroundPlayAudioSettingsControl : ActionSettingsControlBase<Back
 
         var browseButton = new Button
         {
-            Content = "浏览...",
+            Content = Localization.BrowseEllipsis,
             Width = 80
         };
         browseButton.Click += async (_, _) => await BrowseAudioFileAsync();
@@ -51,16 +52,16 @@ public class BackgroundPlayAudioSettingsControl : ActionSettingsControlBase<Back
 
         panel.Children.Add(new TextBlock
         {
-            Text = "提示：不允许使用中文路径或中文文件名。",
+            Text = Localization.AudioAsciiHint,
             Foreground = Brushes.OrangeRed,
             FontSize = 12
         });
 
-        _notifyCheckBox = new CheckBox { Content = "当执行时发出提醒" };
+        _notifyCheckBox = new CheckBox { Content = Localization.NotifyOnExecute };
 
         _waitForCompletedCheckBox = new CheckBox
         {
-            Content = "播放后等待播放完成",
+            Content = Localization.AudioWaitCompleted,
             IsChecked = false
         };
         _waitForCompletedCheckBox.IsCheckedChanged += (_, _) =>
@@ -105,12 +106,12 @@ public class BackgroundPlayAudioSettingsControl : ActionSettingsControlBase<Back
 
             var options = new FilePickerOpenOptions
             {
-                Title = "选择音频文件",
+                Title = Localization.AudioPickerTitle,
                 AllowMultiple = false,
                 FileTypeFilter =
                 [
-                    new FilePickerFileType("音频文件") { Patterns = ["*.mp3", "*.wav", "*.flac", "*.ogg", "*.m4a", "*.aac"] },
-                    new FilePickerFileType("所有文件") { Patterns = ["*"] }
+                    new FilePickerFileType(Localization.AudioFileType) { Patterns = ["*.mp3", "*.wav", "*.flac", "*.ogg", "*.m4a", "*.aac"] },
+                    new FilePickerFileType(Localization.AllFilesFilter) { Patterns = ["*"] }
                 ]
             };
 
@@ -122,7 +123,7 @@ public class BackgroundPlayAudioSettingsControl : ActionSettingsControlBase<Back
                 {
                     var logger = IAppHost.TryGetService<ILogger<BackgroundPlayAudioSettingsControl>>();
                     logger?.LogWarning("后台播放音频不支持中文路径或中文文件名：{Path}", normalizedPath);
-                    _audioPathBox.Text = "不支持中文路径或中文文件名，请重新选择。";
+                    _audioPathBox.Text = Localization.AudioAsciiError;
                     return;
                 }
 

@@ -5,14 +5,15 @@
              xmlns:ci="http://classisland.tech/schemas/xaml/core"
              xmlns:triggers="clr-namespace:ClassIsland.Models.Automation.Triggers"
              xmlns:triggerSettingsControls="clr-namespace:ClassIsland.Controls.TriggerSettingsControls"
+             xmlns:locAt="clr-namespace:ClassIsland.Assets.Localization.Controls.AutomationTriggers"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:TypeArguments="triggers:TrayMenuTriggerSettings"
              x:Class="ClassIsland.Controls.TriggerSettingsControls.TrayMenuTriggerSettingsControl">
     <Grid DataContext="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=triggerSettingsControls:TrayMenuTriggerSettingsControl}}"
           ColumnDefinitions="*, Auto">
         <TextBox Grid.Column="0" Text="{Binding Settings.Header}"
-                 Watermark="（菜单显示名称）" Margin="0 0 4 0"/>
-        <CheckBox Grid.Column="1" Content="恢复"
+                 Watermark="{x:Static locAt:Localization.TrayMenuHeaderWatermark}" Margin="0 0 4 0"/>
+        <CheckBox Grid.Column="1" Content="{x:Static locAt:Localization.RevertCheckbox}"
                   IsChecked="{Binding Settings.IsRevert}"/>
     </Grid>
 </ci:TriggerSettingsControlBase>

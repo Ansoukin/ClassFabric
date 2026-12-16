@@ -1,0 +1,364 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TriggerAppStartup" xml:space="preserve">
+    <value>应用启动时</value>
+  </data>
+  <data name="TriggerAppStopping" xml:space="preserve">
+    <value>应用退出时</value>
+  </data>
+  <data name="TriggerCron" xml:space="preserve">
+    <value>定时触发</value>
+  </data>
+  <data name="TriggerCurrentTimeStateChanged" xml:space="preserve">
+    <value>当前时间状态变化时</value>
+  </data>
+  <data name="TriggerHotkey" xml:space="preserve">
+    <value>按下自定义热键时</value>
+  </data>
+  <data name="TriggerLongIdle" xml:space="preserve">
+    <value>长时间未操作电脑时</value>
+  </data>
+  <data name="TriggerOnAfterSchool" xml:space="preserve">
+    <value>放学时</value>
+  </data>
+  <data name="TriggerOnBreakingTime" xml:space="preserve">
+    <value>课间休息时</value>
+  </data>
+  <data name="TriggerOnClass" xml:space="preserve">
+    <value>上课时</value>
+  </data>
+  <data name="TriggerPreTimePoint" xml:space="preserve">
+    <value>特定时间点前</value>
+  </data>
+  <data name="TriggerRulesetChanged" xml:space="preserve">
+    <value>规则集更新时</value>
+  </data>
+  <data name="TriggerSignal" xml:space="preserve">
+    <value>收到信号时</value>
+  </data>
+  <data name="TriggerTrayMenu" xml:space="preserve">
+    <value>从托盘菜单运行时</value>
+  </data>
+  <data name="TriggerUri" xml:space="preserve">
+    <value>调用 Uri 时</value>
+  </data>
+  <data name="TriggerUsbDevice" xml:space="preserve">
+    <value>USB设备插入时</value>
+  </data>
+  <data name="RuleAlwaysTrue" xml:space="preserve">
+    <value>总是为真</value>
+  </data>
+  <data name="RuleAlwaysFalse" xml:space="preserve">
+    <value>总是为假</value>
+  </data>
+  <data name="RuleWindowClassName" xml:space="preserve">
+    <value>前台窗口类名</value>
+  </data>
+  <data name="RuleWindowTitle" xml:space="preserve">
+    <value>前台窗口标题</value>
+  </data>
+  <data name="RuleWindowStatus" xml:space="preserve">
+    <value>前台窗口状态是</value>
+  </data>
+  <data name="RuleWindowProcess" xml:space="preserve">
+    <value>前台窗口进程</value>
+  </data>
+  <data name="RuleCurrentSubject" xml:space="preserve">
+    <value>科目是</value>
+  </data>
+  <data name="RuleNextSubject" xml:space="preserve">
+    <value>下节课科目是</value>
+  </data>
+  <data name="RulePreviousSubject" xml:space="preserve">
+    <value>上节课科目是</value>
+  </data>
+  <data name="RuleTimeState" xml:space="preserve">
+    <value>当前时间状态是</value>
+  </data>
+  <data name="RuleCurrentWeather" xml:space="preserve">
+    <value>当前天气是</value>
+  </data>
+  <data name="RuleTomorrowWeather" xml:space="preserve">
+    <value>明天天气是</value>
+  </data>
+  <data name="RuleHasWeatherAlert" xml:space="preserve">
+    <value>存在气象预警</value>
+  </data>
+  <data name="RuleRainTime" xml:space="preserve">
+    <value>距离降水开始/结束还剩</value>
+  </data>
+  <data name="RuleSunRiseSet" xml:space="preserve">
+    <value>是否日出/日落</value>
+  </data>
+  <data name="GroupAppSettings" xml:space="preserve">
+    <value>应用设置</value>
+  </data>
+  <data name="GroupRun" xml:space="preserve">
+    <value>运行</value>
+  </data>
+  <data name="GroupNotification" xml:space="preserve">
+    <value>提醒</value>
+  </data>
+  <data name="GroupSystemTools" xml:space="preserve">
+    <value>系统工具</value>
+  </data>
+  <data name="GroupSimulateInput" xml:space="preserve">
+    <value>模拟操作…</value>
+  </data>
+  <data name="GroupCommonKeys" xml:space="preserve">
+    <value>常用模拟键</value>
+  </data>
+  <data name="GroupDisplaySettings" xml:space="preserve">
+    <value>显示设置…</value>
+  </data>
+  <data name="GroupPowerOptions" xml:space="preserve">
+    <value>电源选项…</value>
+  </data>
+  <data name="GroupFileOps" xml:space="preserve">
+    <value>文件操作…</value>
+  </data>
+  <data name="GroupPersonalization" xml:space="preserve">
+    <value>系统个性化…</value>
+  </data>
+  <data name="GroupUtilities" xml:space="preserve">
+    <value>实用工具…</value>
+  </data>
+  <data name="GroupMediaTools" xml:space="preserve">
+    <value>媒体工具…</value>
+  </data>
+  <data name="ActionBroadcastSignal" xml:space="preserve">
+    <value>广播信号</value>
+  </data>
+  <data name="ActionSleep" xml:space="preserve">
+    <value>等待时长</value>
+  </data>
+  <data name="ActionShowNotification" xml:space="preserve">
+    <value>显示提醒</value>
+  </data>
+  <data name="ActionShowNotificationEllipsis" xml:space="preserve">
+    <value>显示提醒…</value>
+  </data>
+  <data name="ActionShowNotificationWaitEllipsis" xml:space="preserve">
+    <value>显示提醒并等待…</value>
+  </data>
+  <data name="ActionWeatherNotification" xml:space="preserve">
+    <value>显示天气提醒</value>
+  </data>
+  <data name="ActionWeather3Day" xml:space="preserve">
+    <value>三天天气预报</value>
+  </data>
+  <data name="ActionWeatherAlert" xml:space="preserve">
+    <value>气象预警</value>
+  </data>
+  <data name="ActionWeatherHourly" xml:space="preserve">
+    <value>逐小时天气预报</value>
+  </data>
+  <data name="ActionSelectAppSettingEllipsis" xml:space="preserve">
+    <value>选择应用设置…</value>
+  </data>
+  <data name="ActionSettingComponentProfile" xml:space="preserve">
+    <value>组件配置方案</value>
+  </data>
+  <data name="ActionSettingAppTheme" xml:space="preserve">
+    <value>应用主题</value>
+  </data>
+  <data name="ActionSettingDockLocation" xml:space="preserve">
+    <value>窗口停靠位置</value>
+  </data>
+  <data name="ActionRunApplication" xml:space="preserve">
+    <value>应用程序</value>
+  </data>
+  <data name="ActionRunCmd" xml:space="preserve">
+    <value>cmd 命令</value>
+  </data>
+  <data name="ActionRunTerminal" xml:space="preserve">
+    <value>终端命令</value>
+  </data>
+  <data name="ActionRunFile" xml:space="preserve">
+    <value>文件</value>
+  </data>
+  <data name="ActionRunFolder" xml:space="preserve">
+    <value>文件夹</value>
+  </data>
+  <data name="ActionRunUrl" xml:space="preserve">
+    <value>Url 链接</value>
+  </data>
+  <data name="ActionAppQuit" xml:space="preserve">
+    <value>退出 ClassFabric</value>
+  </data>
+  <data name="ActionAppRestart" xml:space="preserve">
+    <value>重启 ClassFabric</value>
+  </data>
+  <data name="ActionSimulateKeyboard" xml:space="preserve">
+    <value>模拟键盘</value>
+  </data>
+  <data name="ActionSimulateKeyCombo" xml:space="preserve">
+    <value>模拟组合键</value>
+  </data>
+  <data name="ActionSimulateMouse" xml:space="preserve">
+    <value>模拟鼠标</value>
+  </data>
+  <data name="ActionTypeContent" xml:space="preserve">
+    <value>键入内容</value>
+  </data>
+  <data name="ActionWindowOperation" xml:space="preserve">
+    <value>窗口操作</value>
+  </data>
+  <data name="ActionKeyAltF4" xml:space="preserve">
+    <value>按下 Alt+F4</value>
+  </data>
+  <data name="ActionKeyAltTab" xml:space="preserve">
+    <value>按下 Alt+Tab</value>
+  </data>
+  <data name="ActionKeyCtrlZ" xml:space="preserve">
+    <value>按下 Ctrl+Z</value>
+  </data>
+  <data name="ActionKeyEnter" xml:space="preserve">
+    <value>按下 Enter 键</value>
+  </data>
+  <data name="ActionKeyEsc" xml:space="preserve">
+    <value>按下 Esc 键</value>
+  </data>
+  <data name="ActionKeyF11" xml:space="preserve">
+    <value>按下 F11 键</value>
+  </data>
+  <data name="ActionCloneDisplay" xml:space="preserve">
+    <value>复制屏幕</value>
+  </data>
+  <data name="ActionExtendDisplay" xml:space="preserve">
+    <value>扩展屏幕</value>
+  </data>
+  <data name="ActionInternalDisplay" xml:space="preserve">
+    <value>仅电脑屏幕</value>
+  </data>
+  <data name="ActionExternalDisplay" xml:space="preserve">
+    <value>仅第二屏幕</value>
+  </data>
+  <data name="ActionBlackScreenHtml" xml:space="preserve">
+    <value>黑屏html</value>
+  </data>
+  <data name="ActionShowDesktop" xml:space="preserve">
+    <value>显示桌面</value>
+  </data>
+  <data name="ActionAdjustBrightness" xml:space="preserve">
+    <value>调整屏幕亮度</value>
+  </data>
+  <data name="ActionShutdown" xml:space="preserve">
+    <value>计时关机</value>
+  </data>
+  <data name="ActionAdvancedShutdown" xml:space="preserve">
+    <value>高级计时关机</value>
+  </data>
+  <data name="ActionCancelShutdown" xml:space="preserve">
+    <value>取消关机计划</value>
+  </data>
+  <data name="ActionLockScreen" xml:space="preserve">
+    <value>锁定屏幕</value>
+  </data>
+  <data name="ActionImmediateRestart" xml:space="preserve">
+    <value>立即重启</value>
+  </data>
+  <data name="ActionImmediateShutdown" xml:space="preserve">
+    <value>立即关机</value>
+  </data>
+  <data name="ActionSleepShort" xml:space="preserve">
+    <value>睡眠</value>
+  </data>
+  <data name="ActionSystemSleep" xml:space="preserve">
+    <value>系统睡眠</value>
+  </data>
+  <data name="ActionCopy" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="ActionMove" xml:space="preserve">
+    <value>移动</value>
+  </data>
+  <data name="ActionDelete" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="ActionChangeWallpaper" xml:space="preserve">
+    <value>切换壁纸</value>
+  </data>
+  <data name="ActionSwitchTheme" xml:space="preserve">
+    <value>切换主题色</value>
+  </data>
+  <data name="ActionSwitchAccentColor" xml:space="preserve">
+    <value>切换系统强调色</value>
+  </data>
+  <data name="ActionKillProcess" xml:space="preserve">
+    <value>退出进程</value>
+  </data>
+  <data name="ActionScreenShot" xml:space="preserve">
+    <value>屏幕截图</value>
+  </data>
+  <data name="ActionDisableDevice" xml:space="preserve">
+    <value>禁用硬件设备</value>
+  </data>
+  <data name="ActionEnableDevice" xml:space="preserve">
+    <value>启用硬件设备</value>
+  </data>
+  <data name="ActionBackgroundPlayAudio" xml:space="preserve">
+    <value>后台播放音频</value>
+  </data>
+  <data name="ActionSetVolume" xml:space="preserve">
+    <value>设置系统音量</value>
+  </data>
+</root>

@@ -8,6 +8,7 @@
  using Avalonia.Interactivity;
  using Avalonia.LogicalTree;
  using Avalonia.VisualTree;
+ using ClassIsland.Assets.Localization.Controls.AutomationActions;
  using ClassIsland.Core.Abstractions.Controls;
   using ClassIsland.Models.Actions;
  using ClassIsland.Views;
@@ -59,6 +60,6 @@
 
      void UpdateActionName()
      {
-         ChangeActionName(!Settings.IsWaitForCompleteEnabled ? "显示提醒" : "显示提醒，并等待提醒结束");
+         ChangeActionName(!Settings.IsWaitForCompleteEnabled ? Localization.ActionNameShowNotification : Localization.ActionNameShowNotificationWait);
      }
  }

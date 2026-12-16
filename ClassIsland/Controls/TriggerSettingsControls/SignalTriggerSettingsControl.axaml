@@ -4,15 +4,16 @@
                       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                       xmlns:ci="http://classisland.tech/schemas/xaml/core"
                       xmlns:auto="using:ClassIsland.Core.Controls.Automation"
-                      xmlns:triggers="clr-namespace:ClassIsland.Models.Automation.Triggers">
+                      xmlns:triggers="clr-namespace:ClassIsland.Models.Automation.Triggers"
+                      xmlns:locAt="clr-namespace:ClassIsland.Assets.Localization.Controls.AutomationTriggers">
     <!--  收到信号时：一个输入说明一切。头部摘要实时显示信号名；
           面板里只有输入行，情报（谁在发）写在提示里，没有多余零件。  -->
     <StackPanel Spacing="8">
         <StackPanel Orientation="Horizontal" Spacing="8">
-            <TextBlock Text="收到名为" VerticalAlignment="Center"/>
-            <AutoCompleteBox x:Name="NameBox" Width="220" Watermark="信号名称"
+            <TextBlock Text="{x:Static locAt:Localization.SignalPrefix}" VerticalAlignment="Center"/>
+            <AutoCompleteBox x:Name="NameBox" Width="220" Watermark="{x:Static locAt:Localization.SignalNameWatermark}"
                              FilterMode="Contains" VerticalAlignment="Center"/>
-            <TextBlock Text="的信号时触发" VerticalAlignment="Center"/>
+            <TextBlock Text="{x:Static locAt:Localization.SignalSuffix}" VerticalAlignment="Center"/>
         </StackPanel>
         <auto:InlineNote x:Name="Note"/>
     </StackPanel>

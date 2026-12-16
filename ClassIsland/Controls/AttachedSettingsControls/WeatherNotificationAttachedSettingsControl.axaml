@@ -11,26 +11,27 @@
                                 xmlns:converters1="clr-namespace:ClassIsland.Core.Converters;assembly=ClassIsland.Core"
                                 xmlns:ci="http://classisland.tech/schemas/xaml/core"
                                 xmlns:attachedSettings="clr-namespace:ClassIsland.Models.AttachedSettings"
+                                xmlns:locAtt="clr-namespace:ClassIsland.Assets.Localization.Controls.AttachedSettings"
                                 mc:Ignorable="d" 
                                 d:DesignHeight="450" d:DesignWidth="800">
     <UserControl.Resources>
         <converters1:NotificationModeToIntConverter x:Key="NotificationModeToIntConverter" />
     </UserControl.Resources>
     <StackPanel DataContext="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=local:WeatherNotificationAttachedSettingsControl}}">
-        <ci:Field Label="气象预警提醒模式">
+        <ci:Field Label="{x:Static locAtt:Localization.AlertShowMode}">
             <ComboBox SelectedIndex="{Binding Settings.AlertShowMode, Converter={StaticResource NotificationModeToIntConverter}}"
                       Margin="0 0 0 4">
-                <system:String>在此处禁用</system:String>
-                <system:String>在此处启用</system:String>
-                <system:String>继承全局设置</system:String>
+                <ComboBoxItem Content="{x:Static locAtt:Localization.ModeDisableHere}" />
+                <ComboBoxItem Content="{x:Static locAtt:Localization.ModeEnableHere}" />
+                <ComboBoxItem Content="{x:Static locAtt:Localization.ModeInheritGlobal}" />
             </ComboBox>
         </ci:Field>
-        <ci:Field Label="天气预报提醒模式">
+        <ci:Field Label="{x:Static locAtt:Localization.ForecastShowMode}">
             <ComboBox SelectedIndex="{Binding Settings.ForecastShowMode, Converter={StaticResource NotificationModeToIntConverter}}"
                       Margin="0 0 0 4">
-                <system:String>在此处禁用</system:String>
-                <system:String>在此处启用</system:String>
-                <system:String>继承全局设置</system:String>
+                <ComboBoxItem Content="{x:Static locAtt:Localization.ModeDisableHere}" />
+                <ComboBoxItem Content="{x:Static locAtt:Localization.ModeEnableHere}" />
+                <ComboBoxItem Content="{x:Static locAtt:Localization.ModeInheritGlobal}" />
             </ComboBox>
         </ci:Field>
     </StackPanel>

@@ -5,6 +5,7 @@ using System.Runtime.InteropServices;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Threading;
+using ClassIsland.Assets.Localization.Controls.AutomationActions;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Models.Actions.SystemTools;
 
@@ -40,17 +41,17 @@ public class SimulateKeyCombinationSettingsControl : ActionSettingsControlBase<K
         var panel = new StackPanel { Spacing = 10, Margin = new(10) };
         panel.Children.Add(new TextBlock
         {
-            Text = "设置要同时按下的按键。点击“录入”后按下一个键即可保存。"
+            Text = Localization.KeyComboHint
         });
 
         _keysPanel = new StackPanel { Spacing = 8 };
         panel.Children.Add(_keysPanel);
 
-        _addButton = new Button { Content = "添加更多键" };
+        _addButton = new Button { Content = Localization.AddMoreKeyBtn };
         _addButton.Click += (_, _) => AddKeySlot();
         panel.Children.Add(_addButton);
 
-        _notifyCheckBox = new CheckBox { Content = "当执行时发出提醒" };
+        _notifyCheckBox = new CheckBox { Content = Localization.NotifyOnExecute };
         _notifyCheckBox.IsCheckedChanged += (_, _) => { Settings.NotifyOnExecute = _notifyCheckBox.IsChecked ?? false; };
         panel.Children.Add(_notifyCheckBox);
 
@@ -60,7 +61,7 @@ public class SimulateKeyCombinationSettingsControl : ActionSettingsControlBase<K
         if (!OperatingSystem.IsWindows())
         {
             _addButton.IsEnabled = false;
-            ToolTip.SetTip(_addButton, "录入功能仅在 Windows 上可用");
+            ToolTip.SetTip(_addButton, Localization.RecordingWindowsOnlyTip);
         }
     }
 
@@ -213,21 +214,21 @@ public class SimulateKeyCombinationSettingsControl : ActionSettingsControlBase<K
 
             row.Children.Add(new TextBlock
             {
-                Text = $"按键 {index + 1}",
+                Text = string.Format(Localization.KeySlotLabelFmt, index + 1),
                 Width = 60,
                 VerticalAlignment = VerticalAlignment.Center
             });
             row.Children.Add(new TextBox
             {
                 Text = string.IsNullOrWhiteSpace(key.KeyName) ? string.Empty : $"{key.KeyName} ({key.KeyCode})",
-                PlaceholderText = "未录入",
+                PlaceholderText = Localization.KeyNotCapturedPlaceholder,
                 Width = 180,
                 IsReadOnly = true
             });
 
             var recordButton = new Button
             {
-                Content = _recordingIndex == index ? "录入中…" : "录入",
+                Content = _recordingIndex == index ? Localization.KeyCapturingBtn : Localization.KeyCaptureBtn,
                 // Windows 以外的平台一律禁用录入：装钩子没有意义。
                 IsEnabled = OperatingSystem.IsWindows() && (!_isRecording || _recordingIndex == index)
             };
@@ -236,7 +237,7 @@ public class SimulateKeyCombinationSettingsControl : ActionSettingsControlBase<K
 
             if (index >= MinKeyRows)
             {
-                var deleteButton = new Button { Content = "删除", IsEnabled = !_isRecording };
+                var deleteButton = new Button { Content = Localization.DeleteButton, IsEnabled = !_isRecording };
                 deleteButton.Click += (_, _) => DeleteKeySlot(index);
                 row.Children.Add(deleteButton);
             }

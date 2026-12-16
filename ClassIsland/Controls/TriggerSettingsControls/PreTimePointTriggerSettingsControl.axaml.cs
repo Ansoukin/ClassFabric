@@ -1,6 +1,7 @@
 using System;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using ClassIsland.Assets.Localization.Controls.AutomationTriggers;
 using ClassIsland.Core.Controls.Automation;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Models.Automation.Triggers;
@@ -69,14 +70,22 @@ public partial class PreTimePointTriggerSettingsControl : TriggerSettingsControl
 
     private void UpdateNote(double v)
     {
-        var state = StateComboBox.SelectedIndex switch { 0 => "上课", 1 => "课间休息", 2 => "放学", _ => "该时间点" };
-        if (double.IsNaN(v)) Note.Set("请填写时长。", NoteLevel.Error);
-        else if (v < 0) Note.Set("时长不能为负数。", NoteLevel.Error);
-        else if (v == 0) Note.Set($"0 秒等于在{state}时触发。", NoteLevel.Warning);
-        else if (v > 3600) Note.Set($"提前超过 1 小时，可能早于上一节{state}之前的时间点。", NoteLevel.Warning);
-        else Note.Set($"在{state}前 {Describe(v)}触发。");
+        var state = StateComboBox.SelectedIndex switch
+        {
+            0 => Localization.TimeStateOnClass,
+            1 => Localization.TimeStateBreaking,
+            2 => Localization.TimeStateAfterSchool,
+            _ => Localization.PreTimePointFallbackTarget
+        };
+        if (double.IsNaN(v)) Note.Set(Localization.PreTimePointErrEmpty, NoteLevel.Error);
+        else if (v < 0) Note.Set(Localization.PreTimePointErrNegative, NoteLevel.Error);
+        else if (v == 0) Note.Set(string.Format(Localization.PreTimePointWarnZeroFmt, state), NoteLevel.Warning);
+        else if (v > 3600) Note.Set(string.Format(Localization.PreTimePointWarnOverHourFmt, state), NoteLevel.Warning);
+        else Note.Set(string.Format(Localization.PreTimePointNoteFmt, state, Describe(v)));
     }
 
     private static string Describe(double seconds) =>
-        seconds >= 60 && seconds % 60 == 0 ? $"{seconds / 60:0} 分钟" : $"{seconds:0.##} 秒";
+        seconds >= 60 && seconds % 60 == 0
+            ? string.Format(Localization.PreTimePointDescMinFmt, seconds / 60)
+            : string.Format(Localization.PreTimePointDescSecFmt, seconds);
 }

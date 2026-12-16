@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -296,5 +296,86 @@
   <data name="WarningInvalidResolvedTime"
     xml:space="preserve">
     <value>应用覆盖项后起止时间无效的课表条目将被跳过</value>
+  </data>
+  <data name="CannotOpenSelectedScheduleFile" xml:space="preserve">
+    <value>无法打开所选课表文件。</value>
+  </data>
+  <data name="ProfileAlreadyExistsFmt" xml:space="preserve">
+    <value>无法导入课表：{0} 已存在。</value>
+  </data>
+  <data name="ImportSuccess" xml:space="preserve">
+    <value>导入成功。</value>
+  </data>
+  <data name="ClassIsland1FilePathHeader" xml:space="preserve">
+    <value>ClassIsland 1.x 课表文件路径</value>
+  </data>
+  <data name="ClassIsland1FileType" xml:space="preserve">
+    <value>ClassIsland 1.x 课表文件</value>
+  </data>
+  <data name="ErrorImportClassIsland1Failed" xml:space="preserve">
+    <value>无法导入 ClassIsland 1.x 课表</value>
+  </data>
+  <data name="ClassWidgets1FilePathHeader" xml:space="preserve">
+    <value>Class Widgets 1 课表文件路径</value>
+  </data>
+  <data name="ClassWidgets1FileType" xml:space="preserve">
+    <value>Class Widgets 1 课表文件</value>
+  </data>
+  <data name="ErrorImportClassWidgets1Failed" xml:space="preserve">
+    <value>无法导入 Class Widgets 1 课表</value>
+  </data>
+  <data name="ClassWidgets2FilePathHeader" xml:space="preserve">
+    <value>Class Widgets 2 课表文件路径</value>
+  </data>
+  <data name="ClassWidgets2FileType" xml:space="preserve">
+    <value>Class Widgets 2 课表文件</value>
+  </data>
+  <data name="CannotOpenSelectedCw2File" xml:space="preserve">
+    <value>无法打开所选 Class Widgets 2 课表文件。</value>
+  </data>
+  <data name="EnterNewProfileName" xml:space="preserve">
+    <value>请输入新档案名称。</value>
+  </data>
+  <data name="Cw2SyncedOversizedCycle" xml:space="preserve">
+    <value>已同步开学日期；因轮换周期超过 9 周，保留了当前多周轮换设置。</value>
+  </data>
+  <data name="Cw2SyncedWeekSettings" xml:space="preserve">
+    <value>已同步开学日期和多周轮换设置。</value>
+  </data>
+  <data name="Cw2IgnoredItemsFmt" xml:space="preserve">
+    <value>已忽略 {0} 项不兼容内容。</value>
+  </data>
+  <data name="Cw2ImportSuccessNoIgnoredFmt" xml:space="preserve">
+    <value>导入成功。{0}</value>
+  </data>
+  <data name="Cw2ImportSuccessWithIgnoredFmt" xml:space="preserve">
+    <value>导入成功。{0}{1}</value>
+  </data>
+  <data name="ErrorImportClassWidgets2Failed" xml:space="preserve">
+    <value>无法导入 Class Widgets 2 课表</value>
+  </data>
+  <data name="Cw2WarningDialogDescription" xml:space="preserve">
+    <value>课表中包含 ClassFabric 无法兼容的内容。继续后将忽略以下内容并导入其余部分：</value>
+  </data>
+  <data name="Cw2WarningDialogTitle" xml:space="preserve">
+    <value>发现可能无法兼容的课表内容</value>
+  </data>
+  <data name="ContinueImport" xml:space="preserve">
+    <value>继续导入</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="CsesFilePathHeader" xml:space="preserve">
+    <value>CESE 文件路径</value>
+  </data>
+  <data name="CsesFileType" xml:space="preserve">
+    <value>CSES 课表文件</value>
+  </data>
+  <data name="CannotOpenSelectedCsesFile" xml:space="preserve">
+    <value>无法打开所选 CSES 文件。</value>
+  </data>
+  <data name="ErrorImportCsesFailed" xml:space="preserve">
+    <value>无法导入 CSES 课表</value>
   </data>
 </root>

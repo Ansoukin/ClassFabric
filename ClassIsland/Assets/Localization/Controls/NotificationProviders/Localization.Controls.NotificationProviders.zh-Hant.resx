@@ -267,4 +267,19 @@
   <data name="DayAfterTomorrowLabel" xml:space="preserve">
     <value>後天</value>
   </data>
+  <data name="ClassInfoDisplayHeader" xml:space="preserve">
+    <value>課程資訊顯示</value>
+  </data>
+  <data name="ClassInfoDisplayDescription" xml:space="preserve">
+    <value>設定要在即將上課和課間提醒中顯示的課程資訊。</value>
+  </data>
+  <data name="ShowClassTime" xml:space="preserve">
+    <value>顯示課程起止時間</value>
+  </data>
+  <data name="ShowTeacherShort" xml:space="preserve">
+    <value>顯示教師姓名</value>
+  </data>
+  <data name="ShowLocation" xml:space="preserve">
+    <value>顯示上課地點</value>
+  </data>
 </root>

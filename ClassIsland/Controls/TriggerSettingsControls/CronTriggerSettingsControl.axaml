@@ -8,6 +8,7 @@
       xmlns:ci="http://classisland.tech/schemas/xaml/core"
       xmlns:controls="clr-namespace:ClassIsland.Controls.TriggerSettingsControls"
       xmlns:triggers="clr-namespace:ClassIsland.Models.Automation.Triggers"
+      xmlns:locAt="clr-namespace:ClassIsland.Assets.Localization.Controls.AutomationTriggers"
       mc:Ignorable="d"
       d:DesignHeight="450" d:DesignWidth="800"
       >
@@ -52,33 +53,33 @@
             <ci:ModeStrip IsVisible="{Binding !ViewModel.IsManual}"
                           SelectedIndex="{Binding ViewModel.Mode}">
                 <TabStripItem>
-                    <ci:AnimatedIconButton Glyph="{ci:FI TimerRegular}" Text="分钟"
+                    <ci:AnimatedIconButton Glyph="{ci:FI TimerRegular}" Text="{x:Static locAt:Localization.CronTabMinute}"
                                            Classes="display-role" IsKeepingExpanded="True"/>
                 </TabStripItem>
                 <TabStripItem>
-                    <ci:AnimatedIconButton Glyph="{ci:FI ClockRegular}" Text="每小时"
+                    <ci:AnimatedIconButton Glyph="{ci:FI ClockRegular}" Text="{x:Static locAt:Localization.CronTabHourly}"
                                            Classes="display-role" IsKeepingExpanded="True"/>
                 </TabStripItem>
                 <TabStripItem>
-                    <ci:AnimatedIconButton Glyph="{ci:FI CalendarDayRegular}" Text="每天"
+                    <ci:AnimatedIconButton Glyph="{ci:FI CalendarDayRegular}" Text="{x:Static locAt:Localization.CronTabDaily}"
                                            Classes="display-role" IsKeepingExpanded="True"/>
                 </TabStripItem>
                 <TabStripItem>
-                    <ci:AnimatedIconButton Glyph="{ci:FI CalendarLtrRegular}" Text="每周"
+                    <ci:AnimatedIconButton Glyph="{ci:FI CalendarLtrRegular}" Text="{x:Static locAt:Localization.CronTabWeekly}"
                                            Classes="display-role" IsKeepingExpanded="True"/>
                 </TabStripItem>
                 <TabStripItem>
-                    <ci:AnimatedIconButton Glyph="{ci:FI CalendarStarRegular}" Text="每年"
+                    <ci:AnimatedIconButton Glyph="{ci:FI CalendarStarRegular}" Text="{x:Static locAt:Localization.CronTabYearly}"
                                            Classes="display-role" IsKeepingExpanded="True"/>
                 </TabStripItem>
             </ci:ModeStrip>
 
             <StackPanel IsVisible="{Binding ViewModel.ShowMinute}" Spacing="6">
                 <StackPanel Orientation="Horizontal" Spacing="8">
-                    <TextBlock Text="每" VerticalAlignment="Center"/>
+                    <TextBlock Text="{x:Static locAt:Localization.CronEveryPrefix}" VerticalAlignment="Center"/>
                     <NumericUpDown Width="130" Minimum="1" Maximum="59" FormatString="0"
                                    Value="{Binding ViewModel.Interval}"/>
-                    <TextBlock Text="分钟触发一次" VerticalAlignment="Center"/>
+                    <TextBlock Text="{x:Static locAt:Localization.CronMinutesTriggerSuffix}" VerticalAlignment="Center"/>
                 </StackPanel>
                 <ci:ChipGroup ItemsSource="{Binding ViewModel.MinutePresets}"
                                SelectedItem="{Binding ViewModel.MinutePreset}"/>
@@ -89,47 +90,47 @@
 
             <StackPanel IsVisible="{Binding ViewModel.ShowHour}" Spacing="6">
                 <StackPanel Orientation="Horizontal" Spacing="8">
-                    <TextBlock Text="每小时的第" VerticalAlignment="Center"/>
+                    <TextBlock Text="{x:Static locAt:Localization.CronHourPrefix}" VerticalAlignment="Center"/>
                     <NumericUpDown Width="130" Minimum="0" Maximum="59" FormatString="0"
                                    Value="{Binding ViewModel.MinuteOfHour}"/>
-                    <TextBlock Text="分钟触发" VerticalAlignment="Center"/>
+                    <TextBlock Text="{x:Static locAt:Localization.CronHourMinuteSuffix}" VerticalAlignment="Center"/>
                 </StackPanel>
                 <ci:ChipGroup ItemsSource="{Binding ViewModel.HourPresets}"
                                SelectedItem="{Binding ViewModel.HourPreset}"/>
             </StackPanel>
 
             <StackPanel IsVisible="{Binding ViewModel.ShowWeek}" Spacing="6">
-                <TextBlock Text="当今天是："/>
+                <TextBlock Text="{x:Static locAt:Localization.CronWeekDayHeader}"/>
                 <ci:ChipGroup ItemsSource="{Binding ViewModel.WeekDays}"
                                SelectionMode="Multiple,Toggle"
                                Selection="{Binding ViewModel.DaySelection}"/>
                 <StackPanel Orientation="Horizontal" Spacing="8">
-                    <TextBlock Classes="card-hint" Text="快速选择" VerticalAlignment="Center"/>
-                    <Button Theme="{StaticResource TransparentButton}" Content="工作日" Tag="12345" Click="Days_OnClick"/>
-                    <Button Theme="{StaticResource TransparentButton}" Content="周末" Tag="60" Click="Days_OnClick"/>
-                    <Button Theme="{StaticResource TransparentButton}" Content="每天" Tag="1234560" Click="Days_OnClick"/>
+                    <TextBlock Classes="card-hint" Text="{x:Static locAt:Localization.CronQuickSelect}" VerticalAlignment="Center"/>
+                    <Button Theme="{StaticResource TransparentButton}" Content="{x:Static locAt:Localization.CronWorkdays}" Tag="12345" Click="Days_OnClick"/>
+                    <Button Theme="{StaticResource TransparentButton}" Content="{x:Static locAt:Localization.CronWeekends}" Tag="60" Click="Days_OnClick"/>
+                    <Button Theme="{StaticResource TransparentButton}" Content="{x:Static locAt:Localization.CronEveryDay}" Tag="1234560" Click="Days_OnClick"/>
                 </StackPanel>
             </StackPanel>
 
             <StackPanel IsVisible="{Binding ViewModel.ShowYear}" Spacing="6">
                 <StackPanel Orientation="Horizontal" Spacing="8">
-                    <TextBlock Text="日期" VerticalAlignment="Center"/>
+                    <TextBlock Text="{x:Static locAt:Localization.CronDateLabel}" VerticalAlignment="Center"/>
                     <controls:DateFieldControl Month="{Binding ViewModel.MonthIndex, Mode=TwoWay}"
                                                Day="{Binding ViewModel.DayIndex, Mode=TwoWay}"/>
-                    <TextBlock Text="每年重复" Opacity="0.6" VerticalAlignment="Center"/>
+                    <TextBlock Text="{x:Static locAt:Localization.CronRepeatYearly}" Opacity="0.6" VerticalAlignment="Center"/>
                 </StackPanel>
                 <TextBlock Classes="card-hint"
                            IsVisible="{Binding ViewModel.IsLeapDay}"
-                           Text="2 月 29 日只在闰年出现，大约每 4 年触发一次。"/>
+                           Text="{x:Static locAt:Localization.CronLeapDayHint}"/>
             </StackPanel>
 
             <StackPanel IsVisible="{Binding ViewModel.ShowTime}" Orientation="Horizontal" Spacing="8">
-                <TextBlock Text="时间" VerticalAlignment="Center"/>
+                <TextBlock Text="{x:Static locAt:Localization.CronTimeLabel}" VerticalAlignment="Center"/>
                 <controls:TimeFieldControl Time="{Binding ViewModel.Time}"/>
             </StackPanel>
 
             <StackPanel IsVisible="{Binding ViewModel.IsManual}" Spacing="6">
-                <TextBlock Text="Cron 表达式"/>
+                <TextBlock Text="{x:Static locAt:Localization.CronExpressionLabel}"/>
                 <TextBox FontFamily="Consolas" Text="{Binding ViewModel.Draft}"/>
                 <ItemsControl ItemsSource="{Binding ViewModel.ManualParts}">
                     <ItemsControl.ItemsPanel>
@@ -152,14 +153,14 @@
                 </ItemsControl>
                 <!--  日与周都写了具体值：两者是"且"关系，快捷模板表达不了这种组合。  -->
                 <ci:NoticeBox IsVisible="{Binding ViewModel.HasDayWeekBoth}"
-                              Text="日和周需要同时满足。例如 13 日 + 周五，只在 13 日恰好是周五时触发。"/>
+                              Text="{x:Static locAt:Localization.CronDayWeekBothNotice}"/>
                 <!--  确认框：快捷配置无法表示当前草稿时，在告示盒内给两个出口。  -->
                 <ci:NoticeBox IsVisible="{Binding ViewModel.PendingReplace}"
                               Text="{Binding ViewModel.PendingReplaceText}">
                     <ci:NoticeBox.Actions>
                         <StackPanel Orientation="Horizontal" Spacing="6">
-                            <Button Content="保留表达式" Click="Keep_OnClick"/>
-                            <Button Content="改用快捷配置" Click="Replace_OnClick"/>
+                            <Button Content="{x:Static locAt:Localization.CronKeepExpression}" Click="Keep_OnClick"/>
+                            <Button Content="{x:Static locAt:Localization.CronUseQuickSetup}" Click="Replace_OnClick"/>
                         </StackPanel>
                     </ci:NoticeBox.Actions>
                 </ci:NoticeBox>
@@ -182,7 +183,7 @@
             </ci:PreviewGrid>
             <TextBlock Classes="card-hint"
                        IsVisible="{Binding !ViewModel.HasPreview}"
-                       Text="暂无可预览的触发时间"/>
+                       Text="{x:Static locAt:Localization.CronNoPreviewHint}"/>
 
             <ci:CardFooter>
                 <ci:CardFooter.Leading>
@@ -193,11 +194,11 @@
                                          Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
                         </Button>
                         <Button Theme="{StaticResource TransparentButton}"
-                                Content="撤销替换"
+                                Content="{x:Static locAt:Localization.CronUndoReplace}"
                                 IsVisible="{Binding ViewModel.CanUndo}"
                                 Click="Undo_OnClick"/>
                         <Button Theme="{StaticResource TransparentButton}"
-                                Content="还原修改"
+                                Content="{x:Static locAt:Localization.CronRevertChanges}"
                                 IsVisible="{Binding ViewModel.CanRevertDirty}"
                                 Click="Revert_OnClick"/>
                     </StackPanel>
@@ -209,7 +210,7 @@
                                    FontFamily="Consolas" Opacity="0.545"
                                    VerticalAlignment="Center"/>
                         <Button Theme="{StaticResource TransparentButton}" Click="Copy_OnClick"
-                                ToolTip.Tip="复制表达式">
+                                ToolTip.Tip="{x:Static locAt:Localization.CronCopyExpressionTip}">
                             <ci:IconText Glyph="{ci:FI CopyRegular}"
                                          Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
                         </Button>

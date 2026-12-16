@@ -32,20 +32,20 @@
                 
                 <!-- 图标 -->
                 <controls:FASettingsExpander IconSource="{ci:FluentIconSource {ci:FI IconsRegular}}"
-                                             Header="图标"
-                                             Description="显示科目图标。"
+                                             Header="{x:Static locComp:Localization.SubjectIconSection}"
+                                             Description="{x:Static locComp:Localization.SubjectIconDescription}"
                                              IsExpanded="True">
-                    <controls:FASettingsExpanderItem Content="替换折叠图标">
+                    <controls:FASettingsExpanderItem Content="{x:Static locComp:Localization.ReplaceCollapsedIcon}">
                         <controls:FASettingsExpanderItem.Footer>
                             <ToggleSwitch IsChecked="{Binding Settings.ShowSubjectIconWhenMinimized, Mode=TwoWay}"/>
                         </controls:FASettingsExpanderItem.Footer>
                     </controls:FASettingsExpanderItem>
-                    <controls:FASettingsExpanderItem Content="在展开时显示">
+                    <controls:FASettingsExpanderItem Content="{x:Static locComp:Localization.ShowWhenExpanded}">
                         <controls:FASettingsExpanderItem.Footer>
                             <ToggleSwitch IsChecked="{Binding Settings.ShowSubjectIconWhenExpanded, Mode=TwoWay}"/>
                         </controls:FASettingsExpanderItem.Footer>
                     </controls:FASettingsExpanderItem>
-                    <controls:FASettingsExpanderItem Content="图标缩放">
+                    <controls:FASettingsExpanderItem Content="{x:Static locComp:Localization.SubjectIconScale}">
                         <controls:FASettingsExpanderItem.Footer>
                             <Slider Width="150" Minimum="0.5" Maximum="1.6"
                                     Value="{Binding Settings.SubjectIconScale}"

@@ -5,6 +5,7 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
+using ClassIsland.Assets.Localization.Controls.AutomationActions;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Models.Actions.SystemTools;
 using ClassIsland.Shared;
@@ -23,7 +24,7 @@ public class ScreenShotSettingsControl : ActionSettingsControlBase<ScreenShotSet
 
         panel.Children.Add(new TextBlock
         {
-            Text = "屏幕截图",
+            Text = Localization.ScreenShotTitle,
             FontWeight = FontWeight.Bold,
             FontSize = 14
         });
@@ -32,7 +33,7 @@ public class ScreenShotSettingsControl : ActionSettingsControlBase<ScreenShotSet
 
         _folderPathBox = new TextBox
         {
-            PlaceholderText = "点击\"浏览...\"以选择保存文件夹",
+            PlaceholderText = Localization.ScreenShotPathPlaceholder,
             Width = 300,
             IsReadOnly = true
         };
@@ -40,7 +41,7 @@ public class ScreenShotSettingsControl : ActionSettingsControlBase<ScreenShotSet
 
         var browseButton = new Button
         {
-            Content = "浏览...",
+            Content = Localization.BrowseEllipsis,
             Width = 80
         };
         browseButton.Click += async (_, _) => await BrowseFolder_Click();
@@ -48,7 +49,7 @@ public class ScreenShotSettingsControl : ActionSettingsControlBase<ScreenShotSet
 
         panel.Children.Add(pathPanel);
 
-        _notifyCheckBox = new CheckBox { Content = "当执行时发出提醒" };
+        _notifyCheckBox = new CheckBox { Content = Localization.NotifyOnExecute };
         _notifyCheckBox.IsCheckedChanged += (_, _) => { Settings.NotifyOnExecute = _notifyCheckBox.IsChecked ?? false; };
         panel.Children.Add(_notifyCheckBox);
 
@@ -77,7 +78,7 @@ public class ScreenShotSettingsControl : ActionSettingsControlBase<ScreenShotSet
 
             var options = new FolderPickerOpenOptions
             {
-                Title = "选择截图保存文件夹",
+                Title = Localization.ScreenShotPickerTitle,
                 AllowMultiple = false
             };
 

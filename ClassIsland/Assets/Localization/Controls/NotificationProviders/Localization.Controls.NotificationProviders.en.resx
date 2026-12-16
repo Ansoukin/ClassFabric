@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -266,5 +266,20 @@
   </data>
   <data name="DayAfterTomorrowLabel" xml:space="preserve">
     <value>Next day</value>
+  </data>
+  <data name="ClassInfoDisplayHeader" xml:space="preserve">
+    <value>Class info display</value>
+  </data>
+  <data name="ClassInfoDisplayDescription" xml:space="preserve">
+    <value>Choose which class details to show in upcoming and break alerts.</value>
+  </data>
+  <data name="ShowClassTime" xml:space="preserve">
+    <value>Show class time</value>
+  </data>
+  <data name="ShowTeacherShort" xml:space="preserve">
+    <value>Show teacher</value>
+  </data>
+  <data name="ShowLocation" xml:space="preserve">
+    <value>Show location</value>
   </data>
 </root>

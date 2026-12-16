@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text.Json;
 using System.Threading;
 using Microsoft.Extensions.Logging;
+using ClassIsland.Assets.Localization.Services.Automation;
 using ClassIsland.Core.Abstractions.Services;
 using System.Threading.Tasks;
 using ClassIsland.Core.Abstractions.Automation;
@@ -210,48 +211,48 @@ public class ActionService : IActionService
     {
         Logger = logger;
         ActionMenuTree.Add(
-            new ActionMenuTreeGroup("应用设置", "\uef27",
-            SettingItem("选择应用设置…", "\ue454", ""),
-            SettingItem("组件配置方案", "\ue06f", "CurrentComponentConfig"),
-            SettingItem("应用主题", "\ue5cb", "Theme"),
-            SettingItem("窗口停靠位置", "\uf397", "WindowDockingLocation")
+            new ActionMenuTreeGroup(Localization.GroupAppSettings, "\uef27",
+            SettingItem(Localization.ActionSelectAppSettingEllipsis, "\ue454", ""),
+            SettingItem(Localization.ActionSettingComponentProfile, "\ue06f", "CurrentComponentConfig"),
+            SettingItem(Localization.ActionSettingAppTheme, "\ue5cb", "Theme"),
+            SettingItem(Localization.ActionSettingDockLocation, "\uf397", "WindowDockingLocation")
         ));
 
 
         ActionMenuTree.Add(
-            new ActionMenuTreeGroup("运行", "\uec2e",
-            new ActionMenuTreeItem<RunActionSettings>("classisland.os.run", "应用程序", "\uf4b1",
+            new ActionMenuTreeGroup(Localization.GroupRun, "\uec2e",
+            new ActionMenuTreeItem<RunActionSettings>("classisland.os.run", Localization.ActionRunApplication, "\uf4b1",
                 s => s.RunType = RunActionSettings.RunActionRunType.Application),
             new ActionMenuTreeItem<RunActionSettings>("classisland.os.run",
-                OperatingSystem.IsWindows() ? "cmd 命令" : "终端命令",
+                OperatingSystem.IsWindows() ? Localization.ActionRunCmd : Localization.ActionRunTerminal,
                 "\ue508",
                 s => s.RunType = RunActionSettings.RunActionRunType.Command),
-            new ActionMenuTreeItem<RunActionSettings>("classisland.os.run", "文件", "\ue687",
+            new ActionMenuTreeItem<RunActionSettings>("classisland.os.run", Localization.ActionRunFile, "\ue687",
                 s => s.RunType = RunActionSettings.RunActionRunType.File),
-            new ActionMenuTreeItem<RunActionSettings>("classisland.os.run", "文件夹", "\ue875",
+            new ActionMenuTreeItem<RunActionSettings>("classisland.os.run", Localization.ActionRunFolder, "\ue875",
                 s => s.RunType = RunActionSettings.RunActionRunType.Folder),
-            new ActionMenuTreeItem<RunActionSettings>("classisland.os.run", "Url 链接", "\ue905",
+            new ActionMenuTreeItem<RunActionSettings>("classisland.os.run", Localization.ActionRunUrl, "\ue905",
                 s => s.RunType = RunActionSettings.RunActionRunType.Url)
         ));
 
         ActionMenuTree.Add(
-            new ActionMenuTreeGroup("提醒", "\ue025",
-            new ActionMenuTreeItem<NotificationActionSettings>("classisland.showNotification", "显示提醒…", "\ue02f",
+            new ActionMenuTreeGroup(Localization.GroupNotification, "\ue025",
+            new ActionMenuTreeItem<NotificationActionSettings>("classisland.showNotification", Localization.ActionShowNotificationEllipsis, "\ue02f",
                 s => s.IsWaitForCompleteEnabled = false),
-            new ActionMenuTreeItem<NotificationActionSettings>("classisland.showNotification", "显示提醒并等待…", "\ue02b",
+            new ActionMenuTreeItem<NotificationActionSettings>("classisland.showNotification", Localization.ActionShowNotificationWaitEllipsis, "\ue02b",
                 s => s.IsWaitForCompleteEnabled = true),
-            new ActionMenuTreeItem<WeatherNotificationActionSettings>("classisland.notification.weather", "三天天气预报", "\ue4dc",
+            new ActionMenuTreeItem<WeatherNotificationActionSettings>("classisland.notification.weather", Localization.ActionWeather3Day, "\ue4dc",
                 s => s.NotificationKind = 0),
-            new ActionMenuTreeItem<WeatherNotificationActionSettings>("classisland.notification.weather", "气象预警", "\uf431",
+            new ActionMenuTreeItem<WeatherNotificationActionSettings>("classisland.notification.weather", Localization.ActionWeatherAlert, "\uf431",
                 s => s.NotificationKind = 1),
-            new ActionMenuTreeItem<WeatherNotificationActionSettings>("classisland.notification.weather", "逐小时天气预报", "\uf357",
+            new ActionMenuTreeItem<WeatherNotificationActionSettings>("classisland.notification.weather", Localization.ActionWeatherHourly, "\uf357",
                 s => s.NotificationKind = 2)
         ));
 
         ActionMenuTree.Add(
             new ActionMenuTreeGroup("ClassFabric", "\ue454",
-            new ActionMenuTreeItem("classisland.app.quit", "退出 ClassFabric", "\ue0df"),
-            new ActionMenuTreeItem("classisland.app.restart", "重启 ClassFabric", "\ue0bd")
+            new ActionMenuTreeItem("classisland.app.quit", Localization.ActionAppQuit, "\ue0df"),
+            new ActionMenuTreeItem("classisland.app.restart", Localization.ActionAppRestart, "\ue0bd")
         ));
 
         // 系统工具行动子树。这些行动都依赖 Windows 能力（模拟输入/系统命令/注册表），非 Windows 平台挂出来也无法执行，整棵跳过。
@@ -259,52 +260,52 @@ public class ActionService : IActionService
         if (OperatingSystem.IsWindows())
         {
             ActionMenuTree.Add(
-                new ActionMenuTreeGroup("系统工具", FluentIcons.AppsSettingsRegular,
-                new ActionMenuTreeGroup("模拟操作…", FluentIcons.KeyboardRegular,
-                    new ActionMenuTreeItem("SystemTools.SimulateKeyboard", "模拟键盘", FluentIcons.KeyboardLayoutFloatRegular),
-                    new ActionMenuTreeItem("SystemTools.SimulateKeyCombination", "模拟组合键", FluentIcons.KeyboardLayoutSplitRegular),
-                    new ActionMenuTreeItem("SystemTools.SimulateMouse", "模拟鼠标", FluentIcons.CursorClickRegular),
-                    new ActionMenuTreeItem("SystemTools.TypeContent", "键入内容", FluentIcons.ClipboardTextEditRegular),
-                    new ActionMenuTreeItem("SystemTools.WindowOperation", "窗口操作", FluentIcons.WindowMultipleSwapRegular),
-                    new ActionMenuTreeGroup("常用模拟键", FluentIcons.KeyboardRegular,
-                        new ActionMenuTreeItem("SystemTools.AltF4", "按下 Alt+F4", FluentIcons.KeyboardRegular),
-                        new ActionMenuTreeItem("SystemTools.AltTab", "按下 Alt+Tab", FluentIcons.KeyboardRegular),
-                        new ActionMenuTreeItem("SystemTools.CtrlZ", "按下 Ctrl+Z", FluentIcons.KeyboardRegular),
-                        new ActionMenuTreeItem("SystemTools.EnterKey", "按下 Enter 键", FluentIcons.KeyboardRegular),
-                        new ActionMenuTreeItem("SystemTools.EscKey", "按下 Esc 键", FluentIcons.KeyboardRegular),
-                        new ActionMenuTreeItem("SystemTools.F11Key", "按下 F11 键", FluentIcons.KeyboardRegular))),
-                new ActionMenuTreeGroup("显示设置…", FluentIcons.TvRegular,
-                    new ActionMenuTreeItem("SystemTools.CloneDisplay", "复制屏幕", FluentIcons.DesktopArrowRightRegular),
-                    new ActionMenuTreeItem("SystemTools.ExtendDisplay", "扩展屏幕", FluentIcons.DesktopSignalRegular),
-                    new ActionMenuTreeItem("SystemTools.InternalDisplay", "仅电脑屏幕", FluentIcons.DesktopRegular),
-                    new ActionMenuTreeItem("SystemTools.ExternalDisplay", "仅第二屏幕", FluentIcons.DesktopMacRegular),
-                    new ActionMenuTreeItem("SystemTools.BlackScreenHtml", "黑屏html", FluentIcons.DesktopOffRegular),
-                    new ActionMenuTreeItem("SystemTools.ShowDesktop", "显示桌面", FluentIcons.DesktopRegular),
-                    new ActionMenuTreeItem("SystemTools.AdjustScreenBrightness", "调整屏幕亮度", FluentIcons.WeatherSunnyFilled)),
-                new ActionMenuTreeGroup("电源选项…", FluentIcons.PowerFilled,
-                    new ActionMenuTreeItem("SystemTools.Shutdown", "计时关机", FluentIcons.ClockRegular),
-                    new ActionMenuTreeItem("SystemTools.AdvancedShutdown", "高级计时关机", FluentIcons.ClockSparkleRegular),
-                    new ActionMenuTreeItem("SystemTools.CancelShutdown", "取消关机计划", FluentIcons.ClockDismissRegular),
-                    new ActionMenuTreeItem("SystemTools.LockScreen", "锁定屏幕", FluentIcons.LockClosedRegular),
-                    new ActionMenuTreeItem("SystemTools.ImmediateRestart", "立即重启", FluentIcons.ArrowCounterclockwiseRegular),
-                    new ActionMenuTreeItem("SystemTools.ImmediateShutdown", "立即关机", FluentIcons.PowerRegular),
-                    new ActionMenuTreeItem("SystemTools.Sleep", "睡眠", FluentIcons.WeatherMoonRegular)),
-                new ActionMenuTreeGroup("文件操作…", FluentIcons.DocumentToolboxRegular,
-                    new ActionMenuTreeItem("SystemTools.Copy", "复制", FluentIcons.DocumentCopyRegular),
-                    new ActionMenuTreeItem("SystemTools.Move", "移动", FluentIcons.DocumentLandscapeSplitHintRegular),
-                    new ActionMenuTreeItem("SystemTools.Delete", "删除", FluentIcons.DeleteRegular)),
-                new ActionMenuTreeGroup("系统个性化…", FluentIcons.WandRegular,
-                    new ActionMenuTreeItem("SystemTools.ChangeWallpaper", "切换壁纸", FluentIcons.ImageArrowForwardRegular),
-                    new ActionMenuTreeItem("SystemTools.SwitchTheme", "切换主题色", FluentIcons.WandRegular),
-                    new ActionMenuTreeItem("SystemTools.SwitchSystemAccentColor", "切换系统强调色", FluentIcons.ColorFillRegular)),
-                new ActionMenuTreeGroup("实用工具…", FluentIcons.CalendarSparkleRegular,
-                    new ActionMenuTreeItem("SystemTools.KillProcess", "退出进程", FluentIcons.ArrowExitFilled),
-                    new ActionMenuTreeItem("SystemTools.ScreenShot", "屏幕截图", FluentIcons.ScreenCutRegular),
-                    new ActionMenuTreeItem("SystemTools.DisableDevice", "禁用硬件设备", FluentIcons.ArrowCircleDownRegular),
-                    new ActionMenuTreeItem("SystemTools.EnableDevice", "启用硬件设备", FluentIcons.ArrowCircleUpRegular)),
-                new ActionMenuTreeGroup("媒体工具…", FluentIcons.CalendarPlayRegular,
-                    new ActionMenuTreeItem("SystemTools.BackgroundPlayAudio", "后台播放音频", FluentIcons.MusicNote2PlayRegular),
-                    new ActionMenuTreeItem("SystemTools.SetVolume", "设置系统音量", FluentIcons.SpeakerEditRegular))
+                new ActionMenuTreeGroup(Localization.GroupSystemTools, FluentIcons.AppsSettingsRegular,
+                new ActionMenuTreeGroup(Localization.GroupSimulateInput, FluentIcons.KeyboardRegular,
+                    new ActionMenuTreeItem("SystemTools.SimulateKeyboard", Localization.ActionSimulateKeyboard, FluentIcons.KeyboardLayoutFloatRegular),
+                    new ActionMenuTreeItem("SystemTools.SimulateKeyCombination", Localization.ActionSimulateKeyCombo, FluentIcons.KeyboardLayoutSplitRegular),
+                    new ActionMenuTreeItem("SystemTools.SimulateMouse", Localization.ActionSimulateMouse, FluentIcons.CursorClickRegular),
+                    new ActionMenuTreeItem("SystemTools.TypeContent", Localization.ActionTypeContent, FluentIcons.ClipboardTextEditRegular),
+                    new ActionMenuTreeItem("SystemTools.WindowOperation", Localization.ActionWindowOperation, FluentIcons.WindowMultipleSwapRegular),
+                    new ActionMenuTreeGroup(Localization.GroupCommonKeys, FluentIcons.KeyboardRegular,
+                        new ActionMenuTreeItem("SystemTools.AltF4", Localization.ActionKeyAltF4, FluentIcons.KeyboardRegular),
+                        new ActionMenuTreeItem("SystemTools.AltTab", Localization.ActionKeyAltTab, FluentIcons.KeyboardRegular),
+                        new ActionMenuTreeItem("SystemTools.CtrlZ", Localization.ActionKeyCtrlZ, FluentIcons.KeyboardRegular),
+                        new ActionMenuTreeItem("SystemTools.EnterKey", Localization.ActionKeyEnter, FluentIcons.KeyboardRegular),
+                        new ActionMenuTreeItem("SystemTools.EscKey", Localization.ActionKeyEsc, FluentIcons.KeyboardRegular),
+                        new ActionMenuTreeItem("SystemTools.F11Key", Localization.ActionKeyF11, FluentIcons.KeyboardRegular))),
+                new ActionMenuTreeGroup(Localization.GroupDisplaySettings, FluentIcons.TvRegular,
+                    new ActionMenuTreeItem("SystemTools.CloneDisplay", Localization.ActionCloneDisplay, FluentIcons.DesktopArrowRightRegular),
+                    new ActionMenuTreeItem("SystemTools.ExtendDisplay", Localization.ActionExtendDisplay, FluentIcons.DesktopSignalRegular),
+                    new ActionMenuTreeItem("SystemTools.InternalDisplay", Localization.ActionInternalDisplay, FluentIcons.DesktopRegular),
+                    new ActionMenuTreeItem("SystemTools.ExternalDisplay", Localization.ActionExternalDisplay, FluentIcons.DesktopMacRegular),
+                    new ActionMenuTreeItem("SystemTools.BlackScreenHtml", Localization.ActionBlackScreenHtml, FluentIcons.DesktopOffRegular),
+                    new ActionMenuTreeItem("SystemTools.ShowDesktop", Localization.ActionShowDesktop, FluentIcons.DesktopRegular),
+                    new ActionMenuTreeItem("SystemTools.AdjustScreenBrightness", Localization.ActionAdjustBrightness, FluentIcons.WeatherSunnyFilled)),
+                new ActionMenuTreeGroup(Localization.GroupPowerOptions, FluentIcons.PowerFilled,
+                    new ActionMenuTreeItem("SystemTools.Shutdown", Localization.ActionShutdown, FluentIcons.ClockRegular),
+                    new ActionMenuTreeItem("SystemTools.AdvancedShutdown", Localization.ActionAdvancedShutdown, FluentIcons.ClockSparkleRegular),
+                    new ActionMenuTreeItem("SystemTools.CancelShutdown", Localization.ActionCancelShutdown, FluentIcons.ClockDismissRegular),
+                    new ActionMenuTreeItem("SystemTools.LockScreen", Localization.ActionLockScreen, FluentIcons.LockClosedRegular),
+                    new ActionMenuTreeItem("SystemTools.ImmediateRestart", Localization.ActionImmediateRestart, FluentIcons.ArrowCounterclockwiseRegular),
+                    new ActionMenuTreeItem("SystemTools.ImmediateShutdown", Localization.ActionImmediateShutdown, FluentIcons.PowerRegular),
+                    new ActionMenuTreeItem("SystemTools.Sleep", Localization.ActionSleepShort, FluentIcons.WeatherMoonRegular)),
+                new ActionMenuTreeGroup(Localization.GroupFileOps, FluentIcons.DocumentToolboxRegular,
+                    new ActionMenuTreeItem("SystemTools.Copy", Localization.ActionCopy, FluentIcons.DocumentCopyRegular),
+                    new ActionMenuTreeItem("SystemTools.Move", Localization.ActionMove, FluentIcons.DocumentLandscapeSplitHintRegular),
+                    new ActionMenuTreeItem("SystemTools.Delete", Localization.ActionDelete, FluentIcons.DeleteRegular)),
+                new ActionMenuTreeGroup(Localization.GroupPersonalization, FluentIcons.WandRegular,
+                    new ActionMenuTreeItem("SystemTools.ChangeWallpaper", Localization.ActionChangeWallpaper, FluentIcons.ImageArrowForwardRegular),
+                    new ActionMenuTreeItem("SystemTools.SwitchTheme", Localization.ActionSwitchTheme, FluentIcons.WandRegular),
+                    new ActionMenuTreeItem("SystemTools.SwitchSystemAccentColor", Localization.ActionSwitchAccentColor, FluentIcons.ColorFillRegular)),
+                new ActionMenuTreeGroup(Localization.GroupUtilities, FluentIcons.CalendarSparkleRegular,
+                    new ActionMenuTreeItem("SystemTools.KillProcess", Localization.ActionKillProcess, FluentIcons.ArrowExitFilled),
+                    new ActionMenuTreeItem("SystemTools.ScreenShot", Localization.ActionScreenShot, FluentIcons.ScreenCutRegular),
+                    new ActionMenuTreeItem("SystemTools.DisableDevice", Localization.ActionDisableDevice, FluentIcons.ArrowCircleDownRegular),
+                    new ActionMenuTreeItem("SystemTools.EnableDevice", Localization.ActionEnableDevice, FluentIcons.ArrowCircleUpRegular)),
+                new ActionMenuTreeGroup(Localization.GroupMediaTools, FluentIcons.CalendarPlayRegular,
+                    new ActionMenuTreeItem("SystemTools.BackgroundPlayAudio", Localization.ActionBackgroundPlayAudio, FluentIcons.MusicNote2PlayRegular),
+                    new ActionMenuTreeItem("SystemTools.SetVolume", Localization.ActionSetVolume, FluentIcons.SpeakerEditRegular))
             ));
         }
 

@@ -7,6 +7,7 @@
         xmlns:views="clr-namespace:ClassIsland.Views"
         xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
         xmlns:system="clr-namespace:System;assembly=System.Runtime"
+        xmlns:locCommon="clr-namespace:ClassIsland.Assets.Localization.Controls.Common"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="ClassIsland.Controls.UI.WindowViewHost"
         x:DataType="ui:WindowViewHost"
@@ -58,7 +59,7 @@
                         <Setter Property="Margin" Value="0 0 -4 0"/>
                         <Setter Property="CornerRadius" Value="0"/>
                         <Setter Property="Width" Value="48"/>
-                        <Setter Property="ToolTip.Tip" Value="返回"/>
+                        <Setter Property="ToolTip.Tip" Value="{x:Static locCommon:Localization.Back}"/>
                         <Style Selector="^ controls|FAIconSourceElement">
                             <Setter Property="IconSource" Value="{ci:FluentIconSource {ci:FI ArrowLeftRegular}, FontSize=16}"/>
                             <Setter Property="Height" Value="20"/>

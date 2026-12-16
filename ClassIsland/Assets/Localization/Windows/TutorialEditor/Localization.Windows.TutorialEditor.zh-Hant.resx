@@ -330,4 +330,31 @@
   <data name="LuaTutorialScript" xml:space="preserve">
     <value>Lua 教程腳本</value>
   </data>
+  <data name="ActionKindNone" xml:space="preserve">
+    <value>無</value>
+  </data>
+  <data name="ActionKindNextSentence" xml:space="preserve">
+    <value>下一句</value>
+  </data>
+  <data name="ActionKindPreviousSentence" xml:space="preserve">
+    <value>上一句</value>
+  </data>
+  <data name="ActionKindNextParagraph" xml:space="preserve">
+    <value>下一段</value>
+  </data>
+  <data name="ActionKindPreviousParagraph" xml:space="preserve">
+    <value>上一段</value>
+  </data>
+  <data name="ActionKindJumpParagraph" xml:space="preserve">
+    <value>跳轉到段落</value>
+  </data>
+  <data name="ActionKindStop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="ActionKindInvokeActionSet" xml:space="preserve">
+    <value>執行行動</value>
+  </data>
+  <data name="ActionKindInvokeUri" xml:space="preserve">
+    <value>執行 Uri</value>
+  </data>
 </root>

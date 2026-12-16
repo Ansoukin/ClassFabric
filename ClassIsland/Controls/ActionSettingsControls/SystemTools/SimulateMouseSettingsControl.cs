@@ -6,6 +6,7 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Threading;
+using ClassIsland.Assets.Localization.Controls.AutomationActions;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Models.Actions.SystemTools;
 
@@ -59,14 +60,14 @@ public class SimulateMouseSettingsControl : ActionSettingsControlBase<MouseInput
 
         panel.Children.Add(new TextBlock
         {
-            Text = "模拟鼠标操作（支持左键/右键/拖动/滚轮）",
+            Text = Localization.MouseSimTitle,
             FontWeight = FontWeight.Bold,
             FontSize = 14
         });
 
         _startButton = new Button
         {
-            Content = "开始录制鼠标行为",
+            Content = Localization.StartRecordMouse,
             Width = 200,
             HorizontalAlignment = HorizontalAlignment.Left
         };
@@ -87,28 +88,28 @@ public class SimulateMouseSettingsControl : ActionSettingsControlBase<MouseInput
         _typeBox = new ComboBox { ItemsSource = Enum.GetValues<MouseAction.ActionType>(), SelectedIndex = 0, MinWidth = 120 };
         _xBox = new TextBox { PlaceholderText = "X", Width = 70 };
         _yBox = new TextBox { PlaceholderText = "Y", Width = 70 };
-        _scrollBox = new TextBox { PlaceholderText = "滚动", Width = 70 };
-        _intervalBox = new TextBox { PlaceholderText = "延迟(ms)", Width = 90 };
-        _dragEndBox = new CheckBox { Content = "拖动结束" };
-        row.Children.Add(new TextBlock { Text = "操作", VerticalAlignment = VerticalAlignment.Center });
+        _scrollBox = new TextBox { PlaceholderText = Localization.ScrollPlaceholder, Width = 70 };
+        _intervalBox = new TextBox { PlaceholderText = Localization.DelayPlaceholder, Width = 90 };
+        _dragEndBox = new CheckBox { Content = Localization.DragEndCheckbox };
+        row.Children.Add(new TextBlock { Text = Localization.ActionTypeLabel, VerticalAlignment = VerticalAlignment.Center });
         row.Children.Add(_typeBox);
-        row.Children.Add(new TextBlock { Text = "坐标", VerticalAlignment = VerticalAlignment.Center });
+        row.Children.Add(new TextBlock { Text = Localization.CoordsLabel, VerticalAlignment = VerticalAlignment.Center });
         row.Children.Add(_xBox);
         row.Children.Add(_yBox);
-        row.Children.Add(new TextBlock { Text = "滚动", VerticalAlignment = VerticalAlignment.Center });
+        row.Children.Add(new TextBlock { Text = Localization.ScrollLabel, VerticalAlignment = VerticalAlignment.Center });
         row.Children.Add(_scrollBox);
-        row.Children.Add(new TextBlock { Text = "延迟", VerticalAlignment = VerticalAlignment.Center });
+        row.Children.Add(new TextBlock { Text = Localization.DelayLabel, VerticalAlignment = VerticalAlignment.Center });
         row.Children.Add(_intervalBox);
         row.Children.Add(_dragEndBox);
         editor.Children.Add(row);
         var editButtons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
-        AddEditorButton(editButtons, "应用修改", ApplySelectedAction);
-        AddEditorButton(editButtons, "新增", AddActionFromEditor);
-        AddEditorButton(editButtons, "删除", DeleteSelectedAction);
+        AddEditorButton(editButtons, Localization.ApplyChanges, ApplySelectedAction);
+        AddEditorButton(editButtons, Localization.AddButton, AddActionFromEditor);
+        AddEditorButton(editButtons, Localization.DeleteButton, DeleteSelectedAction);
         editor.Children.Add(editButtons);
         panel.Children.Add(editor);
 
-        _notifyCheckBox = new CheckBox { Content = "当执行时发出提醒" };
+        _notifyCheckBox = new CheckBox { Content = Localization.NotifyOnExecute };
         _notifyCheckBox.IsCheckedChanged += (s, e) => { Settings.NotifyOnExecute = _notifyCheckBox.IsChecked ?? false; };
         panel.Children.Add(_notifyCheckBox);
 
@@ -118,7 +119,7 @@ public class SimulateMouseSettingsControl : ActionSettingsControlBase<MouseInput
         if (!OperatingSystem.IsWindows())
         {
             _startButton.IsEnabled = false;
-            ToolTip.SetTip(_startButton, "录制功能仅在 Windows 上可用");
+            ToolTip.SetTip(_startButton, Localization.RecordingWindowsOnlyTip);
         }
     }
 
@@ -159,7 +160,7 @@ public class SimulateMouseSettingsControl : ActionSettingsControlBase<MouseInput
         _stopwatch.Restart();
         UpdateListBox();
 
-        _startButton.Content = "正在录制...按下 Esc 停止";
+        _startButton.Content = Localization.MouseRecordingEsc;
         _startButton.IsEnabled = false;
 
         _mouseHookProc = MouseHookCallback;
@@ -182,7 +183,7 @@ public class SimulateMouseSettingsControl : ActionSettingsControlBase<MouseInput
         _lastDragAction?.IsDragEnd = true;
         _lastDragAction = null;
 
-        _startButton.Content = "开始录制鼠标行为";
+        _startButton.Content = Localization.StartRecordMouse;
         _startButton.IsEnabled = OperatingSystem.IsWindows();
 
         if (_mouseHookId != IntPtr.Zero)
@@ -386,19 +387,19 @@ public class SimulateMouseSettingsControl : ActionSettingsControlBase<MouseInput
             switch (action.Type)
             {
                 case MouseAction.ActionType.LeftClick:
-                    actionText += $"左键点击 ({action.X}, {action.Y})";
+                    actionText += string.Format(Localization.MouseActionLeftClickFmt, action.X, action.Y);
                     break;
                 case MouseAction.ActionType.RightClick:
-                    actionText += $"右键点击 ({action.X}, {action.Y})";
+                    actionText += string.Format(Localization.MouseActionRightClickFmt, action.X, action.Y);
                     break;
                 case MouseAction.ActionType.MiddleClick:
-                    actionText += $"中键点击 ({action.X}, {action.Y})";
+                    actionText += string.Format(Localization.MouseActionMiddleClickFmt, action.X, action.Y);
                     break;
                 case MouseAction.ActionType.Scroll:
-                    actionText += $"滚动 {action.ScrollDelta} ({action.X}, {action.Y})";
+                    actionText += string.Format(Localization.MouseActionScrollFmt, action.ScrollDelta, action.X, action.Y);
                     break;
                 case MouseAction.ActionType.DragMove:
-                    actionText += $"拖动 ({action.X}, {action.Y})" + (action.IsDragEnd ? " [结束]" : "");
+                    actionText += string.Format(Localization.MouseActionDragFmt, action.X, action.Y) + (action.IsDragEnd ? Localization.MouseDragEndTag : "");
                     break;
             }
 

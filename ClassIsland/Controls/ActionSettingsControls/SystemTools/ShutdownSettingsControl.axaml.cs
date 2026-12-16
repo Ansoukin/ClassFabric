@@ -1,5 +1,6 @@
 using System;
 using Avalonia.Interactivity;
+using ClassIsland.Assets.Localization.Controls.AutomationActions;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Controls.Automation;
 using ClassIsland.Core.Icons;
@@ -60,18 +61,18 @@ public partial class ShutdownSettingsControl : ActionEditorBase<ShutdownSettings
 
         string? error = null;
         if (double.IsNaN(secondsValue))
-            error = "请填写关机倒计时";
+            error = Localization.ShutdownErrEmpty;
         else if (secondsValue < 0 || secondsValue > MaxShutdownSeconds)
-            error = "倒计时需在 0 秒至 24 小时（86400 秒）之间";
+            error = Localization.ShutdownErrRange;
         else if (Math.Abs(secondsValue - Math.Round(secondsValue)) > 1e-9)
-            error = "关机倒计时必须为整秒";
+            error = Localization.ShutdownErrWholeSec;
 
         if (error != null)
         {
             // 无效输入不写回 Settings.Seconds，保留上一次有效值。
-            Card.Summary = "关机倒计时无效";
+            Card.Summary = Localization.AdvShutdownSummaryInvalid;
             Card.IsInvalid = true;
-            Echo.Set(error, $"当前草稿未保存，仍按上次有效值（{FormatDuration(Settings.Seconds)}）执行", NoteLevel.Error);
+            Echo.Set(error, string.Format(Localization.DraftUnsavedFallbackFmt, FormatDuration(Settings.Seconds)), NoteLevel.Error);
             DangerNotice.IsVisible = false;
             Note.Set(null);
             CommandPreview.Text = $"shutdown -s -t {Settings.Seconds}";
@@ -81,13 +82,13 @@ public partial class ShutdownSettingsControl : ActionEditorBase<ShutdownSettings
         var seconds = (int)Math.Round(secondsValue);
         if (writeBack) Settings.Seconds = seconds;
 
-        var headline = seconds == 0 ? "立即关机" : $"{FormatDuration(seconds)}后关机";
+        var headline = seconds == 0 ? Localization.ShutdownImmediateLabel : string.Format(Localization.ShutdownInFmt, FormatDuration(seconds));
         var promptDetail = showPrompt
-            ? "执行前弹出系统倒计时提示"
-            : "自动确认跳过系统关机提示";
-        var notifyDetail = notify ? "，同时发送应用内提醒" : "";
+            ? Localization.ShutdownPromptDetail
+            : Localization.ShutdownSilentDetail;
+        var notifyDetail = notify ? Localization.ShutdownNotifyAppend : "";
 
-        Card.Summary = showPrompt ? headline : $"{headline}（无提示）";
+        Card.Summary = showPrompt ? headline : string.Format(Localization.ShutdownSilentSummaryFmt, headline);
         Card.IsInvalid = false;
         Echo.Set(headline, promptDetail + notifyDetail);
         CommandPreview.Text = $"shutdown -s -t {seconds}";
@@ -97,7 +98,7 @@ public partial class ShutdownSettingsControl : ActionEditorBase<ShutdownSettings
 
         if (!OperatingSystem.IsWindows())
         {
-            Note.Set("此行动调用 Windows 的 shutdown 命令，在当前操作系统上会自动跳过。", NoteLevel.Warning);
+            Note.Set(Localization.ShutdownNonWinWarn, NoteLevel.Warning);
         }
         else if (isImmediateSilent)
         {
@@ -105,15 +106,15 @@ public partial class ShutdownSettingsControl : ActionEditorBase<ShutdownSettings
         }
         else if (seconds == 0)
         {
-            Note.Set("倒计时为 0 秒会立即触发关机流程，请确认执行时机。", NoteLevel.Warning);
+            Note.Set(Localization.ShutdownZeroPromptWarn, NoteLevel.Warning);
         }
         else if (!showPrompt)
         {
-            Note.Set("跳过系统提示时会在命令执行后模拟一次回车，请避免同时弹出其他确认框。", NoteLevel.Warning);
+            Note.Set(Localization.ShutdownSkipPromptEnterWarn, NoteLevel.Warning);
         }
         else if (seconds < 30)
         {
-            Note.Set("倒计时较短，建议至少预留 30 秒以上以便师生保存文件。", NoteLevel.Warning);
+            Note.Set(Localization.ShutdownShortWarn, NoteLevel.Warning);
         }
         else
         {
@@ -132,16 +133,16 @@ public partial class ShutdownSettingsControl : ActionEditorBase<ShutdownSettings
 
     private static string FormatDuration(int totalSeconds)
     {
-        if (totalSeconds <= 0) return "0 秒";
+        if (totalSeconds <= 0) return Localization.DurationZeroSeconds;
         var hours = totalSeconds / 3600;
         var minutes = totalSeconds % 3600 / 60;
         var seconds = totalSeconds % 60;
 
-        if (hours > 0 && minutes == 0 && seconds == 0) return $"{hours} 小时";
-        if (hours > 0 && seconds == 0) return $"{hours} 小时 {minutes} 分钟";
-        if (hours > 0) return $"{hours} 小时 {minutes} 分 {seconds} 秒";
-        if (minutes > 0 && seconds == 0) return $"{minutes} 分钟";
-        if (minutes > 0) return $"{minutes} 分 {seconds} 秒";
-        return $"{seconds} 秒";
+        if (hours > 0 && minutes == 0 && seconds == 0) return string.Format(Localization.DurationHoursFmt, hours);
+        if (hours > 0 && seconds == 0) return string.Format(Localization.DurationHoursMinutesFmt, hours, minutes);
+        if (hours > 0) return string.Format(Localization.DurationHoursMinSecFmt, hours, minutes, seconds);
+        if (minutes > 0 && seconds == 0) return string.Format(Localization.DurationMinutesFmt, minutes);
+        if (minutes > 0) return string.Format(Localization.DurationMinSecFmt, minutes, seconds);
+        return string.Format(Localization.DurationSecondsFmt, seconds);
     }
 }

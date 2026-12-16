@@ -1,5 +1,6 @@
 using System;
 using Avalonia.Interactivity;
+using ClassIsland.Assets.Localization.Controls.AutomationActions;
 using ClassIsland.Core.Controls.Automation;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Models.Actions;
@@ -47,13 +48,15 @@ public partial class SleepActionSettingsControl : ActionSettingsControlBase<Slee
 
     private void UpdateNote(double v)
     {
-        if (double.IsNaN(v)) NoteLine.Set("请填写等待时长。", NoteLevel.Error);
-        else if (v < 0) NoteLine.Set("时长不能为负数。", NoteLevel.Error);
-        else if (v == 0) NoteLine.Set("等待 0 秒等于没有等待，可以直接删掉这一步。", NoteLevel.Warning);
-        else if (v > 600) NoteLine.Set("等待超过 10 分钟，期间这个自动化会一直处于运行中。", NoteLevel.Warning);
-        else NoteLine.Set($"等待 {Describe(v)}后继续执行下一步。");
+        if (double.IsNaN(v)) NoteLine.Set(Localization.SleepErrEmpty, NoteLevel.Error);
+        else if (v < 0) NoteLine.Set(Localization.SleepErrNegative, NoteLevel.Error);
+        else if (v == 0) NoteLine.Set(Localization.SleepWarnZero, NoteLevel.Warning);
+        else if (v > 600) NoteLine.Set(Localization.SleepWarnLong, NoteLevel.Warning);
+        else NoteLine.Set(string.Format(Localization.SleepNoteFmt, Describe(v)));
     }
 
     private static string Describe(double seconds) =>
-        seconds >= 60 && seconds % 60 == 0 ? $"{seconds / 60:0} 分钟" : $"{seconds:0.##} 秒";
+        seconds >= 60 && seconds % 60 == 0
+            ? string.Format(Localization.SleepDescMinFmt, seconds / 60)
+            : string.Format(Localization.SleepDescSecFmt, seconds);
 }

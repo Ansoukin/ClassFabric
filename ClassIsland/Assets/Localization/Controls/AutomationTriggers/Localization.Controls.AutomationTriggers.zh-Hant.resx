@@ -1,0 +1,675 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="CronTabMinute" xml:space="preserve">
+    <value>分鐘</value>
+  </data>
+  <data name="CronTabHourly" xml:space="preserve">
+    <value>每小時</value>
+  </data>
+  <data name="CronTabDaily" xml:space="preserve">
+    <value>每天</value>
+  </data>
+  <data name="CronTabWeekly" xml:space="preserve">
+    <value>每週</value>
+  </data>
+  <data name="CronTabYearly" xml:space="preserve">
+    <value>每年</value>
+  </data>
+  <data name="CronEveryPrefix" xml:space="preserve">
+    <value>每</value>
+  </data>
+  <data name="CronMinutesTriggerSuffix" xml:space="preserve">
+    <value>分鐘觸發一次</value>
+  </data>
+  <data name="CronHourPrefix" xml:space="preserve">
+    <value>每小時的第</value>
+  </data>
+  <data name="CronHourMinuteSuffix" xml:space="preserve">
+    <value>分鐘觸發</value>
+  </data>
+  <data name="CronWeekDayHeader" xml:space="preserve">
+    <value>當今天是：</value>
+  </data>
+  <data name="CronQuickSelect" xml:space="preserve">
+    <value>快速選擇</value>
+  </data>
+  <data name="CronWorkdays" xml:space="preserve">
+    <value>工作日</value>
+  </data>
+  <data name="CronWeekends" xml:space="preserve">
+    <value>週末</value>
+  </data>
+  <data name="CronEveryDay" xml:space="preserve">
+    <value>每天</value>
+  </data>
+  <data name="CronDateLabel" xml:space="preserve">
+    <value>日期</value>
+  </data>
+  <data name="CronRepeatYearly" xml:space="preserve">
+    <value>每年重複</value>
+  </data>
+  <data name="CronLeapDayHint" xml:space="preserve">
+    <value>2 月 29 日僅於閏年出現，約每 4 年觸發一次。</value>
+  </data>
+  <data name="CronTimeLabel" xml:space="preserve">
+    <value>時間</value>
+  </data>
+  <data name="CronExpressionLabel" xml:space="preserve">
+    <value>Cron 運算式</value>
+  </data>
+  <data name="CronDayWeekBothNotice" xml:space="preserve">
+    <value>日和週必須同時滿足。例如 13 日 + 週五，僅在 13 日恰好為週五時觸發。</value>
+  </data>
+  <data name="CronKeepExpression" xml:space="preserve">
+    <value>保留運算式</value>
+  </data>
+  <data name="CronUseQuickSetup" xml:space="preserve">
+    <value>改用快速設定</value>
+  </data>
+  <data name="CronNoPreviewHint" xml:space="preserve">
+    <value>暫無可預覽的觸發時間</value>
+  </data>
+  <data name="CronUndoReplace" xml:space="preserve">
+    <value>復原取代</value>
+  </data>
+  <data name="CronRevertChanges" xml:space="preserve">
+    <value>還原修改</value>
+  </data>
+  <data name="CronCopyExpressionTip" xml:space="preserve">
+    <value>複製運算式</value>
+  </data>
+  <data name="CronChipMinutesFmt" xml:space="preserve">
+    <value>{0} 分鐘</value>
+  </data>
+  <data name="CronChipOnTheHour" xml:space="preserve">
+    <value>整點</value>
+  </data>
+  <data name="CronChipMinutesOfHourFmt" xml:space="preserve">
+    <value>{0} 分</value>
+  </data>
+  <data name="WeekdayShortMon" xml:space="preserve">
+    <value>一</value>
+  </data>
+  <data name="WeekdayShortTue" xml:space="preserve">
+    <value>二</value>
+  </data>
+  <data name="WeekdayShortWed" xml:space="preserve">
+    <value>三</value>
+  </data>
+  <data name="WeekdayShortThu" xml:space="preserve">
+    <value>四</value>
+  </data>
+  <data name="WeekdayShortFri" xml:space="preserve">
+    <value>五</value>
+  </data>
+  <data name="WeekdayShortSat" xml:space="preserve">
+    <value>六</value>
+  </data>
+  <data name="WeekdayShortSun" xml:space="preserve">
+    <value>日</value>
+  </data>
+  <data name="CronErrorPrefix" xml:space="preserve">
+    <value>運算式無效：</value>
+  </data>
+  <data name="CronErrorUnrecognized" xml:space="preserve">
+    <value>無法辨識此寫法</value>
+  </data>
+  <data name="CronErrorFallbackRunningFmt" xml:space="preserve">
+    <value>仍依上次有效設定執行：{0}</value>
+  </data>
+  <data name="CronErrorWontTrigger" xml:space="preserve">
+    <value>修正前此觸發器不會觸發</value>
+  </data>
+  <data name="CronErrorWontTriggerPeriod" xml:space="preserve">
+    <value>修正前，此觸發器不會觸發。</value>
+  </data>
+  <data name="CronMinuteResetsWarningFmt" xml:space="preserve">
+    <value>每個整點會重新計數。:{0} 之後的下一次是 :00，僅間隔 {1} 分鐘。</value>
+  </data>
+  <data name="CronSummaryInvalid" xml:space="preserve">
+    <value>運算式無效</value>
+  </data>
+  <data name="CronPreviewTitle" xml:space="preserve">
+    <value>接下來 3 次觸發</value>
+  </data>
+  <data name="CronPreviewTitleFallback" xml:space="preserve">
+    <value>上次有效設定的接下來 3 次觸發</value>
+  </data>
+  <data name="CronPendingReplaceFmt" xml:space="preserve">
+    <value>快速設定無法表示目前內容。繼續將會改為「{0}」。</value>
+  </data>
+  <data name="CronReturnQuickSetup" xml:space="preserve">
+    <value>返回快速設定</value>
+  </data>
+  <data name="CronEditManually" xml:space="preserve">
+    <value>手動編輯運算式</value>
+  </data>
+  <data name="CronPreviewDateFormat" xml:space="preserve">
+    <value>M月d日 ddd</value>
+  </data>
+  <data name="CronNextDateTimeFormat" xml:space="preserve">
+    <value>M月d日 HH:mm</value>
+  </data>
+  <data name="CronSpanDaysFmt" xml:space="preserve">
+    <value>{0} 天</value>
+  </data>
+  <data name="CronSpanHoursMinutesFmt" xml:space="preserve">
+    <value>{0} 小時 {1} 分</value>
+  </data>
+  <data name="CronSpanMinutesFmt" xml:space="preserve">
+    <value>{0} 分鐘</value>
+  </data>
+  <data name="CronSpanSecondsFmt" xml:space="preserve">
+    <value>{0} 秒</value>
+  </data>
+  <data name="CronNextTextFmt" xml:space="preserve">
+    <value>下次觸發：{0}（{1}後）</value>
+  </data>
+  <data name="CronRelSecondsFmt" xml:space="preserve">
+    <value>{0} 秒後</value>
+  </data>
+  <data name="CronRelMinutesFmt" xml:space="preserve">
+    <value>{0} 分鐘後</value>
+  </data>
+  <data name="CronRelHoursFmt" xml:space="preserve">
+    <value>約 {0} 小時後</value>
+  </data>
+  <data name="CronRelDaysFmt" xml:space="preserve">
+    <value>{0} 天後</value>
+  </data>
+  <data name="CronFieldSecond" xml:space="preserve">
+    <value>秒</value>
+  </data>
+  <data name="CronFieldMinute" xml:space="preserve">
+    <value>分</value>
+  </data>
+  <data name="CronFieldHour" xml:space="preserve">
+    <value>時</value>
+  </data>
+  <data name="CronFieldDay" xml:space="preserve">
+    <value>日</value>
+  </data>
+  <data name="CronFieldMonth" xml:space="preserve">
+    <value>月</value>
+  </data>
+  <data name="CronFieldWeekday" xml:space="preserve">
+    <value>週</value>
+  </data>
+  <data name="CronFieldYear" xml:space="preserve">
+    <value>年</value>
+  </data>
+  <data name="CronErrQuestionMark" xml:space="preserve">
+    <value>「?」僅能用於日或週</value>
+  </data>
+  <data name="CronErrStepInteger" xml:space="preserve">
+    <value>步長必須為正整數</value>
+  </data>
+  <data name="CronErrBadRange" xml:space="preserve">
+    <value>範圍寫法有誤</value>
+  </data>
+  <data name="CronErrUnrecognizedTokenFmt" xml:space="preserve">
+    <value>無法辨識「{0}」</value>
+  </data>
+  <data name="CronErrOutOfRangeFmt" xml:space="preserve">
+    <value>{0} 超出範圍 {1}-{2}</value>
+  </data>
+  <data name="CronErrRangeStartGreater" xml:space="preserve">
+    <value>範圍起點大於終點</value>
+  </data>
+  <data name="CronErrEmpty" xml:space="preserve">
+    <value>尚未填寫內容</value>
+  </data>
+  <data name="CronErrUnknownMacroFmt" xml:space="preserve">
+    <value>沒有「{0}」這個捷徑寫法</value>
+  </data>
+  <data name="CronErrSegmentCountFmt" xml:space="preserve">
+    <value>需要 5 段（分 時 日 月 週），目前為 {0} 段</value>
+  </data>
+  <data name="CronErrSegmentDetailFmt" xml:space="preserve">
+    <value>第 {0} 段「{1}」{2}</value>
+  </data>
+  <data name="CronPartNeedsFix" xml:space="preserve">
+    <value>需修改</value>
+  </data>
+  <data name="CronDescEveryMinute" xml:space="preserve">
+    <value>每分鐘</value>
+  </data>
+  <data name="CronDescEveryNMinutesFmt" xml:space="preserve">
+    <value>每 {0} 分鐘</value>
+  </data>
+  <data name="CronDescHourlyOnHour" xml:space="preserve">
+    <value>每小時整點</value>
+  </data>
+  <data name="CronDescHourlyAtMinFmt" xml:space="preserve">
+    <value>每小時的第 {0} 分</value>
+  </data>
+  <data name="CronDescDailyAtFmt" xml:space="preserve">
+    <value>每天 {0}</value>
+  </data>
+  <data name="CronDescWeeklyAtFmt" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="CronDescYearlyAtFmt" xml:space="preserve">
+    <value>每年 {0} 月 {1} 日 {2}</value>
+  </data>
+  <data name="CronHeadlineEveryMinFmt" xml:space="preserve">
+    <value>{0}觸發一次</value>
+  </data>
+  <data name="CronHeadlineWithSpaceFmt" xml:space="preserve">
+    <value>{0} 觸發</value>
+  </data>
+  <data name="CronHeadlineTightFmt" xml:space="preserve">
+    <value>{0}觸發</value>
+  </data>
+  <data name="CronFieldEveryFmt" xml:space="preserve">
+    <value>每{0}</value>
+  </data>
+  <data name="CronFieldStepFmt" xml:space="preserve">
+    <value>每 {0} {1}</value>
+  </data>
+  <data name="CronFieldListFmt" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="CronFieldAdvanced" xml:space="preserve">
+    <value>進階寫法</value>
+  </data>
+  <data name="CronListJoiner" xml:space="preserve">
+    <value>、</value>
+  </data>
+  <data name="CronWeekNameSun" xml:space="preserve">
+    <value>週日</value>
+  </data>
+  <data name="CronWeekNameMon" xml:space="preserve">
+    <value>週一</value>
+  </data>
+  <data name="CronWeekNameTue" xml:space="preserve">
+    <value>週二</value>
+  </data>
+  <data name="CronWeekNameWed" xml:space="preserve">
+    <value>週三</value>
+  </data>
+  <data name="CronWeekNameThu" xml:space="preserve">
+    <value>週四</value>
+  </data>
+  <data name="CronWeekNameFri" xml:space="preserve">
+    <value>週五</value>
+  </data>
+  <data name="CronWeekNameSat" xml:space="preserve">
+    <value>週六</value>
+  </data>
+  <data name="CronWeekRangeFmt" xml:space="preserve">
+    <value>{0}至{1}</value>
+  </data>
+  <data name="CronWeekWorkdays" xml:space="preserve">
+    <value>週一至週五</value>
+  </data>
+  <data name="CronWeekWeekends" xml:space="preserve">
+    <value>每週末</value>
+  </data>
+  <data name="CronWeekEachFmt" xml:space="preserve">
+    <value>每{0}</value>
+  </data>
+  <data name="CronTimeEveryNSecondsFmt" xml:space="preserve">
+    <value>每 {0} 秒</value>
+  </data>
+  <data name="CronTimeHoursRangeMinFmt" xml:space="preserve">
+    <value>{0}-{1} 時內每 {2} 分鐘</value>
+  </data>
+  <data name="CronTimeHoursListMinFmt" xml:space="preserve">
+    <value>{0} 時內每 {1} 分鐘</value>
+  </data>
+  <data name="CronSentenceCustom" xml:space="preserve">
+    <value>依自訂排程觸發</value>
+  </data>
+  <data name="CronSentenceCustomShort" xml:space="preserve">
+    <value>自訂排程</value>
+  </data>
+  <data name="CronSentenceAndWeekdayPrefix" xml:space="preserve">
+    <value> 且為</value>
+  </data>
+  <data name="CronSentenceWithScheduleFmt" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="HotkeyClickToRecord" xml:space="preserve">
+    <value>點擊錄製熱鍵</value>
+  </data>
+  <data name="HotkeyPressKeys" xml:space="preserve">
+    <value>按下熱鍵組合…</value>
+  </data>
+  <data name="HotkeyRecorderTip" xml:space="preserve">
+    <value>點擊上方按鈕錄製自訂熱鍵組合
+支援 Ctrl/Alt/Shift/Win + 按鍵
+或除功能鍵外 任何單獨按鍵</value>
+  </data>
+  <data name="HotkeyCurrentFmt" xml:space="preserve">
+    <value>目前熱鍵：{0}</value>
+  </data>
+  <data name="HotkeyNotSet" xml:space="preserve">
+    <value>未設定</value>
+  </data>
+  <data name="HotkeySetFmt" xml:space="preserve">
+    <value>已設定：{0}</value>
+  </data>
+  <data name="LongIdleMinutesLabel" xml:space="preserve">
+    <value>未操作時長（分鐘）：</value>
+  </data>
+  <data name="LongIdleDescription" xml:space="preserve">
+    <value>當超過設定時間未進行滑鼠/鍵盤操作時觸發；
+若啟用復原，則在再次操作電腦時自動復原。</value>
+  </data>
+  <data name="TimeStateOnClass" xml:space="preserve">
+    <value>上課</value>
+  </data>
+  <data name="TimeStateBreaking" xml:space="preserve">
+    <value>課間休息</value>
+  </data>
+  <data name="TimeStateAfterSchool" xml:space="preserve">
+    <value>放學</value>
+  </data>
+  <data name="PreTimePointBefore" xml:space="preserve">
+    <value>之前</value>
+  </data>
+  <data name="PreTimePointFallbackTarget" xml:space="preserve">
+    <value>該時間點</value>
+  </data>
+  <data name="PreTimePointErrEmpty" xml:space="preserve">
+    <value>請填寫時長。</value>
+  </data>
+  <data name="PreTimePointErrNegative" xml:space="preserve">
+    <value>時長不可為負數。</value>
+  </data>
+  <data name="PreTimePointWarnZeroFmt" xml:space="preserve">
+    <value>0 秒等同於在{0}時觸發。</value>
+  </data>
+  <data name="PreTimePointWarnOverHourFmt" xml:space="preserve">
+    <value>提前超過 1 小時，可能早於上一節{0}之前的時間點。</value>
+  </data>
+  <data name="PreTimePointNoteFmt" xml:space="preserve">
+    <value>在{0}前 {1}觸發。</value>
+  </data>
+  <data name="PreTimePointDescMinFmt" xml:space="preserve">
+    <value>{0:0} 分鐘</value>
+  </data>
+  <data name="PreTimePointDescSecFmt" xml:space="preserve">
+    <value>{0:0.##} 秒</value>
+  </data>
+  <data name="SignalPrefix" xml:space="preserve">
+    <value>收到名為</value>
+  </data>
+  <data name="SignalNameWatermark" xml:space="preserve">
+    <value>訊號名稱</value>
+  </data>
+  <data name="SignalSuffix" xml:space="preserve">
+    <value>的訊號時觸發</value>
+  </data>
+  <data name="SignalSummaryEmpty" xml:space="preserve">
+    <value>收到訊號時</value>
+  </data>
+  <data name="SignalSummaryFmt" xml:space="preserve">
+    <value>收到訊號「{0}」</value>
+  </data>
+  <data name="SignalWhitespaceWarn" xml:space="preserve">
+    <value>名稱前後有空白，發送方需完全一致。</value>
+  </data>
+  <data name="SignalSendersFmt" xml:space="preserve">
+    <value>目前由 {0} 發出</value>
+  </data>
+  <data name="SignalSenderQuoteFmt" xml:space="preserve">
+    <value>「{0}」</value>
+  </data>
+  <data name="SignalNoSenderWarn" xml:space="preserve">
+    <value>目前設定中沒有自動化發送此訊號，觸發器暫時不會觸發。名稱區分大小寫。</value>
+  </data>
+  <data name="TrayMenuHeaderWatermark" xml:space="preserve">
+    <value>（選單顯示名稱）</value>
+  </data>
+  <data name="RevertCheckbox" xml:space="preserve">
+    <value>復原</value>
+  </data>
+  <data name="UriPathSuffixLabel" xml:space="preserve">
+    <value>觸發路徑後綴</value>
+  </data>
+  <data name="UriSuffixPlaceholder" xml:space="preserve">
+    <value>例如 bell/ring 或 class-end</value>
+  </data>
+  <data name="UriExtractSuffix" xml:space="preserve">
+    <value>擷取路徑後綴</value>
+  </data>
+  <data name="UriCopyRevertTip" xml:space="preserve">
+    <value>複製觸發「復原」分支的完整連結</value>
+  </data>
+  <data name="UriCopyRevert" xml:space="preserve">
+    <value>複製復原連結</value>
+  </data>
+  <data name="UriCopyRunTip" xml:space="preserve">
+    <value>複製觸發執行的完整連結</value>
+  </data>
+  <data name="UriCopy" xml:space="preserve">
+    <value>複製</value>
+  </data>
+  <data name="UriCopied" xml:space="preserve">
+    <value>已複製</value>
+  </data>
+  <data name="UriSummaryEmpty" xml:space="preserve">
+    <value>尚未設定 Uri 後綴</value>
+  </data>
+  <data name="UriEchoEmptyTitle" xml:space="preserve">
+    <value>請設定觸發路徑後綴</value>
+  </data>
+  <data name="UriEchoEmptyDescFmt" xml:space="preserve">
+    <value>外部程式或捷徑存取 {0}… 即可觸發</value>
+  </data>
+  <data name="UriNoteEmpty" xml:space="preserve">
+    <value>支援多段路徑（如 classroom/bell），區分大小寫。</value>
+  </data>
+  <data name="UriSummaryInvalid" xml:space="preserve">
+    <value>Uri 路徑格式無效</value>
+  </data>
+  <data name="UriEchoPrefixTitle" xml:space="preserve">
+    <value>這裡只需填寫後綴，不需要完整連結</value>
+  </data>
+  <data name="UriEchoDraftUnsaved" xml:space="preserve">
+    <value>目前草稿尚未儲存，原有設定不受影響</value>
+  </data>
+  <data name="UriPrefixOnlyNotice" xml:space="preserve">
+    <value>偵測到完整的通訊協定前綴，請僅填寫前綴後面的自訂後綴。</value>
+  </data>
+  <data name="UriPrefixExtractableNoticeFmt" xml:space="preserve">
+    <value>偵測到完整連結，可一鍵擷取路徑後綴為「{0}」。</value>
+  </data>
+  <data name="UriEchoFixHint" xml:space="preserve">
+    <value>目前草稿尚未儲存，修正後自動生效</value>
+  </data>
+  <data name="UriNoteInvalidChars" xml:space="preserve">
+    <value>後綴不能包含空白、問號（?）、井字號（#）或首尾斜線（/）。</value>
+  </data>
+  <data name="UriSummaryValidFmt" xml:space="preserve">
+    <value>Uri：{0}</value>
+  </data>
+  <data name="UriEchoValidTitleFmt" xml:space="preserve">
+    <value>收到「{0}」呼叫時觸發</value>
+  </data>
+  <data name="UriEchoValidDescFmt" xml:space="preserve">
+    <value>執行連結：{0}</value>
+  </data>
+  <data name="UriNoteRevertFmt" xml:space="preserve">
+    <value>如需透過連結觸發復原分支，請存取：{0}</value>
+  </data>
+  <data name="UriErrWhitespace" xml:space="preserve">
+    <value>路徑後綴不能包含空白或換行</value>
+  </data>
+  <data name="UriErrQueryOrFragment" xml:space="preserve">
+    <value>路徑後綴不能包含 ? 或 #（導覽器不會比對查詢參數與片段）</value>
+  </data>
+  <data name="UriErrSlashes" xml:space="preserve">
+    <value>請勿以斜線開頭/結尾，或包含連續斜線</value>
+  </data>
+  <data name="UriErrBackslash" xml:space="preserve">
+    <value>請使用正斜線（/）分隔路徑段，不要使用反斜線</value>
+  </data>
+  <data name="UsbOnlyStorageLabel" xml:space="preserve">
+    <value>僅隨身碟裝置</value>
+  </data>
+  <data name="UsbOnlyStorageHint" xml:space="preserve">
+    <value>勾選後僅當隨身碟裝置插入時觸發。</value>
+  </data>
+  <data name="WeatherFuzzyMatch" xml:space="preserve">
+    <value>包含相似天氣</value>
+  </data>
+  <data name="WeatherFuzzyMatchTip" xml:space="preserve">
+    <value>勾選後，選擇如「雨」、「雪」等大類天氣時，將自動比對其包含的所有具體天氣（如「小雨」、「中雪」等）。</value>
+  </data>
+  <data name="RainStart" xml:space="preserve">
+    <value>開始</value>
+  </data>
+  <data name="RainEnd" xml:space="preserve">
+    <value>結束</value>
+  </data>
+  <data name="MinutesSuffix" xml:space="preserve">
+    <value>分鐘</value>
+  </data>
+  <data name="Sunrise" xml:space="preserve">
+    <value>日出</value>
+  </data>
+  <data name="Sunset" xml:space="preserve">
+    <value>日落</value>
+  </data>
+  <data name="TimeStateNone" xml:space="preserve">
+    <value>無</value>
+  </data>
+  <data name="TimeStatePreparingUnavailable" xml:space="preserve">
+    <value>準備上課（不可用）</value>
+  </data>
+  <data name="TimeStateAfterSchoolEnded" xml:space="preserve">
+    <value>放學後</value>
+  </data>
+  <data name="WindowNormal" xml:space="preserve">
+    <value>正常</value>
+  </data>
+  <data name="WindowMaximized" xml:space="preserve">
+    <value>最大化</value>
+  </data>
+  <data name="WindowMinimized" xml:space="preserve">
+    <value>最小化</value>
+  </data>
+  <data name="WindowFullscreen" xml:space="preserve">
+    <value>全螢幕</value>
+  </data>
+</root>

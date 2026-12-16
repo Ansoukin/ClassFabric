@@ -2,6 +2,7 @@
 using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Media;
+using ClassIsland.Assets.Localization.Controls.AutomationActions;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Models.Actions.SystemTools;
 
@@ -18,26 +19,26 @@ public class EnableDeviceSettingsControl : ActionSettingsControlBase<EnableDevic
 
         panel.Children.Add(new TextBlock
         {
-            Text = "设备ID:",
+            Text = Localization.DeviceIdLabel,
             Margin = new(0, 10, 0, 5)
         });
 
         _deviceIdBox = new TextBox
         {
-            PlaceholderText = "输入设备实例路径"
+            PlaceholderText = Localization.DeviceIdPlaceholder
         };
         panel.Children.Add(_deviceIdBox);
 
         panel.Children.Add(new TextBlock
         {
-            Text = "查询设备ID方法：\n1. 打开设备管理器\n2. 找到目标设备\n3. 右键 → 属性 → 详细信息\n4. 选择\"设备实例路径\"\n5. 复制属性值",
+            Text = Localization.DeviceIdGuide,
             TextWrapping = TextWrapping.Wrap,
             Foreground = Brushes.Gray,
             FontSize = 12,
             Margin = new(0, 10, 0, 0)
         });
 
-        _notifyCheckBox = new CheckBox { Content = "当执行时发出提醒" };
+        _notifyCheckBox = new CheckBox { Content = Localization.NotifyOnExecute };
         _notifyCheckBox.IsCheckedChanged += (_, _) => { Settings.NotifyOnExecute = _notifyCheckBox.IsChecked ?? false; };
         panel.Children.Add(_notifyCheckBox);
 

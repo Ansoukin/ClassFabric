@@ -27,6 +27,7 @@ using ClassIsland.Core.Controls.Ruleset;
 using ClassIsland.Core.Enums.Profile;
 using ClassIsland.Core.Extensions.Registry;
 using ClassIsland.Core.Helpers;
+using ClassIsland.Core.Models.Automation;
 using ClassIsland.Core.Models.Logging;
 using ClassIsland.Core.Models.Ruleset;
 using ClassIsland.Core.Models.XamlTheme;
@@ -302,6 +303,7 @@ public partial class App
         services.AddComponent<RollingComponent, RollingComponentSettingsControl>();
         services.AddComponent<GroupComponent>();
         services.AddComponent<StackComponent>();
+        LocalizeRegisteredComponents();
         // 提醒提供方
         services.AddNotificationProvider<ClassNotificationProvider, ClassNotificationProviderSettingsControl>();
         services.AddNotificationProvider<AfterSchoolNotificationProvider, AfterSchoolNotificationProviderSettingsControl>();
@@ -357,6 +359,79 @@ public partial class App
         }
         services.AddAttachedSettingsControl<LessonControlAttachedSettingsControl>();
         services.AddAttachedSettingsControl<WeatherNotificationAttachedSettingsControl>();
+        LocalizeRegisteredAttachedSettings();
+    }
+
+    private static void LocalizeRegisteredComponents()
+    {
+        foreach (var info in ComponentRegistryService.Registered)
+        {
+            var localized = info.Guid.ToString().ToUpperInvariant() switch
+            {
+                "9E1AF71D-8F77-4B21-A342-448787104DD9" => (
+                    Assets.Localization.Controls.Components.Localization.ComponentName_ClockComponent,
+                    Assets.Localization.Controls.Components.Localization.ComponentDesc_ClockComponent),
+                "7C645D35-8151-48BA-B4AC-15017460D994" => (
+                    Assets.Localization.Controls.Components.Localization.ComponentName_CountDownComponent,
+                    Assets.Localization.Controls.Components.Localization.ComponentDesc_CountDownComponent),
+                "DF3F8295-21F6-482E-BADA-FA0E5F14BB66" => (
+                    Assets.Localization.Controls.Components.Localization.ComponentName_DateComponent,
+                    Assets.Localization.Controls.Components.Localization.ComponentDesc_DateComponent),
+                "C911D762-107F-40C6-84CC-0146AB3C86B1" => (
+                    Assets.Localization.Controls.Components.Localization.ComponentName_GroupComponent,
+                    Assets.Localization.Controls.Components.Localization.ComponentDesc_GroupComponent),
+                "70FCD5EA-3FAE-4E06-ACA2-4F4DF47F9ACD" => (
+                    Assets.Localization.Controls.Components.Localization.ComponentName_RollingComponent,
+                    Assets.Localization.Controls.Components.Localization.ComponentDesc_RollingComponent),
+                "1DB2017D-E374-4BC6-9D57-0B4ADF03A6B8" => (
+                    Assets.Localization.Controls.Components.Localization.ComponentName_ScheduleComponent,
+                    Assets.Localization.Controls.Components.Localization.ComponentDesc_ScheduleComponent),
+                "AB0F26D5-9DF6-4575-B844-73B04D0907C1" => (
+                    Assets.Localization.Controls.Components.Localization.ComponentName_SeparatorComponent,
+                    Assets.Localization.Controls.Components.Localization.ComponentDesc_SeparatorComponent),
+                "7E19A113-D281-4F33-970A-834A0B78B5AD" => (
+                    Assets.Localization.Controls.Components.Localization.ComponentName_SlideComponent,
+                    Assets.Localization.Controls.Components.Localization.ComponentDesc_SlideComponent),
+                "2D849ECE-9F21-4C78-9434-415CFC283294" => (
+                    Assets.Localization.Controls.Components.Localization.ComponentName_StackComponent,
+                    Assets.Localization.Controls.Components.Localization.ComponentDesc_StackComponent),
+                "EE8F66BD-C423-4E7C-AB46-AA9976B00E08" => (
+                    Assets.Localization.Controls.Components.Localization.ComponentName_TextComponent,
+                    Assets.Localization.Controls.Components.Localization.ComponentDesc_TextComponent),
+                "CA495086-E297-4BEB-9603-C5C1C1A8551E" => (
+                    Assets.Localization.Controls.Components.Localization.ComponentName_WeatherComponent,
+                    Assets.Localization.Controls.Components.Localization.ComponentDesc_WeatherComponent),
+                _ => ((string?)null, (string?)null)
+            };
+            if (!string.IsNullOrEmpty(localized.Item1))
+            {
+                info.Name = localized.Item1;
+            }
+            if (!string.IsNullOrEmpty(localized.Item2))
+            {
+                info.Description = localized.Item2;
+            }
+        }
+    }
+
+    private static void LocalizeRegisteredAttachedSettings()
+    {
+        foreach (var info in IAttachedSettingsHostService.RegisteredControls)
+        {
+            var localized = info.Guid.ToString().ToUpperInvariant() switch
+            {
+                "8FBC3A26-6D20-44DD-B895-B9411E3DDC51" => Assets.Localization.Controls.AttachedSettings.Localization.ControlNameAfterSchoolNotification,
+                "08F0D9C3-C770-4093-A3D0-02F3D90C24BC" => Assets.Localization.Controls.AttachedSettings.Localization.ControlNameClassNotification,
+                "58E5B69A-764A-472B-BCF7-003B6A8C7FDF" => Assets.Localization.Controls.AttachedSettings.Localization.ControlNameLessonControl,
+                "4B7774CC-4169-463B-8C87-39A7641B90B5" => Assets.Localization.Controls.AttachedSettings.Localization.ControlNameRealtimeNotification,
+                "7625DE96-38AA-4B71-B478-3F156DD9458D" => Assets.Localization.Controls.AttachedSettings.Localization.ControlNameWeatherNotification,
+                _ => null
+            };
+            if (!string.IsNullOrEmpty(localized))
+            {
+                info.Name = localized;
+            }
+        }
     }
 
     private void RegisterAutomationExtensions(IServiceCollection services)
@@ -384,26 +459,26 @@ public partial class App
             services.AddTrigger<LongIdleTrigger, LongIdleTriggerSettingsControl>();
         }
         // 规则
-        services.AddRule("classisland.test.true", "总是为真", onHandle: _ => true);
-        services.AddRule("classisland.test.false", "总是为假", onHandle: _ => false);
+        services.AddRule("classisland.test.true", Assets.Localization.Services.Automation.Localization.RuleAlwaysTrue, onHandle: _ => true);
+        services.AddRule("classisland.test.false", Assets.Localization.Services.Automation.Localization.RuleAlwaysFalse, onHandle: _ => false);
         if (!System.OperatingSystem.IsAndroid())
         {
-            services.AddRule<StringMatchingSettings, RulesetStringMatchingSettingsControl>("classisland.windows.className", "前台窗口类名", "\uF4A2");
-            services.AddRule<StringMatchingSettings, RulesetStringMatchingSettingsControl>("classisland.windows.text", "前台窗口标题", "\uF26B");
-            services.AddRule<WindowStatusRuleSettings, WindowStatusRuleSettingsControl>("classisland.windows.status", "前台窗口状态是", "\uEC83");
-            services.AddRule<StringMatchingSettings, RulesetStringMatchingSettingsControl>("classisland.windows.processName", "前台窗口进程", "\uF488");
+            services.AddRule<StringMatchingSettings, RulesetStringMatchingSettingsControl>("classisland.windows.className", Assets.Localization.Services.Automation.Localization.RuleWindowClassName, "\uF4A2");
+            services.AddRule<StringMatchingSettings, RulesetStringMatchingSettingsControl>("classisland.windows.text", Assets.Localization.Services.Automation.Localization.RuleWindowTitle, "\uF26B");
+            services.AddRule<WindowStatusRuleSettings, WindowStatusRuleSettingsControl>("classisland.windows.status", Assets.Localization.Services.Automation.Localization.RuleWindowStatus, "\uEC83");
+            services.AddRule<StringMatchingSettings, RulesetStringMatchingSettingsControl>("classisland.windows.processName", Assets.Localization.Services.Automation.Localization.RuleWindowProcess, "\uF488");
         }
-        services.AddRule<CurrentSubjectRuleSettings, CurrentSubjectRuleSettingsControl>("classisland.lessons.currentSubject", "科目是", "\uE215");
-        services.AddRule<CurrentSubjectRuleSettings, CurrentSubjectRuleSettingsControl>("classisland.lessons.nextSubject", "下节课科目是", "\uE217");
-        services.AddRule<CurrentSubjectRuleSettings, CurrentSubjectRuleSettingsControl>("classisland.lessons.previousSubject", "上节课科目是", "\uE226");
-        services.AddRule<TimeStateRuleSettings, TimeStateRuleSettingsControl>("classisland.lessons.timeState", "当前时间状态是", "\uE4C4");
-        services.AddRule<CurrentWeatherRuleSettings, CurrentWeatherRuleSettingsControl>("classisland.weather.currentWeather", "当前天气是", "\uE4DC");
-        services.AddRule<CurrentWeatherRuleSettings, CurrentWeatherRuleSettingsControl>("classisland.weather.tomorrowWeather", "明天天气是", "\uE4DC");
-        services.AddRule<StringMatchingSettings, RulesetStringMatchingSettingsControl>("classisland.weather.hasWeatherAlert", "存在气象预警", "\uF431");
-        services.AddRule<RainTimeRuleSettings, RainTimeRuleSettingsControl>("classisland.weather.rainTime", "距离降水开始/结束还剩", "\uF43F");
-        services.AddRule<SunRiseSetRuleSettings, SunRiseSetRuleSettingsControl>("classisland.weather.sunRiseSet", "是否日出/日落", "\uE150");
+        services.AddRule<CurrentSubjectRuleSettings, CurrentSubjectRuleSettingsControl>("classisland.lessons.currentSubject", Assets.Localization.Services.Automation.Localization.RuleCurrentSubject, "\uE215");
+        services.AddRule<CurrentSubjectRuleSettings, CurrentSubjectRuleSettingsControl>("classisland.lessons.nextSubject", Assets.Localization.Services.Automation.Localization.RuleNextSubject, "\uE217");
+        services.AddRule<CurrentSubjectRuleSettings, CurrentSubjectRuleSettingsControl>("classisland.lessons.previousSubject", Assets.Localization.Services.Automation.Localization.RulePreviousSubject, "\uE226");
+        services.AddRule<TimeStateRuleSettings, TimeStateRuleSettingsControl>("classisland.lessons.timeState", Assets.Localization.Services.Automation.Localization.RuleTimeState, "\uE4C4");
+        services.AddRule<CurrentWeatherRuleSettings, CurrentWeatherRuleSettingsControl>("classisland.weather.currentWeather", Assets.Localization.Services.Automation.Localization.RuleCurrentWeather, "\uE4DC");
+        services.AddRule<CurrentWeatherRuleSettings, CurrentWeatherRuleSettingsControl>("classisland.weather.tomorrowWeather", Assets.Localization.Services.Automation.Localization.RuleTomorrowWeather, "\uE4DC");
+        services.AddRule<StringMatchingSettings, RulesetStringMatchingSettingsControl>("classisland.weather.hasWeatherAlert", Assets.Localization.Services.Automation.Localization.RuleHasWeatherAlert, "\uF431");
+        services.AddRule<RainTimeRuleSettings, RainTimeRuleSettingsControl>("classisland.weather.rainTime", Assets.Localization.Services.Automation.Localization.RuleRainTime, "\uF43F");
+        services.AddRule<SunRiseSetRuleSettings, SunRiseSetRuleSettingsControl>("classisland.weather.sunRiseSet", Assets.Localization.Services.Automation.Localization.RuleSunRiseSet, "\uE150");
         // 行动提供方
-        services.AddAction<SignalTriggerSettings, BroadcastSignalActionSettingsControl>("classisland.broadcastSignal", "广播信号", "\uE561");
+        services.AddAction<SignalTriggerSettings, BroadcastSignalActionSettingsControl>("classisland.broadcastSignal", Assets.Localization.Services.Automation.Localization.ActionBroadcastSignal, "\uE561");
         services.AddAction<RunAction, RunActionSettingsControl>();
         services.AddAction<NotificationAction, NotificationActionSettingsControl>();
         services.AddAction<SleepAction, SleepActionSettingsControl>();
@@ -461,7 +536,115 @@ public partial class App
             // 媒体工具
             services.AddAction<BackgroundPlayAudioAction, BackgroundPlayAudioSettingsControl>();
         }
+
+        LocalizeRegisteredAutomationItems();
     }
+
+    private static void LocalizeRegisteredAutomationItems()
+    {
+        foreach (var trigger in IAutomationService.RegisteredTriggers)
+        {
+            var localized = trigger.Id switch
+            {
+                "classisland.lifetime.startup" => Assets.Localization.Services.Automation.Localization.TriggerAppStartup,
+                "classisland.lifetime.stopping" => Assets.Localization.Services.Automation.Localization.TriggerAppStopping,
+                "classisland.cron" => Assets.Localization.Services.Automation.Localization.TriggerCron,
+                "classisland.lessons.currentTimeStateChanged" => Assets.Localization.Services.Automation.Localization.TriggerCurrentTimeStateChanged,
+                "SystemTools.HotkeyTrigger" => Assets.Localization.Services.Automation.Localization.TriggerHotkey,
+                "SystemTools.LongIdleTrigger" => Assets.Localization.Services.Automation.Localization.TriggerLongIdle,
+                "classisland.lessons.onAfterSchool" => Assets.Localization.Services.Automation.Localization.TriggerOnAfterSchool,
+                "classisland.lessons.onBreakingTime" => Assets.Localization.Services.Automation.Localization.TriggerOnBreakingTime,
+                "classisland.lessons.onClass" => Assets.Localization.Services.Automation.Localization.TriggerOnClass,
+                "classisland.lessons.preTimePoint" => Assets.Localization.Services.Automation.Localization.TriggerPreTimePoint,
+                "classisland.ruleSet.rulesetChanged" => Assets.Localization.Services.Automation.Localization.TriggerRulesetChanged,
+                "classisland.signal" => Assets.Localization.Services.Automation.Localization.TriggerSignal,
+                "classisland.trayMenu" => Assets.Localization.Services.Automation.Localization.TriggerTrayMenu,
+                "classisland.uri" => Assets.Localization.Services.Automation.Localization.TriggerUri,
+                "SystemTools.UsbDeviceTrigger" => Assets.Localization.Services.Automation.Localization.TriggerUsbDevice,
+                _ => null
+            };
+            if (!string.IsNullOrEmpty(localized))
+            {
+                trigger.Name = localized;
+            }
+        }
+
+        foreach (var (id, info) in IActionService.ActionInfos)
+        {
+            var localized = GetLocalizedActionName(id);
+            if (!string.IsNullOrEmpty(localized))
+            {
+                info.Name = localized;
+            }
+        }
+
+        for (var i = 0; i < IActionService.ActionMenuTree.Count; i++)
+        {
+            if (IActionService.ActionMenuTree[i] is not ActionMenuTreeItem menuItem)
+            {
+                continue;
+            }
+
+            var localized = GetLocalizedActionName(menuItem.ActionItemId);
+            if (!string.IsNullOrEmpty(localized) && !string.Equals(menuItem.Name, localized, StringComparison.Ordinal))
+            {
+                // ActionMenuTree 是按 Name 索引的 KeyedCollection，改名前后需移除再插回以重建键索引。
+                IActionService.ActionMenuTree.RemoveAt(i);
+                menuItem.Name = localized;
+                IActionService.ActionMenuTree.Insert(i, menuItem);
+            }
+        }
+    }
+
+    private static string? GetLocalizedActionName(string id) => id switch
+    {
+        "classisland.broadcastSignal" => Assets.Localization.Services.Automation.Localization.ActionBroadcastSignal,
+        "classisland.action.sleep" => Assets.Localization.Services.Automation.Localization.ActionSleep,
+        "classisland.app.quit" => Assets.Localization.Services.Automation.Localization.ActionAppQuit,
+        "classisland.app.restart" => Assets.Localization.Services.Automation.Localization.ActionAppRestart,
+        "classisland.settings" => Assets.Localization.Services.Automation.Localization.GroupAppSettings,
+        "classisland.showNotification" => Assets.Localization.Services.Automation.Localization.ActionShowNotification,
+        "classisland.os.run" => Assets.Localization.Services.Automation.Localization.GroupRun,
+        "classisland.notification.weather" => Assets.Localization.Services.Automation.Localization.ActionWeatherNotification,
+        "SystemTools.AdjustScreenBrightness" => Assets.Localization.Services.Automation.Localization.ActionAdjustBrightness,
+        "SystemTools.AdvancedShutdown" => Assets.Localization.Services.Automation.Localization.ActionAdvancedShutdown,
+        "SystemTools.AltF4" => Assets.Localization.Services.Automation.Localization.ActionKeyAltF4,
+        "SystemTools.AltTab" => Assets.Localization.Services.Automation.Localization.ActionKeyAltTab,
+        "SystemTools.BackgroundPlayAudio" => Assets.Localization.Services.Automation.Localization.ActionBackgroundPlayAudio,
+        "SystemTools.BlackScreenHtml" => Assets.Localization.Services.Automation.Localization.ActionBlackScreenHtml,
+        "SystemTools.CancelShutdown" => Assets.Localization.Services.Automation.Localization.ActionCancelShutdown,
+        "SystemTools.ChangeWallpaper" => Assets.Localization.Services.Automation.Localization.ActionChangeWallpaper,
+        "SystemTools.CloneDisplay" => Assets.Localization.Services.Automation.Localization.ActionCloneDisplay,
+        "SystemTools.Copy" => Assets.Localization.Services.Automation.Localization.ActionCopy,
+        "SystemTools.CtrlZ" => Assets.Localization.Services.Automation.Localization.ActionKeyCtrlZ,
+        "SystemTools.Delete" => Assets.Localization.Services.Automation.Localization.ActionDelete,
+        "SystemTools.DisableDevice" => Assets.Localization.Services.Automation.Localization.ActionDisableDevice,
+        "SystemTools.EnableDevice" => Assets.Localization.Services.Automation.Localization.ActionEnableDevice,
+        "SystemTools.EnterKey" => Assets.Localization.Services.Automation.Localization.ActionKeyEnter,
+        "SystemTools.EscKey" => Assets.Localization.Services.Automation.Localization.ActionKeyEsc,
+        "SystemTools.ExtendDisplay" => Assets.Localization.Services.Automation.Localization.ActionExtendDisplay,
+        "SystemTools.ExternalDisplay" => Assets.Localization.Services.Automation.Localization.ActionExternalDisplay,
+        "SystemTools.F11Key" => Assets.Localization.Services.Automation.Localization.ActionKeyF11,
+        "SystemTools.ImmediateRestart" => Assets.Localization.Services.Automation.Localization.ActionImmediateRestart,
+        "SystemTools.ImmediateShutdown" => Assets.Localization.Services.Automation.Localization.ActionImmediateShutdown,
+        "SystemTools.InternalDisplay" => Assets.Localization.Services.Automation.Localization.ActionInternalDisplay,
+        "SystemTools.KillProcess" => Assets.Localization.Services.Automation.Localization.ActionKillProcess,
+        "SystemTools.LockScreen" => Assets.Localization.Services.Automation.Localization.ActionLockScreen,
+        "SystemTools.Move" => Assets.Localization.Services.Automation.Localization.ActionMove,
+        "SystemTools.ScreenShot" => Assets.Localization.Services.Automation.Localization.ActionScreenShot,
+        "SystemTools.SetVolume" => Assets.Localization.Services.Automation.Localization.ActionSetVolume,
+        "SystemTools.ShowDesktop" => Assets.Localization.Services.Automation.Localization.ActionShowDesktop,
+        "SystemTools.Shutdown" => Assets.Localization.Services.Automation.Localization.ActionShutdown,
+        "SystemTools.SimulateKeyboard" => Assets.Localization.Services.Automation.Localization.ActionSimulateKeyboard,
+        "SystemTools.SimulateKeyCombination" => Assets.Localization.Services.Automation.Localization.ActionSimulateKeyCombo,
+        "SystemTools.SimulateMouse" => Assets.Localization.Services.Automation.Localization.ActionSimulateMouse,
+        "SystemTools.SwitchSystemAccentColor" => Assets.Localization.Services.Automation.Localization.ActionSwitchAccentColor,
+        "SystemTools.SwitchTheme" => Assets.Localization.Services.Automation.Localization.ActionSwitchTheme,
+        "SystemTools.Sleep" => Assets.Localization.Services.Automation.Localization.ActionSystemSleep,
+        "SystemTools.TypeContent" => Assets.Localization.Services.Automation.Localization.ActionTypeContent,
+        "SystemTools.WindowOperation" => Assets.Localization.Services.Automation.Localization.ActionWindowOperation,
+        _ => null
+    };
 
     private void RegisterAuthSpeechWeatherTemplates(IServiceCollection services)
     {

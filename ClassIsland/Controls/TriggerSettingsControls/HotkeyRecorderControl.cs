@@ -4,6 +4,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
+using ClassIsland.Assets.Localization.Controls.AutomationTriggers;
 
 namespace ClassIsland.Controls.TriggerSettingsControls;
 
@@ -24,7 +25,7 @@ public class HotkeyRecorderControl : Border
     public event EventHandler? RecordingEnded;
 
     public static readonly StyledProperty<string> HotkeyDisplayProperty =
-        AvaloniaProperty.Register<HotkeyRecorderControl, string>(nameof(HotkeyDisplay), "点击录制热键");
+        AvaloniaProperty.Register<HotkeyRecorderControl, string>(nameof(HotkeyDisplay), Localization.HotkeyClickToRecord);
 
     public static readonly StyledProperty<bool> IsRecordingProperty =
         AvaloniaProperty.Register<HotkeyRecorderControl, bool>(nameof(IsRecording));
@@ -102,7 +103,7 @@ public class HotkeyRecorderControl : Border
     {
         _isRecording = true;
         IsRecording = true;
-        HotkeyDisplay = "按下热键组合...";
+        HotkeyDisplay = Localization.HotkeyPressKeys;
         Background = new SolidColorBrush(Color.Parse("#FFF3E0"));
         BorderBrush = new SolidColorBrush(Color.Parse("#FF9800"));
 
@@ -115,7 +116,7 @@ public class HotkeyRecorderControl : Border
     {
         _isRecording = false;
         IsRecording = false;
-        HotkeyDisplay = "点击录制热键";
+        HotkeyDisplay = Localization.HotkeyClickToRecord;
         Background = new SolidColorBrush(Color.Parse("#E8E8E8"));
         BorderBrush = new SolidColorBrush(Color.Parse("#D0D0D0"));
 

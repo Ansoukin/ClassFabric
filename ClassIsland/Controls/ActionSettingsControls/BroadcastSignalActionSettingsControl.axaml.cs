@@ -1,5 +1,6 @@
 using System.Linq;
 using Avalonia.Interactivity;
+using ClassIsland.Assets.Localization.Controls.AutomationActions;
 using ClassIsland.Core.Controls.Automation;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Models.Automation.Triggers;
@@ -51,8 +52,8 @@ public partial class BroadcastSignalActionSettingsControl : ActionSettingsContro
 
         var listeners = _catalog.ListenersOf(name, Settings);
         Note.Set(listeners.Count > 0
-            ? $"将触发 {string.Join("、", listeners.Select(x => $"「{x}」"))} 里的“收到信号时”"
-            : "没有任何“收到信号时”在监听这个信号，发出后不会有人响应。",
+            ? string.Format(Localization.BroadcastListenersFmt, string.Join(Localization.ListJoiner, listeners.Select(x => string.Format(Localization.BroadcastListenerQuoteFmt, x))))
+            : Localization.BroadcastNoListenersWarn,
             listeners.Count > 0 ? NoteLevel.Info : NoteLevel.Warning);
     }
 }

@@ -6,6 +6,7 @@
                      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                      xmlns:ci="http://classisland.tech/schemas/xaml/core"
                      xmlns:systemTools="clr-namespace:ClassIsland.Models.Actions.SystemTools"
+                     xmlns:locAa="clr-namespace:ClassIsland.Assets.Localization.Controls.AutomationActions"
                      mc:Ignorable="d"
                      d:DesignHeight="320"
                      d:DesignWidth="600">
@@ -14,7 +15,7 @@
         <ci:EchoBlock x:Name="Echo" />
 
         <StackPanel Spacing="4">
-            <TextBlock Classes="card-caption" Text="关机倒计时" />
+            <TextBlock Classes="card-caption" Text="{x:Static locAa:Localization.ShutdownCountdownCaption}" />
             <ci:DurationBox x:Name="CountdownInput"
                             BaseUnit="Seconds"
                             HorizontalAlignment="Left" />
@@ -22,18 +23,18 @@
 
         <StackPanel Spacing="4">
             <CheckBox x:Name="ShowPromptCheck"
-                      Content="执行前显示系统关机提示弹窗" />
+                      Content="{x:Static locAa:Localization.ShutdownShowPromptCheck}" />
             <CheckBox x:Name="NotifyCheck"
-                      Content="执行时发送提醒通知" />
+                      Content="{x:Static locAa:Localization.NotifyOnExecuteDetailed}" />
         </StackPanel>
 
         <ci:NoticeBox x:Name="DangerNotice"
                       Level="Warning"
                       IsVisible="False"
-                      Text="当前设置为立即关机且跳过系统提示，触发后电脑将立刻开始关机，未保存的课件与文档可能丢失。">
+                      Text="{x:Static locAa:Localization.ShutdownDangerNotice}">
             <ci:NoticeBox.Actions>
                 <StackPanel Orientation="Horizontal" Spacing="6">
-                    <Button Content="改为 1 分钟并保留提示"
+                    <Button Content="{x:Static locAa:Localization.ShutdownSafePresetBtn}"
                             Click="SafePresetButton_OnClick" />
                 </StackPanel>
             </ci:NoticeBox.Actions>
@@ -44,7 +45,7 @@
         <ci:CardFooter>
             <ci:CardFooter.Leading>
                 <TextBlock Classes="card-hint"
-                           Text="中途取消计划可在终端运行 shutdown -a" />
+                           Text="{x:Static locAa:Localization.ShutdownFooterHint}" />
             </ci:CardFooter.Leading>
             <ci:CardFooter.Trailing>
                 <TextBlock x:Name="CommandPreview"

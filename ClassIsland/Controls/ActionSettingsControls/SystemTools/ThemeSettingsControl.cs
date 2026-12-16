@@ -2,6 +2,7 @@
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
+using ClassIsland.Assets.Localization.Controls.AutomationActions;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Models.Actions.SystemTools;
 
@@ -9,6 +10,9 @@ namespace ClassIsland.Controls.ActionSettingsControls.SystemTools;
 
 public class ThemeSettingsControl : ActionSettingsControlBase<ThemeSettings>
 {
+    private const string ThemeLight = "浅色";
+    private const string ThemeDark = "深色";
+
     private readonly ComboBox _themeComboBox;
     private readonly CheckBox _notifyCheckBox;
 
@@ -18,7 +22,7 @@ public class ThemeSettingsControl : ActionSettingsControlBase<ThemeSettings>
 
         panel.Children.Add(new TextBlock
         {
-            Text = "切换主题色",
+            Text = Localization.ThemeTitle,
             FontWeight = FontWeight.Bold,
             FontSize = 14
         });
@@ -27,25 +31,29 @@ public class ThemeSettingsControl : ActionSettingsControlBase<ThemeSettings>
 
         comboPanel.Children.Add(new TextBlock
         {
-            Text = "选择主题:",
+            Text = Localization.ThemeSelectLabel,
             VerticalAlignment = VerticalAlignment.Center
         });
 
         _themeComboBox = new ComboBox
         {
             Width = 100,
-            ItemsSource = new[] { "浅色", "深色" }
+            Items =
+            {
+                new ComboBoxItem { Content = Localization.ThemeLight, Tag = ThemeLight },
+                new ComboBoxItem { Content = Localization.ThemeDark, Tag = ThemeDark }
+            }
         };
 
         _themeComboBox.SelectionChanged += (_, _) =>
         {
-            Settings.Theme = _themeComboBox.SelectedItem?.ToString() ?? "浅色";
+            Settings.Theme = (_themeComboBox.SelectedItem as ComboBoxItem)?.Tag as string ?? ThemeLight;
         };
 
         comboPanel.Children.Add(_themeComboBox);
         panel.Children.Add(comboPanel);
 
-        _notifyCheckBox = new CheckBox { Content = "当执行时发出提醒" };
+        _notifyCheckBox = new CheckBox { Content = Localization.NotifyOnExecute };
         _notifyCheckBox.IsCheckedChanged += (_, _) => { Settings.NotifyOnExecute = _notifyCheckBox.IsChecked ?? false; };
         panel.Children.Add(_notifyCheckBox);
 
@@ -57,6 +65,6 @@ public class ThemeSettingsControl : ActionSettingsControlBase<ThemeSettings>
     {
         base.OnAttachedToVisualTree(e);
         _notifyCheckBox.IsChecked = Settings.NotifyOnExecute;
-        _themeComboBox.SelectedItem = Settings.Theme;
+        _themeComboBox.SelectedIndex = Settings.Theme == ThemeDark ? 1 : 0;
     }
 }

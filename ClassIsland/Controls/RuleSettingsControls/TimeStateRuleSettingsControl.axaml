@@ -9,6 +9,7 @@
     xmlns:rules="clr-namespace:ClassIsland.Models.Rules"
     xmlns:ci="http://classisland.tech/schemas/xaml/core"
     xmlns:converters="clr-namespace:ClassIsland.Converters"
+    xmlns:locAt="clr-namespace:ClassIsland.Assets.Localization.Controls.AutomationTriggers"
     mc:Ignorable="d" 
     d:DesignHeight="450" d:DesignWidth="800">
     <ci:RuleSettingsControlBase.Resources>
@@ -16,21 +17,12 @@
     </ci:RuleSettingsControlBase.Resources>
     <Grid DataContext="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=local:TimeStateRuleSettingsControl}}">
         <ComboBox SelectedIndex="{Binding Settings.State, Converter={StaticResource TimeStateToClassConverter}}">
-            <ComboBoxItem>
-                无
-            </ComboBoxItem>
-            <ComboBoxItem>
-                上课
-            </ComboBoxItem>
-            <ComboBoxItem IsEnabled="False" IsVisible="False">
-                准备上课（不可用）
-            </ComboBoxItem>
-            <ComboBoxItem>
-                课间休息
-            </ComboBoxItem>
-            <ComboBoxItem>
-                放学后
-            </ComboBoxItem>
+            <ComboBoxItem Content="{x:Static locAt:Localization.TimeStateNone}" />
+            <ComboBoxItem Content="{x:Static locAt:Localization.TimeStateOnClass}" />
+            <ComboBoxItem IsEnabled="False" IsVisible="False"
+                          Content="{x:Static locAt:Localization.TimeStatePreparingUnavailable}" />
+            <ComboBoxItem Content="{x:Static locAt:Localization.TimeStateBreaking}" />
+            <ComboBoxItem Content="{x:Static locAt:Localization.TimeStateAfterSchoolEnded}" />
         </ComboBox>
     </Grid>
 </ci:RuleSettingsControlBase>

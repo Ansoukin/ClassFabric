@@ -4,6 +4,7 @@ using System.IO;
 using System.Threading.Tasks;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
+using ClassIsland.Assets.Localization.Controls.Common;
 using ClassIsland.Core.Abstractions.Services.Management;
 using ClassIsland.Core.Controls;
 using ClassIsland.Shared;
@@ -20,7 +21,7 @@ public partial class JoinManagementDialog : MyWindow
 {
     public static List<FilePickerFileType> ManagementConfigFileTypes { get; } =
     [
-        new FilePickerFileType("配置文件")
+        new FilePickerFileType(Localization.ConfigFilePickerType)
         {
             Patterns =["*.json"]
         }

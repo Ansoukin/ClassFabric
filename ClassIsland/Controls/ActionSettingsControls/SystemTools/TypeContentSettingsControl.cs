@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Data;
+using ClassIsland.Assets.Localization.Controls.AutomationActions;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Models.Actions.SystemTools;
 
@@ -19,19 +20,19 @@ public class TypeContentSettingsControl : ActionSettingsControlBase<TypeContentS
 
         panel.Children.Add(new TextBlock
         {
-            Text = "要键入的内容:",
+            Text = Localization.TypeContentLabel,
             FontWeight = Avalonia.Media.FontWeight.Bold
         });
 
         _textBox = new TextBox
         {
-            PlaceholderText = "输入要粘贴的文本内容",
+            PlaceholderText = Localization.TypeContentPlaceholder,
             AcceptsReturn = true,
             Height = 100
         };
 
         panel.Children.Add(_textBox);
-        _notifyCheckBox = new CheckBox { Content = "当执行时发出提醒" };
+        _notifyCheckBox = new CheckBox { Content = Localization.NotifyOnExecute };
         _notifyCheckBox.IsCheckedChanged += (s, e) => { Settings.NotifyOnExecute = _notifyCheckBox.IsChecked ?? false; };
         panel.Children.Add(_notifyCheckBox);
 

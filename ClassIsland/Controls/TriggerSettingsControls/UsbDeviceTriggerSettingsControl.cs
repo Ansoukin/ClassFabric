@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
+using ClassIsland.Assets.Localization.Controls.AutomationTriggers;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Models.Automation.Triggers;
 
@@ -16,7 +17,7 @@ public class UsbDeviceTriggerSettingsControl : TriggerSettingsControlBase<UsbDev
 
         _usbOnlyCheckBox = new CheckBox
         {
-            Content = "仅U盘设备",
+            Content = Localization.UsbOnlyStorageLabel,
             IsChecked = true,
             Margin = new(0, 5, 0, 0)
         };
@@ -28,7 +29,7 @@ public class UsbDeviceTriggerSettingsControl : TriggerSettingsControlBase<UsbDev
 
         panel.Children.Add(new TextBlock
         {
-            Text = "勾选后仅当U盘设备插入时触发。",
+            Text = Localization.UsbOnlyStorageHint,
             TextWrapping = TextWrapping.Wrap,
             Foreground = Brushes.Gray
         });

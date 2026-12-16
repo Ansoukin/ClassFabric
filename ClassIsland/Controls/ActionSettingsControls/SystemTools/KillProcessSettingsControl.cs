@@ -7,6 +7,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Data;
 using Avalonia.Layout;
 using Avalonia.Media;
+using ClassIsland.Assets.Localization.Controls.AutomationActions;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Icons;
 using ClassIsland.Models.Actions.SystemTools;
@@ -25,20 +26,20 @@ public class KillProcessSettingsControl : ActionSettingsControlBase<KillProcessS
 
         panel.Children.Add(new TextBlock
         {
-            Text = "退出进程",
+            Text = Localization.KillProcessTitle,
             FontWeight = FontWeight.Bold,
             FontSize = 14
         });
 
         panel.Children.Add(new TextBlock
         {
-            Text = "进程名:",
+            Text = Localization.ProcessNameLabel,
             Margin = new(0, 5, 0, 0)
         });
 
         _processNameBox = new TextBox
         {
-            PlaceholderText = "输入进程名（如: notepad）"
+            PlaceholderText = Localization.ProcessNamePlaceholder
         };
         panel.Children.Add(_processNameBox);
 
@@ -61,7 +62,7 @@ public class KillProcessSettingsControl : ActionSettingsControlBase<KillProcessS
 
         warningPanel.Children.Add(new TextBlock
         {
-            Text = "警告：请勿终止系统重要进程 如 explorer.exe、System 等",
+            Text = Localization.KillProcessWarning,
             TextWrapping = TextWrapping.Wrap,
             Foreground = Brushes.Orange,
             FontWeight = FontWeight.Medium
@@ -71,7 +72,7 @@ public class KillProcessSettingsControl : ActionSettingsControlBase<KillProcessS
 
         var viewProcessesButton = new Button
         {
-            Content = "查看正在运行的进程",
+            Content = Localization.ViewRunningProcesses,
             Width = 200,
             HorizontalAlignment = HorizontalAlignment.Left,
             Margin = new(0, 10, 0, 0)
@@ -79,7 +80,7 @@ public class KillProcessSettingsControl : ActionSettingsControlBase<KillProcessS
         viewProcessesButton.Click += async (_, _) => await ShowProcessList();
         panel.Children.Add(viewProcessesButton);
 
-        _notifyCheckBox = new CheckBox { Content = "当执行时发出提醒" };
+        _notifyCheckBox = new CheckBox { Content = Localization.NotifyOnExecute };
         _notifyCheckBox.IsCheckedChanged += (_, _) => { Settings.NotifyOnExecute = _notifyCheckBox.IsChecked ?? false; };
         panel.Children.Add(_notifyCheckBox);
 
@@ -102,7 +103,7 @@ public class KillProcessSettingsControl : ActionSettingsControlBase<KillProcessS
         // tasklist 输出的是 Windows 进程表，其他平台没有对应命令。
         if (!OperatingSystem.IsWindows())
         {
-            await ShowErrorDialog("获取进程列表失败", "查看进程列表依赖 tasklist，仅在 Windows 上可用。");
+            await ShowErrorDialog(Localization.ProcessListErrorTitle, Localization.ProcessListNonWindows);
             return;
         }
 
@@ -119,14 +120,14 @@ public class KillProcessSettingsControl : ActionSettingsControlBase<KillProcessS
                 WindowStyle = ProcessWindowStyle.Hidden
             };
 
-            using var process = Process.Start(psi) ?? throw new Exception("无法启动 tasklist 进程");
+            using var process = Process.Start(psi) ?? throw new Exception(Localization.ProcessListStartFailed);
             string output = await process.StandardOutput.ReadToEndAsync();
             string error = await process.StandardError.ReadToEndAsync();
             await process.WaitForExitAsync();
 
             if (process.ExitCode != 0)
             {
-                await ShowErrorDialog("获取进程列表失败", error);
+                await ShowErrorDialog(Localization.ProcessListErrorTitle, error);
                 return;
             }
 
@@ -134,7 +135,7 @@ public class KillProcessSettingsControl : ActionSettingsControlBase<KillProcessS
         }
         catch (Exception ex)
         {
-            await ShowErrorDialog("获取进程列表失败", ex.Message);
+            await ShowErrorDialog(Localization.ProcessListErrorTitle, ex.Message);
         }
     }
 
@@ -162,7 +163,7 @@ public class KillProcessSettingsControl : ActionSettingsControlBase<KillProcessS
                         },
                         new Button
                         {
-                            Content = "确定",
+                            Content = Localization.ConfirmButton,
                             Width = 100,
                             HorizontalAlignment = HorizontalAlignment.Center
                         }
@@ -177,7 +178,7 @@ public class KillProcessSettingsControl : ActionSettingsControlBase<KillProcessS
     {
         var window = new Window
         {
-            Title = "正在运行的进程",
+            Title = Localization.RunningProcessesWindowTitle,
             Width = 900,
             Height = 600,
             WindowStartupLocation = WindowStartupLocation.CenterOwner
@@ -197,7 +198,7 @@ public class KillProcessSettingsControl : ActionSettingsControlBase<KillProcessS
 
         var copyButton = new Button
         {
-            Content = "复制全部",
+            Content = Localization.CopyAll,
             Width = 100,
             HorizontalAlignment = HorizontalAlignment.Left,
             Margin = new(10)

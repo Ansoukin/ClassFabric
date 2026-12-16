@@ -9,6 +9,7 @@
                                 xmlns:controls="clr-namespace:ClassIsland.Controls"
                                 xmlns:ci="http://classisland.tech/schemas/xaml/core"
                                 xmlns:attachedSettings="clr-namespace:ClassIsland.Models.AttachedSettings"
+                                xmlns:locAtt="clr-namespace:ClassIsland.Assets.Localization.Controls.AttachedSettings"
                                 mc:Ignorable="d" 
                                 d:DesignHeight="450" d:DesignWidth="800">
     <StackPanel DataContext="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=local:AfterSchoolNotificationAttachedSettingsControl}}"
@@ -16,9 +17,9 @@
         
         <!-- 启用放学提醒 -->
         <CheckBox IsChecked="{Binding Settings.IsEnabled}" 
-                  Content="启用放学提醒。"/>
+                  Content="{x:Static locAtt:Localization.EnableAfterSchoolNotification}"/>
         <!-- 放学提醒文字 -->
-        <ci:Field Label="放学提醒文字">
+        <ci:Field Label="{x:Static locAtt:Localization.AfterSchoolNotificationText}">
             <TextBox Text="{Binding Settings.NotificationMsg}"/>
         </ci:Field>
 

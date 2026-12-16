@@ -9,13 +9,14 @@
                               xmlns:local="clr-namespace:ClassIsland.Controls.ActionSettingsControls"
                               xmlns:controls="clr-namespace:ClassIsland.Controls"
                               xmlns:actionSettings="clr-namespace:ClassIsland.Models.Actions"
+                              xmlns:locAa="clr-namespace:ClassIsland.Assets.Localization.Controls.AutomationActions"
                               mc:Ignorable="d"
                               d:DesignHeight="450"
                               d:DesignWidth="800">
     <Grid ColumnDefinitions="Auto,Auto,*,Auto"
           DataContext="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=local:AppRestartActionSettingsControl}}">
 
-        <CheckBox IsChecked="{Binding Settings.Value}" Content="静默重启"></CheckBox>
+        <CheckBox IsChecked="{Binding Settings.Value}" Content="{x:Static locAa:Localization.SilentRestart}"></CheckBox>
 
     </Grid>
 </ci:ActionSettingsControlBase>

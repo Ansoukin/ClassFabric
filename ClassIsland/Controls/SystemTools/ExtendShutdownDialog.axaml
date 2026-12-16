@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:ci="http://classisland.tech/schemas/xaml/core"
              xmlns:icons="using:ClassIsland.Core.Icons"
+             xmlns:locCommon="clr-namespace:ClassIsland.Assets.Localization.Controls.Common"
              Width="320"
              SizeToContent="Height"
              CanResize="False"
@@ -12,7 +13,7 @@
              EnableMicaWindow="True"
              Icon="/Assets/AppLogo.png"
              WindowStartupLocation="CenterOwner"
-             Title="ClassFabric - 延长关机时间">
+             Title="{x:Static locCommon:Localization.ExtendShutdownWindowTitle}">
 
     <Grid Margin="20" RowDefinitions="Auto,Auto,Auto" RowSpacing="14">
         <StackPanel Grid.Row="0"
@@ -24,14 +25,14 @@
                            FontSize="20"
                            VerticalAlignment="Center"
                            Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
-            <TextBlock Text="延长关机时间"
+            <TextBlock Text="{x:Static locCommon:Localization.ExtendShutdownHeader}"
                        FontSize="16"
                        FontWeight="SemiBold"
                        VerticalAlignment="Center" />
         </StackPanel>
 
         <StackPanel Grid.Row="1" Spacing="6">
-            <TextBlock Text="请输入要延长的分钟数"
+            <TextBlock Text="{x:Static locCommon:Localization.ExtendMinutesPrompt}"
                        FontSize="13"
                        Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
             <NumericUpDown x:Name="MinutesInputElement"
@@ -47,12 +48,12 @@
                     HorizontalAlignment="Right"
                     Spacing="8">
             <Button x:Name="CancelButtonElement"
-                    Content="取消"
+                    Content="{x:Static locCommon:Localization.Cancel}"
                     FontSize="14"
                     MinWidth="84"
                     IsCancel="True" />
             <Button x:Name="ConfirmButtonElement"
-                    Content="确认"
+                    Content="{x:Static locCommon:Localization.ConfirmExtend}"
                     FontSize="14"
                     MinWidth="84"
                     IsDefault="True"

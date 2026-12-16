@@ -1,0 +1,935 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="NotifyOnExecute" xml:space="preserve">
+    <value>Notify when executed</value>
+  </data>
+  <data name="NotifyOnExecuteDetailed" xml:space="preserve">
+    <value>Send notification on run</value>
+  </data>
+  <data name="BrowseEllipsis" xml:space="preserve">
+    <value>Browse…</value>
+  </data>
+  <data name="AllFilesFilter" xml:space="preserve">
+    <value>All files</value>
+  </data>
+  <data name="OptionFile" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="OptionFolder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="ListJoiner" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="ConfirmButton" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="ApplyChanges" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="AddButton" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="DeleteButton" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="SecondsUnit" xml:space="preserve">
+    <value>s</value>
+  </data>
+  <data name="DelayPlaceholder" xml:space="preserve">
+    <value>Delay (ms)</value>
+  </data>
+  <data name="DelayLabel" xml:space="preserve">
+    <value>Delay</value>
+  </data>
+  <data name="ActionTypeLabel" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="RecordingWindowsOnlyTip" xml:space="preserve">
+    <value>Recording is only available on Windows</value>
+  </data>
+  <data name="SilentRestart" xml:space="preserve">
+    <value>Silent restart</value>
+  </data>
+  <data name="BroadcastPrefix" xml:space="preserve">
+    <value>Broadcast signal</value>
+  </data>
+  <data name="SignalNameWatermark" xml:space="preserve">
+    <value>Signal name</value>
+  </data>
+  <data name="BroadcastSuffix" xml:space="preserve">
+    <value>now</value>
+  </data>
+  <data name="BroadcastListenersFmt" xml:space="preserve">
+    <value>Will trigger "On signal" in {0}</value>
+  </data>
+  <data name="BroadcastListenerQuoteFmt" xml:space="preserve">
+    <value>"{0}"</value>
+  </data>
+  <data name="BroadcastNoListenersWarn" xml:space="preserve">
+    <value>No "On signal" trigger is listening for this signal yet.</value>
+  </data>
+  <data name="SelectAppSettingTitle" xml:space="preserve">
+    <value>Select app setting</value>
+  </data>
+  <data name="SearchAppSettingsWatermark" xml:space="preserve">
+    <value>Search settings…</value>
+  </data>
+  <data name="NoAppSettingsFound" xml:space="preserve">
+    <value>No settings found.</value>
+  </data>
+  <data name="SelectEllipsis" xml:space="preserve">
+    <value>Select…</value>
+  </data>
+  <data name="ChangeToLabel" xml:space="preserve">
+    <value>Set to</value>
+  </data>
+  <data name="CurrentValueLabel" xml:space="preserve">
+    <value>Current</value>
+  </data>
+  <data name="FillCurrentValueTip" xml:space="preserve">
+    <value>Fill current value</value>
+  </data>
+  <data name="PreviewBoolOn" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="PreviewBoolOff" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="InputValueUninitialized" xml:space="preserve">
+    <value>[Uninitialized]</value>
+  </data>
+  <data name="NotificationSettingsTitle" xml:space="preserve">
+    <value>Notification settings</value>
+  </data>
+  <data name="NotificationTitleLabel" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="NotificationTitleDurationLabel" xml:space="preserve">
+    <value>Title duration</value>
+  </data>
+  <data name="EnableTitleLeftIcon" xml:space="preserve">
+    <value>Left title icon</value>
+  </data>
+  <data name="TitleLeftIconName" xml:space="preserve">
+    <value>Left title icon</value>
+  </data>
+  <data name="EnableTitleRightIcon" xml:space="preserve">
+    <value>Right title icon</value>
+  </data>
+  <data name="TitleRightIconName" xml:space="preserve">
+    <value>Right title icon</value>
+  </data>
+  <data name="NotificationBodyLabel" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="OptionalWatermark" xml:space="preserve">
+    <value>Optional</value>
+  </data>
+  <data name="NotificationBodyDurationLabel" xml:space="preserve">
+    <value>Message duration</value>
+  </data>
+  <data name="EnableTitleSpeech" xml:space="preserve">
+    <value>Speak title</value>
+  </data>
+  <data name="EnableBodySpeech" xml:space="preserve">
+    <value>Speak message</value>
+  </data>
+  <data name="WaitForNotificationEnd" xml:space="preserve">
+    <value>Wait until dismissed</value>
+  </data>
+  <data name="WaitForNotificationEndTip" xml:space="preserve">
+    <value>Wait for this notification to finish before continuing.</value>
+  </data>
+  <data name="EnableAdvancedSettings" xml:space="preserve">
+    <value>Advanced settings</value>
+  </data>
+  <data name="TopmostNotification" xml:space="preserve">
+    <value>Topmost</value>
+  </data>
+  <data name="EnableNotificationEffect" xml:space="preserve">
+    <value>Visual effect</value>
+  </data>
+  <data name="OverrideNotificationEffect" xml:space="preserve">
+    <value>Override effect</value>
+  </data>
+  <data name="NotificationEffectName" xml:space="preserve">
+    <value>Notification effect</value>
+  </data>
+  <data name="EnableNotificationSound" xml:space="preserve">
+    <value>Sound effect</value>
+  </data>
+  <data name="CustomNotificationSound" xml:space="preserve">
+    <value>Custom sound</value>
+  </data>
+  <data name="DefaultSoundWatermark" xml:space="preserve">
+    <value>(Default sound)</value>
+  </data>
+  <data name="NotificationSettingsButton" xml:space="preserve">
+    <value>Settings…</value>
+  </data>
+  <data name="ActionNameShowNotification" xml:space="preserve">
+    <value>Show notification</value>
+  </data>
+  <data name="ActionNameShowNotificationWait" xml:space="preserve">
+    <value>Show notification and wait</value>
+  </data>
+  <data name="RunTypeApplication" xml:space="preserve">
+    <value>Application</value>
+  </data>
+  <data name="RunTypeTerminal" xml:space="preserve">
+    <value>Terminal</value>
+  </data>
+  <data name="RunTypeCmd" xml:space="preserve">
+    <value>Command</value>
+  </data>
+  <data name="RunTypeUrl" xml:space="preserve">
+    <value>URL</value>
+  </data>
+  <data name="RunSelectFmt" xml:space="preserve">
+    <value>Select {0}…</value>
+  </data>
+  <data name="RunArgsWatermark" xml:space="preserve">
+    <value>Launch arguments (optional)</value>
+  </data>
+  <data name="ActionNameRun" xml:space="preserve">
+    <value>Run</value>
+  </data>
+  <data name="ActionNameOpen" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="SleepErrEmpty" xml:space="preserve">
+    <value>Please enter a wait duration.</value>
+  </data>
+  <data name="SleepErrNegative" xml:space="preserve">
+    <value>Duration cannot be negative.</value>
+  </data>
+  <data name="SleepWarnZero" xml:space="preserve">
+    <value>Waiting 0s does nothing; you can remove this step.</value>
+  </data>
+  <data name="SleepWarnLong" xml:space="preserve">
+    <value>Over 10 min; this automation stays active while waiting.</value>
+  </data>
+  <data name="SleepNoteFmt" xml:space="preserve">
+    <value>Waits {0} before the next step.</value>
+  </data>
+  <data name="SleepDescMinFmt" xml:space="preserve">
+    <value>{0:0} min</value>
+  </data>
+  <data name="SleepDescSecFmt" xml:space="preserve">
+    <value>{0:0.##}s</value>
+  </data>
+  <data name="WeatherKindThreeDayForecast" xml:space="preserve">
+    <value>3-day forecast</value>
+  </data>
+  <data name="WeatherKindAlert" xml:space="preserve">
+    <value>Weather alert</value>
+  </data>
+  <data name="WeatherKindHourlyForecast" xml:space="preserve">
+    <value>Hourly forecast</value>
+  </data>
+  <data name="AccentColorTitle" xml:space="preserve">
+    <value>Change system accent color</value>
+  </data>
+  <data name="AccentColorDescription" xml:space="preserve">
+    <value>Select the Windows accent color. Applies immediately without restarting Explorer, and keeps your taskbar and title bar accent settings unchanged.</value>
+  </data>
+  <data name="BrightnessLabel" xml:space="preserve">
+    <value>Screen brightness (%)</value>
+  </data>
+  <data name="PercentInputPlaceholder" xml:space="preserve">
+    <value>Enter 0-100</value>
+  </data>
+  <data name="BrightnessScaleHint" xml:space="preserve">
+    <value>0 = darkest, 100 = brightest</value>
+  </data>
+  <data name="BrightnessWmiNote" xml:space="preserve">
+    <value>Note: Uses WMI and requires display brightness support. External desktop monitors usually do not support this, and some devices may require administrator privileges.</value>
+  </data>
+  <data name="AdvShutdownInitialCaption" xml:space="preserve">
+    <value>Initial countdown</value>
+  </data>
+  <data name="AdvShutdownAutoCheck" xml:space="preserve">
+    <value>Auto-shutdown if unattended</value>
+  </data>
+  <data name="AdvShutdownAutoHint" xml:space="preserve">
+    <value>When enabled, shuts down automatically if the countdown ends with no user action. When disabled, closes the prompt without shutting down.</value>
+  </data>
+  <data name="AdvShutdownFooter" xml:space="preserve">
+    <value>Shows a countdown dialog with Got it, Delay, Cancel, and Shut down.</value>
+  </data>
+  <data name="AdvShutdownErrEmpty" xml:space="preserve">
+    <value>Please enter an initial countdown</value>
+  </data>
+  <data name="AdvShutdownErrRange" xml:space="preserve">
+    <value>Countdown must be between 1 min and 24 hours (1440 min)</value>
+  </data>
+  <data name="AdvShutdownErrWholeMin" xml:space="preserve">
+    <value>Countdown must be a whole number of minutes</value>
+  </data>
+  <data name="AdvShutdownSummaryInvalid" xml:space="preserve">
+    <value>Invalid shutdown countdown</value>
+  </data>
+  <data name="DraftUnsavedFallbackFmt" xml:space="preserve">
+    <value>Draft not saved; still using last valid value ({0})</value>
+  </data>
+  <data name="AdvShutdownAutoSummaryFmt" xml:space="preserve">
+    <value>Auto shut down in {0}</value>
+  </data>
+  <data name="AdvShutdownAutoEchoDesc" xml:space="preserve">
+    <value>Shows an interactive countdown; shuts down automatically if unattended</value>
+  </data>
+  <data name="AdvShutdownManualSummaryFmt" xml:space="preserve">
+    <value>{0} countdown (no auto-shutdown)</value>
+  </data>
+  <data name="AdvShutdownManualEchoTitleFmt" xml:space="preserve">
+    <value>{0} countdown, cancels if unattended</value>
+  </data>
+  <data name="AdvShutdownManualEchoDesc" xml:space="preserve">
+    <value>Shows countdown dialog; only shuts down after Got it, Delay, or Shut down</value>
+  </data>
+  <data name="AdvShutdownNonWinWarn" xml:space="preserve">
+    <value>Requires Windows shutdown commands; skipped on this OS.</value>
+  </data>
+  <data name="AdvShutdownShortAutoWarn" xml:space="preserve">
+    <value>Auto-shutdown is enabled with only 1 minute; consider a longer countdown so users can save work.</value>
+  </data>
+  <data name="DurationZeroMinutes" xml:space="preserve">
+    <value>0 min</value>
+  </data>
+  <data name="DurationHoursFmt" xml:space="preserve">
+    <value>{0}h</value>
+  </data>
+  <data name="DurationHoursMinutesFmt" xml:space="preserve">
+    <value>{0}h {1}m</value>
+  </data>
+  <data name="DurationMinutesFmt" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="AudioTitle" xml:space="preserve">
+    <value>Play audio in background</value>
+  </data>
+  <data name="AudioPathPlaceholder" xml:space="preserve">
+    <value>Click Browse to select an audio file</value>
+  </data>
+  <data name="AudioAsciiHint" xml:space="preserve">
+    <value>Note: Non-ASCII / Chinese file paths and names are not supported.</value>
+  </data>
+  <data name="AudioWaitCompleted" xml:space="preserve">
+    <value>Wait for playback to finish</value>
+  </data>
+  <data name="AudioPickerTitle" xml:space="preserve">
+    <value>Select audio file</value>
+  </data>
+  <data name="AudioFileType" xml:space="preserve">
+    <value>Audio files</value>
+  </data>
+  <data name="AudioAsciiError" xml:space="preserve">
+    <value>Chinese characters in path are not supported. Choose another file.</value>
+  </data>
+  <data name="CopyTitle" xml:space="preserve">
+    <value>Copy file or folder</value>
+  </data>
+  <data name="MoveTitle" xml:space="preserve">
+    <value>Move file or folder</value>
+  </data>
+  <data name="OperationTypeLabel" xml:space="preserve">
+    <value>Type:</value>
+  </data>
+  <data name="FromLabel" xml:space="preserve">
+    <value>From:</value>
+  </data>
+  <data name="SourcePathPlaceholder" xml:space="preserve">
+    <value>Source file/folder path</value>
+  </data>
+  <data name="ToLabel" xml:space="preserve">
+    <value>To:</value>
+  </data>
+  <data name="DestinationPathPlaceholder" xml:space="preserve">
+    <value>Destination folder path</value>
+  </data>
+  <data name="SelectSourceFolderTitle" xml:space="preserve">
+    <value>Select source folder</value>
+  </data>
+  <data name="SelectDestFolderTitle" xml:space="preserve">
+    <value>Select destination folder</value>
+  </data>
+  <data name="SelectSourceFileTitle" xml:space="preserve">
+    <value>Select source file</value>
+  </data>
+  <data name="DeleteModeFile" xml:space="preserve">
+    <value>Delete file</value>
+  </data>
+  <data name="DeleteModeFolder" xml:space="preserve">
+    <value>Delete folder</value>
+  </data>
+  <data name="DeleteFilePathLabel" xml:space="preserve">
+    <value>Target file path</value>
+  </data>
+  <data name="DeleteFolderPathLabel" xml:space="preserve">
+    <value>Target folder path</value>
+  </data>
+  <data name="DeleteSelectFileTitle" xml:space="preserve">
+    <value>Select file to delete</value>
+  </data>
+  <data name="DeleteSelectFolderTitle" xml:space="preserve">
+    <value>Select folder to delete</value>
+  </data>
+  <data name="DeleteFileWatermark" xml:space="preserve">
+    <value>Select or enter file path to delete</value>
+  </data>
+  <data name="DeleteFolderWatermark" xml:space="preserve">
+    <value>Select or enter folder path to delete</value>
+  </data>
+  <data name="DeleteSwitchMode" xml:space="preserve">
+    <value>Switch type</value>
+  </data>
+  <data name="DeleteSwitchToFolder" xml:space="preserve">
+    <value>Switch to Delete folder</value>
+  </data>
+  <data name="DeleteSwitchToFile" xml:space="preserve">
+    <value>Switch to Delete file</value>
+  </data>
+  <data name="DeleteSummaryEmpty" xml:space="preserve">
+    <value>No target selected</value>
+  </data>
+  <data name="DeleteEchoEmptyFileTitle" xml:space="preserve">
+    <value>Select a file to delete</value>
+  </data>
+  <data name="DeleteEchoEmptyFolderTitle" xml:space="preserve">
+    <value>Select a folder to delete</value>
+  </data>
+  <data name="DeleteEchoEmptyDesc" xml:space="preserve">
+    <value>Permanent deletion bypasses Recycle Bin and cannot be undone</value>
+  </data>
+  <data name="DeleteFolderNonWinWarn" xml:space="preserve">
+    <value>Folder deletion uses Windows rmdir and is unsupported on this OS.</value>
+  </data>
+  <data name="DeleteSummaryInvalid" xml:space="preserve">
+    <value>Invalid path</value>
+  </data>
+  <data name="DeleteInvalidCharsTitle" xml:space="preserve">
+    <value>Path contains invalid characters</value>
+  </data>
+  <data name="DeleteInvalidCharsDesc" xml:space="preserve">
+    <value>Draft not saved; check the path</value>
+  </data>
+  <data name="DeleteInvalidCharsNote" xml:space="preserve">
+    <value>Path cannot contain quotes, angle brackets, or control characters.</value>
+  </data>
+  <data name="DeleteSummaryRoot" xml:space="preserve">
+    <value>Cannot delete root path</value>
+  </data>
+  <data name="DeleteRootTitle" xml:space="preserve">
+    <value>Cannot delete drive or share root</value>
+  </data>
+  <data name="DeleteRootDesc" xml:space="preserve">
+    <value>Draft not saved; select a specific file or subfolder</value>
+  </data>
+  <data name="DeleteRootNote" xml:space="preserve">
+    <value>Deleting a drive root is blocked to prevent accidental data loss.</value>
+  </data>
+  <data name="DeleteSummaryMismatch" xml:space="preserve">
+    <value>Target type mismatch</value>
+  </data>
+  <data name="DeleteMismatchIsFolderTitle" xml:space="preserve">
+    <value>Path is a folder, but mode is Delete file</value>
+  </data>
+  <data name="DeleteMismatchIsFolderDesc" xml:space="preserve">
+    <value>Draft not saved; switch to Delete folder</value>
+  </data>
+  <data name="DeleteMismatchIsFolderNotice" xml:space="preserve">
+    <value>Target is a folder; running as Delete file will fail.</value>
+  </data>
+  <data name="DeleteMismatchIsFileTitle" xml:space="preserve">
+    <value>Path is a file, but mode is Delete folder</value>
+  </data>
+  <data name="DeleteMismatchIsFileDesc" xml:space="preserve">
+    <value>Draft not saved; switch to Delete file</value>
+  </data>
+  <data name="DeleteMismatchIsFileNotice" xml:space="preserve">
+    <value>Target is a file; running as Delete folder will fail.</value>
+  </data>
+  <data name="DeleteSummaryFileFmt" xml:space="preserve">
+    <value>Delete file: {0}</value>
+  </data>
+  <data name="DeleteSummaryFolderFmt" xml:space="preserve">
+    <value>Delete folder: {0}</value>
+  </data>
+  <data name="DeleteEchoFileFmt" xml:space="preserve">
+    <value>Permanently delete file "{0}"</value>
+  </data>
+  <data name="DeleteEchoFolderFmt" xml:space="preserve">
+    <value>Permanently delete folder "{0}"</value>
+  </data>
+  <data name="DeleteRiskSystemPath" xml:space="preserve">
+    <value>Target is inside a critical system folder. Permanent deletion may break Windows or installed apps; verify carefully.</value>
+  </data>
+  <data name="DeleteRiskFolderRecursive" xml:space="preserve">
+    <value>Recursively deletes this folder and all contents permanently without Recycle Bin.</value>
+  </data>
+  <data name="DeleteFolderNonWinExecWarn" xml:space="preserve">
+    <value>Folder deletion uses Windows rmdir and will fail on this OS.</value>
+  </data>
+  <data name="DeleteMissingFileWarn" xml:space="preserve">
+    <value>File not found on this PC; this action will error if still missing when triggered.</value>
+  </data>
+  <data name="DeleteMissingFolderWarn" xml:space="preserve">
+    <value>Folder not found on this PC; this action will error if still missing when triggered.</value>
+  </data>
+  <data name="DeleteConfirmSafeNote" xml:space="preserve">
+    <value>Bypasses Recycle Bin. Make sure this target is no longer needed.</value>
+  </data>
+  <data name="DeviceIdLabel" xml:space="preserve">
+    <value>Device ID:</value>
+  </data>
+  <data name="DeviceIdPlaceholder" xml:space="preserve">
+    <value>Enter device instance path</value>
+  </data>
+  <data name="DeviceIdGuide" xml:space="preserve">
+    <value>How to find Device ID:
+1. Open Device Manager
+2. Locate target device
+3. Right-click &gt; Properties &gt; Details
+4. Select "Device instance path"
+5. Copy the value</value>
+  </data>
+  <data name="KillProcessTitle" xml:space="preserve">
+    <value>Kill process</value>
+  </data>
+  <data name="ProcessNameLabel" xml:space="preserve">
+    <value>Process name:</value>
+  </data>
+  <data name="ProcessNamePlaceholder" xml:space="preserve">
+    <value>Process name (e.g. notepad)</value>
+  </data>
+  <data name="KillProcessWarning" xml:space="preserve">
+    <value>Warning: Do not kill critical system processes like explorer.exe or System.</value>
+  </data>
+  <data name="ViewRunningProcesses" xml:space="preserve">
+    <value>View running processes</value>
+  </data>
+  <data name="ProcessListErrorTitle" xml:space="preserve">
+    <value>Failed to get process list</value>
+  </data>
+  <data name="ProcessListNonWindows" xml:space="preserve">
+    <value>Viewing processes requires Windows tasklist.</value>
+  </data>
+  <data name="ProcessListStartFailed" xml:space="preserve">
+    <value>Unable to start tasklist</value>
+  </data>
+  <data name="RunningProcessesWindowTitle" xml:space="preserve">
+    <value>Running processes</value>
+  </data>
+  <data name="CopyAll" xml:space="preserve">
+    <value>Copy all</value>
+  </data>
+  <data name="ScreenShotTitle" xml:space="preserve">
+    <value>Screenshot</value>
+  </data>
+  <data name="ScreenShotPathPlaceholder" xml:space="preserve">
+    <value>Click Browse to select save folder</value>
+  </data>
+  <data name="ScreenShotPickerTitle" xml:space="preserve">
+    <value>Select screenshot folder</value>
+  </data>
+  <data name="SetVolumeLabel" xml:space="preserve">
+    <value>System volume (%)</value>
+  </data>
+  <data name="VolumeScaleHint" xml:space="preserve">
+    <value>0 = mute, 100 = max volume</value>
+  </data>
+  <data name="ShutdownCountdownCaption" xml:space="preserve">
+    <value>Shutdown countdown</value>
+  </data>
+  <data name="ShutdownShowPromptCheck" xml:space="preserve">
+    <value>Show system shutdown prompt</value>
+  </data>
+  <data name="ShutdownDangerNotice" xml:space="preserve">
+    <value>Immediate silent shutdown is enabled. The PC will shut down at once and unsaved work may be lost.</value>
+  </data>
+  <data name="ShutdownSafePresetBtn" xml:space="preserve">
+    <value>Set 1 min with prompt</value>
+  </data>
+  <data name="ShutdownFooterHint" xml:space="preserve">
+    <value>Cancel anytime via shutdown -a in terminal</value>
+  </data>
+  <data name="ShutdownErrEmpty" xml:space="preserve">
+    <value>Please enter a countdown</value>
+  </data>
+  <data name="ShutdownErrRange" xml:space="preserve">
+    <value>Countdown must be 0s to 24 hours (86400s)</value>
+  </data>
+  <data name="ShutdownErrWholeSec" xml:space="preserve">
+    <value>Countdown must be a whole number of seconds</value>
+  </data>
+  <data name="ShutdownImmediateLabel" xml:space="preserve">
+    <value>Shut down immediately</value>
+  </data>
+  <data name="ShutdownInFmt" xml:space="preserve">
+    <value>Shut down in {0}</value>
+  </data>
+  <data name="ShutdownPromptDetail" xml:space="preserve">
+    <value>Shows system shutdown prompt</value>
+  </data>
+  <data name="ShutdownSilentDetail" xml:space="preserve">
+    <value>Skips system shutdown prompt</value>
+  </data>
+  <data name="ShutdownNotifyAppend" xml:space="preserve">
+    <value>, plus in-app alert</value>
+  </data>
+  <data name="ShutdownSilentSummaryFmt" xml:space="preserve">
+    <value>{0} (silent)</value>
+  </data>
+  <data name="ShutdownNonWinWarn" xml:space="preserve">
+    <value>Uses Windows shutdown command; skipped on this OS.</value>
+  </data>
+  <data name="ShutdownZeroPromptWarn" xml:space="preserve">
+    <value>A 0s countdown shuts down immediately. Verify timing.</value>
+  </data>
+  <data name="ShutdownSkipPromptEnterWarn" xml:space="preserve">
+    <value>Skipping prompt simulates Enter after running; avoid concurrent dialogs.</value>
+  </data>
+  <data name="ShutdownShortWarn" xml:space="preserve">
+    <value>Short countdown; consider at least 30s so users can save work.</value>
+  </data>
+  <data name="DurationZeroSeconds" xml:space="preserve">
+    <value>0s</value>
+  </data>
+  <data name="DurationHoursMinSecFmt" xml:space="preserve">
+    <value>{0}h {1}m {2}s</value>
+  </data>
+  <data name="DurationMinSecFmt" xml:space="preserve">
+    <value>{0}m {1}s</value>
+  </data>
+  <data name="DurationSecondsFmt" xml:space="preserve">
+    <value>{0}s</value>
+  </data>
+  <data name="StartRecordKeyboard" xml:space="preserve">
+    <value>Record keys</value>
+  </data>
+  <data name="StopRecordingBtn" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="VirtualKeyCodePlaceholder" xml:space="preserve">
+    <value>VK code</value>
+  </data>
+  <data name="KeyNamePlaceholder" xml:space="preserve">
+    <value>Key name</value>
+  </data>
+  <data name="KeyCodeLabel" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="NameLabel" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="KeyComboHint" xml:space="preserve">
+    <value>Set keys to press together. Click Capture and press a key.</value>
+  </data>
+  <data name="AddMoreKeyBtn" xml:space="preserve">
+    <value>Add key</value>
+  </data>
+  <data name="KeySlotLabelFmt" xml:space="preserve">
+    <value>Key {0}</value>
+  </data>
+  <data name="KeyNotCapturedPlaceholder" xml:space="preserve">
+    <value>Not set</value>
+  </data>
+  <data name="KeyCapturingBtn" xml:space="preserve">
+    <value>Listening…</value>
+  </data>
+  <data name="KeyCaptureBtn" xml:space="preserve">
+    <value>Capture</value>
+  </data>
+  <data name="MouseSimTitle" xml:space="preserve">
+    <value>Mouse simulation (click, drag, scroll)</value>
+  </data>
+  <data name="StartRecordMouse" xml:space="preserve">
+    <value>Record mouse</value>
+  </data>
+  <data name="MouseRecordingEsc" xml:space="preserve">
+    <value>Recording… Press Esc to stop</value>
+  </data>
+  <data name="ScrollPlaceholder" xml:space="preserve">
+    <value>Scroll</value>
+  </data>
+  <data name="DragEndCheckbox" xml:space="preserve">
+    <value>Drag end</value>
+  </data>
+  <data name="CoordsLabel" xml:space="preserve">
+    <value>Pos</value>
+  </data>
+  <data name="ScrollLabel" xml:space="preserve">
+    <value>Scroll</value>
+  </data>
+  <data name="MouseActionLeftClickFmt" xml:space="preserve">
+    <value>Left click ({0}, {1})</value>
+  </data>
+  <data name="MouseActionRightClickFmt" xml:space="preserve">
+    <value>Right click ({0}, {1})</value>
+  </data>
+  <data name="MouseActionMiddleClickFmt" xml:space="preserve">
+    <value>Middle click ({0}, {1})</value>
+  </data>
+  <data name="MouseActionScrollFmt" xml:space="preserve">
+    <value>Scroll {0} ({1}, {2})</value>
+  </data>
+  <data name="MouseActionDragFmt" xml:space="preserve">
+    <value>Drag ({0}, {1})</value>
+  </data>
+  <data name="MouseDragEndTag" xml:space="preserve">
+    <value> [End]</value>
+  </data>
+  <data name="ThemeTitle" xml:space="preserve">
+    <value>Change system theme</value>
+  </data>
+  <data name="ThemeSelectLabel" xml:space="preserve">
+    <value>Theme:</value>
+  </data>
+  <data name="ThemeLight" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="ThemeDark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="TypeContentLabel" xml:space="preserve">
+    <value>Text to type:</value>
+  </data>
+  <data name="TypeContentPlaceholder" xml:space="preserve">
+    <value>Enter text to type/paste</value>
+  </data>
+  <data name="WallpaperTabImage" xml:space="preserve">
+    <value>Image</value>
+  </data>
+  <data name="WallpaperTabSolid" xml:space="preserve">
+    <value>Solid color</value>
+  </data>
+  <data name="WallpaperImageCaption" xml:space="preserve">
+    <value>Wallpaper image</value>
+  </data>
+  <data name="WallpaperPickerTitle" xml:space="preserve">
+    <value>Select wallpaper image</value>
+  </data>
+  <data name="WallpaperPathWatermark" xml:space="preserve">
+    <value>Select or enter image path</value>
+  </data>
+  <data name="WallpaperFitCaption" xml:space="preserve">
+    <value>Fit</value>
+  </data>
+  <data name="WallpaperColorLabel" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="WallpaperColorName" xml:space="preserve">
+    <value>Solid wallpaper color</value>
+  </data>
+  <data name="ColorCodeName" xml:space="preserve">
+    <value>Color code</value>
+  </data>
+  <data name="ColorHexPlaceholder" xml:space="preserve">
+    <value>#RRGGBB or R,G,B</value>
+  </data>
+  <data name="WallpaperFitTile" xml:space="preserve">
+    <value>Tile</value>
+  </data>
+  <data name="WallpaperFitCenter" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="WallpaperFitStretch" xml:space="preserve">
+    <value>Stretch</value>
+  </data>
+  <data name="WallpaperFitFill" xml:space="preserve">
+    <value>Fill</value>
+  </data>
+  <data name="WallpaperFitFit" xml:space="preserve">
+    <value>Fit</value>
+  </data>
+  <data name="WallpaperFitSpan" xml:space="preserve">
+    <value>Span</value>
+  </data>
+  <data name="ImageFilesFilter" xml:space="preserve">
+    <value>Image files</value>
+  </data>
+  <data name="WallpaperEmptySummary" xml:space="preserve">
+    <value>No wallpaper selected</value>
+  </data>
+  <data name="WallpaperEmptyEchoTitle" xml:space="preserve">
+    <value>Select a wallpaper image</value>
+  </data>
+  <data name="WallpaperEmptyEchoDesc" xml:space="preserve">
+    <value>Supports JPG, PNG, BMP, WebP, etc.</value>
+  </data>
+  <data name="WallpaperWinOnlyWarn" xml:space="preserve">
+    <value>Wallpaper switching only works on Windows desktop.</value>
+  </data>
+  <data name="WallpaperInvalidPathSummary" xml:space="preserve">
+    <value>Invalid wallpaper path</value>
+  </data>
+  <data name="WallpaperFolderErrTitle" xml:space="preserve">
+    <value>Path is a folder; select an image file</value>
+  </data>
+  <data name="WallpaperFolderErrDesc" xml:space="preserve">
+    <value>Draft not saved; keeping previous valid path</value>
+  </data>
+  <data name="WallpaperBrowseHint" xml:space="preserve">
+    <value>Click Browse on the right to pick an image file.</value>
+  </data>
+  <data name="WallpaperImageSummaryFmt" xml:space="preserve">
+    <value>Image · {0} ({1})</value>
+  </data>
+  <data name="WallpaperImageEchoFmt" xml:space="preserve">
+    <value>Set wallpaper ({0})</value>
+  </data>
+  <data name="WallpaperMissingFileWarn" xml:space="preserve">
+    <value>Image file not found on this PC; will fail if missing when triggered.</value>
+  </data>
+  <data name="WallpaperColorInvalidSummary" xml:space="preserve">
+    <value>Invalid color format</value>
+  </data>
+  <data name="WallpaperColorInvalidTitle" xml:space="preserve">
+    <value>Invalid solid color</value>
+  </data>
+  <data name="WallpaperColorInvalidDesc" xml:space="preserve">
+    <value>Draft not saved; enter a valid #RRGGBB or R,G,B value</value>
+  </data>
+  <data name="WallpaperColorInvalidNote" xml:space="preserve">
+    <value>Use the color picker or enter 6-digit hex / R,G,B values.</value>
+  </data>
+  <data name="WallpaperSolidSummaryFmt" xml:space="preserve">
+    <value>Solid · {0}</value>
+  </data>
+  <data name="WallpaperSolidEchoFmt" xml:space="preserve">
+    <value>Set solid wallpaper ({0})</value>
+  </data>
+  <data name="WindowOpPrompt" xml:space="preserve">
+    <value>Action for active window:</value>
+  </data>
+  <data name="WindowOpMaximize" xml:space="preserve">
+    <value>Maximize</value>
+  </data>
+  <data name="WindowOpMinimize" xml:space="preserve">
+    <value>Minimize</value>
+  </data>
+  <data name="WindowOpRestore" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="WindowOpClose" xml:space="preserve">
+    <value>Close</value>
+  </data>
+</root>

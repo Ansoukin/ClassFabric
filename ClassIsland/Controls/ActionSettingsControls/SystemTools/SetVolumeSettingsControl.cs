@@ -2,6 +2,7 @@
 using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Media;
+using ClassIsland.Assets.Localization.Controls.AutomationActions;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Models.Actions.SystemTools;
 
@@ -18,7 +19,7 @@ public class SetVolumeSettingsControl : ActionSettingsControlBase<SetVolumeSetti
 
         panel.Children.Add(new TextBlock
         {
-            Text = "设置音量百分比",
+            Text = Localization.SetVolumeLabel,
             Margin = new(0, 0, 0, 5)
         });
 
@@ -28,19 +29,19 @@ public class SetVolumeSettingsControl : ActionSettingsControlBase<SetVolumeSetti
             Maximum = 100,
             Increment = 1,
             FormatString = "0",
-            PlaceholderText = "输入 0-100 的整数"
+            PlaceholderText = Localization.PercentInputPlaceholder
         };
         panel.Children.Add(_volumeInput);
 
         panel.Children.Add(new TextBlock
         {
-            Text = "0 = 静音, 100 = 最大音量",
+            Text = Localization.VolumeScaleHint,
             Foreground = Brushes.Gray,
             FontSize = 12,
             Margin = new(0, 5, 0, 0)
         });
 
-        _notifyCheckBox = new CheckBox { Content = "当执行时发出提醒" };
+        _notifyCheckBox = new CheckBox { Content = Localization.NotifyOnExecute };
         _notifyCheckBox.IsCheckedChanged += (_, _) => { Settings.NotifyOnExecute = _notifyCheckBox.IsChecked ?? false; };
         panel.Children.Add(_notifyCheckBox);
 

@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
+using ClassIsland.Assets.Localization.Controls.AutomationTriggers;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Models.Automation.Triggers;
 
@@ -23,7 +24,7 @@ public class LongIdleTriggerSettingsControl : TriggerSettingsControlBase<LongIdl
 
         inputPanel.Children.Add(new TextBlock
         {
-            Text = "未操作时长（分钟）:",
+            Text = Localization.LongIdleMinutesLabel,
             VerticalAlignment = VerticalAlignment.Center
         });
 
@@ -41,7 +42,7 @@ public class LongIdleTriggerSettingsControl : TriggerSettingsControlBase<LongIdl
 
         panel.Children.Add(new TextBlock
         {
-            Text = "当超过设定时间未进行鼠标/键盘操作时触发；\n若启用恢复，则当再次操作电脑时会自动恢复。",
+            Text = Localization.LongIdleDescription,
             TextWrapping = TextWrapping.Wrap,
             Foreground = Brushes.Gray
         });

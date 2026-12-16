@@ -147,19 +147,19 @@
                     </controls2:FASettingsExpanderItem>
                 </controls2:FASettingsExpander>
                 
-                <controls2:FASettingsExpander Header="课程信息显示"
+                <controls2:FASettingsExpander Header="{x:Static locNp:Localization.ClassInfoDisplayHeader}"
                                               IconSource="{ci:FluentIconSource {ci:FI ScreenSearchRegular}}"
-                                            Description="设置要在即将上课和课间提醒中要显示的课程信息。">
+                                            Description="{x:Static locNp:Localization.ClassInfoDisplayDescription}">
                     <controls2:FASettingsExpanderItem>
-                        <CheckBox Content="显示课程起止时间"
+                        <CheckBox Content="{x:Static locNp:Localization.ShowClassTime}"
                                   IsChecked="{Binding Settings.ShowClassTime, Mode=TwoWay}"/>
                     </controls2:FASettingsExpanderItem>
                     <controls2:FASettingsExpanderItem>
-                        <CheckBox Content="显示教师名"
+                        <CheckBox Content="{x:Static locNp:Localization.ShowTeacherShort}"
                                   IsChecked="{Binding Settings.ShowTeacherName, Mode=TwoWay}"/>
                     </controls2:FASettingsExpanderItem>
                     <controls2:FASettingsExpanderItem>
-                        <CheckBox Content="显示上课地点"
+                        <CheckBox Content="{x:Static locNp:Localization.ShowLocation}"
                                   IsChecked="{Binding Settings.ShowLocation, Mode=TwoWay}"/>
                     </controls2:FASettingsExpanderItem>
                 </controls2:FASettingsExpander>

@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
+using ClassIsland.Assets.Localization.Controls.AutomationTriggers;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Icons;
 using ClassIsland.Models.Automation.Triggers;
@@ -42,7 +43,7 @@ public class HotkeyTriggerSettingsControl : TriggerSettingsControlBase<HotkeyTri
 
         var tipText = new TextBlock
         {
-            Text = "点击上方按钮录制自定义热键组合                            \n支持 Ctrl/Alt/Shift/Win + 按键\n或除功能键外 任何单独按键",
+            Text = Localization.HotkeyRecorderTip,
             FontSize = 13,
             Foreground = new SolidColorBrush(Color.Parse("#666666")),
             VerticalAlignment = VerticalAlignment.Center
@@ -143,7 +144,7 @@ public class HotkeyTriggerSettingsControl : TriggerSettingsControlBase<HotkeyTri
 
         _currentHotkeyText = new TextBlock
         {
-            Text = "当前热键: 未设置",
+            Text = string.Format(Localization.HotkeyCurrentFmt, Localization.HotkeyNotSet),
             Margin = new(0, 5)
         };
         panel.Children.Add(_currentHotkeyText);
@@ -176,7 +177,7 @@ public class HotkeyTriggerSettingsControl : TriggerSettingsControlBase<HotkeyTri
     {
         if (_currentHotkeyText != null && Settings != null)
         {
-            _currentHotkeyText.Text = $"当前热键: {Settings.HotkeyDisplay}";
+            _currentHotkeyText.Text = string.Format(Localization.HotkeyCurrentFmt, Settings.HotkeyDisplay);
         }
     }
 
@@ -190,7 +191,7 @@ public class HotkeyTriggerSettingsControl : TriggerSettingsControlBase<HotkeyTri
 
         if (_recorder != null)
         {
-            _recorder.HotkeyDisplay = $"已设置: {Settings.HotkeyDisplay}";
+            _recorder.HotkeyDisplay = string.Format(Localization.HotkeySetFmt, Settings.HotkeyDisplay);
         }
 
         UpdateHotkeyDisplay();

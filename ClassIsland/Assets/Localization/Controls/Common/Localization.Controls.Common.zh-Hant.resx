@@ -1,0 +1,246 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="PasswordWatermark" xml:space="preserve">
+    <value>密碼</value>
+  </data>
+  <data name="ConfirmPasswordWatermark" xml:space="preserve">
+    <value>確認密碼</value>
+  </data>
+  <data name="PasswordIsSet" xml:space="preserve">
+    <value>密碼已設定。</value>
+  </data>
+  <data name="ChangePassword" xml:space="preserve">
+    <value>變更密碼</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>確定</value>
+  </data>
+  <data name="IncorrectPassword" xml:space="preserve">
+    <value>密碼不正確。</value>
+  </data>
+  <data name="ConfirmPasswordMismatch" xml:space="preserve">
+    <value>確認密碼與密碼不一致。</value>
+  </data>
+  <data name="EnterPasswordError" xml:space="preserve">
+    <value>請輸入密碼。</value>
+  </data>
+  <data name="JoinManagementTitle" xml:space="preserve">
+    <value>加入管理</value>
+  </data>
+  <data name="JoinManagementDescription" xml:space="preserve">
+    <value>將目前的 ClassFabric 執行個體連線至管理組織。</value>
+  </data>
+  <data name="ConfigFileLabel" xml:space="preserve">
+    <value>設定檔：</value>
+  </data>
+  <data name="ManagementIdOptionalLabel" xml:space="preserve">
+    <value>ID（選填）</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Connect" xml:space="preserve">
+    <value>連線</value>
+  </data>
+  <data name="ConfigFilePickerType" xml:space="preserve">
+    <value>設定檔</value>
+  </data>
+  <data name="AdjustToDateMenu" xml:space="preserve">
+    <value>調課為某日…</value>
+  </data>
+  <data name="AdjustToNoClassMenu" xml:space="preserve">
+    <value>調課為無課…</value>
+  </data>
+  <data name="RemoveAdjustmentMenu" xml:space="preserve">
+    <value>移除調課</value>
+  </data>
+  <data name="AdjustDateFormat" xml:space="preserve">
+    <value>yyyy年M月d日</value>
+  </data>
+  <data name="AdjustScheduleTitleFmt" xml:space="preserve">
+    <value>將 {0} 的課程調課為</value>
+  </data>
+  <data name="ScheduleTempClassPlanTip" xml:space="preserve">
+    <value>預訂臨時課表</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="SelectTempClassPlanPrompt" xml:space="preserve">
+    <value>選擇要臨時啟用的課表</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>清除</value>
+  </data>
+  <data name="ClearTempClassPlanTip" xml:space="preserve">
+    <value>清除臨時課表</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>今天</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="FileTypeApplications" xml:space="preserve">
+    <value>應用程式</value>
+  </data>
+  <data name="FileTypeAllFiles" xml:space="preserve">
+    <value>所有檔案</value>
+  </data>
+  <data name="AdvancedShutdownWindowTitle" xml:space="preserve">
+    <value>ClassFabric - 進階定時關機</value>
+  </data>
+  <data name="ShuttingDownSoon" xml:space="preserve">
+    <value>即將關機…</value>
+  </data>
+  <data name="AdvancedShutdownHeaderBrand" xml:space="preserve">
+    <value>ClassFabric · 進階定時關機</value>
+  </data>
+  <data name="ShutdownCountdownInitial" xml:space="preserve">
+    <value>距離關機還有2分00秒</value>
+  </data>
+  <data name="ShutdownWarningDescription" xml:space="preserve">
+    <value>即將關閉電腦。請及時儲存您的工作或選擇其他操作。</value>
+  </data>
+  <data name="Acknowledge" xml:space="preserve">
+    <value>已閱</value>
+  </data>
+  <data name="ShutDownNow" xml:space="preserve">
+    <value>立即關機</value>
+  </data>
+  <data name="DelayShutdown" xml:space="preserve">
+    <value>延遲關機</value>
+  </data>
+  <data name="CancelShutdownPlan" xml:space="preserve">
+    <value>取消關機計畫</value>
+  </data>
+  <data name="ExtendShutdownWindowTitle" xml:space="preserve">
+    <value>ClassFabric - 延長關機時間</value>
+  </data>
+  <data name="ExtendShutdownHeader" xml:space="preserve">
+    <value>延長關機時間</value>
+  </data>
+  <data name="ExtendMinutesPrompt" xml:space="preserve">
+    <value>請輸入要延長的分鐘數</value>
+  </data>
+  <data name="ConfirmExtend" xml:space="preserve">
+    <value>確認</value>
+  </data>
+</root>

@@ -9,6 +9,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
+using ClassIsland.Assets.Localization.Controls.AutomationActions;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Models;
@@ -157,7 +158,7 @@ public partial class ModifyAppSettingsActionSettingsControl : ActionSettingsCont
                 int index and >= 0 when index < enums?.Length => enums[index],
                 double d => d.ToString("0.0#####").TrimEnd('0').TrimEnd('.') + (d % 1 == 0 ? ".0" : ""),
                 decimal d => d.ToString("0.0#####").TrimEnd('0').TrimEnd('.') + (d % 1 == 0 ? ".0" : ""),
-                bool b => b ? "开" : "关",
+                bool b => b ? Localization.PreviewBoolOn : Localization.PreviewBoolOff,
                 _ => SupportedTypes.Contains(GetUnderlyingType(type))
                     ? value.ToString()!
                     : JsonSerializer.Serialize(value, FriendlyJsonSerializerOptions)
@@ -422,7 +423,7 @@ public partial class ModifyAppSettingsActionSettingsControl : ActionSettingsCont
 public partial class ModifyAppSettingsActionSettingsControlViewModel : ObservableRecipient
 {
     internal bool? _inputValueLock = null;
-    object _inputValue = "[未初始化]";
+    object _inputValue = Localization.InputValueUninitialized;
     public object InputValue
     {
         get => _inputValue;

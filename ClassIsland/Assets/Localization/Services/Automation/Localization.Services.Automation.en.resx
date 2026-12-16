@@ -1,0 +1,364 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TriggerAppStartup" xml:space="preserve">
+    <value>When app starts</value>
+  </data>
+  <data name="TriggerAppStopping" xml:space="preserve">
+    <value>When app exits</value>
+  </data>
+  <data name="TriggerCron" xml:space="preserve">
+    <value>Scheduled (Cron)</value>
+  </data>
+  <data name="TriggerCurrentTimeStateChanged" xml:space="preserve">
+    <value>When time state changes</value>
+  </data>
+  <data name="TriggerHotkey" xml:space="preserve">
+    <value>When custom hotkey pressed</value>
+  </data>
+  <data name="TriggerLongIdle" xml:space="preserve">
+    <value>After prolonged inactivity</value>
+  </data>
+  <data name="TriggerOnAfterSchool" xml:space="preserve">
+    <value>When school ends</value>
+  </data>
+  <data name="TriggerOnBreakingTime" xml:space="preserve">
+    <value>When break starts</value>
+  </data>
+  <data name="TriggerOnClass" xml:space="preserve">
+    <value>When class starts</value>
+  </data>
+  <data name="TriggerPreTimePoint" xml:space="preserve">
+    <value>Before a time point</value>
+  </data>
+  <data name="TriggerRulesetChanged" xml:space="preserve">
+    <value>When ruleset updates</value>
+  </data>
+  <data name="TriggerSignal" xml:space="preserve">
+    <value>When signal received</value>
+  </data>
+  <data name="TriggerTrayMenu" xml:space="preserve">
+    <value>When run from tray menu</value>
+  </data>
+  <data name="TriggerUri" xml:space="preserve">
+    <value>When URI invoked</value>
+  </data>
+  <data name="TriggerUsbDevice" xml:space="preserve">
+    <value>When USB device connected</value>
+  </data>
+  <data name="RuleAlwaysTrue" xml:space="preserve">
+    <value>Always true</value>
+  </data>
+  <data name="RuleAlwaysFalse" xml:space="preserve">
+    <value>Always false</value>
+  </data>
+  <data name="RuleWindowClassName" xml:space="preserve">
+    <value>Foreground window class</value>
+  </data>
+  <data name="RuleWindowTitle" xml:space="preserve">
+    <value>Foreground window title</value>
+  </data>
+  <data name="RuleWindowStatus" xml:space="preserve">
+    <value>Foreground window state</value>
+  </data>
+  <data name="RuleWindowProcess" xml:space="preserve">
+    <value>Foreground window process</value>
+  </data>
+  <data name="RuleCurrentSubject" xml:space="preserve">
+    <value>Current subject</value>
+  </data>
+  <data name="RuleNextSubject" xml:space="preserve">
+    <value>Next subject</value>
+  </data>
+  <data name="RulePreviousSubject" xml:space="preserve">
+    <value>Previous subject</value>
+  </data>
+  <data name="RuleTimeState" xml:space="preserve">
+    <value>Current time state</value>
+  </data>
+  <data name="RuleCurrentWeather" xml:space="preserve">
+    <value>Current weather</value>
+  </data>
+  <data name="RuleTomorrowWeather" xml:space="preserve">
+    <value>Tomorrow's weather</value>
+  </data>
+  <data name="RuleHasWeatherAlert" xml:space="preserve">
+    <value>Weather alert active</value>
+  </data>
+  <data name="RuleRainTime" xml:space="preserve">
+    <value>Time until rain starts/ends</value>
+  </data>
+  <data name="RuleSunRiseSet" xml:space="preserve">
+    <value>Sunrise / sunset</value>
+  </data>
+  <data name="GroupAppSettings" xml:space="preserve">
+    <value>App settings</value>
+  </data>
+  <data name="GroupRun" xml:space="preserve">
+    <value>Run</value>
+  </data>
+  <data name="GroupNotification" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="GroupSystemTools" xml:space="preserve">
+    <value>System tools</value>
+  </data>
+  <data name="GroupSimulateInput" xml:space="preserve">
+    <value>Input simulation…</value>
+  </data>
+  <data name="GroupCommonKeys" xml:space="preserve">
+    <value>Common keys</value>
+  </data>
+  <data name="GroupDisplaySettings" xml:space="preserve">
+    <value>Display…</value>
+  </data>
+  <data name="GroupPowerOptions" xml:space="preserve">
+    <value>Power…</value>
+  </data>
+  <data name="GroupFileOps" xml:space="preserve">
+    <value>File operations…</value>
+  </data>
+  <data name="GroupPersonalization" xml:space="preserve">
+    <value>Personalization…</value>
+  </data>
+  <data name="GroupUtilities" xml:space="preserve">
+    <value>Utilities…</value>
+  </data>
+  <data name="GroupMediaTools" xml:space="preserve">
+    <value>Media…</value>
+  </data>
+  <data name="ActionBroadcastSignal" xml:space="preserve">
+    <value>Broadcast signal</value>
+  </data>
+  <data name="ActionSleep" xml:space="preserve">
+    <value>Wait duration</value>
+  </data>
+  <data name="ActionShowNotification" xml:space="preserve">
+    <value>Show notification</value>
+  </data>
+  <data name="ActionShowNotificationEllipsis" xml:space="preserve">
+    <value>Show notification…</value>
+  </data>
+  <data name="ActionShowNotificationWaitEllipsis" xml:space="preserve">
+    <value>Show notification &amp; wait…</value>
+  </data>
+  <data name="ActionWeatherNotification" xml:space="preserve">
+    <value>Show weather alert</value>
+  </data>
+  <data name="ActionWeather3Day" xml:space="preserve">
+    <value>3-day forecast</value>
+  </data>
+  <data name="ActionWeatherAlert" xml:space="preserve">
+    <value>Weather alerts</value>
+  </data>
+  <data name="ActionWeatherHourly" xml:space="preserve">
+    <value>Hourly forecast</value>
+  </data>
+  <data name="ActionSelectAppSettingEllipsis" xml:space="preserve">
+    <value>Choose setting…</value>
+  </data>
+  <data name="ActionSettingComponentProfile" xml:space="preserve">
+    <value>Component profile</value>
+  </data>
+  <data name="ActionSettingAppTheme" xml:space="preserve">
+    <value>App theme</value>
+  </data>
+  <data name="ActionSettingDockLocation" xml:space="preserve">
+    <value>Window dock position</value>
+  </data>
+  <data name="ActionRunApplication" xml:space="preserve">
+    <value>Application</value>
+  </data>
+  <data name="ActionRunCmd" xml:space="preserve">
+    <value>Command prompt</value>
+  </data>
+  <data name="ActionRunTerminal" xml:space="preserve">
+    <value>Terminal command</value>
+  </data>
+  <data name="ActionRunFile" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="ActionRunFolder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="ActionRunUrl" xml:space="preserve">
+    <value>URL link</value>
+  </data>
+  <data name="ActionAppQuit" xml:space="preserve">
+    <value>Quit ClassFabric</value>
+  </data>
+  <data name="ActionAppRestart" xml:space="preserve">
+    <value>Restart ClassFabric</value>
+  </data>
+  <data name="ActionSimulateKeyboard" xml:space="preserve">
+    <value>Simulate keyboard</value>
+  </data>
+  <data name="ActionSimulateKeyCombo" xml:space="preserve">
+    <value>Simulate key combo</value>
+  </data>
+  <data name="ActionSimulateMouse" xml:space="preserve">
+    <value>Simulate mouse</value>
+  </data>
+  <data name="ActionTypeContent" xml:space="preserve">
+    <value>Type text</value>
+  </data>
+  <data name="ActionWindowOperation" xml:space="preserve">
+    <value>Window control</value>
+  </data>
+  <data name="ActionKeyAltF4" xml:space="preserve">
+    <value>Press Alt+F4</value>
+  </data>
+  <data name="ActionKeyAltTab" xml:space="preserve">
+    <value>Press Alt+Tab</value>
+  </data>
+  <data name="ActionKeyCtrlZ" xml:space="preserve">
+    <value>Press Ctrl+Z</value>
+  </data>
+  <data name="ActionKeyEnter" xml:space="preserve">
+    <value>Press Enter</value>
+  </data>
+  <data name="ActionKeyEsc" xml:space="preserve">
+    <value>Press Esc</value>
+  </data>
+  <data name="ActionKeyF11" xml:space="preserve">
+    <value>Press F11</value>
+  </data>
+  <data name="ActionCloneDisplay" xml:space="preserve">
+    <value>Duplicate display</value>
+  </data>
+  <data name="ActionExtendDisplay" xml:space="preserve">
+    <value>Extend display</value>
+  </data>
+  <data name="ActionInternalDisplay" xml:space="preserve">
+    <value>PC screen only</value>
+  </data>
+  <data name="ActionExternalDisplay" xml:space="preserve">
+    <value>Second screen only</value>
+  </data>
+  <data name="ActionBlackScreenHtml" xml:space="preserve">
+    <value>Black screen (HTML)</value>
+  </data>
+  <data name="ActionShowDesktop" xml:space="preserve">
+    <value>Show desktop</value>
+  </data>
+  <data name="ActionAdjustBrightness" xml:space="preserve">
+    <value>Adjust brightness</value>
+  </data>
+  <data name="ActionShutdown" xml:space="preserve">
+    <value>Timed shutdown</value>
+  </data>
+  <data name="ActionAdvancedShutdown" xml:space="preserve">
+    <value>Advanced timed shutdown</value>
+  </data>
+  <data name="ActionCancelShutdown" xml:space="preserve">
+    <value>Cancel shutdown</value>
+  </data>
+  <data name="ActionLockScreen" xml:space="preserve">
+    <value>Lock screen</value>
+  </data>
+  <data name="ActionImmediateRestart" xml:space="preserve">
+    <value>Restart now</value>
+  </data>
+  <data name="ActionImmediateShutdown" xml:space="preserve">
+    <value>Shut down now</value>
+  </data>
+  <data name="ActionSleepShort" xml:space="preserve">
+    <value>Sleep</value>
+  </data>
+  <data name="ActionSystemSleep" xml:space="preserve">
+    <value>System sleep</value>
+  </data>
+  <data name="ActionCopy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="ActionMove" xml:space="preserve">
+    <value>Move</value>
+  </data>
+  <data name="ActionDelete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="ActionChangeWallpaper" xml:space="preserve">
+    <value>Change wallpaper</value>
+  </data>
+  <data name="ActionSwitchTheme" xml:space="preserve">
+    <value>Switch theme</value>
+  </data>
+  <data name="ActionSwitchAccentColor" xml:space="preserve">
+    <value>Switch accent color</value>
+  </data>
+  <data name="ActionKillProcess" xml:space="preserve">
+    <value>Kill process</value>
+  </data>
+  <data name="ActionScreenShot" xml:space="preserve">
+    <value>Screenshot</value>
+  </data>
+  <data name="ActionDisableDevice" xml:space="preserve">
+    <value>Disable device</value>
+  </data>
+  <data name="ActionEnableDevice" xml:space="preserve">
+    <value>Enable device</value>
+  </data>
+  <data name="ActionBackgroundPlayAudio" xml:space="preserve">
+    <value>Play audio in background</value>
+  </data>
+  <data name="ActionSetVolume" xml:space="preserve">
+    <value>Set system volume</value>
+  </data>
+</root>

@@ -6,6 +6,7 @@
              xmlns:local="clr-namespace:ClassIsland.Controls"
              xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              xmlns:ci="http://classisland.tech/schemas/xaml/core"
+             xmlns:locCommon="clr-namespace:ClassIsland.Assets.Localization.Controls.Common"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <UserControl.Styles>
@@ -57,7 +58,7 @@
                        x:Name="LeftContentPresenterTitle">
                 <Button Content="{ci:FluentIcon &#xE108;}" Theme="{StaticResource TransparentButton}"
                         Click="ButtonBack_OnClick"
-                        ToolTip.Tip="返回"
+                        ToolTip.Tip="{x:Static locCommon:Localization.Back}"
                         Margin="0 0 6 0"
                         IsVisible="{Binding IsCompressedMode, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=local:ListDetailView}}"/>
                 <ContentPresenter Content="{Binding TitleElement, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=local:ListDetailView}}" />

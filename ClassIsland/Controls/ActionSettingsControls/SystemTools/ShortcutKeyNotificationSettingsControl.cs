@@ -1,5 +1,6 @@
 ﻿using Avalonia;
 using Avalonia.Controls;
+using ClassIsland.Assets.Localization.Controls.AutomationActions;
 using ClassIsland.Core.Abstractions.Controls;
 using ClassIsland.Models.Actions.SystemTools;
 
@@ -19,7 +20,7 @@ public class ShortcutKeyNotificationSettingsControl : ActionSettingsControlBase<
 
         _notifyCheckBox = new CheckBox
         {
-            Content = "当执行时发出提醒"
+            Content = Localization.NotifyOnExecute
         };
         _notifyCheckBox.IsCheckedChanged += (s, e) =>
         {
