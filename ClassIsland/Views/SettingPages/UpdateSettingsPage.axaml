@@ -309,17 +309,37 @@
                 </TabControl.IsEnabled>
                 <TabItem Header="{x:Static locUpd:Localization.ChangeLogTab}">
                     <Grid >
-                        <ci:Lazy>
-                            <mdxaml:MarkdownScrollViewer
-                                Engine="{x:Static helpers:MarkdownConvertHelper.Engine}"
-                                Markdown="{Binding ViewModel.NewVersionChangeLogDocument}">
-                                <mdxaml:MarkdownScrollViewer.IsVisible>
+                        <settingPages:ChangelogPanel IsInlineMode="True"
+                                                     Document="{Binding ViewModel.NewVersionChangelogPanelDocument}"
+                                                     RequestViewHistory="ChangelogPanel_OnRequestViewHistory">
+                            <settingPages:ChangelogPanel.IsVisible>
+                                <MultiBinding Converter="{x:Static BoolConverters.And}">
                                     <Binding Path="ViewModel.SettingsService.Settings.LastUpdateStatus"
                                              Converter="{x:Static ObjectConverters.NotEqual}">
                                         <Binding.ConverterParameter>
                                             <enums:UpdateStatus>UpToDate</enums:UpdateStatus>
                                         </Binding.ConverterParameter>
                                     </Binding>
+                                    <Binding Path="ViewModel.NewVersionChangelogPanelDocument"
+                                             Converter="{x:Static ObjectConverters.IsNotNull}" />
+                                </MultiBinding>
+                            </settingPages:ChangelogPanel.IsVisible>
+                        </settingPages:ChangelogPanel>
+                        <ci:Lazy>
+                            <mdxaml:MarkdownScrollViewer
+                                Engine="{x:Static helpers:MarkdownConvertHelper.Engine}"
+                                Markdown="{Binding ViewModel.NewVersionChangeLogDocument}">
+                                <mdxaml:MarkdownScrollViewer.IsVisible>
+                                    <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                        <Binding Path="ViewModel.SettingsService.Settings.LastUpdateStatus"
+                                                 Converter="{x:Static ObjectConverters.NotEqual}">
+                                            <Binding.ConverterParameter>
+                                                <enums:UpdateStatus>UpToDate</enums:UpdateStatus>
+                                            </Binding.ConverterParameter>
+                                        </Binding>
+                                        <Binding Path="ViewModel.NewVersionChangelogPanelDocument"
+                                                 Converter="{x:Static ObjectConverters.IsNull}" />
+                                    </MultiBinding>
                                 </mdxaml:MarkdownScrollViewer.IsVisible>
                                 <mdxaml:MarkdownScrollViewer.Styles>
                                     <StyleInclude Source="avares://ClassIsland.Core/Themes/RichTextStyles.axaml" />

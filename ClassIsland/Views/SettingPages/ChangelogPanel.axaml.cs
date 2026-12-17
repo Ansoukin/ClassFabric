@@ -3,12 +3,16 @@ using System.Collections.Generic;
 using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Data.Converters;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
 using ClassIsland.Core;
 using ClassIsland.Core.Abstractions.Services;
+using ClassIsland.Core.Icons;
+using ClassIsland.Services;
+using ClassIsland.Services.AppUpdating.Sources;
 using ClassIsland.Shared;
 using ClassIsland.Models.Update;
 using FluentAvalonia.UI.Controls;
@@ -28,6 +32,13 @@ public partial class ChangelogPanel : UserControl
     public static readonly StyledProperty<IList<ChangelogVersionInfo>?> VersionsProperty =
         AvaloniaProperty.Register<ChangelogPanel, IList<ChangelogVersionInfo>?>(nameof(Versions));
 
+    /// <summary>
+    /// 内联文档模式：隐藏抽屉顶栏与左侧版本栏，去除固定抽屉宽度与嵌套滚动，
+    /// 供更新页「更新日志」标签直接嵌入渲染远端新版本发布说明。
+    /// </summary>
+    public static readonly StyledProperty<bool> IsInlineModeProperty =
+        AvaloniaProperty.Register<ChangelogPanel, bool>(nameof(IsInlineMode));
+
     public ChangeLogDocument? Document
     {
         get => GetValue(DocumentProperty);
@@ -40,11 +51,20 @@ public partial class ChangelogPanel : UserControl
         set => SetValue(VersionsProperty, value);
     }
 
+    public bool IsInlineMode
+    {
+        get => GetValue(IsInlineModeProperty);
+        set => SetValue(IsInlineModeProperty, value);
+    }
+
     /// <summary>宿主接线关闭按钮（抽屉收起）。</summary>
     public event EventHandler? RequestClose;
 
     /// <summary>版本列表选中变化，参数为该版本资产文件名。</summary>
     public event EventHandler<string>? VersionSelected;
+
+    /// <summary>内联模式下点击页脚「查看更新日志」按钮，通知宿主打开完整历史日志抽屉。</summary>
+    public event EventHandler? RequestViewHistory;
 
     private Window? _rootWindow;
 
@@ -55,14 +75,51 @@ public partial class ChangelogPanel : UserControl
         Unloaded += OnUnloaded;
     }
 
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+        if (change.Property == IsInlineModeProperty && HeaderBorder != null)
+        {
+            ApplyLayoutMode();
+        }
+    }
+
+    private void ApplyLayoutMode()
+    {
+        var inline = IsInlineMode;
+        HeaderBorder.IsVisible = !inline;
+        VersionRail.IsVisible = !inline;
+        DocTitleHeader.IsVisible = !inline;
+        ButtonViewHistory.IsVisible = inline;
+        if (inline)
+        {
+            RootBorder.Width = double.NaN;
+            RootBorder.Background = Brushes.Transparent;
+            RootBorder.BorderThickness = new Thickness(0);
+            ContentScroll.VerticalScrollBarVisibility = ScrollBarVisibility.Disabled;
+            DocumentStack.Margin = new Thickness(0, 10, 0, 16);
+        }
+        else
+        {
+            RootBorder.ClearValue(Border.BackgroundProperty);
+            RootBorder.BorderThickness = new Thickness(1, 0, 0, 0);
+            ContentScroll.VerticalScrollBarVisibility = ScrollBarVisibility.Auto;
+            DocumentStack.Margin = new Thickness(24, 16, 26, 20);
+        }
+    }
+
     private void OnLoaded(object? sender, RoutedEventArgs e)
     {
-        AttachRootWindow();
-
-        // 默认选中最新版本：宿主据 SelectionChanged 加载对应正文
-        if (VersionRail.SelectedItem == null && Versions is { Count: > 0 })
+        ApplyLayoutMode();
+        if (!IsInlineMode)
         {
-            VersionRail.SelectedIndex = 0;
+            AttachRootWindow();
+
+            // 默认选中最新版本：宿主据 SelectionChanged 加载对应正文
+            if (VersionRail.SelectedItem == null && Versions is { Count: > 0 })
+            {
+                VersionRail.SelectedIndex = 0;
+            }
         }
     }
 
@@ -96,6 +153,11 @@ public partial class ChangelogPanel : UserControl
     // 顶部胶囊条已按指令删除（多套导航同显的互斥问题随之消失）。
     private void UpdateResponsiveState(double hostWidth)
     {
+        if (IsInlineMode)
+        {
+            return;
+        }
+
         var width = Math.Clamp(hostWidth * 0.55, 480, 720);
         RootBorder.Width = Math.Round(width);
     }
@@ -107,7 +169,20 @@ public partial class ChangelogPanel : UserControl
 
     private void ButtonGitHub_OnClick(object? sender, RoutedEventArgs e)
     {
-        IAppHost.TryGetService<IUriNavigationService>()?.NavigateWrapped(new Uri("https://github.com/Ansoukin/ClassFabric/releases"));
+        var sourceId = IAppHost.TryGetService<SettingsService>()?.Settings.UpdateSourceId;
+        var baseUrl = string.Equals(sourceId, UpdateSourceIds.GitCode, StringComparison.OrdinalIgnoreCase)
+            ? "https://gitcode.com/Ansoukin/ClassFabric/releases"
+            : "https://github.com/Ansoukin/ClassFabric/releases";
+        var releaseTag = Document?.ReleaseTag;
+        var targetUrl = !string.IsNullOrWhiteSpace(releaseTag)
+            ? $"{baseUrl}/tag/{Uri.EscapeDataString(releaseTag.Trim())}"
+            : baseUrl;
+        IAppHost.TryGetService<IUriNavigationService>()?.NavigateWrapped(new Uri(targetUrl));
+    }
+
+    private void ButtonViewHistory_OnClick(object? sender, RoutedEventArgs e)
+    {
+        RequestViewHistory?.Invoke(this, EventArgs.Empty);
     }
 
     private void ButtonLink_OnClick(object? sender, RoutedEventArgs e)
@@ -148,48 +223,37 @@ public partial class ChangelogPanel : UserControl
         new(kind => kind switch
         {
             ChangeLogNoticeKind.Warning => FAInfoBarSeverity.Warning,
-            ChangeLogNoticeKind.Important => FAInfoBarSeverity.Informational,
+            ChangeLogNoticeKind.Important => FAInfoBarSeverity.Warning,
             ChangeLogNoticeKind.Caution => FAInfoBarSeverity.Error,
             _ => FAInfoBarSeverity.Informational
         });
 
-    // FluentIcon.Glyph 继承自 FAFontIcon，类型为 string（UTF-32 码点转字符）。
-    // 码点取自 FluentSystemIcons-Resizable.json（ic_fluent_*_20_regular 实测值）。
     public static readonly FuncValueConverter<ChangeLogItemKind, string> ItemKindToGlyphConverter =
         new(kind => kind switch
         {
-            ChangeLogItemKind.New => char.ConvertFromUtf32(0xE00F),        // add_circle
-            ChangeLogItemKind.Optimization => char.ConvertFromUtf32(0xEFFF), // sparkle
-            ChangeLogItemKind.Fix => char.ConvertFromUtf32(0xF4C1),        // wrench
-            _ => char.ConvertFromUtf32(0xE15F)                             // arrow_swap
+            ChangeLogItemKind.New => FluentIcons.AddCircleRegular,
+            ChangeLogItemKind.Optimization => FluentIcons.SparkleRegular,
+            ChangeLogItemKind.Fix => FluentIcons.WrenchRegular,
+            _ => FluentIcons.ArrowSwapRegular
         });
 
-    public static readonly FuncValueConverter<ChangeLogItemKind, IBrush> ItemKindToBrushConverter =
-        new(kind => kind switch
-        {
-            ChangeLogItemKind.New => new SolidColorBrush(Color.Parse("#6CCB5F")),
-            ChangeLogItemKind.Fix => new SolidColorBrush(Color.Parse("#FF99A4")),
-            ChangeLogItemKind.Optimization => new SolidColorBrush(Color.Parse("#60AFEF")),
-            _ => new SolidColorBrush(Color.Parse("#9B9B9B"))
-        });
-
-    // 分节标题图标：按正源节标题语义映射到 Fluent System Icons（火箭/虫/清理）。
+    // 分节标题图标：按正源节标题语义映射到 Fluent System Icons。
     public static readonly FuncValueConverter<string, string> SectionGlyphConverter =
         new(title =>
         {
             if (string.IsNullOrEmpty(title))
             {
-                return char.ConvertFromUtf32(0xF200); // text_bullet_list 兜底
+                return FluentIcons.TextBulletListRegular;
             }
             if (title.Contains('新') || title.Contains('增'))
             {
-                return char.ConvertFromUtf32(0xEEA1); // rocket
+                return FluentIcons.RocketRegular;
             }
             if (title.Contains('修') || title.Contains("Bug") || title.Contains("bug"))
             {
-                return char.ConvertFromUtf32(0xE2C8); // bug
+                return FluentIcons.BugRegular;
             }
-            return char.ConvertFromUtf32(0xE15F);     // arrow_swap（其它变更）
+            return FluentIcons.ArrowSwapRegular;
         });
 
     public static readonly FuncValueConverter<bool, FontWeight> IsHeaderToFontWeightConverter =

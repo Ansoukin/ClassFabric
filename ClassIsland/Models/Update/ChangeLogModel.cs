@@ -16,11 +16,18 @@ public class ChangeLogDocument
 {
     public string Version { get; set; } = "";
     public string Tag { get; set; } = "";
+
+    /// <summary>对应 GitHub/GitCode Release 的准确 Tag 名称（如 2.1.1.6-rc.1），用于页脚直达链接。</summary>
+    public string ReleaseTag { get; set; } = "";
+
     public DateTime? Date { get; set; }
     public string Lead { get; set; } = "";
     public string Author { get; set; } = "";
     public List<ChangeLogNotice> Notices { get; set; } = [];
     public List<ChangeLogSection> Sections { get; set; } = [];
+
+    /// <summary>版本头元信息（日期、发布者、标签）是否至少有一项可展示。</summary>
+    public bool HasMeta => Date != null || !string.IsNullOrEmpty(Author) || !string.IsNullOrEmpty(Tag);
 
     /// <summary>骨架屏数据源：面板打开瞬间先显示占位骨架，正文解析就位后宿主换上真文档。</summary>
     public static ChangeLogDocument Skeleton => new()
@@ -72,6 +79,9 @@ public class ChangeLogSection
     public string Title { get; set; } = "";
     public string Emoji { get; set; } = "";
     public List<ChangeLogItem> Items { get; set; } = [];
+
+    public bool IsSectionNew => Title.Contains('新') || Title.Contains('增');
+    public bool IsSectionFix => Title.Contains('修') || Title.Contains("Bug", StringComparison.OrdinalIgnoreCase);
 }
 
 /// <summary>
@@ -96,6 +106,13 @@ public class ChangeLogItem
 
     /// <summary>署名显示文本（by @作者），面板直接绑定；无署名时为空串。</summary>
     public string AuthorDisplay => string.IsNullOrEmpty(AuthorName) ? "" : $"by @{AuthorName}";
+
+    /// <summary>条目下方是否需要渲染次级元信息行（链接徽章、上游标记或署名），域标签已前置到首行。</summary>
+    public bool HasSecondaryMeta => !IsHeader && (Links.Count > 0 || IsUpstream || !string.IsNullOrEmpty(AuthorName));
+
+    public bool IsKindNew => Kind == ChangeLogItemKind.New;
+    public bool IsKindOptimization => Kind == ChangeLogItemKind.Optimization;
+    public bool IsKindFix => Kind == ChangeLogItemKind.Fix;
 }
 
 public enum ChangeLogItemKind

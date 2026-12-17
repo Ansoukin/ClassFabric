@@ -136,10 +136,31 @@ public partial class UpdateSettingsPage : SettingsPageBase
 
     private void UpdateNewVersionChangeLog()
     {
-        ViewModel.NewVersionChangeLogDocument =
-            ViewModel.SettingsService.Settings.LastUpdateStatus != UpdateStatus.UpToDate
-                ? CleanChangeLog(ViewModel.UpdateService.DistributionInfo.ChangeLog)
-                : "";
+        if (ViewModel.SettingsService.Settings.LastUpdateStatus == UpdateStatus.UpToDate)
+        {
+            ViewModel.NewVersionChangelogPanelDocument = null;
+            ViewModel.NewVersionChangeLogDocument = "";
+            return;
+        }
+
+        var raw = ViewModel.UpdateService.DistributionInfo.ChangeLog;
+        var parsed = ChangeLogParser.Parse(raw);
+        if (parsed.Sections.Count > 0 || parsed.Notices.Count > 0)
+        {
+            parsed.ReleaseTag = ViewModel.UpdateService.DistributionInfo.Version;
+            if (string.IsNullOrWhiteSpace(parsed.Version))
+            {
+                parsed.Version = !string.IsNullOrWhiteSpace(ViewModel.UpdateService.DistributionInfo.FriendlyVersion)
+                    ? ViewModel.UpdateService.DistributionInfo.FriendlyVersion
+                    : ViewModel.UpdateService.DistributionInfo.Version;
+            }
+            ViewModel.NewVersionChangelogPanelDocument = parsed;
+            ViewModel.NewVersionChangeLogDocument = "";
+            return;
+        }
+
+        ViewModel.NewVersionChangelogPanelDocument = null;
+        ViewModel.NewVersionChangeLogDocument = CleanChangeLog(raw);
     }
 
     private void Control_OnLoaded(object? sender, RoutedEventArgs e)
@@ -209,6 +230,16 @@ public partial class UpdateSettingsPage : SettingsPageBase
     }
 
     private async void ButtonShowChangeLogs_OnClick(object? sender, RoutedEventArgs e)
+    {
+        await OpenChangelogDrawerAsync();
+    }
+
+    private async void ChangelogPanel_OnRequestViewHistory(object? sender, EventArgs e)
+    {
+        await OpenChangelogDrawerAsync();
+    }
+
+    private async Task OpenChangelogDrawerAsync()
     {
         // 页面 Loaded 已预热索引（Control_OnLoaded），此处正文通常秒就绪；
         // 极端情况（冷启动直点）兜底骨架屏：先开抽屉再异步补正文。
@@ -281,6 +312,7 @@ public partial class UpdateSettingsPage : SettingsPageBase
             if (entry != null)
             {
                 doc.Tag = entry.Tag;
+                doc.ReleaseTag = entry.Version;
                 doc.Lead = doc.Lead.Length > 0 ? doc.Lead : entry.Lead;
                 doc.Author = entry.Author;
                 if (DateTime.TryParse(entry.Date, out var parsedDate))

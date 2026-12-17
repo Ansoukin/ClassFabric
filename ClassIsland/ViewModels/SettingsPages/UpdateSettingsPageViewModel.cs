@@ -49,6 +49,9 @@ public partial class UpdateSettingsPageViewModel(ILogger<UpdateSettingsPage> log
 
     [ObservableProperty] private string _newVersionChangeLogDocument = "";
 
+    /// <summary>检测到新版本时的结构化更新日志（可解析标准格式时走原生渲染，否则回退 Markdown）。</summary>
+    [ObservableProperty] private ChangeLogDocument? _newVersionChangelogPanelDocument;
+
     /// <summary>结构化更新日志面板的当前版本文档（ChangelogParser 产物）。</summary>
     [ObservableProperty] private ChangeLogDocument? _changelogPanelDocument;
 
