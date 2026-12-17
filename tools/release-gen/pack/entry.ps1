@@ -1,6 +1,10 @@
 $ErrorActionPreference = "Stop"
 
-$env:version = $(git describe --abbrev=0 --tags)
+$env:version = if (-not [string]::IsNullOrWhiteSpace($env:appVersion)) {
+    $env:appVersion.Trim()
+} else {
+    $(git describe --abbrev=0 --tags)
+}
 
 if ($env:package -eq "folder") {
     ./tools/release-gen/pack/folder.ps1

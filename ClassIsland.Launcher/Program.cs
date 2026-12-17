@@ -32,28 +32,9 @@ var installations = Directory.GetDirectories(root)
                 !(File.Exists(Path.Combine(x, ".destroy")) || File.Exists(Path.Combine(x, ".partial"))) &&
                 File.Exists(Path.Combine(x, executableName)))
     .OrderBy(x => File.Exists(Path.Combine(x, ".current")) ? 1 : 0)
-    .ThenByDescending(x =>
-    {
-        var filename = Path.GetFileName(x);
-        var split = filename.Split('-');
-        if (split.Length <= 1)
-        {
-            return new Version();
-        }
-
-        return Version.TryParse(split[1], out var version) ? version : new Version();
-    })
-    .ThenByDescending(x =>
-    {
-        var filename = Path.GetFileName(x);
-        var split = filename.Split('-');
-        if (split.Length <= 2)
-        {
-            return 0;
-        }
-
-        return int.TryParse(split[2], out var n) ? n : 0;
-    }).ToList();
+    .ThenByDescending(x => ParseDeploymentKey(Path.GetFileName(x)).Version)
+    .ThenByDescending(x => ParseDeploymentKey(Path.GetFileName(x)).Number)
+    .ToList();
 var installation = installations.FirstOrDefault();
 
 if (installation == null)
@@ -119,4 +100,89 @@ void ShowError(string message)
 #else
     Console.Error.WriteLine(message);
 #endif
+}
+
+// 解析形如 app-2.1.1.6-0 或 app-2.1.1.6-rc.1-0 的部署目录名：先从末尾剥离部署序号，再按 SemVer 比较。
+static (LauncherSemVer Version, int Number) ParseDeploymentKey(string dirName)
+{
+    const string prefix = "app-";
+    if (!dirName.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+    {
+        return (LauncherSemVer.Zero, 0);
+    }
+
+    var body = dirName[prefix.Length..];
+    var number = 0;
+    var lastDash = body.LastIndexOf('-');
+    if (lastDash > 0 && int.TryParse(body[(lastDash + 1)..], out var parsedNumber))
+    {
+        number = parsedNumber;
+        body = body[..lastDash];
+    }
+
+    return (LauncherSemVer.ParseOrZero(body), number);
+}
+
+readonly struct LauncherSemVer : IComparable<LauncherSemVer>
+{
+    public static readonly LauncherSemVer Zero = new(new Version(0, 0, 0, 0), []);
+    private readonly Version _core;
+    private readonly string[] _prerelease;
+
+    private LauncherSemVer(Version core, string[] prerelease)
+    {
+        _core = core;
+        _prerelease = prerelease;
+    }
+
+    public static LauncherSemVer ParseOrZero(string text)
+    {
+        if (string.IsNullOrWhiteSpace(text))
+            return Zero;
+
+        var trimmed = text.Trim().TrimStart('v', 'V');
+        var dash = trimmed.IndexOf('-');
+        var corePart = dash >= 0 ? trimmed[..dash] : trimmed;
+        var prePart = dash >= 0 ? trimmed[(dash + 1)..] : "";
+
+        if (!Version.TryParse(corePart, out var parsed))
+            return Zero;
+
+        var normalized = new Version(
+            parsed.Major,
+            parsed.Minor,
+            Math.Max(0, parsed.Build),
+            Math.Max(0, parsed.Revision));
+        var parts = string.IsNullOrWhiteSpace(prePart) ? [] : prePart.Split('.');
+        return new LauncherSemVer(normalized, parts);
+    }
+
+    public int CompareTo(LauncherSemVer other)
+    {
+        var cmp = _core.CompareTo(other._core);
+        if (cmp != 0) return cmp;
+
+        var leftHasPre = _prerelease is { Length: > 0 };
+        var rightHasPre = other._prerelease is { Length: > 0 };
+        if (!leftHasPre && !rightHasPre) return 0;
+        if (!leftHasPre) return 1;
+        if (!rightHasPre) return -1;
+
+        var min = Math.Min(_prerelease.Length, other._prerelease.Length);
+        for (var i = 0; i < min; i++)
+        {
+            var lNum = ulong.TryParse(_prerelease[i], out var lv);
+            var rNum = ulong.TryParse(other._prerelease[i], out var rv);
+            var partCmp = (lNum, rNum) switch
+            {
+                (true, true) => lv.CompareTo(rv),
+                (true, false) => -1,
+                (false, true) => 1,
+                _ => StringComparer.OrdinalIgnoreCase.Compare(_prerelease[i], other._prerelease[i])
+            };
+            if (partCmp != 0) return partCmp;
+        }
+
+        return _prerelease.Length.CompareTo(other._prerelease.Length);
+    }
 }

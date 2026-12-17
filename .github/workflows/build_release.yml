@@ -379,6 +379,7 @@ jobs:
           arch: ${{ matrix.arch }}
           osName: ${{ matrix.os }}
           buildType: ${{ matrix.build_type }}
+          appVersion: ${{ github.event.inputs.release_tag }}
         run: pwsh -ep bypass ./tools/release-gen/pack/entry.ps1
 
       - name: Compile .iss to .exe Installer
