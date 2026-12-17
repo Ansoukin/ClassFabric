@@ -27,7 +27,22 @@ internal class GitHubUpdateSource : IUpdateSource, IDisposable
     public const string StableChannelId = "stable";
 
     /// <summary>
-    /// 预览版通道 ID。
+    /// RC 候选版通道 ID。
+    /// </summary>
+    public const string RcChannelId = "rc";
+
+    /// <summary>
+    /// Beta 测试版通道 ID。
+    /// </summary>
+    public const string BetaChannelId = "beta";
+
+    /// <summary>
+    /// Alpha 开发预览版通道 ID。
+    /// </summary>
+    public const string AlphaChannelId = "alpha";
+
+    /// <summary>
+    /// 历史预览版通道 ID（兼容旧设置，等同于 <see cref="AlphaChannelId"/>）。
     /// </summary>
     public const string PreviewChannelId = "preview";
 
@@ -37,9 +52,24 @@ internal class GitHubUpdateSource : IUpdateSource, IDisposable
     public static readonly Guid StableChannelGuid = new("6d1f5c2e-2f6b-4c8e-9d31-2a7f4b0c5e11");
 
     /// <summary>
-    /// 预览版通道在设置中的持久化 GUID。
+    /// 历史预览版通道（现映射为 Alpha 开发预览版）在设置中的持久化 GUID。
     /// </summary>
     public static readonly Guid PreviewChannelGuid = new("6d1f5c2e-2f6b-4c8e-9d31-2a7f4b0c5e12");
+
+    /// <summary>
+    /// Beta 测试版通道在设置中的持久化 GUID。
+    /// </summary>
+    public static readonly Guid BetaChannelGuid = new("6d1f5c2e-2f6b-4c8e-9d31-2a7f4b0c5e13");
+
+    /// <summary>
+    /// RC 候选版通道在设置中的持久化 GUID。
+    /// </summary>
+    public static readonly Guid RcChannelGuid = new("6d1f5c2e-2f6b-4c8e-9d31-2a7f4b0c5e14");
+
+    /// <summary>
+    /// Alpha 开发预览版通道 GUID（沿用 <see cref="PreviewChannelGuid"/>，老预览通道用户无缝衔接）。
+    /// </summary>
+    public static Guid AlphaChannelGuid => PreviewChannelGuid;
 
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 
@@ -123,22 +153,37 @@ internal class GitHubUpdateSource : IUpdateSource, IDisposable
     /// <summary>
     /// 将持久化的通道 GUID 转换为更新源通道 ID。
     /// </summary>
-    public static string GetChannelIdFromGuid(Guid channelGuid) =>
-        channelGuid == PreviewChannelGuid ? PreviewChannelId : StableChannelId;
+    public static string GetChannelIdFromGuid(Guid channelGuid)
+    {
+        if (channelGuid == RcChannelGuid) return RcChannelId;
+        if (channelGuid == BetaChannelGuid) return BetaChannelId;
+        if (channelGuid == AlphaChannelGuid) return AlphaChannelId;
+        return StableChannelId;
+    }
 
     /// <summary>
     /// 将更新源通道 ID 转换为持久化的通道 GUID。
     /// </summary>
-    public static Guid GetChannelGuid(string? channelId) =>
-        string.Equals(channelId, PreviewChannelId, StringComparison.OrdinalIgnoreCase)
-            ? PreviewChannelGuid
-            : StableChannelGuid;
+    public static Guid GetChannelGuid(string? channelId)
+    {
+        if (string.Equals(channelId, RcChannelId, StringComparison.OrdinalIgnoreCase))
+            return RcChannelGuid;
+        if (string.Equals(channelId, BetaChannelId, StringComparison.OrdinalIgnoreCase))
+            return BetaChannelGuid;
+        if (string.Equals(channelId, AlphaChannelId, StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(channelId, PreviewChannelId, StringComparison.OrdinalIgnoreCase))
+            return AlphaChannelGuid;
+        return StableChannelGuid;
+    }
 
     /// <summary>
-    /// 判断某个持久化通道 GUID 是否属于 GitHub 更新源。
+    /// 判断某个持久化通道 GUID 是否属于 GitHub / GitCode 更新源。
     /// </summary>
     public static bool IsGitHubChannelGuid(Guid channelGuid) =>
-        channelGuid == StableChannelGuid || channelGuid == PreviewChannelGuid;
+        channelGuid == StableChannelGuid ||
+        channelGuid == RcChannelGuid ||
+        channelGuid == BetaChannelGuid ||
+        channelGuid == AlphaChannelGuid;
 
     /// <summary>
     /// 按当前安装形态计算 GitHub Release 中应当存在的更新包文件名。
@@ -160,7 +205,9 @@ internal class GitHubUpdateSource : IUpdateSource, IDisposable
     public virtual UpdateSourceChannels CreateChannels() => new(
     [
         new(StableChannelGuid.ToString(), Localization.ChannelStableName, string.Format(Localization.ChannelStableDescFmt, HostLabel)),
-        new(PreviewChannelGuid.ToString(), Localization.ChannelPreviewName, string.Format(Localization.ChannelPreviewDescFmt, HostLabel))
+        new(RcChannelGuid.ToString(), Localization.ChannelRcName, string.Format(Localization.ChannelRcDescFmt, HostLabel)),
+        new(BetaChannelGuid.ToString(), Localization.ChannelBetaName, string.Format(Localization.ChannelBetaDescFmt, HostLabel)),
+        new(AlphaChannelGuid.ToString(), Localization.ChannelAlphaName, string.Format(Localization.ChannelAlphaDescFmt, HostLabel))
     ], StableChannelGuid.ToString());
 
     /// <inheritdoc />
@@ -172,15 +219,15 @@ internal class GitHubUpdateSource : IUpdateSource, IDisposable
         UpdateSourceRequest request,
         CancellationToken cancellationToken = default)
     {
-        var allowPrerelease = IsPreviewChannel(request.ChannelId);
+        var minStage = GetMinimumStage(request.ChannelId);
         var releases = await GetReleasesAsync(request.ForceRefresh, cancellationToken);
 
         var candidate = releases
             .Where(x => !x.Draft && !string.IsNullOrWhiteSpace(x.TagName))
             .Select(x => (Release: x, Version: ParseVersion(x.TagName)))
-            .Where(x => x.Version != null)
-            .Where(x => allowPrerelease || !x.Release.Prerelease)
-            .OrderByDescending(x => x.Version)
+            .Where(x => x.Version.HasValue)
+            .Where(x => GetEffectiveStage(x.Release, x.Version!.Value) >= minStage)
+            .OrderByDescending(x => x.Version!.Value)
             .ThenByDescending(x => x.Release.EffectivePublishedAt ?? DateTimeOffset.MinValue)
             .FirstOrDefault();
 
@@ -212,8 +259,9 @@ internal class GitHubUpdateSource : IUpdateSource, IDisposable
             assets = [new UpdatePackageAsset(asset.Name, asset.DownloadUri, asset.Size)];
         }
 
+        var normalizedVersion = candidate.Version!.Value.NormalizedString;
         return new UpdateRelease(
-            candidate.Version!.ToString(),
+            normalizedVersion,
             NormalizeTag(candidate.Release.TagName),
             candidate.Release.Body ?? string.Empty,
             candidate.Release.EffectivePublishedAt,
@@ -221,23 +269,45 @@ internal class GitHubUpdateSource : IUpdateSource, IDisposable
             NativeMetadata: candidate.Release);
     }
 
-    private static bool IsPreviewChannel(string? channelId) =>
-        string.Equals(channelId, PreviewChannelId, StringComparison.OrdinalIgnoreCase) ||
-        (Guid.TryParse(channelId, out var guid) && guid == PreviewChannelGuid);
+    private static ReleaseStage GetMinimumStage(string? channelId)
+    {
+        if (Guid.TryParse(channelId, out var guid))
+        {
+            if (guid == RcChannelGuid) return ReleaseStage.Rc;
+            if (guid == BetaChannelGuid) return ReleaseStage.Beta;
+            if (guid == AlphaChannelGuid) return ReleaseStage.Alpha;
+            return ReleaseStage.Stable;
+        }
+
+        if (string.Equals(channelId, RcChannelId, StringComparison.OrdinalIgnoreCase))
+            return ReleaseStage.Rc;
+        if (string.Equals(channelId, BetaChannelId, StringComparison.OrdinalIgnoreCase))
+            return ReleaseStage.Beta;
+        if (string.Equals(channelId, AlphaChannelId, StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(channelId, PreviewChannelId, StringComparison.OrdinalIgnoreCase))
+            return ReleaseStage.Alpha;
+        return ReleaseStage.Stable;
+    }
+
+    /// <summary>
+    /// 综合 Release 的 Prerelease 标志与版本后缀判定有效发布阶段：
+    /// 只要 tag 带预发布后缀或 Release 标了 Prerelease，就不允许流入正式版通道；
+    /// 历史上无后缀但标了 Prerelease 的旧版归入 Beta，兼容旧有测试版序列。
+    /// </summary>
+    private static ReleaseStage GetEffectiveStage(GitHubRelease release, AppVersionNumber version)
+    {
+        if (version.IsPrerelease)
+        {
+            return version.Stage;
+        }
+
+        return release.Prerelease ? ReleaseStage.Beta : ReleaseStage.Stable;
+    }
 
     private static string NormalizeTag(string tagName) => tagName.Trim().TrimStart('v', 'V');
 
-    private static Version? ParseVersion(string tagName)
-    {
-        var normalized = NormalizeTag(tagName);
-        var separator = normalized.IndexOfAny(['-', '+']);
-        if (separator >= 0)
-        {
-            normalized = normalized[..separator];
-        }
-
-        return Version.TryParse(normalized, out var version) ? version : null;
-    }
+    private static AppVersionNumber? ParseVersion(string tagName) =>
+        AppVersionNumber.TryParse(tagName, out var version) ? version : null;
 
     private async Task<GitHubRelease[]> GetReleasesAsync(bool forceRefresh, CancellationToken cancellationToken)
     {

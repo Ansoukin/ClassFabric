@@ -234,4 +234,22 @@
   <data name="ChangeLogLoadingSection" xml:space="preserve">
     <value>載入中</value>
   </data>
+  <data name="ChannelRcName" xml:space="preserve">
+    <value>候選版（RC）</value>
+  </data>
+  <data name="ChannelRcDescFmt" xml:space="preserve">
+    <value>包含 {0} 上即將轉為正式版的 RC 候選版本，穩定性接近正式版，適合提前體驗與驗收。</value>
+  </data>
+  <data name="ChannelBetaName" xml:space="preserve">
+    <value>測試版（Beta）</value>
+  </data>
+  <data name="ChannelBetaDescFmt" xml:space="preserve">
+    <value>包含 {0} 上的 Beta 測試版、RC 候選版及正式版，可較早體驗新功能，可能存在少量問題。</value>
+  </data>
+  <data name="ChannelAlphaName" xml:space="preserve">
+    <value>開發預覽版（Alpha）</value>
+  </data>
+  <data name="ChannelAlphaDescFmt" xml:space="preserve">
+    <value>包含 {0} 上的所有預覽建置（Alpha / Beta / RC 及正式版），更新最頻繁，可能不穩定，請勿用於關鍵場合。</value>
+  </data>
 </root>

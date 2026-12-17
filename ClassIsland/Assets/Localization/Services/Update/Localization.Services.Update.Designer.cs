@@ -278,5 +278,41 @@ namespace ClassIsland.Assets.Localization.Services.Update {
                 return ResourceManager.GetString("ChangeLogLoadingSection", resourceCulture);
             }
         }
+
+        public static string ChannelRcName {
+            get {
+                return ResourceManager.GetString("ChannelRcName", resourceCulture);
+            }
+        }
+
+        public static string ChannelRcDescFmt {
+            get {
+                return ResourceManager.GetString("ChannelRcDescFmt", resourceCulture);
+            }
+        }
+
+        public static string ChannelBetaName {
+            get {
+                return ResourceManager.GetString("ChannelBetaName", resourceCulture);
+            }
+        }
+
+        public static string ChannelBetaDescFmt {
+            get {
+                return ResourceManager.GetString("ChannelBetaDescFmt", resourceCulture);
+            }
+        }
+
+        public static string ChannelAlphaName {
+            get {
+                return ResourceManager.GetString("ChannelAlphaName", resourceCulture);
+            }
+        }
+
+        public static string ChannelAlphaDescFmt {
+            get {
+                return ResourceManager.GetString("ChannelAlphaDescFmt", resourceCulture);
+            }
+        }
     }
 }

@@ -234,4 +234,22 @@
   <data name="ChangeLogLoadingSection" xml:space="preserve">
     <value>Loading</value>
   </data>
+  <data name="ChannelRcName" xml:space="preserve">
+    <value>Release Candidate (RC)</value>
+  </data>
+  <data name="ChannelRcDescFmt" xml:space="preserve">
+    <value>Includes Release Candidate (RC) builds from {0} that are nearly ready for stable release.</value>
+  </data>
+  <data name="ChannelBetaName" xml:space="preserve">
+    <value>Beta</value>
+  </data>
+  <data name="ChannelBetaDescFmt" xml:space="preserve">
+    <value>Includes Beta, RC, and stable releases from {0}. Lets you try upcoming features early with minor rough edges.</value>
+  </data>
+  <data name="ChannelAlphaName" xml:space="preserve">
+    <value>Alpha</value>
+  </data>
+  <data name="ChannelAlphaDescFmt" xml:space="preserve">
+    <value>Includes all preview builds (Alpha, Beta, RC, and stable) from {0}. Most frequent updates; may be unstable.</value>
+  </data>
 </root>

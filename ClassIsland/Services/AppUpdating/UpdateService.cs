@@ -662,15 +662,15 @@ public class UpdateService : IHostedService, INotifyPropertyChanged
         IAppHost.GetService<IUriNavigationService>().NavigateWrapped(new Uri("classisland://app/settings/update"));
     }
 
-    private static Version CurrentAppVersion =>
-        Version.TryParse(AppBase.AppVersion, out var version) ? version : new Version(0, 0, 0, 0);
+    private static AppVersionNumber CurrentAppVersion =>
+        AppVersionNumber.TryParse(AppBase.AppVersion, out var version) ? version : AppVersionNumber.Zero;
 
-    private static Version ParseVersionOrThrow(string version) =>
-        Version.TryParse(version, out var parsed)
+    private static AppVersionNumber ParseVersionOrThrow(string version) =>
+        AppVersionNumber.TryParse(version, out var parsed)
             ? parsed
             : throw new InvalidOperationException(string.Format(Localization.UnrecognizedVersionFromSourceFmt, version));
 
-    private bool IsNewerVersion(bool isForce, bool isCancel, Version verCode)
+    private bool IsNewerVersion(bool isForce, bool isCancel, AppVersionNumber verCode)
     {
         return (verCode > CurrentAppVersion &&
                 (Settings.LastUpdateStatus != UpdateStatus.UpdateDownloaded || isCancel)) // 正常更新
