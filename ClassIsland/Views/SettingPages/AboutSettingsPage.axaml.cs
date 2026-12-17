@@ -213,14 +213,41 @@ public partial class AboutSettingsPage : SettingsPageBase
         OpenDrawer("ThirdPartyLibs");
     }
 
+    private static readonly Uri[] ContributorsSources =
+    [
+        new("https://cdn.jsdelivr.net/gh/ClassIsland/ClassIsland@master/.all-contributorsrc"),
+        new("https://raw.githubusercontent.com/ClassIsland/ClassIsland/master/.all-contributorsrc"),
+        new("https://gh-proxy.com/https://raw.githubusercontent.com/ClassIsland/ClassIsland/master/.all-contributorsrc")
+    ];
+
     private async Task RefreshContributors()
     {
         ViewModel.IsRefreshingContributors = true;
         try
         {
-            ViewModel.SettingsService.Settings.ContributorsCache =
-                await WebRequestHelper.Default.GetJson<AllContributorsRc>(new Uri(
-                    "https://ghfast.top/https://raw.githubusercontent.com/ClassIsland/ClassIsland/master/.all-contributorsrc"));
+            var logger = App.GetService<ILogger<AboutSettingsPage>>();
+            AllContributorsRc? contributors = null;
+            Exception? lastException = null;
+            foreach (var source in ContributorsSources)
+            {
+                try
+                {
+                    contributors = await WebRequestHelper.Default.GetJson<AllContributorsRc>(source, retries: 1);
+                    break;
+                }
+                catch (Exception ex)
+                {
+                    lastException = ex;
+                    logger.LogWarning(ex, "从 {Source} 获取贡献者名单失败，尝试下一个备用源。", source);
+                }
+            }
+
+            if (contributors == null)
+            {
+                throw lastException ?? new InvalidOperationException("All contributor sources failed.");
+            }
+
+            ViewModel.SettingsService.Settings.ContributorsCache = contributors;
             ViewModel.RefreshContributors();
         }
         catch (Exception ex)
