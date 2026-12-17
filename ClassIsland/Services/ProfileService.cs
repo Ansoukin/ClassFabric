@@ -515,7 +515,7 @@ public partial class ProfileService : IProfileService, INotifyPropertyChanged
 
         if (applyTemplate)
         {
-            var json = AssetLoader.ReadAllText(new Uri($"avares://ClassIsland/Assets/ProfilePresets/{templateName}"));
+            var json = AssetLoader.ReadAllText(ResolveLocalizedPresetUri(templateName));
             var template = JsonSerializer.Deserialize<Profile>(json)!;
             profile.Subjects = CopyObject(template.Subjects);
             profile.TimeLayouts = CopyObject(template.TimeLayouts);
@@ -527,6 +527,22 @@ public partial class ProfileService : IProfileService, INotifyPropertyChanged
         }
 
         return profile;
+    }
+
+    private static Uri ResolveLocalizedPresetUri(string templateName)
+    {
+        var culture = System.Threading.Thread.CurrentThread.CurrentUICulture;
+        if (culture.Name is "zh-Hant" or "zh-TW" or "zh-HK" or "zh-MO")
+        {
+            var stem = Path.GetFileNameWithoutExtension(templateName);
+            var ext = Path.GetExtension(templateName);
+            var localized = new Uri($"avares://ClassIsland/Assets/ProfilePresets/{stem}.zh-Hant{ext}");
+            if (AssetLoader.Exists(localized))
+            {
+                return localized;
+            }
+        }
+        return new Uri($"avares://ClassIsland/Assets/ProfilePresets/{templateName}");
     }
 
     public event PropertyChangedEventHandler? PropertyChanged;
