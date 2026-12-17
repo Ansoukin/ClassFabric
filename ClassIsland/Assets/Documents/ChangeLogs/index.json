@@ -5,7 +5,7 @@
       "tag": "Release Candidate 1",
       "date": "2026-12-17",
       "file": "2.1.1.6-rc.1.md",
-      "lead": "这是 ClassFabric 2.2 “Mikhail（米哈伊尔）”的 2.1.1.6 首个候选发布版本（RC 1），正式引入 Alpha / Beta / RC / 正式版四级更新通道，全面完成全界面三语多语言化、第四代自动化编辑器翻新、GitCode 镜像更新源、官方文档站接入以及长时间运行后窗口拖拽滞后问题的底层根治。",
+      "lead": "这是 ClassFabric 2.1.1.6 的首个候选发布版本（RC 1），带来全界面三语本地化、四级递进更新通道、第四代自动化编辑器翻新、GitCode 镜像源、官方文档站接入，并彻底解决长时间运行后窗口缩放不跟手的问题。",
       "author": "github-actions[bot]"
     },
     {
