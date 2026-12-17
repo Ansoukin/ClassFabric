@@ -217,9 +217,13 @@ public class UpdateService : IHostedService, INotifyPropertyChanged
 
     private async Task AppStartupBackground()
     {
-        if (Settings.LastUpdateStatus == UpdateStatus.UpdateDeployed)
+        if (AllowedPackageTypes.Contains(AppBase.Current.PackagingType))
         {
             CleanupPrevDeployments();
+        }
+
+        if (Settings.LastUpdateStatus == UpdateStatus.UpdateDeployed)
+        {
             await PlatformServices.DesktopToastService.ShowToastAsync(Localization.UpdateSuccessTitle,
                 string.Format(Localization.UpdateSuccessBodyFmt, AppBase.AppVersion), UpdateNotificationClickedCallback);
             Settings.LastUpdateStatus = UpdateStatus.UpToDate;
@@ -1419,11 +1423,46 @@ public class UpdateService : IHostedService, INotifyPropertyChanged
 
     public void CleanupPrevDeployments()
     {
-        var root = CommonDirectories.AppPackageRoot;
+        var root = Path.GetFullPath(CommonDirectories.AppPackageRoot);
+        if (!Directory.Exists(root))
+        {
+            return;
+        }
+
+        var currentDir = Path.GetFullPath(Environment.CurrentDirectory)
+            .TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+        var rootTrimmed = root.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+        // 仅当当前进程确实运行在 root\app-* 部署子目录内且未开启多实例调试时，
+        // 才连带清扫手动覆盖安装/解压留下的无 .destroy 标记旧目录。
+        var allowUnmarkedCleanup = !File.Exists(Path.Combine(root, "Debug_MultiInstancesMode"))
+            && string.Equals(Path.GetDirectoryName(currentDir), rootTrimmed, StringComparison.OrdinalIgnoreCase)
+            && Path.GetFileName(currentDir).StartsWith("app-", StringComparison.OrdinalIgnoreCase);
+
         foreach (var deployment in Directory.GetDirectories(root)
-                     .Where(x => Path.GetFileName(x).StartsWith("app") 
-                                 && Path.GetFullPath(Path.Combine(root, x)) != Path.GetFullPath(Environment.CurrentDirectory)
-                                 && File.Exists(Path.Combine(x, ".destroy"))))
+                     .Where(x =>
+                     {
+                         var name = Path.GetFileName(x);
+                         if (!name.StartsWith("app", StringComparison.OrdinalIgnoreCase))
+                         {
+                             return false;
+                         }
+
+                         var fullPath = Path.GetFullPath(Path.Combine(root, x))
+                             .TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+                         if (string.Equals(fullPath, currentDir, StringComparison.OrdinalIgnoreCase))
+                         {
+                             return false;
+                         }
+
+                         if (File.Exists(Path.Combine(fullPath, ".destroy")))
+                         {
+                             return true;
+                         }
+
+                         return allowUnmarkedCleanup
+                             && name.StartsWith("app-", StringComparison.OrdinalIgnoreCase)
+                             && !File.Exists(Path.Combine(fullPath, ".partial"));
+                     }))
         {
             Logger.LogInformation("正在清理先前的部署：{}", deployment);
             try
