@@ -1,4 +1,5 @@
 ﻿using System;
+using ClassIsland.Assets.Localization.Services.App;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
@@ -397,7 +398,7 @@ public class XamlThemeService : ObservableRecipient, IXamlThemeService
             if (args.Error != null)
             {
                 spanDownload.Finish(args.Error, SpanStatus.InternalError);
-                throw new Exception($"无法下载主题 {id}：{args.Error.Message}", args.Error);
+                throw new Exception(string.Format(Localization.ThemeDownloadFailedFmt, id, args.Error.Message), args.Error);
             }
             spanDownload.Finish(SpanStatus.Ok);
 
@@ -501,7 +502,7 @@ public class XamlThemeService : ObservableRecipient, IXamlThemeService
             if (string.IsNullOrWhiteSpace(manifest.Id) || manifest.Id.Contains('/') ||
                 manifest.Id.Contains('\\') || manifest.Id.Contains(".."))
             {
-                throw new InvalidOperationException($"主题清单 Id 不合法：\"{manifest.Id}\"，已拒绝安装。");
+                throw new InvalidOperationException(string.Format(Localization.ThemeInvalidManifestIdFmt, manifest.Id));
             }
             var targetPath = Path.Combine(ThemesPath, manifest.Id);
             if (Directory.Exists(targetPath))
@@ -519,7 +520,7 @@ public class XamlThemeService : ObservableRecipient, IXamlThemeService
     {
         if (Themes.All(x => x.Manifest.Id != id))
         {
-            throw new ArgumentException($"找不到主题 {id}。", nameof(id));
+            throw new ArgumentException(string.Format(Localization.ThemeNotFoundFmt, id), nameof(id));
         }
         await using var outputStream = File.Create(outputPath);
         await PackageThemeAsync(id, outputStream);
@@ -530,7 +531,7 @@ public class XamlThemeService : ObservableRecipient, IXamlThemeService
         var plugin = Themes.FirstOrDefault(x => x.Manifest.Id == id);
         if (plugin == null)
         {
-            throw new ArgumentException($"找不到主题 {id}。", nameof(id));
+            throw new ArgumentException(string.Format(Localization.ThemeNotFoundFmt, id), nameof(id));
         }
 
         await Task.Run(() =>

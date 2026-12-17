@@ -1,3 +1,4 @@
+using ClassIsland.Assets.Localization.Services.Automation;
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -38,7 +39,7 @@ public class MoveAction(ILogger<MoveAction> logger) : ActionBase<MoveSettings>
                 if (!File.Exists(sourcePath))
                 {
                     _logger.LogError("源文件不存在: {Path}", sourcePath);
-                    throw new FileNotFoundException("源文件不存在", sourcePath);
+                    throw new FileNotFoundException(Localization.SysToolsSourceFileNotFound, sourcePath);
                 }
 
                 if (Directory.Exists(destPath))
@@ -60,7 +61,7 @@ public class MoveAction(ILogger<MoveAction> logger) : ActionBase<MoveSettings>
                 catch (Exception ex)
                 {
                     _logger.LogError(ex, "文件移动失败");
-                    throw new Exception($"移动失败: {ex}");
+                    throw new Exception(string.Format(Localization.SysToolsMoveFailedFmt, ex));
                 }
 
                 _logger.LogInformation("文件移动成功: {Source} -> {Destination}", sourcePath, destPath);
@@ -70,19 +71,19 @@ public class MoveAction(ILogger<MoveAction> logger) : ActionBase<MoveSettings>
                 // 文件夹分支走 robocopy，Windows 专属；文件分支只用 .NET 文件 API，全平台可用。
                 if (!OperatingSystem.IsWindows())
                 {
-                    throw new PlatformNotSupportedException("文件夹移动依赖 robocopy，仅在 Windows 上可用。");
+                    throw new PlatformNotSupportedException(Localization.SysToolsFolderMoveWindowsOnly);
                 }
 
                 if (!Directory.Exists(sourcePath))
                 {
                     _logger.LogError("源文件夹不存在: {Path}", sourcePath);
-                    throw new DirectoryNotFoundException($"源文件夹不存在: {sourcePath}");
+                    throw new DirectoryNotFoundException(string.Format(Localization.SysToolsSourceFolderNotFoundFmt, sourcePath));
                 }
 
                 var sourceDirectory = new DirectoryInfo(sourcePath);
                 if (sourceDirectory.Parent == null)
                 {
-                    throw new InvalidOperationException("请选择具体的源文件夹，不能将磁盘或共享根目录作为源文件夹。");
+                    throw new InvalidOperationException(Localization.SysToolsRootFolderNotAllowed);
                 }
 
                 var finalDestPath = Path.TrimEndingDirectorySeparator(
@@ -94,7 +95,7 @@ public class MoveAction(ILogger<MoveAction> logger) : ActionBase<MoveSettings>
                     || sourceFullPath.StartsWith(finalDestPath + Path.DirectorySeparatorChar,
                         StringComparison.OrdinalIgnoreCase))
                 {
-                    throw new InvalidOperationException("目标文件夹不能与源文件夹相同，也不能相互包含。");
+                    throw new InvalidOperationException(Localization.SysToolsFolderOverlapNotAllowed);
                 }
 
                 if (!Directory.Exists(destPath))
@@ -131,7 +132,7 @@ public class MoveAction(ILogger<MoveAction> logger) : ActionBase<MoveSettings>
                 _logger.LogInformation("执行命令: robocopy \"{Source}\" \"{Destination}\" /move", sourcePath,
                     finalDestPath);
 
-                using var process = Process.Start(psi) ?? throw new Exception("无法启动进程");
+                using var process = Process.Start(psi) ?? throw new Exception(Localization.RunCmdStartProcessFailed);
                 string output = await process.StandardOutput.ReadToEndAsync();
                 string error = await process.StandardError.ReadToEndAsync();
                 await process.WaitForExitAsync();
@@ -140,7 +141,7 @@ public class MoveAction(ILogger<MoveAction> logger) : ActionBase<MoveSettings>
                 {
                     _logger.LogError("robocopy 移动失败，退出码: {ExitCode}, 输出: {Output}, 错误: {Error}",
                         process.ExitCode, output, error);
-                    throw new Exception($"robocopy 移动失败，退出码: {process.ExitCode}");
+                    throw new Exception(string.Format(Localization.SysToolsRobocopyMoveFailedFmt, process.ExitCode));
                 }
 
                 _logger.LogInformation("文件夹移动成功: {Source} -> {Destination}", sourcePath, finalDestPath);

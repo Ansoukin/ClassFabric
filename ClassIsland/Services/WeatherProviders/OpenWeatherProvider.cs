@@ -7,6 +7,7 @@ using System.Net.Http;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using ClassIsland.Assets.Localization.Services.Weather;
 using ClassIsland.Core.Models.Weather;
 
 namespace ClassIsland.Services.WeatherProviders;
@@ -25,7 +26,7 @@ public sealed class OpenWeatherProvider : IWeatherProvider
         var apiKey = context.ApiKey?.Trim() ?? string.Empty;
         if (apiKey.Length == 0)
         {
-            throw new InvalidOperationException("OpenWeather API Key 未配置，请在天气设置中填写后重试。");
+            throw new InvalidOperationException(Localization.OpenWeatherKeyMissing);
         }
 
         var latitude = context.Latitude.ToString(CultureInfo.InvariantCulture);
@@ -55,15 +56,15 @@ public sealed class OpenWeatherProvider : IWeatherProvider
         }
         catch (TaskCanceledException) when (!cancellationToken.IsCancellationRequested)
         {
-            throw new InvalidOperationException("OpenWeather 请求超时，请检查网络后重试。");
+            throw new InvalidOperationException(Localization.OpenWeatherTimeout);
         }
         catch (HttpRequestException exception)
         {
-            throw new InvalidOperationException("无法连接 OpenWeather 服务，请检查网络后重试。", exception);
+            throw new InvalidOperationException(Localization.OpenWeatherConnectFailed, exception);
         }
         catch (JsonException exception)
         {
-            throw new InvalidOperationException("OpenWeather 返回的数据格式无效，请稍后重试。", exception);
+            throw new InvalidOperationException(Localization.OpenWeatherInvalidResponse, exception);
         }
     }
 
@@ -81,13 +82,13 @@ public sealed class OpenWeatherProvider : IWeatherProvider
 
     private static InvalidOperationException CreateStatusException(HttpStatusCode statusCode) => statusCode switch
     {
-        HttpStatusCode.BadRequest => new InvalidOperationException("OpenWeather 请求参数无效，请检查天气位置坐标。"),
-        HttpStatusCode.Unauthorized => new InvalidOperationException("OpenWeather API Key 无效，请检查后重试。"),
-        HttpStatusCode.Forbidden => new InvalidOperationException("当前 OpenWeather API Key 无权访问该接口。"),
-        HttpStatusCode.NotFound => new InvalidOperationException("OpenWeather 接口不可用，请稍后重试。"),
-        HttpStatusCode.TooManyRequests => new InvalidOperationException("OpenWeather 请求受限，可能已达到调用频率或配额上限。"),
-        >= HttpStatusCode.InternalServerError => new InvalidOperationException("OpenWeather 服务暂时不可用，请稍后重试。"),
-        _ => new InvalidOperationException($"OpenWeather 请求失败，HTTP 状态码 {(int)statusCode}。")
+        HttpStatusCode.BadRequest => new InvalidOperationException(Localization.OpenWeatherBadRequest),
+        HttpStatusCode.Unauthorized => new InvalidOperationException(Localization.OpenWeatherUnauthorized),
+        HttpStatusCode.Forbidden => new InvalidOperationException(Localization.OpenWeatherForbidden),
+        HttpStatusCode.NotFound => new InvalidOperationException(Localization.OpenWeatherNotFound),
+        HttpStatusCode.TooManyRequests => new InvalidOperationException(Localization.OpenWeatherRateLimited),
+        >= HttpStatusCode.InternalServerError => new InvalidOperationException(Localization.OpenWeatherServerError),
+        _ => new InvalidOperationException(string.Format(Localization.OpenWeatherHttpErrorFmt, (int)statusCode))
     };
 
     private static WeatherInfo Map(JsonElement current, JsonElement forecast)

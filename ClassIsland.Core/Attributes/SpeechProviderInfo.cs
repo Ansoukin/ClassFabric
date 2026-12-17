@@ -14,7 +14,7 @@ public class SpeechProviderInfo(string id, string name) : Attribute
     /// <summary>
     /// 名称
     /// </summary>
-    public string Name { get; } = name;
+    public string Name { get; set; } = name;
 
     /// <summary>
     /// 设置控件类型

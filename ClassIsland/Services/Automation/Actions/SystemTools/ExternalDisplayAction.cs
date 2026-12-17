@@ -1,3 +1,4 @@
+using ClassIsland.Assets.Localization.Services.Automation;
 using System;
 using System.Diagnostics;
 using System.Linq;
@@ -62,7 +63,7 @@ public class ExternalDisplayAction(ILogger<ExternalDisplayAction> logger) : Acti
             }
             else
             {
-                throw new Exception("无法启动 DisplaySwitch.exe 进程");
+                throw new Exception(Localization.SysToolsDisplaySwitchFailed);
             }
         }
         catch (Exception ex)
@@ -75,7 +76,7 @@ public class ExternalDisplayAction(ILogger<ExternalDisplayAction> logger) : Acti
             IAppHost.Host?.Services.GetServices<IHostedService>().OfType<SystemToolsNotificationProvider>()
                 .FirstOrDefault()?.ShowNotification(new NotificationRequest
                 {
-                    MaskContent = NotificationContent.CreateTwoIconsMask("已执行仅第二屏幕操作", FluentIcons.IotAlertRegular, "")
+                    MaskContent = NotificationContent.CreateTwoIconsMask(Localization.SysToolsNotifExternalDisplay, FluentIcons.IotAlertRegular, "")
                 });
 
         await base.OnInvoke();

@@ -1,3 +1,4 @@
+using ClassIsland.Assets.Localization.Services.Automation;
 using System;
 using System.Threading.Tasks;
 using ClassIsland.Core.Abstractions.Automation;
@@ -23,7 +24,7 @@ public class ImmediateShutdownAction(ILogger<ImmediateShutdownAction> logger) : 
         if (!PlatformServices.SystemPowerService.Shutdown(true))
         {
             _logger.LogError("执行立即关机失败");
-            throw new InvalidOperationException("执行立即关机失败");
+            throw new InvalidOperationException(Localization.SysToolsImmediateShutdownFailed);
         }
 
         _logger.LogInformation("已执行立即关机命令");

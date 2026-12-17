@@ -3,6 +3,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Avalonia.Controls;
+using ClassIsland.Assets.Localization.Services.App;
 using ClassIsland.Core;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Controls;
@@ -38,7 +39,7 @@ public class AuthorizeService(ILogger<AuthorizeService> logger) : IAuthorizeServ
         catch (Exception e)
         {
             logger.LogError(e, "创建认证信息时发生异常");
-            await CommonTaskDialogs.ShowDialog("创建认证信息失败", $"创建认证信息时发生异常：{e.Message}", parent);
+            await CommonTaskDialogs.ShowDialog(Localization.AuthCreateFailedTitle, string.Format(Localization.AuthCreateFailedBodyFmt, e.Message), parent);
             return credentialString;
         }
     }
@@ -59,7 +60,7 @@ public class AuthorizeService(ILogger<AuthorizeService> logger) : IAuthorizeServ
         catch (Exception e)
         {
             logger.LogError(e, "认证时发生异常");
-            await CommonTaskDialogs.ShowDialog("认证失败", $"认证时发生异常：{e.Message}", parent);
+            await CommonTaskDialogs.ShowDialog(Localization.AuthFailedTitle, string.Format(Localization.AuthFailedBodyFmt, e.Message), parent);
             return false;
         }
     }

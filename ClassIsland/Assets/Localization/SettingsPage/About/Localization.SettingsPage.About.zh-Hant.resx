@@ -437,4 +437,106 @@
     <value>複製版本資訊</value>
     <comment>关于-版本按钮提示</comment>
   </data>
+  <data name="ContribSep" xml:space="preserve">
+    <value>，</value>
+  </data>
+  <data name="ContribAudio" xml:space="preserve">
+    <value>音訊</value>
+  </data>
+  <data name="ContribA11y" xml:space="preserve">
+    <value>無障礙</value>
+  </data>
+  <data name="ContribBug" xml:space="preserve">
+    <value>Bug 回報</value>
+  </data>
+  <data name="ContribBlog" xml:space="preserve">
+    <value>網誌</value>
+  </data>
+  <data name="ContribBusiness" xml:space="preserve">
+    <value>業務發展</value>
+  </data>
+  <data name="ContribCode" xml:space="preserve">
+    <value>程式碼</value>
+  </data>
+  <data name="ContribContent" xml:space="preserve">
+    <value>內容</value>
+  </data>
+  <data name="ContribData" xml:space="preserve">
+    <value>資料</value>
+  </data>
+  <data name="ContribDoc" xml:space="preserve">
+    <value>文件</value>
+  </data>
+  <data name="ContribDesign" xml:space="preserve">
+    <value>設計</value>
+  </data>
+  <data name="ContribExample" xml:space="preserve">
+    <value>範例</value>
+  </data>
+  <data name="ContribEventOrganizing" xml:space="preserve">
+    <value>活動組織者</value>
+  </data>
+  <data name="ContribFinancial" xml:space="preserve">
+    <value>資金支持</value>
+  </data>
+  <data name="ContribFundingFinding" xml:space="preserve">
+    <value>資金/補助發掘者</value>
+  </data>
+  <data name="ContribIdeas" xml:space="preserve">
+    <value>創意與企劃</value>
+  </data>
+  <data name="ContribInfra" xml:space="preserve">
+    <value>基礎設施</value>
+  </data>
+  <data name="ContribMaintenance" xml:space="preserve">
+    <value>維護</value>
+  </data>
+  <data name="ContribMentoring" xml:space="preserve">
+    <value>輔導</value>
+  </data>
+  <data name="ContribPlatform" xml:space="preserve">
+    <value>打包</value>
+  </data>
+  <data name="ContribPlugin" xml:space="preserve">
+    <value>外掛程式/公用程式庫</value>
+  </data>
+  <data name="ContribProjectManagement" xml:space="preserve">
+    <value>專案管理</value>
+  </data>
+  <data name="ContribPromotion" xml:space="preserve">
+    <value>推廣</value>
+  </data>
+  <data name="ContribQuestion" xml:space="preserve">
+    <value>回答問題</value>
+  </data>
+  <data name="ContribResearch" xml:space="preserve">
+    <value>研究</value>
+  </data>
+  <data name="ContribReview" xml:space="preserve">
+    <value>審查 Pull Request</value>
+  </data>
+  <data name="ContribSecurity" xml:space="preserve">
+    <value>安全</value>
+  </data>
+  <data name="ContribTool" xml:space="preserve">
+    <value>工具</value>
+  </data>
+  <data name="ContribTranslation" xml:space="preserve">
+    <value>翻譯</value>
+  </data>
+  <data name="ContribTest" xml:space="preserve">
+    <value>測試</value>
+  </data>
+  <data name="ContribTutorial" xml:space="preserve">
+    <value>教學</value>
+  </data>
+  <data name="ContribTalk" xml:space="preserve">
+    <value>演講交流</value>
+  </data>
+  <data name="ContribUserTesting" xml:space="preserve">
+    <value>使用者測試</value>
+  </data>
+  <data name="ContribVideo" xml:space="preserve">
+    <value>影片</value>
+  </data>
 </root>

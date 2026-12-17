@@ -1,3 +1,4 @@
+using ClassIsland.Assets.Localization.Services.Automation;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -87,7 +88,7 @@ public class SimulateKeyCombinationAction(ILogger<SimulateKeyCombinationAction> 
         {
             NotificationProvider?.ShowNotification(new NotificationRequest
             {
-                MaskContent = NotificationContent.CreateTwoIconsMask("已完成模拟组合键", FluentIcons.IotAlertRegular, "")
+                MaskContent = NotificationContent.CreateTwoIconsMask(Localization.SysToolsNotifSimulateKeyCombo, FluentIcons.IotAlertRegular, "")
             });
         }
 

@@ -406,4 +406,7 @@
   <data name="TimeLineAdornerHideTip" xml:space="preserve">
     <value>Hide</value>
   </data>
+  <data name="ScheduleClassPositionFmt" xml:space="preserve">
+    <value>{0} Period {1}</value>
+  </data>
 </root>

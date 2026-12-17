@@ -1,3 +1,4 @@
+using ClassIsland.Assets.Localization.Services.Automation;
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -98,7 +99,7 @@ if ($device) {{
         {
             NotificationProvider?.ShowNotification(new NotificationRequest
             {
-                MaskContent = NotificationContent.CreateTwoIconsMask("已自动启用硬件设备", FluentIcons.IotAlertRegular, "")
+                MaskContent = NotificationContent.CreateTwoIconsMask(Localization.SysToolsNotifEnableDevice, FluentIcons.IotAlertRegular, "")
             });
         }
 

@@ -361,4 +361,208 @@
   <data name="ActionSetVolume" xml:space="preserve">
     <value>設定系統音量</value>
   </data>
+  <data name="TrayMenuEmptyItem" xml:space="preserve">
+    <value>（空）</value>
+  </data>
+  <data name="TrayMenuRunWorkflow" xml:space="preserve">
+    <value>執行工作流程</value>
+  </data>
+  <data name="SignalOwnerUnnamed" xml:space="preserve">
+    <value>（未命名）</value>
+  </data>
+  <data name="AdvShutdownStartProcessFailed" xml:space="preserve">
+    <value>無法啟動計時關機程序。</value>
+  </data>
+  <data name="AdvShutdownDurationHoursFmt" xml:space="preserve">
+    <value>{0}小時{1:00}分{2:00}秒</value>
+  </data>
+  <data name="AdvShutdownDurationMinutesFmt" xml:space="preserve">
+    <value>{0}分{1:00}秒</value>
+  </data>
+  <data name="AdvShutdownArmedCountdownFmt" xml:space="preserve">
+    <value>距離關機還有{0}</value>
+  </data>
+  <data name="AdvShutdownPromptCountdownFmt" xml:space="preserve">
+    <value>倒數計時剩餘{0}</value>
+  </data>
+  <data name="AdvShutdownArmedDesc" xml:space="preserve">
+    <value>即將關閉電腦。請及時儲存您的工作或選擇其他操作。</value>
+  </data>
+  <data name="AdvShutdownPromptDesc" xml:space="preserve">
+    <value>倒數計時結束前若未操作，將自動取消關機；點擊「已閱」確認按時關機。</value>
+  </data>
+  <data name="AdvShutdownFloatingSuffix" xml:space="preserve">
+    <value>  點此返回設定</value>
+  </data>
+  <data name="RunCmdFailedNeedAdminFmt" xml:space="preserve">
+    <value>命令執行失敗 (結束代碼: {0})。該命令需要系統管理員權限。</value>
+  </data>
+  <data name="RunCmdFailedFmt" xml:space="preserve">
+    <value>命令執行失敗 (結束代碼: {0})。</value>
+  </data>
+  <data name="RunCmdInterrupted" xml:space="preserve">
+    <value>命令執行被中斷。</value>
+  </data>
+  <data name="RunCmdStdoutFmt" xml:space="preserve">
+    <value>標準輸出：{0}</value>
+  </data>
+  <data name="RunCmdStderrFmt" xml:space="preserve">
+    <value>錯誤輸出：{0}</value>
+  </data>
+  <data name="RunCmdEmptyOutput" xml:space="preserve">
+    <value>(空)</value>
+  </data>
+  <data name="RunCmdAdminCanceled" xml:space="preserve">
+    <value>系統管理員權限請求已取消。</value>
+  </data>
+  <data name="RunCmdStartProcessFailed" xml:space="preserve">
+    <value>無法啟動程序。</value>
+  </data>
+  <data name="RunCmdOutputTruncated" xml:space="preserve">
+    <value>…（已截斷）</value>
+  </data>
+  <data name="SysToolsBrightnessRangeError" xml:space="preserve">
+    <value>亮度值必須在 0-100 之間</value>
+  </data>
+  <data name="SysToolsNotifBrightness" xml:space="preserve">
+    <value>已執行調整螢幕亮度操作</value>
+  </data>
+  <data name="SysToolsNotifBlackScreen" xml:space="preserve">
+    <value>已執行黑屏操作</value>
+  </data>
+  <data name="SysToolsNotifCancelShutdown" xml:space="preserve">
+    <value>已取消關機計畫</value>
+  </data>
+  <data name="SysToolsWallpaperNotFound" xml:space="preserve">
+    <value>指定的圖片檔案不存在</value>
+  </data>
+  <data name="SysToolsNotifChangeWallpaper" xml:space="preserve">
+    <value>已自動切換桌面桌布</value>
+  </data>
+  <data name="SysToolsWallpaperColorFormatError" xml:space="preserve">
+    <value>純色桌布顏色格式無效，請使用 #RRGGBB 或 R,G,B。</value>
+  </data>
+  <data name="SysToolsDisplaySwitchFailed" xml:space="preserve">
+    <value>無法啟動 DisplaySwitch.exe 程序</value>
+  </data>
+  <data name="SysToolsNotifCloneDisplay" xml:space="preserve">
+    <value>已執行複製螢幕操作</value>
+  </data>
+  <data name="SysToolsNotifExtendDisplay" xml:space="preserve">
+    <value>已執行延伸螢幕操作</value>
+  </data>
+  <data name="SysToolsNotifInternalDisplay" xml:space="preserve">
+    <value>已執行僅電腦螢幕操作</value>
+  </data>
+  <data name="SysToolsNotifExternalDisplay" xml:space="preserve">
+    <value>已執行僅第二螢幕操作</value>
+  </data>
+  <data name="SysToolsSourceFileNotFound" xml:space="preserve">
+    <value>來源檔案不存在</value>
+  </data>
+  <data name="SysToolsCopyFailedFmt" xml:space="preserve">
+    <value>複製失敗: {0}</value>
+  </data>
+  <data name="SysToolsFolderCopyWindowsOnly" xml:space="preserve">
+    <value>資料夾複製相依 robocopy，僅在 Windows 上可用。</value>
+  </data>
+  <data name="SysToolsSourceFolderNotFoundFmt" xml:space="preserve">
+    <value>來源資料夾不存在: {0}</value>
+  </data>
+  <data name="SysToolsRootFolderNotAllowed" xml:space="preserve">
+    <value>請選擇具體的來源資料夾，不能將磁碟或共用根目錄作為來源資料夾。</value>
+  </data>
+  <data name="SysToolsFolderOverlapNotAllowed" xml:space="preserve">
+    <value>目標資料夾不能與來源資料夾相同，也不能相互包含。</value>
+  </data>
+  <data name="SysToolsRobocopyFailedFmt" xml:space="preserve">
+    <value>robocopy 失敗，結束代碼: {0}</value>
+  </data>
+  <data name="SysToolsFileNotFound" xml:space="preserve">
+    <value>檔案不存在</value>
+  </data>
+  <data name="SysToolsDeleteFailedFmt" xml:space="preserve">
+    <value>刪除失敗: {0}</value>
+  </data>
+  <data name="SysToolsFolderDeleteWindowsOnly" xml:space="preserve">
+    <value>資料夾刪除相依 cmd rmdir，僅在 Windows 上可用。</value>
+  </data>
+  <data name="SysToolsFolderNotFoundFmt" xml:space="preserve">
+    <value>資料夾不存在: {0}</value>
+  </data>
+  <data name="SysToolsDeleteRootNotAllowed" xml:space="preserve">
+    <value>請選擇具體的資料夾，不能刪除磁碟或共用根目錄。</value>
+  </data>
+  <data name="SysToolsMoveFailedFmt" xml:space="preserve">
+    <value>移動失敗: {0}</value>
+  </data>
+  <data name="SysToolsFolderMoveWindowsOnly" xml:space="preserve">
+    <value>資料夾移動相依 robocopy，僅在 Windows 上可用。</value>
+  </data>
+  <data name="SysToolsRobocopyMoveFailedFmt" xml:space="preserve">
+    <value>robocopy 移動失敗，結束代碼: {0}</value>
+  </data>
+  <data name="SysToolsNotifDisableDevice" xml:space="preserve">
+    <value>已自動停用硬體裝置</value>
+  </data>
+  <data name="SysToolsNotifEnableDevice" xml:space="preserve">
+    <value>已自動啟用硬體裝置</value>
+  </data>
+  <data name="SysToolsImmediateRestartFailed" xml:space="preserve">
+    <value>執行立即重新啟動失敗</value>
+  </data>
+  <data name="SysToolsImmediateShutdownFailed" xml:space="preserve">
+    <value>執行立即關機失敗</value>
+  </data>
+  <data name="SysToolsNotifKillProcess" xml:space="preserve">
+    <value>已執行結束程序操作</value>
+  </data>
+  <data name="SysToolsNotifLockScreen" xml:space="preserve">
+    <value>已鎖定螢幕</value>
+  </data>
+  <data name="SysToolsScreenshotFilePrefix" xml:space="preserve">
+    <value>螢幕截圖</value>
+  </data>
+  <data name="SysToolsScreenshotFailed" xml:space="preserve">
+    <value>螢幕截圖失敗，目前平台可能不支援擷取畫面。</value>
+  </data>
+  <data name="SysToolsNotifScreenshot" xml:space="preserve">
+    <value>已自動執行螢幕截圖</value>
+  </data>
+  <data name="SysToolsSetVolumeFailed" xml:space="preserve">
+    <value>設定系統音量失敗，目前平台可能不支援。</value>
+  </data>
+  <data name="SysToolsNotifSetVolume" xml:space="preserve">
+    <value>已自動調整系統音量</value>
+  </data>
+  <data name="SysToolsNotifShowDesktop" xml:space="preserve">
+    <value>已執行顯示桌面操作</value>
+  </data>
+  <data name="SysToolsNotifShutdown" xml:space="preserve">
+    <value>已執行計時關機</value>
+  </data>
+  <data name="SysToolsNotifSimulateKeyboard" xml:space="preserve">
+    <value>已完成模擬鍵盤輸入</value>
+  </data>
+  <data name="SysToolsNotifSimulateKeyCombo" xml:space="preserve">
+    <value>已完成模擬快速鍵</value>
+  </data>
+  <data name="SysToolsNotifSimulateMouse" xml:space="preserve">
+    <value>已結束自動操作自動化</value>
+  </data>
+  <data name="SysToolsNotifSwitchAccent" xml:space="preserve">
+    <value>已切換系統強調色</value>
+  </data>
+  <data name="SysToolsNotifSwitchTheme" xml:space="preserve">
+    <value>已自動切換系統主題色</value>
+  </data>
+  <data name="SysToolsNotifTypeContent" xml:space="preserve">
+    <value>已自動鍵入內容</value>
+  </data>
+  <data name="SysToolsClipboardUnavailable" xml:space="preserve">
+    <value>目前執行環境沒有可用的桌面剪貼簿，無法鍵入內容。</value>
+  </data>
+  <data name="SysToolsNotifWindowOp" xml:space="preserve">
+    <value>已自動切換視窗樣式</value>
+  </data>
 </root>

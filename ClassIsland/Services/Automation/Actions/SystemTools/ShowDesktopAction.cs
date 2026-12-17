@@ -1,3 +1,4 @@
+using ClassIsland.Assets.Localization.Services.Automation;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
@@ -57,7 +58,7 @@ public class ShowDesktopAction(ILogger<ShowDesktopAction> logger) : ActionBase<S
             IAppHost.Host?.Services.GetServices<IHostedService>().OfType<SystemToolsNotificationProvider>()
                 .FirstOrDefault()?.ShowNotification(new NotificationRequest
                 {
-                    MaskContent = NotificationContent.CreateTwoIconsMask("已执行显示桌面操作", FluentIcons.IotAlertRegular, "")
+                    MaskContent = NotificationContent.CreateTwoIconsMask(Localization.SysToolsNotifShowDesktop, FluentIcons.IotAlertRegular, "")
                 });
 
         await base.OnInvoke();

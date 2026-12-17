@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
+using ClassIsland.Assets.Localization.Services.Automation;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Models.Automation.Triggers;
 
@@ -34,7 +35,7 @@ public class SignalCatalog(IAutomationService automationService) : ISignalCatalo
     {
         foreach (var workflow in AutomationService.Workflows)
         {
-            var owner = string.IsNullOrWhiteSpace(workflow.ActionSet.Name) ? "（未命名）" : workflow.ActionSet.Name;
+            var owner = string.IsNullOrWhiteSpace(workflow.ActionSet.Name) ? Localization.SignalOwnerUnnamed : workflow.ActionSet.Name;
             foreach (var trigger in workflow.Triggers.Where(x => x.Id == TriggerId))
             {
                 if (Resolve(trigger.Settings) is { } s)

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
+using ClassIsland.Assets.Localization.Services.App;
 using ClassIsland.Controls.NotificationProviders;
 using ClassIsland.Core;
 using ClassIsland.Core.Abstractions.Services;
@@ -36,7 +37,7 @@ public class ClassNotificationProvider : NotificationProviderBase<ClassNotificat
     private string FormatTeacher(Subject subject)
     {
         var name = subject.GetFirstName();
-        return string.IsNullOrWhiteSpace(name) ? string.Empty : $"由{name}老师任教";
+        return string.IsNullOrWhiteSpace(name) ? string.Empty : string.Format(Localization.ClassNotifTeacherFmt, name);
     }
 
     private string GetNextClassLocation()
@@ -50,7 +51,7 @@ public class ClassNotificationProvider : NotificationProviderBase<ClassNotificat
     private string GetNextClassSpeechContent(IClassNotificationSettings settingsSource)
     {
         var subject = LessonsService.NextClassSubject;
-        var parts = new List<string> { $"下节课是：{subject.Name}" };
+        var parts = new List<string> { string.Format(Localization.ClassNotifNextSubjectFmt, subject.Name) };
         if (settingsSource.ShowTeacherName)
         {
             var teacher = FormatTeacher(subject);
@@ -60,12 +61,12 @@ public class ClassNotificationProvider : NotificationProviderBase<ClassNotificat
         if (settingsSource.ShowClassTime)
         {
             var timeLayoutItem = LessonsService.NextClassTimeLayoutItem;
-            parts.Add($"上课时间为{timeLayoutItem.StartTime:hh\\:mm}至{timeLayoutItem.EndTime:hh\\:mm}");
+            parts.Add(string.Format(Localization.ClassNotifClassTimeFmt, $"{timeLayoutItem.StartTime:hh\\:mm}", $"{timeLayoutItem.EndTime:hh\\:mm}"));
         }
         var location = GetNextClassLocation();
         if (settingsSource.ShowLocation && !string.IsNullOrWhiteSpace(location))
-            parts.Add($"上课地点为{location}");
-        return $"{string.Join("，", parts)}。";
+            parts.Add(string.Format(Localization.ClassNotifLocationFmt, location));
+        return string.Format(Localization.ClassNotifSpeechSentenceFmt, string.Join(Localization.ClassNotifSpeechJoinSep, parts));
     }
 
     private NotificationRequest? _onClassNotificationRequest;
@@ -167,7 +168,7 @@ public class ClassNotificationProvider : NotificationProviderBase<ClassNotificat
             MaskContent = NotificationContent.CreateTwoIconsMask(mask, rightIcon: LessonsService.NextClassSubject.Icon, factory:
                 x =>
                 {
-                    x.SpeechContent = $"距上课还剩{TimeSpanFormatHelper.Format(deltaTime)}。";
+                    x.SpeechContent = string.Format(Localization.ClassNotifPrepareCountdownSpeechFmt, TimeSpanFormatHelper.Format(deltaTime));
                     x.Duration = TimeSpan.FromSeconds(3);
                     x.IsSpeechEnabled = Settings.IsSpeechEnabledOnClassPreparing;
                 }),
@@ -261,7 +262,7 @@ public class ClassNotificationProvider : NotificationProviderBase<ClassNotificat
             })
             {
                 Duration = showOverlayText ? TimeSpan.FromSeconds(20) : TimeSpan.FromSeconds(10),
-                SpeechContent = $"本节{LessonsService.CurrentTimeLayoutItem.BreakNameText}常{TimeSpanFormatHelper.Format(LessonsService.CurrentTimeLayoutItem.Last)}，{GetNextClassSpeechContent(settingsSource)}{overlayText}",
+                SpeechContent = string.Format(Localization.ClassNotifBreakDurationSpeechFmt, LessonsService.CurrentTimeLayoutItem.BreakNameText, TimeSpanFormatHelper.Format(LessonsService.CurrentTimeLayoutItem.Last), GetNextClassSpeechContent(settingsSource), overlayText),
                 IsSpeechEnabled = Settings.IsSpeechEnabledOnClassOff
             }
         });

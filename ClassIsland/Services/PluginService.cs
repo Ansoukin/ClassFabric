@@ -16,6 +16,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using System;
+using ClassIsland.Assets.Localization.Services.Plugins;
 using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
@@ -104,7 +105,7 @@ public class PluginService : IPluginService
                 if (string.IsNullOrWhiteSpace(manifest.Id) || manifest.Id.Contains('/') ||
                     manifest.Id.Contains('\\') || manifest.Id.Contains(".."))
                 {
-                    throw new InvalidOperationException($"插件清单 Id 不合法：\"{manifest.Id}\"，已拒绝安装。");
+                    throw new InvalidOperationException(string.Format(Localization.PluginInvalidManifestIdFmt, manifest.Id));
                 }
                 var targetPath = Path.Combine(PluginsRootPath, manifest.Id);
                 Console.Write($"正在处理插件安装: {manifest.Name}({manifest.Id},{manifest.Version})...");

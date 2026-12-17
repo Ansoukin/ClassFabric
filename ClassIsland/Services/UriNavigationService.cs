@@ -5,6 +5,7 @@ using System.Windows;
 using Avalonia;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
+using ClassIsland.Assets.Localization.Services.App;
 using ClassIsland.Core;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Controls;
@@ -31,7 +32,7 @@ public class UriNavigationService : IUriNavigationService
 
     private UriNavigationNode NavigationHandlers { get; } = new("")
     {
-        NavigatedAction = _ => throw new KeyNotFoundException("找不到要导航的目标。")
+        NavigatedAction = _ => throw new KeyNotFoundException(Localization.UriNavTargetNotFound)
     };
 
     public void HandleNavigation(string domain, string path, Action<UriNavigationEventArgs> onNavigated)
@@ -89,7 +90,7 @@ public class UriNavigationService : IUriNavigationService
             {
                 exc = ex;
                 Logger.LogError(ex, "无法导航到 {}", uri);
-                _ = CommonTaskDialogs.ShowDialog("导航失败", $"无法导航到 {uri}：{ex.Message}");
+                _ = CommonTaskDialogs.ShowDialog(Localization.UriNavFailedTitle, string.Format(Localization.UriNavFailedBodyFmt, uri, ex.Message));
             }
         });
         exception = exc;

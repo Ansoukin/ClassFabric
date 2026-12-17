@@ -4,6 +4,7 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using ClassIsland.Assets.Localization.Services.App;
 using ClassIsland.Core.Converters;
 using ClassIsland.Shared;
 using ClassIsland.Shared.Helpers;
@@ -40,7 +41,7 @@ public class WebRequestHelper(Uri? baseUri = null, bool phainon = false)
         cancellationToken ??= CancellationToken.None;
         if (retries > MaxRetries)
         {
-            throw new InvalidOperationException("重试次数超过规定最大重试次数。");
+            throw new InvalidOperationException(Localization.WebRequestMaxRetriesExceeded);
         }
         logger?.LogTrace("Json GET: {}", uri);
         var retryTime = TimeSpan.FromSeconds(1);
@@ -58,7 +59,7 @@ public class WebRequestHelper(Uri? baseUri = null, bool phainon = false)
                     var valid = DetachedSignatureProcessor.VerifyDetachedSignature(data, sign, publicKey);
                     if (!valid)
                     {
-                        throw new GeneralSecurityException("数据签名校验失败。");
+                        throw new GeneralSecurityException(Localization.WebRequestSignatureVerifyFailed);
                     }
                 }
 
@@ -88,7 +89,7 @@ public class WebRequestHelper(Uri? baseUri = null, bool phainon = false)
             }
         }
 
-        throw new Exception($"在 {retries} 次重试后无法完成对 {uri} 的GET请求：{innerException?.Message}", innerException);
+        throw new Exception(string.Format(Localization.WebRequestGetFailedFmt, retries, uri, innerException?.Message), innerException);
     }
 
     public async Task<T> SaveJson<T>(Uri uri, string path, int retries = 3, CancellationToken? cancellationToken = null,

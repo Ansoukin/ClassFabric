@@ -1,3 +1,4 @@
+using ClassIsland.Assets.Localization.Services.Automation;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
@@ -47,7 +48,7 @@ public class SwitchThemeAction(ILogger<SwitchThemeAction> logger) : ActionBase<T
         {
             NotificationProvider?.ShowNotification(new NotificationRequest
             {
-                MaskContent = NotificationContent.CreateTwoIconsMask("已自动切换系统主题色", FluentIcons.IotAlertRegular, "")
+                MaskContent = NotificationContent.CreateTwoIconsMask(Localization.SysToolsNotifSwitchTheme, FluentIcons.IotAlertRegular, "")
             });
         }
     }

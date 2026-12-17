@@ -1,3 +1,4 @@
+using ClassIsland.Assets.Localization.Services.Automation;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
@@ -102,7 +103,7 @@ public class TypeContentAction(ILogger<TypeContentAction> logger) : ActionBase<T
         if (Settings.NotifyOnExecute)
             NotificationProvider?.ShowNotification(new NotificationRequest
             {
-                MaskContent = NotificationContent.CreateTwoIconsMask("已自动键入内容", FluentIcons.IotAlertRegular, "")
+                MaskContent = NotificationContent.CreateTwoIconsMask(Localization.SysToolsNotifTypeContent, FluentIcons.IotAlertRegular, "")
             });
 
 
@@ -122,6 +123,6 @@ public class TypeContentAction(ILogger<TypeContentAction> logger) : ActionBase<T
             return;
         }
 
-        throw new InvalidOperationException("当前运行环境没有可用的桌面剪贴板，无法键入内容。");
+        throw new InvalidOperationException(Localization.SysToolsClipboardUnavailable);
     }
 }

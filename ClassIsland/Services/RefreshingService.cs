@@ -1,5 +1,6 @@
 using System;
 using System.Threading.Tasks;
+using ClassIsland.Assets.Localization.Services.App;
 using ClassIsland.Core;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Platforms.Abstraction;
@@ -13,14 +14,13 @@ namespace ClassIsland.Services;
 
 public class RefreshingService(SettingsService settingsService, IExactTimeService exactTimeService) : IRefreshingService
 {
-    public const string DefaultOnboardingToastTitle = "欢迎使用 ClassFabric (/≧▽≦)/";
+    public static string DefaultOnboardingToastTitle => Localization.RefreshingOnboardingTitle;
 
-    public const string DefaultOnboardingToastBody =
-        "屏幕上的课表是由本大屏课表软件 ClassFabric 显示的。ClassFabric 能一目了然地显示各种信息，并支持高度自定义。要了解如何使用 ClassFabric 吗？";
+    public static string DefaultOnboardingToastBody => Localization.RefreshingOnboardingBody;
 
-    public const string DefaultRefreshingToastTitle = "翻新 ClassFabric";
+    public static string DefaultRefreshingToastTitle => Localization.RefreshingToastTitle;
 
-    public const string DefaultRefreshingToastBody = "ClassFabric 似乎已经有一个长假没有启动了，部分设置可能已经过期。要跟随欢迎向导重新设置如学期开始时间等设置吗？";
+    public static string DefaultRefreshingToastBody => Localization.RefreshingToastBody;
     
     public SettingsService SettingsService { get; } = settingsService;
     public IExactTimeService ExactTimeService { get; } = exactTimeService;
@@ -66,8 +66,8 @@ public class RefreshingService(SettingsService settingsService, IExactTimeServic
             Body = DefaultRefreshingToastBody,
             Buttons =
             {
-                ["暂时不用"] = () => { },
-                ["立即翻新"] = async void () => await BeginRefresh(),
+                [Localization.RefreshingToastLaterBtn] = () => { },
+                [Localization.RefreshingToastNowBtn] = async void () => await BeginRefresh(),
             }
         });
     }
@@ -80,15 +80,15 @@ public class RefreshingService(SettingsService settingsService, IExactTimeServic
             Content = SettingsService.Settings.OnboardingToastBody,
             Buttons =
             [
-                new FATaskDialogButton("退出并不再显示", 0),
-                new FATaskDialogButton("以后再说", 1),
-                new FATaskDialogButton("好",2)
+                new FATaskDialogButton(Localization.RefreshingOnboardingExitBtn, 0),
+                new FATaskDialogButton(Localization.RefreshingOnboardingLaterBtn, 1),
+                new FATaskDialogButton(Localization.RefreshingOnboardingOkBtn,2)
                 {
                     IsDefault = true
                 },
             ],
             XamlRoot = AppBase.Current.GetRootWindow(),
-            Title = "欢迎使用 ClassFabric"
+            Title = Localization.RefreshingOnboardingDialogTitle
         }.ShowAsync();
         if (Equals(r, 0))
         {

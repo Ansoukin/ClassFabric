@@ -24,6 +24,7 @@ using ClassIsland.Core.Abstractions.Services.Management;
 using ClassIsland.Core.Abstractions.Services.Metadata;
 using ClassIsland.Core.Abstractions.Services.SpeechService;
 using ClassIsland.Core.Controls.Ruleset;
+using ClassIsland.Core.Attributes;
 using ClassIsland.Core.Enums.Profile;
 using ClassIsland.Core.Extensions.Registry;
 using ClassIsland.Core.Helpers;
@@ -211,6 +212,7 @@ public partial class App
         services.AddMainViewPage<TodayMainViewPage>();
         services.AddMainViewPage<WeekMainViewPage>();
         services.AddMainViewPage<MoreMainViewPage>();
+        LocalizeRegisteredMainViewPages(services);
         // 设置页面分组
         services.AddSettingsPageGroup("classisland.general", "\uef27", Assets.Localization.SettingsPage.Localization.GroupGeneral);
         services.AddSettingsPageGroup("classisland.mainwindow", "\uec85", Assets.Localization.SettingsPage.Localization.GroupMainWindow);
@@ -311,6 +313,7 @@ public partial class App
         services.AddNotificationProvider<ManagementNotificationProvider>();
         services.AddNotificationProvider<ActionNotificationProvider>();
         services.AddNotificationProvider<SystemToolsNotificationProvider>();
+        LocalizeRegisteredNotificationProviders();
         // // Transients
         // services.AddTransient<ExcelImportWindow>();
         // services.AddTransient<WallpaperPreviewWindow>();
@@ -656,21 +659,22 @@ public partial class App
         }
         services.AddSpeechProvider<EdgeTtsService, EdgeTtsSpeechServiceSettingsControl>();
         services.AddSpeechProvider<GptSoVitsService, GptSovitsSpeechServiceSettingsControl>();
+        LocalizeRegisteredSpeechAndAuthProviders();
         // 天气图标模板
-        services.AddWeatherIconTemplate("classisland.weatherIcons.lucide", "Lucide（默认）", (this.FindResource("LucideWeatherIconTemplate") as IDataTemplate)!);
+        services.AddWeatherIconTemplate("classisland.weatherIcons.lucide", Assets.Localization.Services.App.Localization.WeatherIconTemplateLucideDefault, (this.FindResource("LucideWeatherIconTemplate") as IDataTemplate)!);
         services.AddWeatherIconTemplate("classisland.weatherIcons.fluentDesign", "Fluent Design", (this.FindResource("FluentDesignWeatherIconTemplate") as IDataTemplate)!);
         services.AddWeatherIconTemplate("classisland.weatherIcons.sfSymbols", "SF Symbols", (this.FindResource("SFSymbolsWeatherIconTemplate") as IDataTemplate)!);
-        services.AddWeatherIconTemplate("classisland.weatherIcons.simpleText", "纯文本", (this.FindResource("SimpleTextWeatherIconTemplate") as IDataTemplate)!);
+        services.AddWeatherIconTemplate("classisland.weatherIcons.simpleText", Assets.Localization.Services.App.Localization.WeatherIconTemplateSimpleText, (this.FindResource("SimpleTextWeatherIconTemplate") as IDataTemplate)!);
     }
 
     private void RegisterProfileTransfers(IServiceCollection services)
     {
         // 档案迁移提供方
-        services.AddProfileTransferProvider<CsesImportProvider>("classisland.profileTransfer.import.cses", "从 CSES 导入", ProfileTransferProviderType.Import, "\ue6cb");
-        services.AddProfileTransferProvider<ClassIsland1ImportProvider>("classisland.profileTransfer.import.legacyV1", "从 ClassIsland 1.x 导入", ProfileTransferProviderType.Import, "bitmap(avares://ClassIsland/Assets/AppLogo.png)");
-        services.AddProfileTransferProvider<ClassWidgets1ImportProvider>("classisland.profileTransfer.import.classWidgets", "从 Class Widgets 1.2 导入", ProfileTransferProviderType.Import);
-        services.AddProfileTransferProvider<ClassWidgets2ImportProvider>("classisland.profileTransfer.import.classWidgets2", "从 Class Widgets 2 导入", ProfileTransferProviderType.Import);
-        services.AddProfileTransferProvider("classisland.profileTransfer.export.cses", "导出到 CSES", ProfileTransferProviderType.Export, CsesExportHelper.CsesExportHandler, "\ue6cb");
+        services.AddProfileTransferProvider<CsesImportProvider>("classisland.profileTransfer.import.cses", Assets.Localization.Services.ProfileTransfer.Localization.ProviderImportCses, ProfileTransferProviderType.Import, "\ue6cb");
+        services.AddProfileTransferProvider<ClassIsland1ImportProvider>("classisland.profileTransfer.import.legacyV1", Assets.Localization.Services.ProfileTransfer.Localization.ProviderImportLegacyV1, ProfileTransferProviderType.Import, "bitmap(avares://ClassIsland/Assets/AppLogo.png)");
+        services.AddProfileTransferProvider<ClassWidgets1ImportProvider>("classisland.profileTransfer.import.classWidgets", Assets.Localization.Services.ProfileTransfer.Localization.ProviderImportClassWidgets1, ProfileTransferProviderType.Import);
+        services.AddProfileTransferProvider<ClassWidgets2ImportProvider>("classisland.profileTransfer.import.classWidgets2", Assets.Localization.Services.ProfileTransfer.Localization.ProviderImportClassWidgets2, ProfileTransferProviderType.Import);
+        services.AddProfileTransferProvider("classisland.profileTransfer.export.cses", Assets.Localization.Services.ProfileTransfer.Localization.ProviderExportCses, ProfileTransferProviderType.Export, CsesExportHelper.CsesExportHandler, "\ue6cb");
     }
 
     private void RegisterThemes(IServiceCollection services)
@@ -679,8 +683,8 @@ public partial class App
         services.AddXamlTheme(new Uri("avares://ClassIsland/XamlThemes/ClassicTheme/Styles.axaml"), new ThemeManifest()
         {
             Id = "classisland.classic",
-            Name = "经典",
-            Description = "ClassFabric 的经典外观。",
+            Name = Assets.Localization.Services.App.Localization.ThemeClassicName,
+            Description = Assets.Localization.Services.App.Localization.ThemeClassicDesc,
             Banner = "avares://ClassIsland/Assets/XamlThemePreviews/ClassIsland.classic.png",
             Author = "ClassFabric",
             Url = "https://github.com/ClassIsland/ClassIsland"
@@ -689,7 +693,7 @@ public partial class App
         {
             Id = "classisland.fluent",
             Name = "Fluent",
-            Description = "焕然一新的 ClassFabric 外观。",
+            Description = Assets.Localization.Services.App.Localization.ThemeFluentDesc,
             Banner = "avares://ClassIsland/Assets/XamlThemePreviews/ClassIsland.fluent.png",
             Author = "ClassFabric",
             Url = "https://github.com/ClassIsland/ClassIsland",
@@ -699,7 +703,7 @@ public partial class App
         {
             Id = "classisland.rectangles",
             Name = "Rectangles",
-            Description = "一次大胆的尝试",
+            Description = Assets.Localization.Services.App.Localization.ThemeRectanglesDesc,
             Banner = "avares://ClassIsland/Assets/XamlThemePreviews/ClassIsland.rectangles.png",
             Author = "ClassFabric",
             Url = "https://github.com/ClassIsland/ClassIsland",
@@ -711,9 +715,8 @@ public partial class App
         services.AddXamlTheme(new Uri("avares://ClassIsland/XamlThemes/PixelFlowTheme/Styles.axaml"), new ThemeManifest()
         {
             Id = "gordon.ultracode",
-            Name = "像素流动",
-            Description = "仿 Claude Code UltraCode 的像素流动动画，替换提醒的遮罩层与正文层背景。"
-                          + "配色跟随应用主题色，倒计时以彩带长度表示剩余时间。",
+            Name = Assets.Localization.Services.App.Localization.ThemePixelFlowName,
+            Description = Assets.Localization.Services.App.Localization.ThemePixelFlowDesc,
             Author = "GordonYoung",
             Version = "1.1.0.0",
             Url = "https://github.com/Gordonynh/PixelFlow",
@@ -736,9 +739,105 @@ public partial class App
             services.AddTutorialGroupByUri(ResolveLocalizedTutorialUri("classisland.getStarted"));
         }
         // 提醒效果
-        services.AddNotificationEffect("classisland.ripple", "波纹", RippleEffect.Create);
-        services.AddNotificationEffect("classisland.confetti", "下彩带", ConfettiEffect.Create);
-        services.AddNotificationEffect("classisland.starFountain", "星星喷泉", StarFountainEffect.Create);
+        services.AddNotificationEffect("classisland.ripple", Assets.Localization.Services.App.Localization.NotificationEffectRipple, RippleEffect.Create);
+        services.AddNotificationEffect("classisland.confetti", Assets.Localization.Services.App.Localization.NotificationEffectConfetti, ConfettiEffect.Create);
+        services.AddNotificationEffect("classisland.starFountain", Assets.Localization.Services.App.Localization.NotificationEffectStarFountain, StarFountainEffect.Create);
+    }
+
+    private static void LocalizeRegisteredMainViewPages(IServiceCollection services)
+    {
+        foreach (var descriptor in services)
+        {
+            if (descriptor.ServiceType != typeof(MainViewPageInfo) ||
+                descriptor.ImplementationInstance is not MainViewPageInfo info)
+            {
+                continue;
+            }
+
+            var localized = info.Id switch
+            {
+                "classisland.today" => Assets.Localization.Views.MainView.Localization.MainViewPageToday,
+                "classisland.week" => Assets.Localization.Views.MainView.Localization.MainViewPageWeek,
+                "classisland.more" => Assets.Localization.Views.MainView.Localization.MainViewPageMore,
+                _ => null
+            };
+            if (!string.IsNullOrEmpty(localized))
+            {
+                info.Name = localized;
+            }
+        }
+    }
+
+    private static void LocalizeRegisteredNotificationProviders()
+    {
+        foreach (var provider in NotificationProviderRegistryService.RegisteredProviders)
+        {
+            var (name, desc) = provider.Guid.ToString().ToUpperInvariant() switch
+            {
+                "08F0D9C3-C770-4093-A3D0-02F3D90C24BC" => (
+                    Assets.Localization.Services.App.Localization.NotifProviderClassName,
+                    Assets.Localization.Services.App.Localization.NotifProviderClassDesc),
+                "8FBC3A26-6D20-44DD-B895-B9411E3DDC51" => (
+                    Assets.Localization.Services.App.Localization.NotifProviderAfterSchoolName,
+                    Assets.Localization.Services.App.Localization.NotifProviderAfterSchoolDesc),
+                "7625DE96-38AA-4B71-B478-3F156DD9458D" => (
+                    Assets.Localization.Services.App.Localization.NotifProviderWeatherName,
+                    Assets.Localization.Services.App.Localization.NotifProviderWeatherDesc),
+                "0117FB4F-5374-434A-97FB-4F5374634A07" => (
+                    Assets.Localization.Services.App.Localization.NotifProviderManagementName,
+                    Assets.Localization.Services.App.Localization.NotifProviderManagementDesc),
+                "4B12F124-8585-43C7-AFC5-7BBB7CBE60D6" => (
+                    Assets.Localization.Services.App.Localization.NotifProviderActionName,
+                    Assets.Localization.Services.App.Localization.NotifProviderActionDesc),
+                "7E9A3D5C-1B8F-4E2A-9C6D-0F5E8B1A4D7C" => (
+                    Assets.Localization.Services.App.Localization.NotifProviderSystemToolsName,
+                    Assets.Localization.Services.App.Localization.NotifProviderSystemToolsDesc),
+                _ => ((string?)null, (string?)null)
+            };
+            if (!string.IsNullOrEmpty(name)) provider.Name = name;
+            if (!string.IsNullOrEmpty(desc)) provider.Description = desc;
+
+            foreach (var ch in provider.RegisteredChannels)
+            {
+                var (chName, chDesc) = ch.Guid.ToString().ToUpperInvariant() switch
+                {
+                    "CDDFE7FF-B904-4C73-B458-82793B2F66E9" => (
+                        Assets.Localization.Services.App.Localization.NotifChannelPrepareOnClassName,
+                        Assets.Localization.Services.App.Localization.NotifChannelPrepareOnClassDesc),
+                    "AFF5B9A4-037C-4A71-8563-C9EA87DDA75C" => (
+                        Assets.Localization.Services.App.Localization.NotifChannelOnClassName,
+                        Assets.Localization.Services.App.Localization.NotifChannelOnClassDesc),
+                    "77C9F3FB-0A2A-4B22-BDDF-3C333462B2F9" => (
+                        Assets.Localization.Services.App.Localization.NotifChannelOnBreakingName,
+                        Assets.Localization.Services.App.Localization.NotifChannelOnBreakingDesc),
+                    "6F8C2B4A-9D1E-5F3B-8A7C-1E4D9F6B3A8C" => (
+                        (string?)null,
+                        Assets.Localization.Services.App.Localization.NotifChannelSystemToolsDesc),
+                    _ => ((string?)null, (string?)null)
+                };
+                if (!string.IsNullOrEmpty(chName)) ch.Name = chName;
+                if (!string.IsNullOrEmpty(chDesc)) ch.Description = chDesc;
+            }
+        }
+    }
+
+    private static void LocalizeRegisteredSpeechAndAuthProviders()
+    {
+        foreach (var speech in SpeechProviderRegistryService.RegisteredProviders)
+        {
+            if (speech.Id == "classisland.speech.system")
+            {
+                speech.Name = Assets.Localization.Services.App.Localization.SpeechProviderSystemTtsName;
+            }
+        }
+
+        foreach (var auth in AuthorizeProviderRegistryService.RegisteredAuthorizeProviders)
+        {
+            if (auth.Id == "classisland.authProviders.password")
+            {
+                auth.Name = Assets.Localization.Services.App.Localization.AuthProviderPasswordName;
+            }
+        }
     }
 
     private void RegisterPluginsOnStartup(HostBuilderContext context, IServiceCollection services)

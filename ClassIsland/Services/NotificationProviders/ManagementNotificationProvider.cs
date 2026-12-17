@@ -1,4 +1,5 @@
 using System;
+using ClassIsland.Assets.Localization.Services.App;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Abstractions.Services.Management;
 using ClassIsland.Core.Abstractions.Services.NotificationProviders;
@@ -58,7 +59,7 @@ public class ManagementNotificationProvider : NotificationProviderBase
 
         var repeatCounts = Math.Max(1, payload.RepeatCounts);
         var durationSeconds = payload.DurationSeconds <= 0 ? 5 : payload.DurationSeconds;
-        var maskText = string.IsNullOrWhiteSpace(payload.MessageMask) ? "集控通知" : payload.MessageMask;
+        var maskText = string.IsNullOrWhiteSpace(payload.MessageMask) ? Localization.ManagementNotifDefaultMask : payload.MessageMask;
         var messageContent = string.IsNullOrWhiteSpace(payload.MessageContent) ? "" : payload.MessageContent;
 
         Logger.LogInformation("接受集控消息：{} {}", payload.MessageMask, payload.MessageContent);

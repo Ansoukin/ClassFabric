@@ -2,6 +2,7 @@ using Org.BouncyCastle.Bcpg.OpenPgp;
 using Org.BouncyCastle.Bcpg;
 using System.IO;
 using System;
+using ClassIsland.Assets.Localization.Services.App;
 using PgpCore;
 using System.Text;
 
@@ -53,7 +54,7 @@ public static class DetachedSignatureProcessor
 
             if (pgpObj is not PgpSignatureList sigList)
             {
-                throw new PgpException("签名文件格式不正确。");
+                throw new PgpException(Localization.SignatureInvalidFormatError);
             }
 
             var sig = sigList[0];
@@ -61,7 +62,7 @@ public static class DetachedSignatureProcessor
 
             if (key == null)
             {
-                throw new PgpException("无法找到匹配的公钥。");
+                throw new PgpException(Localization.SignaturePublicKeyNotFound);
             }
 
             sig.InitVerify(key);

@@ -1,3 +1,4 @@
+using ClassIsland.Assets.Localization.Services.Automation;
 using System;
 using System.Diagnostics;
 using System.Linq;
@@ -71,7 +72,7 @@ public class ShutdownAction(ILogger<ShutdownAction> logger) : ActionBase<Shutdow
             IAppHost.Host?.Services.GetServices<IHostedService>().OfType<SystemToolsNotificationProvider>()
                 .FirstOrDefault()?.ShowNotification(new NotificationRequest
                 {
-                    MaskContent = NotificationContent.CreateTwoIconsMask("已执行计时关机", FluentIcons.IotAlertRegular, "")
+                    MaskContent = NotificationContent.CreateTwoIconsMask(Localization.SysToolsNotifShutdown, FluentIcons.IotAlertRegular, "")
                 });
 
         await base.OnInvoke();

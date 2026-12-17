@@ -333,4 +333,94 @@
   <data name="ErrorImportCsesFailed" xml:space="preserve">
     <value>無法匯入 CSES 課表</value>
   </data>
+  <data name="ProviderImportCses" xml:space="preserve">
+    <value>從 CSES 匯入</value>
+  </data>
+  <data name="ProviderImportLegacyV1" xml:space="preserve">
+    <value>從 ClassIsland 1.x 匯入</value>
+  </data>
+  <data name="ProviderImportClassWidgets1" xml:space="preserve">
+    <value>從 Class Widgets 1.2 匯入</value>
+  </data>
+  <data name="ProviderImportClassWidgets2" xml:space="preserve">
+    <value>從 Class Widgets 2 匯入</value>
+  </data>
+  <data name="ProviderExportCses" xml:space="preserve">
+    <value>匯出至 CSES</value>
+  </data>
+  <data name="CsesWarnNonWeeklyFmt" xml:space="preserve">
+    <value>課程表 {0}：無法匯出非每週啟用的課表。</value>
+  </data>
+  <data name="CsesWarnMultiWeekFmt" xml:space="preserve">
+    <value>課程表 {0}：無法匯出包含 2 週以上輪替的課表。</value>
+  </data>
+  <data name="CsesWarnDateLimitedFmt" xml:space="preserve">
+    <value>課程表 {0}：無法匯出限制啟用日期範圍的課表。</value>
+  </data>
+  <data name="CsesWarnInvalidTimeLayoutFmt" xml:space="preserve">
+    <value>課程表 {0}：無法匯出使用無效時間表的課表。</value>
+  </data>
+  <data name="CsesWarnNotDefaultEnabledFmt" xml:space="preserve">
+    <value>課程表 {0}：無法匯出非預設啟用的課表。</value>
+  </data>
+  <data name="CsesExportCompatWarningTitle" xml:space="preserve">
+    <value>相容性警告</value>
+  </data>
+  <data name="CsesExportCompatWarningIntro" xml:space="preserve">
+    <value>以下課表無法匯出至 CSES 格式：</value>
+  </data>
+  <data name="CsesExportCompatWarningQuestion" xml:space="preserve">
+    <value>是否繼續匯出？</value>
+  </data>
+  <data name="CsesExportContinueButton" xml:space="preserve">
+    <value>繼續</value>
+  </data>
+  <data name="CsesExportFileTypeName" xml:space="preserve">
+    <value>CSES 課表檔案</value>
+  </data>
+  <data name="CsesExportCannotOpenFile" xml:space="preserve">
+    <value>無法開啟所選 CSES 檔案。</value>
+  </data>
+  <data name="CsesExportSuccessToastFmt" xml:space="preserve">
+    <value>成功匯出至 {0}。</value>
+  </data>
+  <data name="CsesExportFailedToast" xml:space="preserve">
+    <value>無法匯出至 CSES 課表</value>
+  </data>
+  <data name="CwOddWeek" xml:space="preserve">
+    <value>單週</value>
+  </data>
+  <data name="CwEvenWeek" xml:space="preserve">
+    <value>雙週</value>
+  </data>
+  <data name="CwOddWeekSuffix" xml:space="preserve">
+    <value>（單週）</value>
+  </data>
+  <data name="CwEvenWeekSuffix" xml:space="preserve">
+    <value>（雙週）</value>
+  </data>
+  <data name="CwDayDefault" xml:space="preserve">
+    <value>預設</value>
+  </data>
+  <data name="CwDaySun" xml:space="preserve">
+    <value>週日</value>
+  </data>
+  <data name="CwDayMon" xml:space="preserve">
+    <value>週一</value>
+  </data>
+  <data name="CwDayTue" xml:space="preserve">
+    <value>週二</value>
+  </data>
+  <data name="CwDayWed" xml:space="preserve">
+    <value>週三</value>
+  </data>
+  <data name="CwDayThu" xml:space="preserve">
+    <value>週四</value>
+  </data>
+  <data name="CwDayFri" xml:space="preserve">
+    <value>週五</value>
+  </data>
+  <data name="CwDaySat" xml:space="preserve">
+    <value>週六</value>
+  </data>
 </root>

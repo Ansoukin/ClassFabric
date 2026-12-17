@@ -1,4 +1,5 @@
 using System;
+using ClassIsland.Assets.Localization.Services.App;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
@@ -265,7 +266,7 @@ public class DiagnosticService(SettingsService settingsService, FileFolderServic
 
         DisableCorruptPlugins(plugins);
         var pluginsWarning = Environment.NewLine + Environment.NewLine +
-                             "此问题可能由以下插件引起，请在向 ClassFabric 开发者反馈问题前先向以下插件的开发者反馈此问题：" + Environment.NewLine
+                             Localization.DiagnosticPluginCauseHint + Environment.NewLine
                              + string.Join(Environment.NewLine,
                                  plugins.Select(x => $"- {x.Manifest.Name} [{x.Manifest.Id}]"));
         var message = $"""

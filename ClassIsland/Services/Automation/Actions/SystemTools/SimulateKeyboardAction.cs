@@ -1,3 +1,4 @@
+using ClassIsland.Assets.Localization.Services.Automation;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -112,7 +113,7 @@ public class SimulateKeyboardAction(ILogger<SimulateKeyboardAction> logger) : Ac
         if (Settings.NotifyOnExecute)
             NotificationProvider?.ShowNotification(new NotificationRequest
             {
-                MaskContent = NotificationContent.CreateTwoIconsMask("已完成模拟键盘输入", FluentIcons.IotAlertRegular, "")
+                MaskContent = NotificationContent.CreateTwoIconsMask(Localization.SysToolsNotifSimulateKeyboard, FluentIcons.IotAlertRegular, "")
             });
 
 

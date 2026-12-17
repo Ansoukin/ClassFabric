@@ -1,3 +1,4 @@
+using ClassIsland.Assets.Localization.Services.Automation;
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -36,7 +37,7 @@ public class DeleteAction(ILogger<DeleteAction> logger) : ActionBase<DeleteSetti
                 if (!File.Exists(targetPath))
                 {
                     _logger.LogError("文件不存在: {Path}", targetPath);
-                    throw new FileNotFoundException("文件不存在", targetPath);
+                    throw new FileNotFoundException(Localization.SysToolsFileNotFound, targetPath);
                 }
 
                 try
@@ -46,7 +47,7 @@ public class DeleteAction(ILogger<DeleteAction> logger) : ActionBase<DeleteSetti
                 catch (Exception ex)
                 {
                     _logger.LogError(ex, "文件删除失败");
-                    throw new Exception($"删除失败: {ex}");
+                    throw new Exception(string.Format(Localization.SysToolsDeleteFailedFmt, ex));
                 }
 
                 _logger.LogInformation("文件删除成功: {Path}", targetPath);
@@ -56,18 +57,18 @@ public class DeleteAction(ILogger<DeleteAction> logger) : ActionBase<DeleteSetti
                 // 文件夹分支走 cmd 的 rmdir，Windows 专属；文件分支只用 .NET 文件 API，全平台可用。
                 if (!OperatingSystem.IsWindows())
                 {
-                    throw new PlatformNotSupportedException("文件夹删除依赖 cmd rmdir，仅在 Windows 上可用。");
+                    throw new PlatformNotSupportedException(Localization.SysToolsFolderDeleteWindowsOnly);
                 }
 
                 if (!Directory.Exists(targetPath))
                 {
                     _logger.LogError("文件夹不存在: {Path}", targetPath);
-                    throw new DirectoryNotFoundException($"文件夹不存在: {targetPath}");
+                    throw new DirectoryNotFoundException(string.Format(Localization.SysToolsFolderNotFoundFmt, targetPath));
                 }
 
                 if (new DirectoryInfo(targetPath).Parent == null)
                 {
-                    throw new InvalidOperationException("请选择具体的文件夹，不能删除磁盘或共享根目录。");
+                    throw new InvalidOperationException(Localization.SysToolsDeleteRootNotAllowed);
                 }
 
                 var psi = new ProcessStartInfo
@@ -82,7 +83,7 @@ public class DeleteAction(ILogger<DeleteAction> logger) : ActionBase<DeleteSetti
                 };
                 _logger.LogInformation("执行命令: {Command}", psi.Arguments);
 
-                using var process = Process.Start(psi) ?? throw new Exception("无法启动进程");
+                using var process = Process.Start(psi) ?? throw new Exception(Localization.RunCmdStartProcessFailed);
                 string output = await process.StandardOutput.ReadToEndAsync();
                 string error = await process.StandardError.ReadToEndAsync();
                 await process.WaitForExitAsync();
@@ -90,7 +91,7 @@ public class DeleteAction(ILogger<DeleteAction> logger) : ActionBase<DeleteSetti
                 if (process.ExitCode != 0)
                 {
                     _logger.LogError("删除失败，退出码: {ExitCode}, 错误: {Error}", process.ExitCode, error);
-                    throw new Exception($"删除失败: {error}");
+                    throw new Exception(string.Format(Localization.SysToolsDeleteFailedFmt, error));
                 }
 
                 _logger.LogInformation("文件夹删除成功: {Path}", targetPath);

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using ClassIsland.Assets.Localization.Services.App;
 using ClassIsland.Core;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Abstractions.Services.Management;
@@ -178,8 +179,8 @@ public class ManagementService : IManagementService
             Manifest = await Connection.GetManifest();
             if (Manifest.CoreVersion.Major != IAppHost.CoreVersion.Major)
             {
-                await CommonTaskDialogs.ShowDialog("集控核心版本不兼容",
-                    $"您正在核心版本主版本号（{IAppHost.CoreVersion}）与集控数据核心版本主版本号（{Manifest.CoreVersion}）不同的 ClassFabric 加入集控，这可能会导致您的数据损坏。请运行兼容贵组织集控服务的 ClassFabric 版本，或者联系您的管理员了解详细信息。");
+                await CommonTaskDialogs.ShowDialog(Localization.ManagementCoreMismatchTitle,
+                    string.Format(Localization.ManagementCoreMismatchBodyFmt, IAppHost.CoreVersion, Manifest.CoreVersion));
                 return false;
             }
             SaveConfig(ManagementManifestPath, Manifest);
@@ -215,7 +216,7 @@ public class ManagementService : IManagementService
     public async Task JoinManagementAsync(ManagementSettings settings)
     {
         if (IsManagementEnabled)
-            throw new Exception("无法在已加入管理后再次加入管理。");
+            throw new Exception(Localization.ManagementAlreadyJoinedError);
         var mf = new ManagementManifest();
         switch (settings.ManagementServerKind)
         {
@@ -227,23 +228,23 @@ public class ManagementService : IManagementService
                 mf = await connection.RegisterAsync();
                 break;
             default:
-                throw new ArgumentOutOfRangeException(nameof(settings.ManagementServerKind), "无效的服务器类型。");
+                throw new ArgumentOutOfRangeException(nameof(settings.ManagementServerKind), Localization.ManagementInvalidServerKind);
         }
 
         if (mf.CoreVersion.Major != IAppHost.CoreVersion.Major)
         {
-            throw new InvalidOperationException($"集控服务核心版本（{mf.CoreVersion}）与应用当前核心版本不兼容（{IAppHost.CoreVersion}）");
+            throw new InvalidOperationException(string.Format(Localization.ManagementServerCoreIncompatibleFmt, mf.CoreVersion, IAppHost.CoreVersion));
         }
 
         var dialog = new FATaskDialog
         {
             Title = "ClassFabric",
-            SubHeader = "加入集控",
-            Content = $"确定要加入组织 {mf.OrganizationName} 的管理吗？",
+            SubHeader = Localization.ManagementJoinSubHeader,
+            Content = string.Format(Localization.ManagementJoinConfirmFmt, mf.OrganizationName),
             Buttons =
             {
                 FATaskDialogButton.CancelButton,
-                new FATaskDialogButton("加入", true)
+                new FATaskDialogButton(Localization.ManagementJoinButton, true)
                 {
                     IsDefault = true
                 }
@@ -267,7 +268,7 @@ public class ManagementService : IManagementService
             }
         }
         SaveConfig(ManagementSettingsPath, w);
-        await CommonTaskDialogs.ShowDialog("已加入集控", $"已加入组织 {mf.OrganizationName} 的管理。应用将重启以应用更改。");
+        await CommonTaskDialogs.ShowDialog(Localization.ManagementJoinedTitle, string.Format(Localization.ManagementJoinedBodyFmt, mf.OrganizationName));
         await SetupManagement();
 
         AppBase.Current.Restart();
@@ -276,24 +277,24 @@ public class ManagementService : IManagementService
     public async Task ExitManagementAsync()
     {
         if (!IsManagementEnabled)
-            throw new Exception("无法在没有加入集控的情况下退出集控。");
+            throw new Exception(Localization.ManagementNotJoinedError);
         var authResult = await AuthorizeByLevel(CredentialConfig.ExitManagementAuthorizeLevel);
         if (!authResult)
         {
-            throw new Exception("认证失败。");
+            throw new Exception(Localization.ManagementAuthFailedError);
         }
         if (!Policy.AllowExitManagement)
-            throw new Exception("您的组织不允许您退出集控。");
+            throw new Exception(Localization.ManagementExitDisallowedError);
         
         var dialog = new FATaskDialog
         {
             Title = "ClassFabric",
-            SubHeader = "退出集控",
-            Content = $"确定要退出组织 {Manifest.OrganizationName} 的管理吗？",
+            SubHeader = Localization.ManagementExitSubHeader,
+            Content = string.Format(Localization.ManagementExitConfirmFmt, Manifest.OrganizationName),
             Buttons =
             {
                 FATaskDialogButton.CancelButton,
-                new FATaskDialogButton("退出", true)
+                new FATaskDialogButton(Localization.ManagementExitButton, true)
                 {
                     IsDefault = true
                 }
@@ -307,7 +308,7 @@ public class ManagementService : IManagementService
         Settings.IsManagementEnabled = false;
         SaveConfig(ManagementSettingsPath, Settings);
 
-        await CommonTaskDialogs.ShowDialog("已退出集控", $"已退出组织 {Manifest.OrganizationName} 的管理。应用将重启以应用更改。");
+        await CommonTaskDialogs.ShowDialog(Localization.ManagementExitedTitle, string.Format(Localization.ManagementExitedBodyFmt, Manifest.OrganizationName));
 
         AppBase.Current.Restart();
     }

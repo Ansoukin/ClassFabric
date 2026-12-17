@@ -22,7 +22,7 @@ public sealed class MainViewPageInfo(string id, string name, string iconExpressi
     public string Id { get; } = id;
 
     /// <summary>导航项和内容区标题使用的名称。</summary>
-    public string Name { get; } = name;
+    public string Name { get; set; } = name;
 
     /// <summary>页面所属的导航类别。</summary>
     public MainViewPageCategory Category { get; } = category;

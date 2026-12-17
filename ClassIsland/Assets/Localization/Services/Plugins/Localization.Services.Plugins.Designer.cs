@@ -11,14 +11,6 @@
 namespace ClassIsland.Assets.Localization.Services.Plugins {
     using System;
 
-
-    /// <summary>
-    ///   一个强类型的资源类，用于查找本地化的字符串等。
-    /// </summary>
-    // 此类是由 StronglyTypedResourceBuilder
-    // 类通过类似于 ResGen 或 Visual Studio 的工具自动生成的。
-    // 若要添加或移除成员，请编辑 .ResX 文件，然后重新运行 ResGen
-    // (以 /str 作为命令选项)，或重新生成 VS 项目。
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
@@ -32,9 +24,6 @@ namespace ClassIsland.Assets.Localization.Services.Plugins {
         internal Localization() {
         }
 
-        /// <summary>
-        ///   返回此类使用的缓存的 ResourceManager 实例。
-        /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
         public static global::System.Resources.ResourceManager ResourceManager {
             get {
@@ -46,10 +35,6 @@ namespace ClassIsland.Assets.Localization.Services.Plugins {
             }
         }
 
-        /// <summary>
-        ///   重写当前线程的 CurrentUICulture 属性，对
-        ///   使用此强类型资源类的所有资源查找执行重写。
-        /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
         public static global::System.Globalization.CultureInfo Culture {
             get {
@@ -60,264 +45,309 @@ namespace ClassIsland.Assets.Localization.Services.Plugins {
             }
         }
 
-        /// <summary>
-        ///   查找类似 不兼容的 API 版本 {0}。插件的 API 版本需要至少为 2.0.0.0 才能被当前版本的 ClassIsland... 的本地化字符串。
-        /// </summary>
         public static string IncompatibleApiVersionFmt {
             get {
                 return ResourceManager.GetString("IncompatibleApiVersionFmt", resourceCulture);
             }
         }
 
-        /// <summary>
-        ///   查找类似 插件不兼容 的本地化字符串。
-        /// </summary>
         public static string PluginIncompatibleDefault {
             get {
                 return ResourceManager.GetString("PluginIncompatibleDefault", resourceCulture);
             }
         }
 
-        /// <summary>
-        ///   查找类似 找不到插件 {0}。 的本地化字符串。
-        /// </summary>
         public static string PluginNotFoundFmt {
             get {
                 return ResourceManager.GetString("PluginNotFoundFmt", resourceCulture);
             }
         }
 
-        /// <summary>
-        ///   查找类似 检测到循环依赖：{0} 的本地化字符串。
-        /// </summary>
         public static string CircularDependencyDetectedFmt {
             get {
                 return ResourceManager.GetString("CircularDependencyDetectedFmt", resourceCulture);
             }
         }
 
-        /// <summary>
-        ///   查找类似 插件 {0} 依赖的必选插件 {1} 不存在或处于无法加载状态。 的本地化字符串。
-        /// </summary>
         public static string MissingDependencyFmt {
             get {
                 return ResourceManager.GetString("MissingDependencyFmt", resourceCulture);
             }
         }
 
-        /// <summary>
-        ///   查找类似 该插件可能基于不兼容的 UI 框架版本构建。请确认插件与当前 ClassFabric 版本兼容，或联系插件作者更新。 的本地化字符串。
-        /// </summary>
         public static string IncompatibleUiFrameworkMessage {
             get {
                 return ResourceManager.GetString("IncompatibleUiFrameworkMessage", resourceCulture);
             }
         }
 
-        /// <summary>
-        ///   查找类似 该插件缺少必要的方法引用，可能是版本不兼容导致的。请联系插件作者进行更新。 的本地化字符串。
-        /// </summary>
         public static string MissingMethodMessage {
             get {
                 return ResourceManager.GetString("MissingMethodMessage", resourceCulture);
             }
         }
 
-        /// <summary>
-        ///   查找类似 该插件缺少依赖的程序集。请确认插件完整性，或联系插件作者。 的本地化字符串。
-        /// </summary>
         public static string MissingAssemblyMessage {
             get {
                 return ResourceManager.GetString("MissingAssemblyMessage", resourceCulture);
             }
         }
 
-        /// <summary>
-        ///   查找类似 该插件加载失败。请确认插件版本与当前 ClassFabric 版本兼容，或联系插件作者。 的本地化字符串。
-        /// </summary>
         public static string LoadFailedMessage {
             get {
                 return ResourceManager.GetString("LoadFailedMessage", resourceCulture);
             }
         }
 
-        /// <summary>
-        ///   查找类似 === 插件清单 === 的本地化字符串。
-        /// </summary>
         public static string DiagnosticsManifestHeader {
             get {
                 return ResourceManager.GetString("DiagnosticsManifestHeader", resourceCulture);
             }
         }
 
-        /// <summary>
-        ///   查找类似 插件 ID: {0} 的本地化字符串。
-        /// </summary>
         public static string DiagnosticsPluginIdFmt {
             get {
                 return ResourceManager.GetString("DiagnosticsPluginIdFmt", resourceCulture);
             }
         }
 
-        /// <summary>
-        ///   查找类似 插件名称: {0} 的本地化字符串。
-        /// </summary>
         public static string DiagnosticsPluginNameFmt {
             get {
                 return ResourceManager.GetString("DiagnosticsPluginNameFmt", resourceCulture);
             }
         }
 
-        /// <summary>
-        ///   查找类似 插件版本: {0} 的本地化字符串。
-        /// </summary>
         public static string DiagnosticsPluginVersionFmt {
             get {
                 return ResourceManager.GetString("DiagnosticsPluginVersionFmt", resourceCulture);
             }
         }
 
-        /// <summary>
-        ///   查找类似 API 版本: {0} 的本地化字符串。
-        /// </summary>
         public static string DiagnosticsApiVersionFmt {
             get {
                 return ResourceManager.GetString("DiagnosticsApiVersionFmt", resourceCulture);
             }
         }
 
-        /// <summary>
-        ///   查找类似 入口程序集: {0} 的本地化字符串。
-        /// </summary>
         public static string DiagnosticsEntranceAssemblyFmt {
             get {
                 return ResourceManager.GetString("DiagnosticsEntranceAssemblyFmt", resourceCulture);
             }
         }
 
-        /// <summary>
-        ///   查找类似 === 插件加载失败诊断信息 === 的本地化字符串。
-        /// </summary>
         public static string DiagnosticsFailureHeader {
             get {
                 return ResourceManager.GetString("DiagnosticsFailureHeader", resourceCulture);
             }
         }
 
-        /// <summary>
-        ///   查找类似 === 运行时环境 === 的本地化字符串。
-        /// </summary>
         public static string DiagnosticsRuntimeHeader {
             get {
                 return ResourceManager.GetString("DiagnosticsRuntimeHeader", resourceCulture);
             }
         }
 
-        /// <summary>
-        ///   查找类似 ClassFabric 版本: {0} 的本地化字符串。
-        /// </summary>
         public static string DiagnosticsClassIslandVersionFmt {
             get {
                 return ResourceManager.GetString("DiagnosticsClassIslandVersionFmt", resourceCulture);
             }
         }
 
-        /// <summary>
-        ///   查找类似 Avalonia 版本: {0} 的本地化字符串。
-        /// </summary>
         public static string DiagnosticsAvaloniaVersionFmt {
             get {
                 return ResourceManager.GetString("DiagnosticsAvaloniaVersionFmt", resourceCulture);
             }
         }
 
-        /// <summary>
-        ///   查找类似 FluentAvalonia 版本: {0} 的本地化字符串。
-        /// </summary>
         public static string DiagnosticsFluentAvaloniaVersionFmt {
             get {
                 return ResourceManager.GetString("DiagnosticsFluentAvaloniaVersionFmt", resourceCulture);
             }
         }
 
-        /// <summary>
-        ///   查找类似 === 异常信息 === 的本地化字符串。
-        /// </summary>
         public static string DiagnosticsExceptionHeader {
             get {
                 return ResourceManager.GetString("DiagnosticsExceptionHeader", resourceCulture);
             }
         }
 
-        /// <summary>
-        ///   查找类似 异常类型: {0} 的本地化字符串。
-        /// </summary>
         public static string DiagnosticsExceptionTypeFmt {
             get {
                 return ResourceManager.GetString("DiagnosticsExceptionTypeFmt", resourceCulture);
             }
         }
 
-        /// <summary>
-        ///   查找类似 异常消息: {0} 的本地化字符串。
-        /// </summary>
         public static string DiagnosticsExceptionMessageFmt {
             get {
                 return ResourceManager.GetString("DiagnosticsExceptionMessageFmt", resourceCulture);
             }
         }
 
-        /// <summary>
-        ///   查找类似 === 堆栈跟踪 === 的本地化字符串。
-        /// </summary>
         public static string DiagnosticsStackTraceHeader {
             get {
                 return ResourceManager.GetString("DiagnosticsStackTraceHeader", resourceCulture);
             }
         }
 
-        /// <summary>
-        ///   查找类似 === 内部异常 === 的本地化字符串。
-        /// </summary>
         public static string DiagnosticsInnerExceptionHeader {
             get {
                 return ResourceManager.GetString("DiagnosticsInnerExceptionHeader", resourceCulture);
             }
         }
 
-        /// <summary>
-        ///   查找类似 类型: {0} 的本地化字符串。
-        /// </summary>
         public static string DiagnosticsInnerTypeFmt {
             get {
                 return ResourceManager.GetString("DiagnosticsInnerTypeFmt", resourceCulture);
             }
         }
 
-        /// <summary>
-        ///   查找类似 消息: {0} 的本地化字符串。
-        /// </summary>
         public static string DiagnosticsInnerMessageFmt {
             get {
                 return ResourceManager.GetString("DiagnosticsInnerMessageFmt", resourceCulture);
             }
         }
 
-        /// <summary>
-        ///   查找类似 未加载 的本地化字符串。
-        /// </summary>
         public static string NotLoadedLabel {
             get {
                 return ResourceManager.GetString("NotLoadedLabel", resourceCulture);
             }
         }
 
-        /// <summary>
-        ///   查找类似 未知 的本地化字符串。
-        /// </summary>
         public static string UnknownLabel {
             get {
                 return ResourceManager.GetString("UnknownLabel", resourceCulture);
+            }
+        }
+
+        public static string PluginMarketLoadSourceFailedFmt {
+            get {
+                return ResourceManager.GetString("PluginMarketLoadSourceFailedFmt", resourceCulture);
+            }
+        }
+
+        public static string PluginMarketUpdateAvailableTitle {
+            get {
+                return ResourceManager.GetString("PluginMarketUpdateAvailableTitle", resourceCulture);
+            }
+        }
+
+        public static string PluginMarketUpdateAvailableBodyFmt {
+            get {
+                return ResourceManager.GetString("PluginMarketUpdateAvailableBodyFmt", resourceCulture);
+            }
+        }
+
+        public static string PluginMarketUpdateDoneTitle {
+            get {
+                return ResourceManager.GetString("PluginMarketUpdateDoneTitle", resourceCulture);
+            }
+        }
+
+        public static string PluginMarketUpdateAllSuccessBodyFmt {
+            get {
+                return ResourceManager.GetString("PluginMarketUpdateAllSuccessBodyFmt", resourceCulture);
+            }
+        }
+
+        public static string PluginMarketUpdatePartialBodyFmt {
+            get {
+                return ResourceManager.GetString("PluginMarketUpdatePartialBodyFmt", resourceCulture);
+            }
+        }
+
+        public static string PluginMarketRestartNowButton {
+            get {
+                return ResourceManager.GetString("PluginMarketRestartNowButton", resourceCulture);
+            }
+        }
+
+        public static string PluginMarketUpdateFailedTitle {
+            get {
+                return ResourceManager.GetString("PluginMarketUpdateFailedTitle", resourceCulture);
+            }
+        }
+
+        public static string PluginMarketUpdateFailedBody {
+            get {
+                return ResourceManager.GetString("PluginMarketUpdateFailedBody", resourceCulture);
+            }
+        }
+
+        public static string PluginMarketDownloadFailedFmt {
+            get {
+                return ResourceManager.GetString("PluginMarketDownloadFailedFmt", resourceCulture);
+            }
+        }
+
+        public static string PluginCompatAvaloniaLowerFmt {
+            get {
+                return ResourceManager.GetString("PluginCompatAvaloniaLowerFmt", resourceCulture);
+            }
+        }
+
+        public static string PluginCompatFluentAvaloniaLowerFmt {
+            get {
+                return ResourceManager.GetString("PluginCompatFluentAvaloniaLowerFmt", resourceCulture);
+            }
+        }
+
+        public static string PluginCompatIncompatibleMessage {
+            get {
+                return ResourceManager.GetString("PluginCompatIncompatibleMessage", resourceCulture);
+            }
+        }
+
+        public static string PluginCompatDiagHeader {
+            get {
+                return ResourceManager.GetString("PluginCompatDiagHeader", resourceCulture);
+            }
+        }
+
+        public static string PluginCompatDiagPathFmt {
+            get {
+                return ResourceManager.GetString("PluginCompatDiagPathFmt", resourceCulture);
+            }
+        }
+
+        public static string PluginCompatDiagRefHeader {
+            get {
+                return ResourceManager.GetString("PluginCompatDiagRefHeader", resourceCulture);
+            }
+        }
+
+        public static string PluginCompatDiagHostHeader {
+            get {
+                return ResourceManager.GetString("PluginCompatDiagHostHeader", resourceCulture);
+            }
+        }
+
+        public static string PluginCompatDiagReasonHeader {
+            get {
+                return ResourceManager.GetString("PluginCompatDiagReasonHeader", resourceCulture);
+            }
+        }
+
+        public static string PluginCompatNotReferenced {
+            get {
+                return ResourceManager.GetString("PluginCompatNotReferenced", resourceCulture);
+            }
+        }
+
+        public static string PluginCompatNotLoaded {
+            get {
+                return ResourceManager.GetString("PluginCompatNotLoaded", resourceCulture);
+            }
+        }
+
+        public static string PluginInvalidManifestIdFmt {
+            get {
+                return ResourceManager.GetString("PluginInvalidManifestIdFmt", resourceCulture);
+            }
+        }
+
+        public static string PluginDragInstallHint {
+            get {
+                return ResourceManager.GetString("PluginDragInstallHint", resourceCulture);
             }
         }
     }

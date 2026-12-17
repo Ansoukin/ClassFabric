@@ -406,4 +406,7 @@
   <data name="TimeLineAdornerHideTip" xml:space="preserve">
     <value>隱藏</value>
   </data>
+  <data name="ScheduleClassPositionFmt" xml:space="preserve">
+    <value>{0} 第{1}節課</value>
+  </data>
 </root>

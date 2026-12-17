@@ -1,3 +1,4 @@
+using ClassIsland.Assets.Localization.Services.Automation;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
@@ -76,7 +77,7 @@ public class WindowOperationAction(ILogger<WindowOperationAction> logger) : Acti
         if (Settings.NotifyOnExecute)
             NotificationProvider?.ShowNotification(new NotificationRequest
             {
-                MaskContent = NotificationContent.CreateTwoIconsMask("已自动切换窗口样式", FluentIcons.IotAlertRegular, "")
+                MaskContent = NotificationContent.CreateTwoIconsMask(Localization.SysToolsNotifWindowOp, FluentIcons.IotAlertRegular, "")
             });
 
 

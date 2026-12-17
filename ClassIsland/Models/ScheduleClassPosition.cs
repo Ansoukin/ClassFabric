@@ -1,4 +1,5 @@
 ﻿using System;
+using ClassIsland.Assets.Localization.Controls.ScheduleEditor;
 
 namespace ClassIsland.Models;
 
@@ -8,6 +9,6 @@ public record ScheduleClassPosition(DateTime Date, int Index)
 
     public override string ToString()
     {
-        return $"{Date:yy/MM/dd ddd} 第{Index + 1}节课";
+        return string.Format(Localization.ScheduleClassPositionFmt, $"{Date:yy/MM/dd ddd}", Index + 1);
     }
 }

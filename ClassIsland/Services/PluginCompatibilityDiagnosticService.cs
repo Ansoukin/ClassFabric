@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
+using ClassIsland.Assets.Localization.Services.Plugins;
 
 namespace ClassIsland.Services;
 
@@ -54,14 +55,14 @@ internal sealed class PluginCompatibilityDiagnosticService
                 requestedAvaloniaVersion != null &&
                 requestedAvaloniaVersion.Major < hostAvaloniaVersion.Major)
             {
-                reasons.Add($"Avalonia.Base {requestedAvaloniaVersion} 低于当前宿主 {hostAvaloniaVersion}");
+                reasons.Add(string.Format(Localization.PluginCompatAvaloniaLowerFmt, requestedAvaloniaVersion, hostAvaloniaVersion));
             }
 
             if (hostFluentAvaloniaVersion != null &&
                 requestedFluentAvaloniaVersion != null &&
                 requestedFluentAvaloniaVersion.Major < hostFluentAvaloniaVersion.Major)
             {
-                reasons.Add($"FluentAvalonia {requestedFluentAvaloniaVersion} 低于当前宿主 {hostFluentAvaloniaVersion}");
+                reasons.Add(string.Format(Localization.PluginCompatFluentAvaloniaLowerFmt, requestedFluentAvaloniaVersion, hostFluentAvaloniaVersion));
             }
 
             if (reasons.Count == 0)
@@ -69,8 +70,7 @@ internal sealed class PluginCompatibilityDiagnosticService
                 return new(CompatibilityStatus.Compatible, null, null);
             }
 
-            var userMessage =
-                "该插件基于不兼容的界面框架版本构建，与当前 ClassFabric 版本不兼容。请联系插件作者更新插件。";
+            var userMessage = Localization.PluginCompatIncompatibleMessage;
             return new(
                 CompatibilityStatus.Incompatible,
                 userMessage,
@@ -119,18 +119,18 @@ internal sealed class PluginCompatibilityDiagnosticService
     {
         return string.Join(Environment.NewLine,
         [
-            "=== 插件兼容性诊断信息 ===",
-            $"插件路径: {pluginAssemblyPath}",
+            Localization.PluginCompatDiagHeader,
+            string.Format(Localization.PluginCompatDiagPathFmt, pluginAssemblyPath),
             "",
-            "=== 插件引用版本 ===",
-            $"Avalonia.Base: {requestedAvaloniaVersion?.ToString() ?? "未引用"}",
-            $"FluentAvalonia: {requestedFluentAvaloniaVersion?.ToString() ?? "未引用"}",
+            Localization.PluginCompatDiagRefHeader,
+            $"Avalonia.Base: {requestedAvaloniaVersion?.ToString() ?? Localization.PluginCompatNotReferenced}",
+            $"FluentAvalonia: {requestedFluentAvaloniaVersion?.ToString() ?? Localization.PluginCompatNotReferenced}",
             "",
-            "=== 当前宿主版本 ===",
-            $"Avalonia.Base: {hostAvaloniaVersion?.ToString() ?? "未加载"}",
-            $"FluentAvalonia: {hostFluentAvaloniaVersion?.ToString() ?? "未加载"}",
+            Localization.PluginCompatDiagHostHeader,
+            $"Avalonia.Base: {hostAvaloniaVersion?.ToString() ?? Localization.PluginCompatNotLoaded}",
+            $"FluentAvalonia: {hostFluentAvaloniaVersion?.ToString() ?? Localization.PluginCompatNotLoaded}",
             "",
-            "=== 判定原因 ===",
+            Localization.PluginCompatDiagReasonHeader,
             .. reasons.Select(reason => $"- {reason}")
         ]);
     }

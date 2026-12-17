@@ -11,6 +11,7 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Threading;
+using ClassIsland.Assets.Localization.Services.Automation;
 using ClassIsland.Core;
 using ClassIsland.Core.Abstractions.Automation;
 using ClassIsland.Core.Attributes;
@@ -310,7 +311,7 @@ public class AdvancedShutdownAction(ILogger<AdvancedShutdownAction> logger) : Ac
             };
 
             _countdownProcess = Process.Start(psi)
-                ?? throw new InvalidOperationException("无法启动计时关机进程。");
+                ?? throw new InvalidOperationException(Localization.AdvShutdownStartProcessFailed);
             _isPlanRunning = true;
             _isShutdownArmed = true;
             _shutdownAt = DateTimeOffset.Now.AddSeconds(safeSeconds);
@@ -417,18 +418,18 @@ public class AdvancedShutdownAction(ILogger<AdvancedShutdownAction> logger) : Ac
         var minutes = remainingSeconds % 3600 / 60;
         var seconds = remainingSeconds % 60;
         var durationText = hours > 0
-            ? $"{hours}小时{minutes:00}分{seconds:00}秒"
-            : $"{minutes}分{seconds:00}秒";
+            ? string.Format(Localization.AdvShutdownDurationHoursFmt, hours, minutes, seconds)
+            : string.Format(Localization.AdvShutdownDurationMinutesFmt, minutes, seconds);
         return IsShutdownArmed()
-            ? $"距离关机还有{durationText}"
-            : $"倒计时剩余{durationText}";
+            ? string.Format(Localization.AdvShutdownArmedCountdownFmt, durationText)
+            : string.Format(Localization.AdvShutdownPromptCountdownFmt, durationText);
     }
 
     private static string BuildDialogDescriptionText()
     {
         return IsShutdownArmed()
-            ? "即将关闭计算机。请及时保存您的工作或选择其他操作。"
-            : "倒计时结束前若未操作，将自动取消关机；点击“已阅”确认按时关机。";
+            ? Localization.AdvShutdownArmedDesc
+            : Localization.AdvShutdownPromptDesc;
     }
 
     private void EnsureWatchdogRunning()
@@ -660,7 +661,7 @@ public class AdvancedShutdownAction(ILogger<AdvancedShutdownAction> logger) : Ac
 
         var tipButton = new Button
         {
-            Content = BuildCountdownText() + "  点此返回设置",
+            Content = BuildCountdownText() + Localization.AdvShutdownFloatingSuffix,
             HorizontalAlignment = HorizontalAlignment.Stretch,
             VerticalAlignment = VerticalAlignment.Stretch,
             Background = Brushes.Transparent,
@@ -678,7 +679,7 @@ public class AdvancedShutdownAction(ILogger<AdvancedShutdownAction> logger) : Ac
                 return;
             }
 
-            tipButton.Content = BuildCountdownText() + "  点此返回设置";
+            tipButton.Content = BuildCountdownText() + Localization.AdvShutdownFloatingSuffix;
         };
 
         var floatWindow = new Window

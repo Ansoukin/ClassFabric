@@ -1,4 +1,5 @@
 using System;
+using ClassIsland.Assets.Localization.Services.ProfileTransfer;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -74,8 +75,8 @@ public static class ClassWidgetsProfileTransferHelper
             });
         }
 
-        var (timeLayouts, timeLayoutsMap) = ImportCwTimeLine(profileCw.Timeline, "单周");
-        var (timeLayoutsEven, timeLayoutsMapEven) = ImportCwTimeLine(profileCw.TimelineEven, "双周");
+        var (timeLayouts, timeLayoutsMap) = ImportCwTimeLine(profileCw.Timeline, Localization.CwOddWeekSuffix);
+        var (timeLayoutsEven, timeLayoutsMapEven) = ImportCwTimeLine(profileCw.TimelineEven, Localization.CwEvenWeekSuffix);
 
         foreach (var (id, timeLayout) in timeLayouts)
         {
@@ -89,7 +90,7 @@ public static class ClassWidgetsProfileTransferHelper
         // ClassPlans
         // 注意！cw 课表结构中，计数从周一（0）开始。
         List<string> days = ["6", "0", "1", "2", "3", "4", "5"];
-        List<string> daysName = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+        List<string> daysName = [Localization.CwDaySun, Localization.CwDayMon, Localization.CwDayTue, Localization.CwDayWed, Localization.CwDayThu, Localization.CwDayFri, Localization.CwDaySat];
         var undefinedClassName = "未添加";
         for (int i = 0; i < 7; i++)
         {
@@ -145,8 +146,8 @@ public static class ClassWidgetsProfileTransferHelper
             {
                 continue;
             }
-            cpOdd.Name += "（单周）";
-            cpEven.Name += "（双周）";
+            cpOdd.Name += Localization.CwOddWeekSuffix;
+            cpEven.Name += Localization.CwEvenWeekSuffix;
             cpOdd.TimeRule.WeekCountDivTotal = cpOdd.TimeRule.WeekCountDivTotal = 2;
             cpEven.TimeRule.WeekCountDiv = 2;
             cpOdd.TimeRule.WeekCountDiv = 1;
@@ -200,16 +201,16 @@ public static class ClassWidgetsProfileTransferHelper
                 {
                     Name = id switch
                     {
-                        "default" => "默认",
-                        "0" => "周一",
-                        "1" => "周二",
-                        "2" => "周三",
-                        "3" => "周四",
-                        "4" => "周五",
-                        "5" => "周六",
-                        "6" => "周日",
+                        "default" => Localization.CwDayDefault,
+                        "0" => Localization.CwDayMon,
+                        "1" => Localization.CwDayTue,
+                        "2" => Localization.CwDayWed,
+                        "3" => Localization.CwDayThu,
+                        "4" => Localization.CwDayFri,
+                        "5" => Localization.CwDaySat,
+                        "6" => Localization.CwDaySun,
                         _ => id
-                    } + $"（{description}）"
+                    } + description
                 };
                 var groupIndex = 0;
                 var prevGroup = timeLineNormalized[0].PartId;

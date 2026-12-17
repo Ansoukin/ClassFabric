@@ -1,3 +1,4 @@
+using ClassIsland.Assets.Localization.Services.Automation;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
@@ -60,7 +61,7 @@ public class LockScreenAction(ILogger<LockScreenAction> logger) : ActionBase<Sho
             IAppHost.Host?.Services.GetServices<IHostedService>().OfType<SystemToolsNotificationProvider>()
                 .FirstOrDefault()?.ShowNotification(new NotificationRequest
                 {
-                    MaskContent = NotificationContent.CreateTwoIconsMask("已锁定屏幕", FluentIcons.IotAlertRegular, "")
+                    MaskContent = NotificationContent.CreateTwoIconsMask(Localization.SysToolsNotifLockScreen, FluentIcons.IotAlertRegular, "")
                 });
 
         await base.OnInvoke();

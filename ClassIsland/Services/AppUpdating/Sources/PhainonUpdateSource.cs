@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using ClassIsland.Assets.Localization.Services.Update;
 using ClassIsland.Helpers;
 using PhainonDistributionCenter.Shared.Models.Api.Responses.Distribution;
 using PhainonDistributionCenter.Shared.Models.Client;
@@ -18,7 +19,7 @@ internal sealed class PhainonUpdateSource(WebRequestHelper requestHelper) : IUpd
     public UpdateSourceKind Kind => UpdateSourceKind.PhainonDistributionCenter;
 
     /// <inheritdoc />
-    public string DisplayName => "ClassIsland 分发中心";
+    public string DisplayName => Localization.PhainonSourceDisplayName;
 
     /// <inheritdoc />
     public async Task<UpdateSourceChannels> GetChannelsAsync(CancellationToken cancellationToken = default)
@@ -41,7 +42,7 @@ internal sealed class PhainonUpdateSource(WebRequestHelper requestHelper) : IUpd
     {
         if (!Guid.TryParse(request.ChannelId, out var channelId))
         {
-            throw new InvalidOperationException("分发中心更新通道 ID 无效，请在设置中重新选择更新通道。");
+            throw new InvalidOperationException(Localization.PhainonInvalidChannelIdError);
         }
 
         var latest = await requestHelper.GetJson<LatestDistributionInfoMinResponse>(

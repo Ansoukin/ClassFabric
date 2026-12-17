@@ -1,3 +1,4 @@
+using ClassIsland.Assets.Localization.Services.Automation;
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -81,7 +82,7 @@ public class BlackScreenHtmlAction(ILogger<BlackScreenHtmlAction> logger) : Acti
             IAppHost.Host?.Services.GetServices<IHostedService>().OfType<SystemToolsNotificationProvider>()
                 .FirstOrDefault()?.ShowNotification(new NotificationRequest
                 {
-                    MaskContent = NotificationContent.CreateTwoIconsMask("已执行黑屏操作", FluentIcons.IotAlertRegular, "")
+                    MaskContent = NotificationContent.CreateTwoIconsMask(Localization.SysToolsNotifBlackScreen, FluentIcons.IotAlertRegular, "")
                 });
 
         await base.OnInvoke();

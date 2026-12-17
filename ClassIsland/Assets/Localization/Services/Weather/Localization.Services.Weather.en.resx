@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="OpenWeatherKeyMissing" xml:space="preserve">
+    <value>OpenWeather API key is not configured. Enter it in Weather settings and try again.</value>
+  </data>
+  <data name="OpenWeatherTimeout" xml:space="preserve">
+    <value>OpenWeather request timed out. Check your network and try again.</value>
+  </data>
+  <data name="OpenWeatherConnectFailed" xml:space="preserve">
+    <value>Unable to connect to OpenWeather. Check your network and try again.</value>
+  </data>
+  <data name="OpenWeatherInvalidResponse" xml:space="preserve">
+    <value>OpenWeather returned invalid data. Please try again later.</value>
+  </data>
+  <data name="OpenWeatherBadRequest" xml:space="preserve">
+    <value>Invalid OpenWeather request parameters. Check your weather location coordinates.</value>
+  </data>
+  <data name="OpenWeatherUnauthorized" xml:space="preserve">
+    <value>Invalid OpenWeather API key. Check your key and try again.</value>
+  </data>
+  <data name="OpenWeatherForbidden" xml:space="preserve">
+    <value>This OpenWeather API key does not have access to the endpoint.</value>
+  </data>
+  <data name="OpenWeatherNotFound" xml:space="preserve">
+    <value>OpenWeather endpoint is unavailable. Please try again later.</value>
+  </data>
+  <data name="OpenWeatherRateLimited" xml:space="preserve">
+    <value>OpenWeather request rate-limited. You may have reached the call quota.</value>
+  </data>
+  <data name="OpenWeatherServerError" xml:space="preserve">
+    <value>OpenWeather service is temporarily unavailable. Please try again later.</value>
+  </data>
+  <data name="OpenWeatherHttpErrorFmt" xml:space="preserve">
+    <value>OpenWeather request failed with HTTP status {0}.</value>
+  </data>
+  <data name="QWeatherKeyMissing" xml:space="preserve">
+    <value>QWeather API key is not configured. Enter it in Weather settings and try again.</value>
+  </data>
+  <data name="QWeatherGeoLookupFailed" xml:space="preserve">
+    <value>Unable to resolve city via QWeather GeoAPI. Check your weather location settings.</value>
+  </data>
+  <data name="QWeatherUnauthorized" xml:space="preserve">
+    <value>QWeather API key is invalid or unauthorized. Check it and try again.</value>
+  </data>
+  <data name="QWeatherNotFound" xml:space="preserve">
+    <value>QWeather endpoint is unavailable. Check your API host setting.</value>
+  </data>
+  <data name="QWeatherRateLimited" xml:space="preserve">
+    <value>QWeather request rate-limited. You may have reached the call quota.</value>
+  </data>
+  <data name="QWeatherServerError" xml:space="preserve">
+    <value>QWeather service is temporarily unavailable. Please try again later.</value>
+  </data>
+  <data name="QWeatherHttpErrorFmt" xml:space="preserve">
+    <value>QWeather request failed with HTTP status {0}.</value>
+  </data>
+  <data name="WeatherCityByCoordFailed" xml:space="preserve">
+    <value>Unable to look up city from coordinates.</value>
+  </data>
+  <data name="WeatherCityByIdFailed" xml:space="preserve">
+    <value>Unable to look up city from CityId.</value>
+  </data>
+  <data name="WeatherQuotaExceededFallback" xml:space="preserve">
+    <value>Free weather API quota reached. Falling back to Xiaomi Weather until the quota resets.</value>
+  </data>
+  <data name="WeatherProviderFallbackFmt" xml:space="preserve">
+    <value>{0} failed; fell back to Xiaomi Weather: {1}</value>
+  </data>
+  <data name="WeatherInvalidDataKeptPrevious" xml:space="preserve">
+    <value>Weather API returned invalid data. Keeping previous data and retrying next cycle.</value>
+  </data>
+  <data name="WeatherUnknownStatus" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+</root>

@@ -1,4 +1,5 @@
 using System;
+using ClassIsland.Assets.Localization.Services.App;
 
 namespace ClassIsland.Models.Profile;
 
@@ -6,7 +7,7 @@ internal class ProfileLoadException(string message, Exception? innerException = 
     : Exception(message, innerException);
 
 internal sealed class ProfileDowngradeException(string migrationId)
-    : ProfileLoadException($"档案包含不允许降级的迁移：{migrationId}");
+    : ProfileLoadException(string.Format(Localization.ProfileDowngradeDisallowedFmt, migrationId));
 
 internal sealed class ProfileReadException(Exception innerException)
-    : ProfileLoadException("无法读取档案。", innerException);
+    : ProfileLoadException(Localization.ProfileReadFailedError, innerException);

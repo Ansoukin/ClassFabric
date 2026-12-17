@@ -1,3 +1,4 @@
+using ClassIsland.Assets.Localization.Services.Automation;
 using System;
 using System.Diagnostics;
 using System.Linq;
@@ -71,7 +72,7 @@ public class KillProcessAction(ILogger<KillProcessAction> logger) : ActionBase<K
         {
             NotificationProvider?.ShowNotification(new NotificationRequest
             {
-                MaskContent = NotificationContent.CreateTwoIconsMask("已执行退出进程操作", FluentIcons.IotAlertRegular, "")
+                MaskContent = NotificationContent.CreateTwoIconsMask(Localization.SysToolsNotifKillProcess, FluentIcons.IotAlertRegular, "")
             });
         }
 

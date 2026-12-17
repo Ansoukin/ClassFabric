@@ -437,4 +437,106 @@
     <value>Copy version info</value>
     <comment>关于-版本按钮提示</comment>
   </data>
+  <data name="ContribSep" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="ContribAudio" xml:space="preserve">
+    <value>Audio</value>
+  </data>
+  <data name="ContribA11y" xml:space="preserve">
+    <value>Accessibility</value>
+  </data>
+  <data name="ContribBug" xml:space="preserve">
+    <value>Bug reports</value>
+  </data>
+  <data name="ContribBlog" xml:space="preserve">
+    <value>Blogposts</value>
+  </data>
+  <data name="ContribBusiness" xml:space="preserve">
+    <value>Business development</value>
+  </data>
+  <data name="ContribCode" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="ContribContent" xml:space="preserve">
+    <value>Content</value>
+  </data>
+  <data name="ContribData" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="ContribDoc" xml:space="preserve">
+    <value>Documentation</value>
+  </data>
+  <data name="ContribDesign" xml:space="preserve">
+    <value>Design</value>
+  </data>
+  <data name="ContribExample" xml:space="preserve">
+    <value>Examples</value>
+  </data>
+  <data name="ContribEventOrganizing" xml:space="preserve">
+    <value>Event organizing</value>
+  </data>
+  <data name="ContribFinancial" xml:space="preserve">
+    <value>Financial</value>
+  </data>
+  <data name="ContribFundingFinding" xml:space="preserve">
+    <value>Funding finding</value>
+  </data>
+  <data name="ContribIdeas" xml:space="preserve">
+    <value>Ideas &amp; planning</value>
+  </data>
+  <data name="ContribInfra" xml:space="preserve">
+    <value>Infrastructure</value>
+  </data>
+  <data name="ContribMaintenance" xml:space="preserve">
+    <value>Maintenance</value>
+  </data>
+  <data name="ContribMentoring" xml:space="preserve">
+    <value>Mentoring</value>
+  </data>
+  <data name="ContribPlatform" xml:space="preserve">
+    <value>Packaging</value>
+  </data>
+  <data name="ContribPlugin" xml:space="preserve">
+    <value>Plugins / utilities</value>
+  </data>
+  <data name="ContribProjectManagement" xml:space="preserve">
+    <value>Project management</value>
+  </data>
+  <data name="ContribPromotion" xml:space="preserve">
+    <value>Promotion</value>
+  </data>
+  <data name="ContribQuestion" xml:space="preserve">
+    <value>Answering questions</value>
+  </data>
+  <data name="ContribResearch" xml:space="preserve">
+    <value>Research</value>
+  </data>
+  <data name="ContribReview" xml:space="preserve">
+    <value>Pull request review</value>
+  </data>
+  <data name="ContribSecurity" xml:space="preserve">
+    <value>Security</value>
+  </data>
+  <data name="ContribTool" xml:space="preserve">
+    <value>Tools</value>
+  </data>
+  <data name="ContribTranslation" xml:space="preserve">
+    <value>Translation</value>
+  </data>
+  <data name="ContribTest" xml:space="preserve">
+    <value>Tests</value>
+  </data>
+  <data name="ContribTutorial" xml:space="preserve">
+    <value>Tutorials</value>
+  </data>
+  <data name="ContribTalk" xml:space="preserve">
+    <value>Talks</value>
+  </data>
+  <data name="ContribUserTesting" xml:space="preserve">
+    <value>User testing</value>
+  </data>
+  <data name="ContribVideo" xml:space="preserve">
+    <value>Videos</value>
+  </data>
 </root>

@@ -233,4 +233,70 @@
     xml:space="preserve">
     <value>未知</value>
   </data>
+  <data name="PluginMarketLoadSourceFailedFmt" xml:space="preserve">
+    <value>无法加载插件源：{0}</value>
+  </data>
+  <data name="PluginMarketUpdateAvailableTitle" xml:space="preserve">
+    <value>插件更新可用</value>
+  </data>
+  <data name="PluginMarketUpdateAvailableBodyFmt" xml:space="preserve">
+    <value>有 {0} 个插件有新版本可用，点击以查看详细信息。</value>
+  </data>
+  <data name="PluginMarketUpdateDoneTitle" xml:space="preserve">
+    <value>插件更新完成</value>
+  </data>
+  <data name="PluginMarketUpdateAllSuccessBodyFmt" xml:space="preserve">
+    <value>已将 {0} 个插件升级到最新版本，将在下次启动应用时生效。</value>
+  </data>
+  <data name="PluginMarketUpdatePartialBodyFmt" xml:space="preserve">
+    <value>已将 {0} 个插件升级到最新版本，{1} 个插件升级失败。将在下次启动应用时生效。</value>
+  </data>
+  <data name="PluginMarketRestartNowButton" xml:space="preserve">
+    <value>立即重启</value>
+  </data>
+  <data name="PluginMarketUpdateFailedTitle" xml:space="preserve">
+    <value>插件更新失败</value>
+  </data>
+  <data name="PluginMarketUpdateFailedBody" xml:space="preserve">
+    <value>无法更新插件。请检查您的网络设置，或更换插件镜像源，然后再试一遍。</value>
+  </data>
+  <data name="PluginMarketDownloadFailedFmt" xml:space="preserve">
+    <value>无法下载插件 {0}：{1}</value>
+  </data>
+  <data name="PluginCompatAvaloniaLowerFmt" xml:space="preserve">
+    <value>Avalonia.Base {0} 低于当前宿主 {1}</value>
+  </data>
+  <data name="PluginCompatFluentAvaloniaLowerFmt" xml:space="preserve">
+    <value>FluentAvalonia {0} 低于当前宿主 {1}</value>
+  </data>
+  <data name="PluginCompatIncompatibleMessage" xml:space="preserve">
+    <value>该插件基于不兼容的界面框架版本构建，与当前 ClassFabric 版本不兼容。请联系插件作者更新插件。</value>
+  </data>
+  <data name="PluginCompatDiagHeader" xml:space="preserve">
+    <value>=== 插件兼容性诊断信息 ===</value>
+  </data>
+  <data name="PluginCompatDiagPathFmt" xml:space="preserve">
+    <value>插件路径: {0}</value>
+  </data>
+  <data name="PluginCompatDiagRefHeader" xml:space="preserve">
+    <value>=== 插件引用版本 ===</value>
+  </data>
+  <data name="PluginCompatDiagHostHeader" xml:space="preserve">
+    <value>=== 当前宿主版本 ===</value>
+  </data>
+  <data name="PluginCompatDiagReasonHeader" xml:space="preserve">
+    <value>=== 判定原因 ===</value>
+  </data>
+  <data name="PluginCompatNotReferenced" xml:space="preserve">
+    <value>未引用</value>
+  </data>
+  <data name="PluginCompatNotLoaded" xml:space="preserve">
+    <value>未加载</value>
+  </data>
+  <data name="PluginInvalidManifestIdFmt" xml:space="preserve">
+    <value>插件清单 Id 不合法："{0}"，已拒绝安装。</value>
+  </data>
+  <data name="PluginDragInstallHint" xml:space="preserve">
+    <value>将插件拖入到此处，松手即可安装。</value>
+  </data>
 </root>

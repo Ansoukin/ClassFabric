@@ -632,4 +632,13 @@
   <data name="ScheduleAdjustmentSaveFailedFeedback" xml:space="preserve">
     <value>调课未能保存，请检查档案文件是否可以写入后重试。</value>
   </data>
+  <data name="MainViewPageToday" xml:space="preserve">
+    <value>今天</value>
+  </data>
+  <data name="MainViewPageWeek" xml:space="preserve">
+    <value>本周</value>
+  </data>
+  <data name="MainViewPageMore" xml:space="preserve">
+    <value>更多</value>
+  </data>
 </root>

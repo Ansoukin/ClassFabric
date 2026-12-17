@@ -1,3 +1,4 @@
+using ClassIsland.Assets.Localization.Services.Automation;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
@@ -35,7 +36,7 @@ public class SetVolumeAction(ILogger<SetVolumeAction> logger) : ActionBase<SetVo
         if (!PlatformServices.SystemEnvironmentService.SetSystemVolume(Settings.VolumePercent, null))
         {
             _logger.LogError("设置音量失败：目标 {Volume}%", Settings.VolumePercent);
-            throw new InvalidOperationException("设置系统音量失败，当前平台可能不支持。");
+            throw new InvalidOperationException(Localization.SysToolsSetVolumeFailed);
         }
 
         _logger.LogInformation("音量设置为 {Volume}%", Settings.VolumePercent);
@@ -44,7 +45,7 @@ public class SetVolumeAction(ILogger<SetVolumeAction> logger) : ActionBase<SetVo
         {
             NotificationProvider?.ShowNotification(new NotificationRequest
             {
-                MaskContent = NotificationContent.CreateTwoIconsMask("已自动调整系统音量", FluentIcons.IotAlertRegular, "")
+                MaskContent = NotificationContent.CreateTwoIconsMask(Localization.SysToolsNotifSetVolume, FluentIcons.IotAlertRegular, "")
             });
         }
     }

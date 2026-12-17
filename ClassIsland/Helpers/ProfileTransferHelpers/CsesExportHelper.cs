@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using Avalonia.Controls;
 using Avalonia.Platform.Storage;
+using ClassIsland.Assets.Localization.Services.ProfileTransfer;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Helpers.UI;
 using ClassIsland.Platforms.Abstraction;
@@ -28,30 +29,30 @@ public class CsesExportHelper
         {
             if (i.Value.TimeRule.Type != TimeRule.TimeRuleType.Weekly)
             {
-                warnings.Add($"课程表 {i.Value.Name}：无法导出非每周启用的课表。");
+                warnings.Add(string.Format(Localization.CsesWarnNonWeeklyFmt, i.Value.Name));
             }
             if (i.Value.TimeRule.WeekCountDivTotal > 2 || i.Value.TimeRule.WeekCountDiv > 2)
             {
-                warnings.Add($"课程表 {i.Value.Name}：无法导出包含 2 周以上轮换的课表。");
+                warnings.Add(string.Format(Localization.CsesWarnMultiWeekFmt, i.Value.Name));
             }
             if (i.Value.TimeRule.RestrictsEnableRange)
             {
-                warnings.Add($"课程表 {i.Value.Name}：无法导出限制启用日期范围的课表。");
+                warnings.Add(string.Format(Localization.CsesWarnDateLimitedFmt, i.Value.Name));
             }
             if (i.Value.TimeLayout == null)
             {
-                warnings.Add($"课程表 {i.Value.Name}：无法导出使用无效时间表的课表。");
+                warnings.Add(string.Format(Localization.CsesWarnInvalidTimeLayoutFmt, i.Value.Name));
             }
             if (i.Value.IsEnabled == false)
             {
-                warnings.Add($"课程表 {i.Value.Name}：无法导出不默认启用的课表。");
+                warnings.Add(string.Format(Localization.CsesWarnNotDefaultEnabledFmt, i.Value.Name));
             }
         }
 
         if (warnings.Count > 0)
         {
-            var r = await ContentDialogHelper.ShowConfirmationDialog("兼容性警告",
-                "以下课表无法导出到 CSES 格式："+Environment.NewLine + string.Join(Environment.NewLine, warnings) + Environment.NewLine+Environment.NewLine+"是否继续导出？", positiveText: "继续");
+            var r = await ContentDialogHelper.ShowConfirmationDialog(Localization.CsesExportCompatWarningTitle,
+                Localization.CsesExportCompatWarningIntro + Environment.NewLine + string.Join(Environment.NewLine, warnings) + Environment.NewLine + Environment.NewLine + Localization.CsesExportCompatWarningQuestion, positiveText: Localization.CsesExportContinueButton);
             if (!r)
             {
                 return;
@@ -63,7 +64,7 @@ public class CsesExportHelper
             DefaultExtension = ".json",
             FileTypeChoices =
             [
-                new FilePickerFileType("CSES 课表文件")
+                new FilePickerFileType(Localization.CsesExportFileTypeName)
                 {
                     Patterns = ["*.yml", "*.yaml"]
                 }
@@ -78,7 +79,7 @@ public class CsesExportHelper
         {
             var csesProfile = profileService.Profile.ToCsesObject();
             using var file = await PlatformServices.FilePickerService.GetFileAsync(filePath, root)
-                             ?? throw new FileNotFoundException("无法打开所选 CSES 文件。", filePath);
+                             ?? throw new FileNotFoundException(Localization.CsesExportCannotOpenFile, filePath);
             await using var stream = await file.OpenWriteAsync();
             if (stream.CanSeek)
             {
@@ -94,12 +95,12 @@ public class CsesExportHelper
                 ? filePath
                 : Path.GetDirectoryName(Path.GetFullPath(filePath)) ?? filePath;
             await PlatformServices.LauncherService.LaunchPath(launchPath);
-            root.ShowSuccessToast($"成功导出到 {filePath}。");
+            root.ShowSuccessToast(string.Format(Localization.CsesExportSuccessToastFmt, filePath));
         }
         catch (Exception exception)
         {
             IAppHost.GetService<ILogger<CsesExportHelper>>().LogError(exception, "无法导出到 CSES 课表");
-            root.ShowErrorToast($"无法导出到 CSES 课表", exception);
+            root.ShowErrorToast(Localization.CsesExportFailedToast, exception);
         }
     }
 }

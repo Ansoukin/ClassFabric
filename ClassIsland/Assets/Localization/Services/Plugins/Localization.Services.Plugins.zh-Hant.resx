@@ -204,4 +204,70 @@
   <data name="UnknownLabel" xml:space="preserve">
     <value>不明</value>
   </data>
+  <data name="PluginMarketLoadSourceFailedFmt" xml:space="preserve">
+    <value>無法載入外掛程式來源：{0}</value>
+  </data>
+  <data name="PluginMarketUpdateAvailableTitle" xml:space="preserve">
+    <value>外掛程式更新可用</value>
+  </data>
+  <data name="PluginMarketUpdateAvailableBodyFmt" xml:space="preserve">
+    <value>有 {0} 個外掛程式有新版本可用，點擊以檢視詳細資訊。</value>
+  </data>
+  <data name="PluginMarketUpdateDoneTitle" xml:space="preserve">
+    <value>外掛程式更新完成</value>
+  </data>
+  <data name="PluginMarketUpdateAllSuccessBodyFmt" xml:space="preserve">
+    <value>已將 {0} 個外掛程式升級至最新版本，將在下次啟動應用程式時生效。</value>
+  </data>
+  <data name="PluginMarketUpdatePartialBodyFmt" xml:space="preserve">
+    <value>已將 {0} 個外掛程式升級至最新版本，{1} 個外掛程式升級失敗。將在下次啟動應用程式時生效。</value>
+  </data>
+  <data name="PluginMarketRestartNowButton" xml:space="preserve">
+    <value>立即重新啟動</value>
+  </data>
+  <data name="PluginMarketUpdateFailedTitle" xml:space="preserve">
+    <value>外掛程式更新失敗</value>
+  </data>
+  <data name="PluginMarketUpdateFailedBody" xml:space="preserve">
+    <value>無法更新外掛程式。請檢查您的網路設定，或更換外掛程式鏡像來源，然後再試一次。</value>
+  </data>
+  <data name="PluginMarketDownloadFailedFmt" xml:space="preserve">
+    <value>無法下載外掛程式 {0}：{1}</value>
+  </data>
+  <data name="PluginCompatAvaloniaLowerFmt" xml:space="preserve">
+    <value>Avalonia.Base {0} 低於目前主程式 {1}</value>
+  </data>
+  <data name="PluginCompatFluentAvaloniaLowerFmt" xml:space="preserve">
+    <value>FluentAvalonia {0} 低於目前主程式 {1}</value>
+  </data>
+  <data name="PluginCompatIncompatibleMessage" xml:space="preserve">
+    <value>該外掛程式基於不相容的介面框架版本建置，與目前 ClassFabric 版本不相容。請聯絡外掛程式作者更新外掛程式。</value>
+  </data>
+  <data name="PluginCompatDiagHeader" xml:space="preserve">
+    <value>=== 外掛程式相容性診斷資訊 ===</value>
+  </data>
+  <data name="PluginCompatDiagPathFmt" xml:space="preserve">
+    <value>外掛程式路徑: {0}</value>
+  </data>
+  <data name="PluginCompatDiagRefHeader" xml:space="preserve">
+    <value>=== 外掛程式參照版本 ===</value>
+  </data>
+  <data name="PluginCompatDiagHostHeader" xml:space="preserve">
+    <value>=== 目前主程式版本 ===</value>
+  </data>
+  <data name="PluginCompatDiagReasonHeader" xml:space="preserve">
+    <value>=== 判定原因 ===</value>
+  </data>
+  <data name="PluginCompatNotReferenced" xml:space="preserve">
+    <value>未參照</value>
+  </data>
+  <data name="PluginCompatNotLoaded" xml:space="preserve">
+    <value>未載入</value>
+  </data>
+  <data name="PluginInvalidManifestIdFmt" xml:space="preserve">
+    <value>外掛程式清單 Id 不合法：「{0}」，已拒絕安裝。</value>
+  </data>
+  <data name="PluginDragInstallHint" xml:space="preserve">
+    <value>將外掛程式拖曳至此處，放開即可安裝。</value>
+  </data>
 </root>

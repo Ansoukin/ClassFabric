@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="OpenWeatherKeyMissing" xml:space="preserve">
+    <value>OpenWeather API Key 未配置，请在天气设置中填写后重试。</value>
+  </data>
+  <data name="OpenWeatherTimeout" xml:space="preserve">
+    <value>OpenWeather 请求超时，请检查网络后重试。</value>
+  </data>
+  <data name="OpenWeatherConnectFailed" xml:space="preserve">
+    <value>无法连接 OpenWeather 服务，请检查网络后重试。</value>
+  </data>
+  <data name="OpenWeatherInvalidResponse" xml:space="preserve">
+    <value>OpenWeather 返回的数据格式无效，请稍后重试。</value>
+  </data>
+  <data name="OpenWeatherBadRequest" xml:space="preserve">
+    <value>OpenWeather 请求参数无效，请检查天气位置坐标。</value>
+  </data>
+  <data name="OpenWeatherUnauthorized" xml:space="preserve">
+    <value>OpenWeather API Key 无效，请检查后重试。</value>
+  </data>
+  <data name="OpenWeatherForbidden" xml:space="preserve">
+    <value>当前 OpenWeather API Key 无权访问该接口。</value>
+  </data>
+  <data name="OpenWeatherNotFound" xml:space="preserve">
+    <value>OpenWeather 接口不可用，请稍后重试。</value>
+  </data>
+  <data name="OpenWeatherRateLimited" xml:space="preserve">
+    <value>OpenWeather 请求受限，可能已达到调用频率或配额上限。</value>
+  </data>
+  <data name="OpenWeatherServerError" xml:space="preserve">
+    <value>OpenWeather 服务暂时不可用，请稍后重试。</value>
+  </data>
+  <data name="OpenWeatherHttpErrorFmt" xml:space="preserve">
+    <value>OpenWeather 请求失败，HTTP 状态码 {0}。</value>
+  </data>
+  <data name="QWeatherKeyMissing" xml:space="preserve">
+    <value>QWeather API Key 未配置，请在天气设置中填写后重试。</value>
+  </data>
+  <data name="QWeatherGeoLookupFailed" xml:space="preserve">
+    <value>无法通过和风天气 GeoAPI 定位城市，请检查天气位置设置。</value>
+  </data>
+  <data name="QWeatherUnauthorized" xml:space="preserve">
+    <value>QWeather API Key 无效或无权访问该接口，请检查后重试。</value>
+  </data>
+  <data name="QWeatherNotFound" xml:space="preserve">
+    <value>QWeather 接口不可用，请检查 API Host 设置。</value>
+  </data>
+  <data name="QWeatherRateLimited" xml:space="preserve">
+    <value>QWeather 请求受限，可能已达到调用频率或配额上限。</value>
+  </data>
+  <data name="QWeatherServerError" xml:space="preserve">
+    <value>QWeather 服务暂时不可用，请稍后重试。</value>
+  </data>
+  <data name="QWeatherHttpErrorFmt" xml:space="preserve">
+    <value>QWeather 请求失败，HTTP 状态码 {0}。</value>
+  </data>
+  <data name="WeatherCityByCoordFailed" xml:space="preserve">
+    <value>无法通过经纬度获取城市信息</value>
+  </data>
+  <data name="WeatherCityByIdFailed" xml:space="preserve">
+    <value>无法通过 CityId 获取城市信息</value>
+  </data>
+  <data name="WeatherQuotaExceededFallback" xml:space="preserve">
+    <value>已达到天气服务免费额度上限，本次已改用小米天气，额度周期重置后自动恢复。</value>
+  </data>
+  <data name="WeatherProviderFallbackFmt" xml:space="preserve">
+    <value>{0} 获取失败，已回退到小米天气：{1}</value>
+  </data>
+  <data name="WeatherInvalidDataKeptPrevious" xml:space="preserve">
+    <value>天气接口返回数据异常，已保留上次数据，将在下个刷新周期重试。</value>
+  </data>
+  <data name="WeatherUnknownStatus" xml:space="preserve">
+    <value>未知</value>
+  </data>
+</root>

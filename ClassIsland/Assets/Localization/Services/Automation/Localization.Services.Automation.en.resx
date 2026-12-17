@@ -361,4 +361,208 @@
   <data name="ActionSetVolume" xml:space="preserve">
     <value>Set system volume</value>
   </data>
+  <data name="TrayMenuEmptyItem" xml:space="preserve">
+    <value>(Empty)</value>
+  </data>
+  <data name="TrayMenuRunWorkflow" xml:space="preserve">
+    <value>Run Workflow</value>
+  </data>
+  <data name="SignalOwnerUnnamed" xml:space="preserve">
+    <value>(Unnamed)</value>
+  </data>
+  <data name="AdvShutdownStartProcessFailed" xml:space="preserve">
+    <value>Unable to start the scheduled shutdown process.</value>
+  </data>
+  <data name="AdvShutdownDurationHoursFmt" xml:space="preserve">
+    <value>{0}h {1:00}m {2:00}s</value>
+  </data>
+  <data name="AdvShutdownDurationMinutesFmt" xml:space="preserve">
+    <value>{0}m {1:00}s</value>
+  </data>
+  <data name="AdvShutdownArmedCountdownFmt" xml:space="preserve">
+    <value>Shutting down in {0}</value>
+  </data>
+  <data name="AdvShutdownPromptCountdownFmt" xml:space="preserve">
+    <value>Countdown: {0} left</value>
+  </data>
+  <data name="AdvShutdownArmedDesc" xml:space="preserve">
+    <value>The computer is about to shut down. Save your work or choose another option.</value>
+  </data>
+  <data name="AdvShutdownPromptDesc" xml:space="preserve">
+    <value>Shutdown will cancel automatically if no action is taken; click "Got it" to confirm.</value>
+  </data>
+  <data name="AdvShutdownFloatingSuffix" xml:space="preserve">
+    <value>  Click to manage</value>
+  </data>
+  <data name="RunCmdFailedNeedAdminFmt" xml:space="preserve">
+    <value>Command failed (exit code: {0}). Administrator privileges are required.</value>
+  </data>
+  <data name="RunCmdFailedFmt" xml:space="preserve">
+    <value>Command failed (exit code: {0}).</value>
+  </data>
+  <data name="RunCmdInterrupted" xml:space="preserve">
+    <value>Command execution was interrupted.</value>
+  </data>
+  <data name="RunCmdStdoutFmt" xml:space="preserve">
+    <value>Stdout: {0}</value>
+  </data>
+  <data name="RunCmdStderrFmt" xml:space="preserve">
+    <value>Stderr: {0}</value>
+  </data>
+  <data name="RunCmdEmptyOutput" xml:space="preserve">
+    <value>(empty)</value>
+  </data>
+  <data name="RunCmdAdminCanceled" xml:space="preserve">
+    <value>Administrator elevation request was canceled.</value>
+  </data>
+  <data name="RunCmdStartProcessFailed" xml:space="preserve">
+    <value>Unable to start process.</value>
+  </data>
+  <data name="RunCmdOutputTruncated" xml:space="preserve">
+    <value>... (truncated)</value>
+  </data>
+  <data name="SysToolsBrightnessRangeError" xml:space="preserve">
+    <value>Brightness must be between 0 and 100.</value>
+  </data>
+  <data name="SysToolsNotifBrightness" xml:space="preserve">
+    <value>Screen brightness adjusted</value>
+  </data>
+  <data name="SysToolsNotifBlackScreen" xml:space="preserve">
+    <value>Black screen triggered</value>
+  </data>
+  <data name="SysToolsNotifCancelShutdown" xml:space="preserve">
+    <value>Scheduled shutdown canceled</value>
+  </data>
+  <data name="SysToolsWallpaperNotFound" xml:space="preserve">
+    <value>Specified image file does not exist.</value>
+  </data>
+  <data name="SysToolsNotifChangeWallpaper" xml:space="preserve">
+    <value>Desktop wallpaper changed</value>
+  </data>
+  <data name="SysToolsWallpaperColorFormatError" xml:space="preserve">
+    <value>Invalid solid wallpaper color format. Use #RRGGBB or R,G,B.</value>
+  </data>
+  <data name="SysToolsDisplaySwitchFailed" xml:space="preserve">
+    <value>Unable to start DisplaySwitch.exe.</value>
+  </data>
+  <data name="SysToolsNotifCloneDisplay" xml:space="preserve">
+    <value>Switched to duplicate display</value>
+  </data>
+  <data name="SysToolsNotifExtendDisplay" xml:space="preserve">
+    <value>Switched to extend display</value>
+  </data>
+  <data name="SysToolsNotifInternalDisplay" xml:space="preserve">
+    <value>Switched to PC screen only</value>
+  </data>
+  <data name="SysToolsNotifExternalDisplay" xml:space="preserve">
+    <value>Switched to second screen only</value>
+  </data>
+  <data name="SysToolsSourceFileNotFound" xml:space="preserve">
+    <value>Source file does not exist.</value>
+  </data>
+  <data name="SysToolsCopyFailedFmt" xml:space="preserve">
+    <value>Copy failed: {0}</value>
+  </data>
+  <data name="SysToolsFolderCopyWindowsOnly" xml:space="preserve">
+    <value>Folder copy relies on robocopy and is only available on Windows.</value>
+  </data>
+  <data name="SysToolsSourceFolderNotFoundFmt" xml:space="preserve">
+    <value>Source folder does not exist: {0}</value>
+  </data>
+  <data name="SysToolsRootFolderNotAllowed" xml:space="preserve">
+    <value>Select a specific source folder; drive or share roots are not allowed.</value>
+  </data>
+  <data name="SysToolsFolderOverlapNotAllowed" xml:space="preserve">
+    <value>Destination folder cannot be the same as or overlap with the source folder.</value>
+  </data>
+  <data name="SysToolsRobocopyFailedFmt" xml:space="preserve">
+    <value>robocopy failed with exit code: {0}</value>
+  </data>
+  <data name="SysToolsFileNotFound" xml:space="preserve">
+    <value>File does not exist.</value>
+  </data>
+  <data name="SysToolsDeleteFailedFmt" xml:space="preserve">
+    <value>Delete failed: {0}</value>
+  </data>
+  <data name="SysToolsFolderDeleteWindowsOnly" xml:space="preserve">
+    <value>Folder deletion relies on cmd rmdir and is only available on Windows.</value>
+  </data>
+  <data name="SysToolsFolderNotFoundFmt" xml:space="preserve">
+    <value>Folder does not exist: {0}</value>
+  </data>
+  <data name="SysToolsDeleteRootNotAllowed" xml:space="preserve">
+    <value>Select a specific folder; drive or share roots cannot be deleted.</value>
+  </data>
+  <data name="SysToolsMoveFailedFmt" xml:space="preserve">
+    <value>Move failed: {0}</value>
+  </data>
+  <data name="SysToolsFolderMoveWindowsOnly" xml:space="preserve">
+    <value>Folder move relies on robocopy and is only available on Windows.</value>
+  </data>
+  <data name="SysToolsRobocopyMoveFailedFmt" xml:space="preserve">
+    <value>robocopy move failed with exit code: {0}</value>
+  </data>
+  <data name="SysToolsNotifDisableDevice" xml:space="preserve">
+    <value>Hardware device disabled</value>
+  </data>
+  <data name="SysToolsNotifEnableDevice" xml:space="preserve">
+    <value>Hardware device enabled</value>
+  </data>
+  <data name="SysToolsImmediateRestartFailed" xml:space="preserve">
+    <value>Failed to restart immediately.</value>
+  </data>
+  <data name="SysToolsImmediateShutdownFailed" xml:space="preserve">
+    <value>Failed to shut down immediately.</value>
+  </data>
+  <data name="SysToolsNotifKillProcess" xml:space="preserve">
+    <value>Process terminated</value>
+  </data>
+  <data name="SysToolsNotifLockScreen" xml:space="preserve">
+    <value>Screen locked</value>
+  </data>
+  <data name="SysToolsScreenshotFilePrefix" xml:space="preserve">
+    <value>Screenshot_</value>
+  </data>
+  <data name="SysToolsScreenshotFailed" xml:space="preserve">
+    <value>Screenshot failed; screen capture may not be supported on this platform.</value>
+  </data>
+  <data name="SysToolsNotifScreenshot" xml:space="preserve">
+    <value>Screenshot captured</value>
+  </data>
+  <data name="SysToolsSetVolumeFailed" xml:space="preserve">
+    <value>Failed to set system volume; this platform may not be supported.</value>
+  </data>
+  <data name="SysToolsNotifSetVolume" xml:space="preserve">
+    <value>System volume adjusted</value>
+  </data>
+  <data name="SysToolsNotifShowDesktop" xml:space="preserve">
+    <value>Desktop shown</value>
+  </data>
+  <data name="SysToolsNotifShutdown" xml:space="preserve">
+    <value>Timed shutdown scheduled</value>
+  </data>
+  <data name="SysToolsNotifSimulateKeyboard" xml:space="preserve">
+    <value>Simulated key input completed</value>
+  </data>
+  <data name="SysToolsNotifSimulateKeyCombo" xml:space="preserve">
+    <value>Simulated key combination completed</value>
+  </data>
+  <data name="SysToolsNotifSimulateMouse" xml:space="preserve">
+    <value>Simulated mouse automation completed</value>
+  </data>
+  <data name="SysToolsNotifSwitchAccent" xml:space="preserve">
+    <value>System accent color changed</value>
+  </data>
+  <data name="SysToolsNotifSwitchTheme" xml:space="preserve">
+    <value>System theme switched</value>
+  </data>
+  <data name="SysToolsNotifTypeContent" xml:space="preserve">
+    <value>Text typed automatically</value>
+  </data>
+  <data name="SysToolsClipboardUnavailable" xml:space="preserve">
+    <value>No desktop clipboard is available in the current environment.</value>
+  </data>
+  <data name="SysToolsNotifWindowOp" xml:space="preserve">
+    <value>Window operation completed</value>
+  </data>
 </root>

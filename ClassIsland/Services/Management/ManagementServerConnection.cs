@@ -1,4 +1,5 @@
 using System;
+using ClassIsland.Assets.Localization.Services.App;
 using System.Buffers.Text;
 using System.IO;
 using System.Linq;
@@ -172,7 +173,7 @@ public class ManagementServerConnection : IManagementServerConnection
         }, GetMetadata(true));
         Logger.LogTrace("ClientRegisterClient.RegisterAsync: {} {}", r.Retcode, r.Message);
         if (r.Retcode != Retcode.Registered && r.Retcode != Retcode.Success)
-            throw new Exception($"无法注册实例：{r.Message}");
+            throw new Exception(string.Format(Localization.ManagementRegisterFailedFmt, r.Message));
         await File.WriteAllTextAsync(ServerPublicKeyPath, r.ServerPublicKey);
         return await GetManifest();
     }
@@ -217,7 +218,7 @@ public class ManagementServerConnection : IManagementServerConnection
         var key = pgpPub.GetPublicKey();
         if (key == null)
         {
-            throw new InvalidOperationException("服务器 GPG 密钥信息无效。");
+            throw new InvalidOperationException(Localization.ManagementInvalidGpgKeyError);
         }
         var keyId = key.KeyId;
         var challengeToken = Convert.ToBase64String(RandomNumberGenerator.GetBytes(64));
@@ -239,7 +240,7 @@ public class ManagementServerConnection : IManagementServerConnection
             Logger.LogWarning("与 {} 握手失败（{}）：{}", ManagementSettings.ManagementServerGrpc, beginRsp.Retcode,
                 beginRsp.Message);
             // 服务器其他异常应直接抛出
-            throw new InvalidOperationException($"与 {ManagementSettings.ManagementServerGrpc} 握手失败（{beginRsp.Retcode}）：{beginRsp.Message}");
+            throw new InvalidOperationException(string.Format(Localization.ManagementHandshakeFailedFmt, ManagementSettings.ManagementServerGrpc, beginRsp.Retcode, beginRsp.Message));
         }
         var acceptedServer = beginRsp.ChallengeTokenDecrypted == challengeToken;
         var completeRsp = await handShakeClient.CompleteHandshakeAsync(new HandshakeScCompleteHandshakeReq()

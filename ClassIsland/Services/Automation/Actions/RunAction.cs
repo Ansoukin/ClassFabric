@@ -13,6 +13,7 @@ using Avalonia.Media;
 using IoFile = System.IO.File;
 using IoPath = System.IO.Path;
 using ClassIsland.Assets.Localization.Main;
+using AutoLoc = ClassIsland.Assets.Localization.Services.Automation.Localization;
 using ClassIsland.Core;
 using ClassIsland.Core.Abstractions.Automation;
 using ClassIsland.Core.Abstractions.Services;
@@ -128,9 +129,9 @@ public class RunAction(IUriNavigationService uriNavigationService) : ActionBase<
             if (!confirmed)
             {
                 throw new InvalidOperationException(
-                    $"命令执行失败 (退出代码: {exitCode})。该命令需要管理员权限。" + Environment.NewLine +
-                    $"标准输出：{(stdout.Length == 0 ? "(空)" : stdout)}" + Environment.NewLine +
-                    $"错误输出：{(stderr.Length == 0 ? "(空)" : stderr)}");
+                    string.Format(AutoLoc.RunCmdFailedNeedAdminFmt, exitCode) + Environment.NewLine +
+                    string.Format(AutoLoc.RunCmdStdoutFmt, stdout.Length == 0 ? AutoLoc.RunCmdEmptyOutput : stdout) + Environment.NewLine +
+                    string.Format(AutoLoc.RunCmdStderrFmt, stderr.Length == 0 ? AutoLoc.RunCmdEmptyOutput : stderr));
             }
             if (remember)
             {
@@ -143,9 +144,9 @@ public class RunAction(IUriNavigationService uriNavigationService) : ActionBase<
         if (exitCode != 0)
         {
             throw new InvalidOperationException(
-                $"命令执行失败 (退出代码: {exitCode})。" + Environment.NewLine +
-                $"标准输出：{(stdout.Length == 0 ? "(空)" : stdout)}" + Environment.NewLine +
-                $"错误输出：{(stderr.Length == 0 ? "(空)" : stderr)}");
+                string.Format(AutoLoc.RunCmdFailedFmt, exitCode) + Environment.NewLine +
+                string.Format(AutoLoc.RunCmdStdoutFmt, stdout.Length == 0 ? AutoLoc.RunCmdEmptyOutput : stdout) + Environment.NewLine +
+                string.Format(AutoLoc.RunCmdStderrFmt, stderr.Length == 0 ? AutoLoc.RunCmdEmptyOutput : stderr));
         }
 
         return;
@@ -187,7 +188,7 @@ public class RunAction(IUriNavigationService uriNavigationService) : ActionBase<
             catch (Win32Exception e) when (OperatingSystem.IsWindows() && e.NativeErrorCode == 1223)
             {
                 // 1223 = ERROR_CANCELLED，用户在 UAC 确认框点了取消。
-                throw new OperationCanceledException("管理员权限请求已取消。");
+                throw new OperationCanceledException(AutoLoc.RunCmdAdminCanceled);
             }
 
             // 提权进程无法托管等待（无句柄），轮询临时文件里的结束标记，同时响应中断。
@@ -265,7 +266,7 @@ public class RunAction(IUriNavigationService uriNavigationService) : ActionBase<
         process.ErrorDataReceived += (s, e) => OnDataReceived(e, stderrBuilder);
 
         if (!process.Start())
-            throw new InvalidOperationException("无法启动进程。");
+            throw new InvalidOperationException(AutoLoc.RunCmdStartProcessFailed);
         process.BeginOutputReadLine();
         process.BeginErrorReadLine();
 
@@ -278,9 +279,9 @@ public class RunAction(IUriNavigationService uriNavigationService) : ActionBase<
             if (!process.HasExited)
                 process.Kill(entireProcessTree: true);
             throw new OperationCanceledException(
-                $"命令执行被中断。" + Environment.NewLine +
-                $"标准输出：{(stdoutBuilder.Length == 0 ? "(空)" : stdoutBuilder)}" + Environment.NewLine +
-                $"错误输出：{(stderrBuilder.Length == 0 ? "(空)" : stderrBuilder)}");
+                AutoLoc.RunCmdInterrupted + Environment.NewLine +
+                string.Format(AutoLoc.RunCmdStdoutFmt, stdoutBuilder.Length == 0 ? AutoLoc.RunCmdEmptyOutput : stdoutBuilder) + Environment.NewLine +
+                string.Format(AutoLoc.RunCmdStderrFmt, stderrBuilder.Length == 0 ? AutoLoc.RunCmdEmptyOutput : stderrBuilder));
         }
 
         return (process.ExitCode, stdoutBuilder.ToString(), stderrBuilder.ToString());
@@ -300,7 +301,7 @@ public class RunAction(IUriNavigationService uriNavigationService) : ActionBase<
             {
                 sb.Append(e.Data, 0, remaining);
                 sb.AppendLine();
-                sb.Append("…（已截断）");
+                sb.Append(AutoLoc.RunCmdOutputTruncated);
             }
         }
     }

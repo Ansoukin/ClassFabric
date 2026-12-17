@@ -1,4 +1,5 @@
 ﻿using System;
+using ClassIsland.Assets.Localization.Services.App;
 
 namespace ClassIsland.Helpers;
 
@@ -13,24 +14,24 @@ public static class TimeSpanFormatHelper
 
         if (h >= 1)
         {
-            r += $"{Math.Floor(ts.TotalHours)}小时";
+            r += string.Format(Localization.DurationHoursFmt, Math.Floor(ts.TotalHours));
         }
         if (m >= 1)
         {
             if (s >= 1)
             {
-                r += $"{m}分";
+                r += string.Format(Localization.DurationMinutesShortFmt, m);
             }
             else
             {
-                r += $"{m}分钟";
+                r += string.Format(Localization.DurationMinutesFullFmt, m);
             }
         }
         if (s >= 1)
         {
-            r += $"{s}秒";
+            r += string.Format(Localization.DurationSecondsFmt, s);
         }
 
-        return r;
+        return r.TrimEnd();
     }
 }

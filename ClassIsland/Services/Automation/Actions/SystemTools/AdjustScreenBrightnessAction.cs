@@ -1,3 +1,4 @@
+using ClassIsland.Assets.Localization.Services.Automation;
 using System;
 using System.Linq;
 using System.Management;
@@ -49,7 +50,7 @@ public class AdjustScreenBrightnessAction(ILogger<AdjustScreenBrightnessAction> 
                 {
                     _logger.LogWarning("亮度值 {Brightness} 超出范围 0-100", Settings.BrightnessPercent);
                     throw new ArgumentOutOfRangeException(nameof(Settings.BrightnessPercent),
-                        "亮度值必须在 0-100 之间");
+                        Localization.SysToolsBrightnessRangeError);
                 }
 
                 bool anySuccess = SetScreenBrightnessWmi(Settings.BrightnessPercent);
@@ -74,7 +75,7 @@ public class AdjustScreenBrightnessAction(ILogger<AdjustScreenBrightnessAction> 
             IAppHost.Host?.Services.GetServices<IHostedService>().OfType<SystemToolsNotificationProvider>()
                 .FirstOrDefault()?.ShowNotification(new NotificationRequest
                 {
-                    MaskContent = NotificationContent.CreateTwoIconsMask("已执行调整屏幕亮度操作", FluentIcons.IotAlertRegular, "")
+                    MaskContent = NotificationContent.CreateTwoIconsMask(Localization.SysToolsNotifBrightness, FluentIcons.IotAlertRegular, "")
                 });
 
         await base.OnInvoke();

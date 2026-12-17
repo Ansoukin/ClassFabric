@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Reactive.Disposables;
 using Avalonia.Threading;
+using ClassIsland.Assets.Localization.Controls.ScheduleEditor;
 using ClassIsland.Controls.ScheduleWeekEdit;
 using ClassIsland.Helpers;
 using ClassIsland.Models;
@@ -30,7 +31,7 @@ public partial class ProfileSettingsViewModel
             // Match ScheduleDataGrid's week numbering, which uses the week's Saturday as its reference.
             var referenceDate = ScheduleWeekStart.AddDays(5).ToDateTime(TimeOnly.MinValue);
             var week = (int)Math.Ceiling((referenceDate - SettingsService.Settings.SingleWeekStartTime).TotalDays / 7);
-            return $"第 {week} 周";
+            return string.Format(Localization.ScheduleDataGridWeekIndexFmt, week);
         }
     }
     public DateTime ScheduleWeekNavigationMaxDate => DateTime.MaxValue.Date.AddDays(-(((int)DateTime.MaxValue.DayOfWeek + 1) % 7));

@@ -2,6 +2,7 @@
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using ClassIsland.Assets.Localization.Services.App;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Abstractions.Services.NotificationProviders;
 using ClassIsland.Core.Attributes;
@@ -42,7 +43,7 @@ public class AfterSchoolNotificationProvider : NotificationProviderBase<AfterSch
 
         ShowNotification(new NotificationRequest
         {
-            MaskContent = NotificationContent.CreateTwoIconsMask("放学", rightIcon: "\ued34"),
+            MaskContent = NotificationContent.CreateTwoIconsMask(Localization.AfterSchoolMaskText, rightIcon: "\ued34"),
             OverlayContent = NotificationContent.CreateSimpleTextContent(settings.NotificationMsg, x => x.Duration=TimeSpan.FromSeconds(30))
         });
     }

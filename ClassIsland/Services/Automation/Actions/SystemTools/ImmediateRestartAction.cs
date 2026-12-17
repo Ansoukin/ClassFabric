@@ -1,3 +1,4 @@
+using ClassIsland.Assets.Localization.Services.Automation;
 using System;
 using System.Threading.Tasks;
 using ClassIsland.Core.Abstractions.Automation;
@@ -23,7 +24,7 @@ public class ImmediateRestartAction(ILogger<ImmediateRestartAction> logger) : Ac
         if (!PlatformServices.SystemPowerService.Restart())
         {
             _logger.LogError("执行立即重启失败");
-            throw new InvalidOperationException("执行立即重启失败");
+            throw new InvalidOperationException(Localization.SysToolsImmediateRestartFailed);
         }
 
         _logger.LogInformation("已执行立即重启命令");

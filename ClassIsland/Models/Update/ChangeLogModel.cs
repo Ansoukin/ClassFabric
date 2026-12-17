@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
+using ClassIsland.Assets.Localization.Services.Update;
 
 namespace ClassIsland.Models.Update;
 
@@ -22,18 +23,18 @@ public class ChangeLogDocument
     public List<ChangeLogSection> Sections { get; set; } = [];
 
     /// <summary>骨架屏数据源：面板打开瞬间先显示占位骨架，正文解析就位后宿主换上真文档。</summary>
-    public static ChangeLogDocument Skeleton { get; } = new()
+    public static ChangeLogDocument Skeleton => new()
     {
         Version = "……",
         Notices =
         [
-            new ChangeLogNotice { Kind = ChangeLogNoticeKind.Note, Text = "正在加载更新日志…" }
+            new ChangeLogNotice { Kind = ChangeLogNoticeKind.Note, Text = Localization.ChangeLogLoadingNotice }
         ],
         Sections =
         [
             new ChangeLogSection
             {
-                Title = "加载中",
+                Title = Localization.ChangeLogLoadingSection,
                 Items = Enumerable.Range(0, 4).Select(_ => new ChangeLogItem
                 {
                     Kind = ChangeLogItemKind.Change,

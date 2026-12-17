@@ -17,7 +17,7 @@ public class NotificationProviderInfo : Attribute
     /// <summary>
     /// 提醒提供方名称
     /// </summary>
-    public string Name { get; }
+    public string Name { get; set; }
 
     /// <summary>
     /// 提醒提供方图标
@@ -38,7 +38,7 @@ public class NotificationProviderInfo : Attribute
     /// <summary>
     /// 提醒提供方描述
     /// </summary>
-    public string Description { get; } = "";
+    public string Description { get; set; } = "";
 
     /// <summary>
     /// 提醒提供方设置界面类型

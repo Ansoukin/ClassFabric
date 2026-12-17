@@ -1,3 +1,4 @@
+using ClassIsland.Assets.Localization.Services.Automation;
 using System;
 using System.IO;
 using System.Linq;
@@ -44,14 +45,14 @@ public class ScreenShotAction(ILogger<ScreenShotAction> logger) : ActionBase<Scr
                 Directory.CreateDirectory(Settings.SaveFolder);
             }
 
-            string fileName = $"屏幕截图{DateTime.Now:yyyy-MM-dd-HH-mm-ss}.png";
+            string fileName = $"{Localization.SysToolsScreenshotFilePrefix}{DateTime.Now:yyyy-MM-dd-HH-mm-ss}.png";
             string fullPath = Path.Combine(Settings.SaveFolder, fileName);
 
             // WinForms Graphics.CopyFromScreen 的抓屏细节由平台实现层处理；不支持的平台返回 false。
             if (!PlatformServices.SystemEnvironmentService.CaptureScreenToPng(fullPath))
             {
                 _logger.LogError("屏幕截图失败: {Path}", fullPath);
-                throw new InvalidOperationException("屏幕截图失败，当前平台可能不支持抓屏。");
+                throw new InvalidOperationException(Localization.SysToolsScreenshotFailed);
             }
 
             _logger.LogInformation("屏幕截图已保存: {FileName}", fileName);
@@ -66,7 +67,7 @@ public class ScreenShotAction(ILogger<ScreenShotAction> logger) : ActionBase<Scr
         {
             NotificationProvider?.ShowNotification(new NotificationRequest
             {
-                MaskContent = NotificationContent.CreateTwoIconsMask("已自动执行屏幕截图", FluentIcons.IotAlertRegular, "")
+                MaskContent = NotificationContent.CreateTwoIconsMask(Localization.SysToolsNotifScreenshot, FluentIcons.IotAlertRegular, "")
             });
         }
 

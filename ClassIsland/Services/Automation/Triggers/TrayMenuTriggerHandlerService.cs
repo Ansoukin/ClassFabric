@@ -1,5 +1,6 @@
 using System;
 using Avalonia.Controls;
+using ClassIsland.Assets.Localization.Services.Automation;
 using ClassIsland.Core;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Assists;
@@ -12,12 +13,12 @@ public class TrayMenuTriggerHandlerService
 {
     private bool _isMenuItemInitialized = false;
 
-    private NativeMenuItem EmptyItem { get; } = new("（空）")
+    private NativeMenuItem EmptyItem { get; } = new(Localization.TrayMenuEmptyItem)
     {
         IsEnabled = false
     };
 
-    private NativeMenuItem MenuItem { get; } = new("运行工作流")
+    private NativeMenuItem MenuItem { get; } = new(Localization.TrayMenuRunWorkflow)
     {
         [NativeMenuItemAssist.IconSourceProperty] = new FluentIconSource("\uedbf")
     };

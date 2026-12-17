@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Serialization;
+using ClassIsland.Assets.Localization.SettingsPage.About;
 
 using CommunityToolkit.Mvvm.ComponentModel;
 
@@ -94,6 +95,44 @@ public class Contributor : ObservableRecipient
         }
     }
 
-    public string ContributionText => string.Join("，",
-        Contributions.Where(i => ContributionKeys.ContainsKey(i)).Select(i => ContributionKeys[i]).ToList());
+    public string ContributionText => string.Join(Localization.ContribSep,
+        Contributions.Where(i => ContributionKeys.ContainsKey(i)).Select(GetLocalizedContribution).ToList());
+
+    private static string GetLocalizedContribution(string key) => key switch
+    {
+        "audio" => Localization.ContribAudio,
+        "a11y" => Localization.ContribA11y,
+        "bug" => Localization.ContribBug,
+        "blog" => Localization.ContribBlog,
+        "business" => Localization.ContribBusiness,
+        "code" => Localization.ContribCode,
+        "content" => Localization.ContribContent,
+        "data" => Localization.ContribData,
+        "doc" => Localization.ContribDoc,
+        "design" => Localization.ContribDesign,
+        "example" => Localization.ContribExample,
+        "eventOrganizing" => Localization.ContribEventOrganizing,
+        "financial" => Localization.ContribFinancial,
+        "fundingFinding" => Localization.ContribFundingFinding,
+        "ideas" => Localization.ContribIdeas,
+        "infra" => Localization.ContribInfra,
+        "maintenance" => Localization.ContribMaintenance,
+        "mentoring" => Localization.ContribMentoring,
+        "platform" => Localization.ContribPlatform,
+        "plugin" => Localization.ContribPlugin,
+        "projectManagement" => Localization.ContribProjectManagement,
+        "promotion" => Localization.ContribPromotion,
+        "question" => Localization.ContribQuestion,
+        "research" => Localization.ContribResearch,
+        "review" => Localization.ContribReview,
+        "security" => Localization.ContribSecurity,
+        "tool" => Localization.ContribTool,
+        "translation" => Localization.ContribTranslation,
+        "test" => Localization.ContribTest,
+        "tutorial" => Localization.ContribTutorial,
+        "talk" => Localization.ContribTalk,
+        "userTesting" => Localization.ContribUserTesting,
+        "video" => Localization.ContribVideo,
+        _ => ContributionKeys.TryGetValue(key, out var fallback) ? fallback : key
+    };
 }

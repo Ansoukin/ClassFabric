@@ -204,4 +204,70 @@
   <data name="UnknownLabel" xml:space="preserve">
     <value>Unknown</value>
   </data>
+  <data name="PluginMarketLoadSourceFailedFmt" xml:space="preserve">
+    <value>Unable to load plugin source: {0}</value>
+  </data>
+  <data name="PluginMarketUpdateAvailableTitle" xml:space="preserve">
+    <value>Plugin updates available</value>
+  </data>
+  <data name="PluginMarketUpdateAvailableBodyFmt" xml:space="preserve">
+    <value>{0} plugin(s) have updates available. Click to view details.</value>
+  </data>
+  <data name="PluginMarketUpdateDoneTitle" xml:space="preserve">
+    <value>Plugin updates completed</value>
+  </data>
+  <data name="PluginMarketUpdateAllSuccessBodyFmt" xml:space="preserve">
+    <value>Updated {0} plugin(s) to the latest version. Changes will take effect on next restart.</value>
+  </data>
+  <data name="PluginMarketUpdatePartialBodyFmt" xml:space="preserve">
+    <value>Updated {0} plugin(s); {1} failed. Changes will take effect on next restart.</value>
+  </data>
+  <data name="PluginMarketRestartNowButton" xml:space="preserve">
+    <value>Restart now</value>
+  </data>
+  <data name="PluginMarketUpdateFailedTitle" xml:space="preserve">
+    <value>Plugin update failed</value>
+  </data>
+  <data name="PluginMarketUpdateFailedBody" xml:space="preserve">
+    <value>Unable to update plugins. Check your network settings or switch the plugin mirror and try again.</value>
+  </data>
+  <data name="PluginMarketDownloadFailedFmt" xml:space="preserve">
+    <value>Unable to download plugin {0}: {1}</value>
+  </data>
+  <data name="PluginCompatAvaloniaLowerFmt" xml:space="preserve">
+    <value>Avalonia.Base {0} is older than host {1}</value>
+  </data>
+  <data name="PluginCompatFluentAvaloniaLowerFmt" xml:space="preserve">
+    <value>FluentAvalonia {0} is older than host {1}</value>
+  </data>
+  <data name="PluginCompatIncompatibleMessage" xml:space="preserve">
+    <value>This plugin was built for an incompatible UI framework version and cannot run on this version of ClassFabric. Please contact the plugin author for an update.</value>
+  </data>
+  <data name="PluginCompatDiagHeader" xml:space="preserve">
+    <value>=== Plugin Compatibility Diagnostics ===</value>
+  </data>
+  <data name="PluginCompatDiagPathFmt" xml:space="preserve">
+    <value>Plugin path: {0}</value>
+  </data>
+  <data name="PluginCompatDiagRefHeader" xml:space="preserve">
+    <value>=== Plugin Referenced Versions ===</value>
+  </data>
+  <data name="PluginCompatDiagHostHeader" xml:space="preserve">
+    <value>=== Current Host Versions ===</value>
+  </data>
+  <data name="PluginCompatDiagReasonHeader" xml:space="preserve">
+    <value>=== Reasons ===</value>
+  </data>
+  <data name="PluginCompatNotReferenced" xml:space="preserve">
+    <value>Not referenced</value>
+  </data>
+  <data name="PluginCompatNotLoaded" xml:space="preserve">
+    <value>Not loaded</value>
+  </data>
+  <data name="PluginInvalidManifestIdFmt" xml:space="preserve">
+    <value>Invalid plugin manifest ID "{0}"; installation rejected.</value>
+  </data>
+  <data name="PluginDragInstallHint" xml:space="preserve">
+    <value>Drop plugin package here to install.</value>
+  </data>
 </root>

@@ -1,3 +1,4 @@
+using ClassIsland.Assets.Localization.Services.Automation;
 using System;
 using System.Collections.Concurrent;
 using System.Globalization;
@@ -68,7 +69,7 @@ public class SwitchSystemAccentColorAction(ILogger<SwitchSystemAccentColorAction
         {
             NotificationProvider?.ShowNotification(new NotificationRequest
             {
-                MaskContent = NotificationContent.CreateTwoIconsMask("已切换系统强调色", FluentIcons.ColorFillRegular, "")
+                MaskContent = NotificationContent.CreateTwoIconsMask(Localization.SysToolsNotifSwitchAccent, FluentIcons.ColorFillRegular, "")
             });
         }
 

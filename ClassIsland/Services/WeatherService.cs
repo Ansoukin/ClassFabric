@@ -11,6 +11,7 @@ using System.Windows;
 using Avalonia.Controls.Templates;
 using Avalonia.Markup.Xaml.Templates;
 using Avalonia.Platform;
+using ClassIsland.Assets.Localization.Services.Weather;
 using ClassIsland.Core.Extensions;
 using Avalonia.Threading;
 using ClassIsland.Core.Abstractions.Services;
@@ -433,7 +434,7 @@ var json = await AssetLoader.ReadAllTextAsync(new Uri(
         if (!found)
         {
             result.IsSuccess = false;
-            result.ErrorMessage = "无法通过经纬度获取城市信息";
+            result.ErrorMessage = Localization.WeatherCityByCoordFailed;
             throw new InvalidOperationException(result.ErrorMessage);
         }
         if (usedPrecision < 4)
@@ -457,7 +458,7 @@ var json = await AssetLoader.ReadAllTextAsync(new Uri(
             return (cityInfo.Latitude, cityInfo.Longitude);
         }
         Logger.LogError("无法通过CityId获取城市信息");
-        result.ErrorMessage = "无法通过CityId获取城市信息";
+        result.ErrorMessage = Localization.WeatherCityByIdFailed;
         return null;
     }
 
@@ -475,7 +476,7 @@ var json = await AssetLoader.ReadAllTextAsync(new Uri(
         var providerId = IsOverUsageLimit(requestedProviderId) ? "xiaomi" : requestedProviderId;
         if (providerId != requestedProviderId)
         {
-            result.ErrorMessage = "已达到天气服务免费额度上限，本次已改用小米天气，额度周期重置后自动恢复。";
+            result.ErrorMessage = Localization.WeatherQuotaExceededFallback;
         }
         var context = new WeatherProviderContext(latitude, longitude, Settings.CityId,
             requestedProviderId == "openweather" ? Settings.OpenWeatherApiKey :
@@ -500,7 +501,7 @@ var json = await AssetLoader.ReadAllTextAsync(new Uri(
             var failedProviderId = provider.Id;
             provider = WeatherProviders["xiaomi"];
             info = await provider.GetWeatherAsync(context);
-            result.ErrorMessage = $"{failedProviderId} 获取失败，已回退到小米天气：{providerException.Message}";
+            result.ErrorMessage = string.Format(Localization.WeatherProviderFallbackFmt, failedProviderId, providerException.Message);
         }
 
         // 数据有效性闸门：天气源异常时会返回 HTTP 200 + 空 JSON（如小米接口的 {}），
@@ -513,7 +514,7 @@ var json = await AssetLoader.ReadAllTextAsync(new Uri(
                 "天气源返回数据无效（updateTime={UpdateTime}, temperature={Temperature}, weather={Weather}），保留上次数据。",
                 info.UpdateTimeUnix, info.Current.Temperature.Value, info.Current.Weather);
             result.IsSuccess = false;
-            result.ErrorMessage = "天气接口返回数据异常，已保留上次数据，将在下个刷新周期重试。";
+            result.ErrorMessage = Localization.WeatherInvalidDataKeptPrevious;
             return;
         }
 
@@ -570,7 +571,7 @@ var json = await AssetLoader.ReadAllTextAsync(new Uri(
                 where i.Code.ToString() == code
                 select i.Weather)
             .ToList();
-        return c.Count > 0 ? c[0] : "未知";
+        return c.Count > 0 ? c[0] : Localization.WeatherUnknownStatus;
     }
 
     public async Task<List<City>> GetCitiesByName(string name)

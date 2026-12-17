@@ -7,6 +7,7 @@ using System.IO.Compression;
 using System.Linq;
 using System.Net;
 using System.Threading.Tasks;
+using ClassIsland.Assets.Localization.Services.Plugins;
 using ClassIsland.Core;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Helpers;
@@ -151,7 +152,7 @@ public class PluginMarketService : ObservableRecipient, IPluginMarketService
                 {
                     if (args.Error != null)
                     {
-                        throw new Exception($"无法加载插件源：{args.Error.Message}", args.Error);
+                        throw new Exception(string.Format(Localization.PluginMarketLoadSourceFailedFmt, args.Error.Message), args.Error);
                     }
                     var indexFolderPath = Path.Combine(Services.PluginService.PluginsIndexPath, indexInfo.Id);
                     if (Directory.Exists(indexFolderPath))
@@ -174,8 +175,8 @@ public class PluginMarketService : ObservableRecipient, IPluginMarketService
                 {
                     await PlatformServices.DesktopToastService.ShowToastAsync(new DesktopToastContent()
                     {
-                        Title = "插件更新可用",
-                        Body = $"有 {count} 个插件有新版本可用，点击以查看详细信息。",
+                        Title = Localization.PluginMarketUpdateAvailableTitle,
+                        Body = string.Format(Localization.PluginMarketUpdateAvailableBodyFmt, count),
                         Activated = (_, _) => IAppHost.GetService<IUriNavigationService>().NavigateWrapped(new Uri("classisland://app/settings/classisland.plugins"))
                     });
                 }
@@ -242,11 +243,11 @@ public class PluginMarketService : ObservableRecipient, IPluginMarketService
                     {
                         PlatformServices.DesktopToastService.ShowToastAsync(new DesktopToastContent()
                         {
-                            Title = "插件更新完成",
-                            Body = $"已将 {success} 个插件升级到最新版本，将在下次启动应用时生效。",
+                            Title = Localization.PluginMarketUpdateDoneTitle,
+                            Body = string.Format(Localization.PluginMarketUpdateAllSuccessBodyFmt, success),
                             Buttons =
                             {
-                                { "立即重启", () => AppBase.Current.Restart() }
+                                { Localization.PluginMarketRestartNowButton, () => AppBase.Current.Restart() }
                             }
                         });
                     }
@@ -254,11 +255,11 @@ public class PluginMarketService : ObservableRecipient, IPluginMarketService
                     {
                         PlatformServices.DesktopToastService.ShowToastAsync(new DesktopToastContent()
                         {
-                            Title = "插件更新完成",
-                            Body = $"已将 {success} 个插件升级到最新版本，{toUpdate.Count - success} 个插件升级失败。将在下次启动应用时生效。",
+                            Title = Localization.PluginMarketUpdateDoneTitle,
+                            Body = string.Format(Localization.PluginMarketUpdatePartialBodyFmt, success, toUpdate.Count - success),
                             Buttons =
                             {
-                                { "立即重启", () => AppBase.Current.Restart() }
+                                { Localization.PluginMarketRestartNowButton, () => AppBase.Current.Restart() }
                             }
                         });
                     }
@@ -266,8 +267,8 @@ public class PluginMarketService : ObservableRecipient, IPluginMarketService
                     {
                         PlatformServices.DesktopToastService.ShowToastAsync(new DesktopToastContent()
                         {
-                            Title = "插件更新失败",
-                            Body = $"无法更新插件。请检查您的网络设置，或更换插件镜像源，然后再试一遍。"
+                            Title = Localization.PluginMarketUpdateFailedTitle,
+                            Body = Localization.PluginMarketUpdateFailedBody
                         });
                     }
 
@@ -345,7 +346,7 @@ public class PluginMarketService : ObservableRecipient, IPluginMarketService
             if (args.Error != null)
             {
                 spanDownload.Finish(args.Error, SpanStatus.InternalError);
-                throw new Exception($"无法下载插件 {id}：{args.Error.Message}", args.Error);
+                throw new Exception(string.Format(Localization.PluginMarketDownloadFailedFmt, id, args.Error.Message), args.Error);
             }
             spanDownload.Finish(SpanStatus.Ok);
 

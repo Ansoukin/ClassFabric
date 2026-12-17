@@ -1,3 +1,4 @@
+using ClassIsland.Assets.Localization.Services.Automation;
 using System;
 using System.Globalization;
 using System.IO;
@@ -46,7 +47,7 @@ public class ChangeWallpaperAction(ILogger<ChangeWallpaperAction> logger) : Acti
         if (Settings.Mode == ChangeWallpaperMode.Image && !File.Exists(Settings.ImagePath))
         {
             _logger.LogError("图片文件不存在: {Path}", Settings.ImagePath);
-            throw new FileNotFoundException("指定的图片文件不存在", Settings.ImagePath);
+            throw new FileNotFoundException(Localization.SysToolsWallpaperNotFound, Settings.ImagePath);
         }
 
         try
@@ -82,7 +83,7 @@ public class ChangeWallpaperAction(ILogger<ChangeWallpaperAction> logger) : Acti
         {
             NotificationProvider?.ShowNotification(new NotificationRequest
             {
-                MaskContent = NotificationContent.CreateTwoIconsMask("已自动切换桌面壁纸", FluentIcons.IotAlertRegular, "")
+                MaskContent = NotificationContent.CreateTwoIconsMask(Localization.SysToolsNotifChangeWallpaper, FluentIcons.IotAlertRegular, "")
             });
         }
 
@@ -112,6 +113,6 @@ public class ChangeWallpaperAction(ILogger<ChangeWallpaperAction> logger) : Acti
             return (r, g, b);
         }
 
-        throw new FormatException("纯色壁纸颜色格式无效，请使用 #RRGGBB 或 R,G,B。");
+        throw new FormatException(Localization.SysToolsWallpaperColorFormatError);
     }
 }

@@ -7,6 +7,7 @@ using System.Net.Http;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using ClassIsland.Assets.Localization.Services.Weather;
 using ClassIsland.Core.Models.Weather;
 
 namespace ClassIsland.Services.WeatherProviders;
@@ -29,7 +30,7 @@ public sealed class QWeatherProvider : IWeatherProvider
         var apiKey = context.ApiKey?.Trim() ?? string.Empty;
         if (apiKey.Length == 0)
         {
-            throw new InvalidOperationException("QWeather API Key 未配置，请在天气设置中填写后重试。");
+            throw new InvalidOperationException(Localization.QWeatherKeyMissing);
         }
 
         var host = string.IsNullOrWhiteSpace(context.ApiHost) ? "devapi.qweather.com" : context.ApiHost.Trim().TrimEnd('/');
@@ -47,7 +48,7 @@ public sealed class QWeatherProvider : IWeatherProvider
         }
         if (string.IsNullOrWhiteSpace(locationId))
         {
-            throw new InvalidOperationException("无法通过和风天气 GeoAPI 定位城市，请检查天气位置设置。");
+            throw new InvalidOperationException(Localization.QWeatherGeoLookupFailed);
         }
 
         var currentUri = $"https://{host}/v7/weather/now?location={locationId}";
@@ -246,11 +247,11 @@ public sealed class QWeatherProvider : IWeatherProvider
 
     private static InvalidOperationException CreateStatusException(HttpStatusCode statusCode) => statusCode switch
     {
-        HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden => new InvalidOperationException("QWeather API Key 无效或无权访问该接口，请检查后重试。"),
-        HttpStatusCode.NotFound => new InvalidOperationException("QWeather 接口不可用，请检查 API Host 设置。"),
-        HttpStatusCode.TooManyRequests => new InvalidOperationException("QWeather 请求受限，可能已达到调用频率或配额上限。"),
-        >= HttpStatusCode.InternalServerError => new InvalidOperationException("QWeather 服务暂时不可用，请稍后重试。"),
-        _ => new InvalidOperationException($"QWeather 请求失败，HTTP 状态码 {(int)statusCode}。")
+        HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden => new InvalidOperationException(Localization.QWeatherUnauthorized),
+        HttpStatusCode.NotFound => new InvalidOperationException(Localization.QWeatherNotFound),
+        HttpStatusCode.TooManyRequests => new InvalidOperationException(Localization.QWeatherRateLimited),
+        >= HttpStatusCode.InternalServerError => new InvalidOperationException(Localization.QWeatherServerError),
+        _ => new InvalidOperationException(string.Format(Localization.QWeatherHttpErrorFmt, (int)statusCode))
     };
 
     private static string FormatNumber(double value) => value.ToString("0.####", CultureInfo.InvariantCulture);

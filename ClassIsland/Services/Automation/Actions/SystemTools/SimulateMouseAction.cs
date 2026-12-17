@@ -1,3 +1,4 @@
+using ClassIsland.Assets.Localization.Services.Automation;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
@@ -213,7 +214,7 @@ public class SimulateMouseAction(ILogger<SimulateMouseAction> logger) : ActionBa
         if (Settings.NotifyOnExecute)
             NotificationProvider?.ShowNotification(new NotificationRequest
             {
-                MaskContent = NotificationContent.CreateTwoIconsMask("已结束自动操作自动化", FluentIcons.IotAlertRegular, "")
+                MaskContent = NotificationContent.CreateTwoIconsMask(Localization.SysToolsNotifSimulateMouse, FluentIcons.IotAlertRegular, "")
             });
 
 

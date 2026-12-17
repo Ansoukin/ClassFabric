@@ -632,4 +632,13 @@
   <data name="ScheduleAdjustmentSaveFailedFeedback" xml:space="preserve">
     <value>Unable to save the adjustment. Check file write permissions and retry.</value>
   </data>
+  <data name="MainViewPageToday" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="MainViewPageWeek" xml:space="preserve">
+    <value>This Week</value>
+  </data>
+  <data name="MainViewPageMore" xml:space="preserve">
+    <value>More</value>
+  </data>
 </root>

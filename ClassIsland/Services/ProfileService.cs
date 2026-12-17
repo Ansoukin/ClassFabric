@@ -1,4 +1,5 @@
 using System;
+using ClassIsland.Assets.Localization.Services.App;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
@@ -206,7 +207,7 @@ public partial class ProfileService : IProfileService, INotifyPropertyChanged
             Logger.LogError(exception, "档案加载未完成，已禁止保存：{Path}", path);
             if (exception is ProfileLoadException)
                 throw;
-            throw new ProfileLoadException("档案更新未完成。", exception);
+            throw new ProfileLoadException(Localization.ProfileUpdateIncompleteError, exception);
         }
 
         if (SettingsService.Settings.TrustedProfileIds.Contains(Profile.Id))
@@ -340,7 +341,7 @@ public partial class ProfileService : IProfileService, INotifyPropertyChanged
             var newLayout = DuplicateJson(sourceLayout);
             newLayout.IsOverlay = true;
             newLayout.OverlaySourceId = timeLayoutId.Value;
-            newLayout.Name += "（临时层）";
+            newLayout.Name += Localization.ProfileTempLayerSuffix;
             var newLayoutId = Guid.NewGuid();
             Profile.TimeLayouts.Add(newLayoutId, newLayout);
             timeLayoutId = newLayoutId;
@@ -350,7 +351,7 @@ public partial class ProfileService : IProfileService, INotifyPropertyChanged
         newCp.IsOverlay = true;
         newCp.TimeLayoutId = timeLayoutId.Value;
         newCp.OverlaySourceId = id;
-        newCp.Name += "（临时层）";
+        newCp.Name += Localization.ProfileTempLayerSuffix;
         newCp.OverlaySetupTime = date;
         Profile.IsOverlayClassPlanEnabled = true;
         var newId = Guid.NewGuid();
@@ -438,7 +439,7 @@ public partial class ProfileService : IProfileService, INotifyPropertyChanged
         if (Profile.TimeLayouts.TryGetValue(classPlan.TimeLayoutId, out var layout) && layout.IsOverlay)
         {
             layout.IsOverlay = false;
-            layout.Name = layout.Name.Replace("（临时层）", "");
+            layout.Name = layout.Name.Replace(Localization.ProfileTempLayerSuffix, "").Replace("（临时层）", "");
             Logger.LogInformation("同时将临时层时间表转换为普通时间表：{}", classPlan.TimeLayoutId);
         }
     }

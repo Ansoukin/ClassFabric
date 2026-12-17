@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Threading.Tasks;
+using ClassIsland.Assets.Localization.Services.App;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Abstractions.Services.Management;
 using ClassIsland.Shared;
@@ -9,7 +10,7 @@ namespace ClassIsland.Services;
 
 public class SplashService: ObservableRecipient, ISplashService
 {
-    private string _splashStatus = "正在启动…";
+    private string _splashStatus = Localization.SplashStartingStatus;
     private double _currentProgress = 0.0;
     private ISplashProvider? _currentSplashProvider;
 
@@ -72,7 +73,7 @@ public class SplashService: ObservableRecipient, ISplashService
 
     private SettingsService SettingsService { get; }
 
-    private static string DefaultText { get; } = "正在启动…";
+    private static string DefaultText => Localization.SplashStartingStatus;
 
     public SplashService(SettingsService settingsService, IManagementService managementService)
     {

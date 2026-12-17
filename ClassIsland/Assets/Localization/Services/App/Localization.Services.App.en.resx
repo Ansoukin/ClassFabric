@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="WeatherIconTemplateLucideDefault" xml:space="preserve">
+    <value>Lucide (Default)</value>
+  </data>
+  <data name="WeatherIconTemplateSimpleText" xml:space="preserve">
+    <value>Plain text</value>
+  </data>
+  <data name="ThemeClassicName" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="ThemeClassicDesc" xml:space="preserve">
+    <value>The classic look of ClassFabric.</value>
+  </data>
+  <data name="ThemeFluentDesc" xml:space="preserve">
+    <value>A refreshed Fluent look for ClassFabric.</value>
+  </data>
+  <data name="ThemeRectanglesDesc" xml:space="preserve">
+    <value>A bold geometric experiment.</value>
+  </data>
+  <data name="ThemePixelFlowName" xml:space="preserve">
+    <value>Pixel Flow</value>
+  </data>
+  <data name="ThemePixelFlowDesc" xml:space="preserve">
+    <value>Pixel-flow animation inspired by Claude Code UltraCode, replacing notification overlay and body backgrounds with accent-matched colors and a ribbon countdown.</value>
+  </data>
+  <data name="NotificationEffectRipple" xml:space="preserve">
+    <value>Ripple</value>
+  </data>
+  <data name="NotificationEffectConfetti" xml:space="preserve">
+    <value>Confetti</value>
+  </data>
+  <data name="NotificationEffectStarFountain" xml:space="preserve">
+    <value>Star Fountain</value>
+  </data>
+  <data name="NotifProviderClassName" xml:space="preserve">
+    <value>Class Reminders</value>
+  </data>
+  <data name="NotifProviderClassDesc" xml:space="preserve">
+    <value>Shows prominent reminders before class, at class start, and during breaks, with a preview of the next class.</value>
+  </data>
+  <data name="NotifChannelPrepareOnClassName" xml:space="preserve">
+    <value>Pre-class Reminder</value>
+  </data>
+  <data name="NotifChannelPrepareOnClassDesc" xml:space="preserve">
+    <value>Notifies a set time before class begins.</value>
+  </data>
+  <data name="NotifChannelOnClassName" xml:space="preserve">
+    <value>Class Start Reminder</value>
+  </data>
+  <data name="NotifChannelOnClassDesc" xml:space="preserve">
+    <value>Notifies when class begins.</value>
+  </data>
+  <data name="NotifChannelOnBreakingName" xml:space="preserve">
+    <value>Break Reminder</value>
+  </data>
+  <data name="NotifChannelOnBreakingDesc" xml:space="preserve">
+    <value>Notifies when break begins.</value>
+  </data>
+  <data name="NotifProviderAfterSchoolName" xml:space="preserve">
+    <value>After-school Reminder</value>
+  </data>
+  <data name="NotifProviderAfterSchoolDesc" xml:space="preserve">
+    <value>Notifies when all classes for the day have ended.</value>
+  </data>
+  <data name="NotifProviderWeatherName" xml:space="preserve">
+    <value>Weather Alerts</value>
+  </data>
+  <data name="NotifProviderWeatherDesc" xml:space="preserve">
+    <value>Notifies when rain or severe weather alerts are active.</value>
+  </data>
+  <data name="NotifProviderManagementName" xml:space="preserve">
+    <value>Management Notices</value>
+  </data>
+  <data name="NotifProviderManagementDesc" xml:space="preserve">
+    <value>Notifications sent from the management server.</value>
+  </data>
+  <data name="NotifProviderActionName" xml:space="preserve">
+    <value>Action Notifications</value>
+  </data>
+  <data name="NotifProviderActionDesc" xml:space="preserve">
+    <value>Displays notifications triggered by automation actions.</value>
+  </data>
+  <data name="NotifProviderSystemToolsName" xml:space="preserve">
+    <value>SystemTools Notifications</value>
+  </data>
+  <data name="NotifProviderSystemToolsDesc" xml:space="preserve">
+    <value>Notifications sent by built-in SystemTools actions.</value>
+  </data>
+  <data name="NotifChannelSystemToolsDesc" xml:space="preserve">
+    <value>General notification channel for SystemTools actions.</value>
+  </data>
+  <data name="SpeechProviderSystemTtsName" xml:space="preserve">
+    <value>System TTS</value>
+  </data>
+  <data name="AuthProviderPasswordName" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="ClassNotifTeacherFmt" xml:space="preserve">
+    <value>taught by {0}</value>
+  </data>
+  <data name="ClassNotifNextSubjectFmt" xml:space="preserve">
+    <value>Next class: {0}</value>
+  </data>
+  <data name="ClassNotifClassTimeFmt" xml:space="preserve">
+    <value>from {0} to {1}</value>
+  </data>
+  <data name="ClassNotifLocationFmt" xml:space="preserve">
+    <value>in {0}</value>
+  </data>
+  <data name="ClassNotifSpeechJoinSep" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="ClassNotifSpeechSentenceFmt" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="ClassNotifPrepareCountdownSpeechFmt" xml:space="preserve">
+    <value>Class starts in {0}.</value>
+  </data>
+  <data name="ClassNotifBreakDurationSpeechFmt" xml:space="preserve">
+    <value>This {0} lasts {1}. {2}{3}</value>
+  </data>
+  <data name="AfterSchoolMaskText" xml:space="preserve">
+    <value>School's out</value>
+  </data>
+  <data name="ManagementNotifDefaultMask" xml:space="preserve">
+    <value>Management Notice</value>
+  </data>
+  <data name="SplashStartingStatus" xml:space="preserve">
+    <value>Starting...</value>
+  </data>
+  <data name="RefreshingOnboardingTitle" xml:space="preserve">
+    <value>Welcome to ClassFabric (/≧▽≦)/</value>
+  </data>
+  <data name="RefreshingOnboardingBody" xml:space="preserve">
+    <value>The schedule on screen is displayed by ClassFabric, a highly customizable classroom schedule app. Would you like a quick tour of how to use it?</value>
+  </data>
+  <data name="RefreshingToastTitle" xml:space="preserve">
+    <value>Refresh ClassFabric</value>
+  </data>
+  <data name="RefreshingToastBody" xml:space="preserve">
+    <value>ClassFabric hasn't been launched for a while, and some settings may be out of date. Would you like to update them with the setup wizard?</value>
+  </data>
+  <data name="RefreshingToastLaterBtn" xml:space="preserve">
+    <value>Not now</value>
+  </data>
+  <data name="RefreshingToastNowBtn" xml:space="preserve">
+    <value>Refresh now</value>
+  </data>
+  <data name="RefreshingOnboardingDialogTitle" xml:space="preserve">
+    <value>Welcome to ClassFabric</value>
+  </data>
+  <data name="RefreshingOnboardingExitBtn" xml:space="preserve">
+    <value>Exit and don't show again</value>
+  </data>
+  <data name="RefreshingOnboardingLaterBtn" xml:space="preserve">
+    <value>Maybe later</value>
+  </data>
+  <data name="RefreshingOnboardingOkBtn" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="ManagementInvalidServerKind" xml:space="preserve">
+    <value>Invalid management server type.</value>
+  </data>
+  <data name="ManagementCoreMismatchTitle" xml:space="preserve">
+    <value>Incompatible Management Core Version</value>
+  </data>
+  <data name="ManagementCoreMismatchBodyFmt" xml:space="preserve">
+    <value>You are joining management with a ClassFabric core major version ({0}) that differs from the management data core version ({1}), which may corrupt your data. Please use a compatible ClassFabric version or contact your administrator.</value>
+  </data>
+  <data name="ManagementAlreadyJoinedError" xml:space="preserve">
+    <value>Cannot join management while already managed.</value>
+  </data>
+  <data name="ManagementServerCoreIncompatibleFmt" xml:space="preserve">
+    <value>Management server core version ({0}) is incompatible with the current app core version ({1}).</value>
+  </data>
+  <data name="ManagementJoinSubHeader" xml:space="preserve">
+    <value>Join Management</value>
+  </data>
+  <data name="ManagementJoinConfirmFmt" xml:space="preserve">
+    <value>Join management for organization {0}?</value>
+  </data>
+  <data name="ManagementJoinButton" xml:space="preserve">
+    <value>Join</value>
+  </data>
+  <data name="ManagementJoinedTitle" xml:space="preserve">
+    <value>Joined Management</value>
+  </data>
+  <data name="ManagementJoinedBodyFmt" xml:space="preserve">
+    <value>Joined management for {0}. The app will restart to apply changes.</value>
+  </data>
+  <data name="ManagementNotJoinedError" xml:space="preserve">
+    <value>Cannot leave management when not currently managed.</value>
+  </data>
+  <data name="ManagementAuthFailedError" xml:space="preserve">
+    <value>Authentication failed.</value>
+  </data>
+  <data name="ManagementExitDisallowedError" xml:space="preserve">
+    <value>Your organization does not allow leaving management.</value>
+  </data>
+  <data name="ManagementExitSubHeader" xml:space="preserve">
+    <value>Leave Management</value>
+  </data>
+  <data name="ManagementExitConfirmFmt" xml:space="preserve">
+    <value>Leave management for organization {0}?</value>
+  </data>
+  <data name="ManagementExitButton" xml:space="preserve">
+    <value>Leave</value>
+  </data>
+  <data name="ManagementExitedTitle" xml:space="preserve">
+    <value>Left Management</value>
+  </data>
+  <data name="ManagementExitedBodyFmt" xml:space="preserve">
+    <value>Left management for {0}. The app will restart to apply changes.</value>
+  </data>
+  <data name="ManagementRegisterFailedFmt" xml:space="preserve">
+    <value>Unable to register instance: {0}</value>
+  </data>
+  <data name="ManagementInvalidGpgKeyError" xml:space="preserve">
+    <value>Invalid server GPG key information.</value>
+  </data>
+  <data name="ManagementHandshakeFailedFmt" xml:space="preserve">
+    <value>Handshake with {0} failed ({1}): {2}</value>
+  </data>
+  <data name="AuthCreateFailedTitle" xml:space="preserve">
+    <value>Failed to create credentials</value>
+  </data>
+  <data name="AuthCreateFailedBodyFmt" xml:space="preserve">
+    <value>An error occurred while creating credentials: {0}</value>
+  </data>
+  <data name="AuthFailedTitle" xml:space="preserve">
+    <value>Authentication failed</value>
+  </data>
+  <data name="AuthFailedBodyFmt" xml:space="preserve">
+    <value>An error occurred during authentication: {0}</value>
+  </data>
+  <data name="UriNavTargetNotFound" xml:space="preserve">
+    <value>Navigation target not found.</value>
+  </data>
+  <data name="UriNavFailedTitle" xml:space="preserve">
+    <value>Navigation failed</value>
+  </data>
+  <data name="UriNavFailedBodyFmt" xml:space="preserve">
+    <value>Unable to navigate to {0}: {1}</value>
+  </data>
+  <data name="ProfileUpdateIncompleteError" xml:space="preserve">
+    <value>Profile update did not complete.</value>
+  </data>
+  <data name="ProfileTempLayerSuffix" xml:space="preserve">
+    <value> (Temp Layer)</value>
+  </data>
+  <data name="ProfileDowngradeDisallowedFmt" xml:space="preserve">
+    <value>Profile contains a non-downgradable migration: {0}</value>
+  </data>
+  <data name="ProfileReadFailedError" xml:space="preserve">
+    <value>Unable to read profile.</value>
+  </data>
+  <data name="ThemeDownloadFailedFmt" xml:space="preserve">
+    <value>Unable to download theme {0}: {1}</value>
+  </data>
+  <data name="ThemeInvalidManifestIdFmt" xml:space="preserve">
+    <value>Invalid theme manifest ID "{0}"; installation rejected.</value>
+  </data>
+  <data name="ThemeNotFoundFmt" xml:space="preserve">
+    <value>Theme {0} was not found.</value>
+  </data>
+  <data name="DurationHoursFmt" xml:space="preserve">
+    <value>{0}h </value>
+  </data>
+  <data name="DurationMinutesShortFmt" xml:space="preserve">
+    <value>{0}m </value>
+  </data>
+  <data name="DurationMinutesFullFmt" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="DurationSecondsFmt" xml:space="preserve">
+    <value>{0}s</value>
+  </data>
+  <data name="WebRequestMaxRetriesExceeded" xml:space="preserve">
+    <value>Maximum retry attempts exceeded.</value>
+  </data>
+  <data name="WebRequestSignatureVerifyFailed" xml:space="preserve">
+    <value>Data signature verification failed.</value>
+  </data>
+  <data name="WebRequestGetFailedFmt" xml:space="preserve">
+    <value>GET request to {1} failed after {0} retries: {2}</value>
+  </data>
+  <data name="SignatureInvalidFormatError" xml:space="preserve">
+    <value>Invalid signature file format.</value>
+  </data>
+  <data name="SignaturePublicKeyNotFound" xml:space="preserve">
+    <value>Matching public key not found.</value>
+  </data>
+  <data name="DiagnosticPluginCauseHint" xml:space="preserve">
+    <value>This issue may be caused by the following plugin(s). Please report it to their developer(s) before contacting ClassFabric developers:</value>
+  </data>
+</root>

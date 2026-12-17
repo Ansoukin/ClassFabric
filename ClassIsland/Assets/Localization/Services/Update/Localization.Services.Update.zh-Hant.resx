@@ -222,4 +222,16 @@
   <data name="UpdateSourceParseFailedFmt" xml:space="preserve">
     <value>{0} 回傳的發行資訊無法解析：{1}</value>
   </data>
+  <data name="PhainonSourceDisplayName" xml:space="preserve">
+    <value>ClassIsland 分發中心</value>
+  </data>
+  <data name="PhainonInvalidChannelIdError" xml:space="preserve">
+    <value>分發中心更新通道 ID 無效，請在設定中重新選擇更新通道。</value>
+  </data>
+  <data name="ChangeLogLoadingNotice" xml:space="preserve">
+    <value>正在載入更新日誌…</value>
+  </data>
+  <data name="ChangeLogLoadingSection" xml:space="preserve">
+    <value>載入中</value>
+  </data>
 </root>

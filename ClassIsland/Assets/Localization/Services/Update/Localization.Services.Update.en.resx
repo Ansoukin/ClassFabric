@@ -222,4 +222,16 @@
   <data name="UpdateSourceParseFailedFmt" xml:space="preserve">
     <value>Unable to parse release data from {0}: {1}</value>
   </data>
+  <data name="PhainonSourceDisplayName" xml:space="preserve">
+    <value>ClassIsland Distribution Center</value>
+  </data>
+  <data name="PhainonInvalidChannelIdError" xml:space="preserve">
+    <value>Invalid distribution center channel ID. Please reselect an update channel in Settings.</value>
+  </data>
+  <data name="ChangeLogLoadingNotice" xml:space="preserve">
+    <value>Loading changelog...</value>
+  </data>
+  <data name="ChangeLogLoadingSection" xml:space="preserve">
+    <value>Loading</value>
+  </data>
 </root>

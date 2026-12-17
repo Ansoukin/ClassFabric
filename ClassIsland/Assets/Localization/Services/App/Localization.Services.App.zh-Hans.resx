@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="WeatherIconTemplateLucideDefault" xml:space="preserve">
+    <value>Lucide（默认）</value>
+  </data>
+  <data name="WeatherIconTemplateSimpleText" xml:space="preserve">
+    <value>纯文本</value>
+  </data>
+  <data name="ThemeClassicName" xml:space="preserve">
+    <value>经典</value>
+  </data>
+  <data name="ThemeClassicDesc" xml:space="preserve">
+    <value>ClassFabric 的经典外观。</value>
+  </data>
+  <data name="ThemeFluentDesc" xml:space="preserve">
+    <value>焕然一新的 ClassFabric 外观。</value>
+  </data>
+  <data name="ThemeRectanglesDesc" xml:space="preserve">
+    <value>一次大胆的尝试</value>
+  </data>
+  <data name="ThemePixelFlowName" xml:space="preserve">
+    <value>像素流动</value>
+  </data>
+  <data name="ThemePixelFlowDesc" xml:space="preserve">
+    <value>仿 Claude Code UltraCode 的像素流动动画，替换提醒的遮罩层与正文层背景。配色跟随应用主题色，倒计时以彩带长度表示剩余时间。</value>
+  </data>
+  <data name="NotificationEffectRipple" xml:space="preserve">
+    <value>波纹</value>
+  </data>
+  <data name="NotificationEffectConfetti" xml:space="preserve">
+    <value>下彩带</value>
+  </data>
+  <data name="NotificationEffectStarFountain" xml:space="preserve">
+    <value>星星喷泉</value>
+  </data>
+  <data name="NotifProviderClassName" xml:space="preserve">
+    <value>上下课提醒</value>
+  </data>
+  <data name="NotifProviderClassDesc" xml:space="preserve">
+    <value>在准备上课、上课和下课时发出醒目提醒，并预告下一节课程。</value>
+  </data>
+  <data name="NotifChannelPrepareOnClassName" xml:space="preserve">
+    <value>准备上课提醒</value>
+  </data>
+  <data name="NotifChannelPrepareOnClassDesc" xml:space="preserve">
+    <value>在上课前指定时间发出提醒。</value>
+  </data>
+  <data name="NotifChannelOnClassName" xml:space="preserve">
+    <value>上课提醒</value>
+  </data>
+  <data name="NotifChannelOnClassDesc" xml:space="preserve">
+    <value>在上课时发出提醒。</value>
+  </data>
+  <data name="NotifChannelOnBreakingName" xml:space="preserve">
+    <value>下课提醒</value>
+  </data>
+  <data name="NotifChannelOnBreakingDesc" xml:space="preserve">
+    <value>在下课时发出提醒。</value>
+  </data>
+  <data name="NotifProviderAfterSchoolName" xml:space="preserve">
+    <value>放学提醒</value>
+  </data>
+  <data name="NotifProviderAfterSchoolDesc" xml:space="preserve">
+    <value>在当天的课程结束后发出提醒。</value>
+  </data>
+  <data name="NotifProviderWeatherName" xml:space="preserve">
+    <value>天气预警</value>
+  </data>
+  <data name="NotifProviderWeatherDesc" xml:space="preserve">
+    <value>当有降雨或者极端天气时发出提醒。</value>
+  </data>
+  <data name="NotifProviderManagementName" xml:space="preserve">
+    <value>集控提醒</value>
+  </data>
+  <data name="NotifProviderManagementDesc" xml:space="preserve">
+    <value>来自集控服务器的提醒。</value>
+  </data>
+  <data name="NotifProviderActionName" xml:space="preserve">
+    <value>行动提醒</value>
+  </data>
+  <data name="NotifProviderActionDesc" xml:space="preserve">
+    <value>显示由行动发出的提醒。</value>
+  </data>
+  <data name="NotifProviderSystemToolsName" xml:space="preserve">
+    <value>SystemTools 通知</value>
+  </data>
+  <data name="NotifProviderSystemToolsDesc" xml:space="preserve">
+    <value>来自系统工具行动的提醒。</value>
+  </data>
+  <data name="NotifChannelSystemToolsDesc" xml:space="preserve">
+    <value>系统工具通用通知渠道</value>
+  </data>
+  <data name="SpeechProviderSystemTtsName" xml:space="preserve">
+    <value>系统 TTS</value>
+  </data>
+  <data name="AuthProviderPasswordName" xml:space="preserve">
+    <value>密码</value>
+  </data>
+  <data name="ClassNotifTeacherFmt" xml:space="preserve">
+    <value>由{0}老师任教</value>
+  </data>
+  <data name="ClassNotifNextSubjectFmt" xml:space="preserve">
+    <value>下节课是：{0}</value>
+  </data>
+  <data name="ClassNotifClassTimeFmt" xml:space="preserve">
+    <value>上课时间为{0}至{1}</value>
+  </data>
+  <data name="ClassNotifLocationFmt" xml:space="preserve">
+    <value>上课地点为{0}</value>
+  </data>
+  <data name="ClassNotifSpeechJoinSep" xml:space="preserve">
+    <value>，</value>
+  </data>
+  <data name="ClassNotifSpeechSentenceFmt" xml:space="preserve">
+    <value>{0}。</value>
+  </data>
+  <data name="ClassNotifPrepareCountdownSpeechFmt" xml:space="preserve">
+    <value>距上课还剩{0}。</value>
+  </data>
+  <data name="ClassNotifBreakDurationSpeechFmt" xml:space="preserve">
+    <value>本节{0}长{1}，{2}{3}</value>
+  </data>
+  <data name="AfterSchoolMaskText" xml:space="preserve">
+    <value>放学</value>
+  </data>
+  <data name="ManagementNotifDefaultMask" xml:space="preserve">
+    <value>集控通知</value>
+  </data>
+  <data name="SplashStartingStatus" xml:space="preserve">
+    <value>正在启动…</value>
+  </data>
+  <data name="RefreshingOnboardingTitle" xml:space="preserve">
+    <value>欢迎使用 ClassFabric (/≧▽≦)/</value>
+  </data>
+  <data name="RefreshingOnboardingBody" xml:space="preserve">
+    <value>屏幕上的课表是由本大屏课表软件 ClassFabric 显示的。ClassFabric 能一目了然地显示各种信息，并支持高度自定义。要了解如何使用 ClassFabric 吗？</value>
+  </data>
+  <data name="RefreshingToastTitle" xml:space="preserve">
+    <value>翻新 ClassFabric</value>
+  </data>
+  <data name="RefreshingToastBody" xml:space="preserve">
+    <value>ClassFabric 似乎已经有一个长假没有启动了，部分设置可能已经过期。要跟随欢迎向导重新设置如学期开始时间等设置吗？</value>
+  </data>
+  <data name="RefreshingToastLaterBtn" xml:space="preserve">
+    <value>暂时不用</value>
+  </data>
+  <data name="RefreshingToastNowBtn" xml:space="preserve">
+    <value>立即翻新</value>
+  </data>
+  <data name="RefreshingOnboardingDialogTitle" xml:space="preserve">
+    <value>欢迎使用 ClassFabric</value>
+  </data>
+  <data name="RefreshingOnboardingExitBtn" xml:space="preserve">
+    <value>退出并不再显示</value>
+  </data>
+  <data name="RefreshingOnboardingLaterBtn" xml:space="preserve">
+    <value>以后再说</value>
+  </data>
+  <data name="RefreshingOnboardingOkBtn" xml:space="preserve">
+    <value>好</value>
+  </data>
+  <data name="ManagementInvalidServerKind" xml:space="preserve">
+    <value>无效的集控服务器类型。</value>
+  </data>
+  <data name="ManagementCoreMismatchTitle" xml:space="preserve">
+    <value>集控核心版本不兼容</value>
+  </data>
+  <data name="ManagementCoreMismatchBodyFmt" xml:space="preserve">
+    <value>您正在核心版本主版本号（{0}）与集控数据核心版本主版本号（{1}）不同的 ClassFabric 加入集控，这可能会导致您的数据损坏。请运行兼容贵组织集控服务的 ClassFabric 版本，或者联系您的管理员了解详细信息。</value>
+  </data>
+  <data name="ManagementAlreadyJoinedError" xml:space="preserve">
+    <value>无法在已加入管理后再次加入管理。</value>
+  </data>
+  <data name="ManagementServerCoreIncompatibleFmt" xml:space="preserve">
+    <value>集控服务核心版本（{0}）与应用当前核心版本不兼容（{1}）</value>
+  </data>
+  <data name="ManagementJoinSubHeader" xml:space="preserve">
+    <value>加入集控</value>
+  </data>
+  <data name="ManagementJoinConfirmFmt" xml:space="preserve">
+    <value>确定要加入组织 {0} 的管理吗？</value>
+  </data>
+  <data name="ManagementJoinButton" xml:space="preserve">
+    <value>加入</value>
+  </data>
+  <data name="ManagementJoinedTitle" xml:space="preserve">
+    <value>已加入集控</value>
+  </data>
+  <data name="ManagementJoinedBodyFmt" xml:space="preserve">
+    <value>已加入组织 {0} 的管理。应用将重启以应用更改。</value>
+  </data>
+  <data name="ManagementNotJoinedError" xml:space="preserve">
+    <value>无法在没有加入集控的情况下退出集控。</value>
+  </data>
+  <data name="ManagementAuthFailedError" xml:space="preserve">
+    <value>认证失败。</value>
+  </data>
+  <data name="ManagementExitDisallowedError" xml:space="preserve">
+    <value>您的组织不允许您退出集控。</value>
+  </data>
+  <data name="ManagementExitSubHeader" xml:space="preserve">
+    <value>退出集控</value>
+  </data>
+  <data name="ManagementExitConfirmFmt" xml:space="preserve">
+    <value>确定要退出组织 {0} 的管理吗？</value>
+  </data>
+  <data name="ManagementExitButton" xml:space="preserve">
+    <value>退出</value>
+  </data>
+  <data name="ManagementExitedTitle" xml:space="preserve">
+    <value>已退出集控</value>
+  </data>
+  <data name="ManagementExitedBodyFmt" xml:space="preserve">
+    <value>已退出组织 {0} 的管理。应用将重启以应用更改。</value>
+  </data>
+  <data name="ManagementRegisterFailedFmt" xml:space="preserve">
+    <value>无法注册实例：{0}</value>
+  </data>
+  <data name="ManagementInvalidGpgKeyError" xml:space="preserve">
+    <value>服务器 GPG 密钥信息无效。</value>
+  </data>
+  <data name="ManagementHandshakeFailedFmt" xml:space="preserve">
+    <value>与 {0} 握手失败（{1}）：{2}</value>
+  </data>
+  <data name="AuthCreateFailedTitle" xml:space="preserve">
+    <value>创建认证信息失败</value>
+  </data>
+  <data name="AuthCreateFailedBodyFmt" xml:space="preserve">
+    <value>创建认证信息时发生异常：{0}</value>
+  </data>
+  <data name="AuthFailedTitle" xml:space="preserve">
+    <value>认证失败</value>
+  </data>
+  <data name="AuthFailedBodyFmt" xml:space="preserve">
+    <value>认证时发生异常：{0}</value>
+  </data>
+  <data name="UriNavTargetNotFound" xml:space="preserve">
+    <value>找不到要导航的目标。</value>
+  </data>
+  <data name="UriNavFailedTitle" xml:space="preserve">
+    <value>导航失败</value>
+  </data>
+  <data name="UriNavFailedBodyFmt" xml:space="preserve">
+    <value>无法导航到 {0}：{1}</value>
+  </data>
+  <data name="ProfileUpdateIncompleteError" xml:space="preserve">
+    <value>档案更新未完成。</value>
+  </data>
+  <data name="ProfileTempLayerSuffix" xml:space="preserve">
+    <value>（临时层）</value>
+  </data>
+  <data name="ProfileDowngradeDisallowedFmt" xml:space="preserve">
+    <value>档案包含不允许降级的迁移：{0}</value>
+  </data>
+  <data name="ProfileReadFailedError" xml:space="preserve">
+    <value>无法读取档案。</value>
+  </data>
+  <data name="ThemeDownloadFailedFmt" xml:space="preserve">
+    <value>无法下载主题 {0}：{1}</value>
+  </data>
+  <data name="ThemeInvalidManifestIdFmt" xml:space="preserve">
+    <value>主题清单 Id 不合法："{0}"，已拒绝安装。</value>
+  </data>
+  <data name="ThemeNotFoundFmt" xml:space="preserve">
+    <value>找不到主题 {0}。</value>
+  </data>
+  <data name="DurationHoursFmt" xml:space="preserve">
+    <value>{0}小时</value>
+  </data>
+  <data name="DurationMinutesShortFmt" xml:space="preserve">
+    <value>{0}分</value>
+  </data>
+  <data name="DurationMinutesFullFmt" xml:space="preserve">
+    <value>{0}分钟</value>
+  </data>
+  <data name="DurationSecondsFmt" xml:space="preserve">
+    <value>{0}秒</value>
+  </data>
+  <data name="WebRequestMaxRetriesExceeded" xml:space="preserve">
+    <value>重试次数超过规定最大重试次数。</value>
+  </data>
+  <data name="WebRequestSignatureVerifyFailed" xml:space="preserve">
+    <value>数据签名校验失败。</value>
+  </data>
+  <data name="WebRequestGetFailedFmt" xml:space="preserve">
+    <value>在 {0} 次重试后无法完成对 {1} 的 GET 请求：{2}</value>
+  </data>
+  <data name="SignatureInvalidFormatError" xml:space="preserve">
+    <value>签名文件格式不正确。</value>
+  </data>
+  <data name="SignaturePublicKeyNotFound" xml:space="preserve">
+    <value>无法找到匹配的公钥。</value>
+  </data>
+  <data name="DiagnosticPluginCauseHint" xml:space="preserve">
+    <value>此问题可能由以下插件引起，请在向 ClassFabric 开发者反馈问题前先向以下插件的开发者反馈此问题：</value>
+  </data>
+</root>
