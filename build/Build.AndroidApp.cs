@@ -60,6 +60,7 @@ public partial class Build
                 .SetProperty("ClassFabric_MonoAoT", true)
                 .SetProperty("PublishDir", AppPublishPath)
                 .SetProperty("BrandType", IsProductionBuild ? "Production" : "Beta")
+                .SetProperty("ClassFabricAppVersion", AppVersion)
                 .SetProperty("ApplicationVersion", Math.Max(GitCommitCount, 1))
                 .SetProperty("ApplicationDisplayVersion", AppVersion));
             if (Package == "apk")

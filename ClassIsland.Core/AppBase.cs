@@ -98,10 +98,31 @@ public abstract class AppBase : Application, IAppHost
     {
     }
 
+    private static readonly string CachedAppVersion = ResolveAppVersion();
+
     /// <summary>
-    /// 应用版本
+    /// 应用版本（正式版为四段数字如 2.1.1.6，预发布版包含 SemVer 后缀如 2.1.1.6-rc.1）
     /// </summary>
-    public static string AppVersion => Assembly.GetExecutingAssembly().GetName().Version!.ToString();
+    public static string AppVersion => CachedAppVersion;
+
+    private static string ResolveAppVersion()
+    {
+        var infoVersion = Assembly.GetExecutingAssembly()
+            .GetCustomAttribute<AssemblyInformationalVersionAttribute>()
+            ?.InformationalVersion;
+        if (!string.IsNullOrWhiteSpace(infoVersion))
+        {
+            var plusIndex = infoVersion.IndexOf('+');
+            var version = (plusIndex >= 0 ? infoVersion[..plusIndex] : infoVersion).Trim();
+            if (!string.IsNullOrWhiteSpace(version) &&
+                !version.Equals("NIXBUILD", StringComparison.OrdinalIgnoreCase))
+            {
+                return version;
+            }
+        }
+
+        return Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "0.0.0.0";
+    }
 
     /// <summary>
     /// 应用版本代号

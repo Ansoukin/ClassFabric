@@ -19,6 +19,51 @@
 			<LinkBase>Properties</LinkBase>
 		</Compile>
 	</ItemGroup>
+
+	<Target Name="GenerateClassFabricVersion" BeforeTargets="CoreCompile;BeforeCompile" Condition="'$(NIX)' != 'true'">
+		<PropertyGroup>
+			<_CfRawVersion>$(ClassFabricAppVersion)</_CfRawVersion>
+		</PropertyGroup>
+		<Exec Command="git describe --tags --abbrev=0"
+			  WorkingDirectory="$(MSBuildThisFileDirectory)"
+			  ConsoleToMSBuild="true"
+			  IgnoreExitCode="true"
+			  StandardOutputImportance="Low"
+			  StandardErrorImportance="Low"
+			  Condition="'$(_CfRawVersion)' == ''">
+			<Output TaskParameter="ConsoleOutput" PropertyName="_CfRawVersion" />
+		</Exec>
+		<PropertyGroup>
+			<_CfTrimmed>$([System.Text.RegularExpressions.Regex]::Replace('$(_CfRawVersion)', '^\s*[vV]?', '').Trim())</_CfTrimmed>
+			<_CfCoreMatch>$([System.Text.RegularExpressions.Regex]::Match('$(_CfTrimmed)', '^(\d+\.\d+(?:\.\d+){0,2})').Groups[1].Value)</_CfCoreMatch>
+			<_CfAssemblyVersion Condition="'$(_CfCoreMatch)' != ''">$(_CfCoreMatch)</_CfAssemblyVersion>
+			<_CfAssemblyVersion Condition="'$(_CfCoreMatch)' == ''">0.0.0.0</_CfAssemblyVersion>
+			<_CfDisplayMatch>$([System.Text.RegularExpressions.Regex]::Match('$(_CfTrimmed)', '^(\d+\.\d+(?:\.\d+){0,2}(?:-[0-9A-Za-z.-]+)?)').Groups[1].Value)</_CfDisplayMatch>
+			<_CfDisplayVersion Condition="'$(_CfDisplayMatch)' != ''">$(_CfDisplayMatch)</_CfDisplayVersion>
+			<_CfDisplayVersion Condition="'$(_CfDisplayMatch)' == ''">$(_CfAssemblyVersion)</_CfDisplayVersion>
+			<_CfVersionFile>$(IntermediateOutputPath)ClassFabricVersion.g.cs</_CfVersionFile>
+		</PropertyGroup>
+		<ItemGroup>
+			<_CfVersionLines Include="// &lt;auto-generated/&gt;" />
+			<_CfVersionLines Include="namespace ClassIsland" />
+			<_CfVersionLines Include="{" />
+			<_CfVersionLines Include="    internal static class ClassFabricVersion" />
+			<_CfVersionLines Include="    {" />
+			<_CfVersionLines Include="        public const string AssemblyVersion = &quot;$(_CfAssemblyVersion)&quot;%3B" />
+			<_CfVersionLines Include="        public const string DisplayVersion = &quot;$(_CfDisplayVersion)&quot;%3B" />
+			<_CfVersionLines Include="    }" />
+			<_CfVersionLines Include="}" />
+		</ItemGroup>
+		<WriteLinesToFile File="$(_CfVersionFile)"
+						  Lines="@(_CfVersionLines)"
+						  Overwrite="true"
+						  WriteOnlyWhenDifferent="true"
+						  Encoding="UTF-8" />
+		<ItemGroup>
+			<Compile Include="$(_CfVersionFile)" />
+			<FileWrites Include="$(_CfVersionFile)" />
+		</ItemGroup>
+	</Target>
 	<PropertyGroup>
 		<GitVersion_UpdateAssemblyInfo>true</GitVersion_UpdateAssemblyInfo>
 	</PropertyGroup>

@@ -60,6 +60,7 @@ public partial class Build
                 .SetProperty("PublishDir", Package == "pkg" ? AppOutputPath : AppPublishPath)
                 .SetProperty("DebUOSOutputFilePath", AppOutputPath / PublishArtifactName + ".deb")
                 .SetProperty("UOSDebVersion", AppVersion)
+                .SetProperty("ClassFabricAppVersion", AppVersion)
                 .SetProperty("ApplicationVersion", GitCommitCount)
                 .SetProperty("ApplicationDisplayVersion", AppVersion)
                 .SetProperty("AutoCreateDebUOSAfterPublish", createDeb));

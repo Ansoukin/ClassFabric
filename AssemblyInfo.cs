@@ -6,8 +6,9 @@ using ClassIsland;
 [assembly: AssemblyVersion("0.0.0.0")]
 [assembly: AssemblyInformationalVersion("NIXBUILD+NIXBUILD_LONG_HASH")]
 #else
-[assembly: AssemblyVersion(GitInfo.Tag)]
-[assembly: AssemblyInformationalVersion($"{GitInfo.Tag}+{GitInfo.CommitHash}")]
+[assembly: AssemblyVersion(ClassFabricVersion.AssemblyVersion)]
+[assembly: AssemblyFileVersion(ClassFabricVersion.AssemblyVersion)]
+[assembly: AssemblyInformationalVersion($"{ClassFabricVersion.DisplayVersion}+{GitInfo.CommitHash}")]
 #endif
 
 [assembly: AssemblyTitle("ClassFabric")]

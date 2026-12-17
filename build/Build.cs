@@ -91,8 +91,10 @@ partial class Build : NukeBuild
     Target PopulateGitVersion => _ => _
         .Executes(() =>
         {
-            var gitVersion = GitVersion = Version.TryParse(Git("describe --tags --abbrev=0").StdToText() ?? "0.0.0.0",
-                out var v)
+            var rawTag = (Git("describe --tags --abbrev=0").StdToText() ?? "0.0.0.0").Trim().TrimStart('v', 'V');
+            var suffixIdx = rawTag.IndexOfAny(['-', '+']);
+            var coreTag = suffixIdx >= 0 ? rawTag[..suffixIdx] : rawTag;
+            var gitVersion = GitVersion = Version.TryParse(coreTag, out var v)
                 ? v
                 : new Version(0, 0, 0, 0);
             var gitCommitCount = GitCommitCount = int.TryParse(Git("rev-list --count HEAD").StdToText(), out var count)

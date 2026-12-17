@@ -447,7 +447,6 @@ public class PluginMarketService : ObservableRecipient, IPluginMarketService
                     if (Version.TryParse(pluginLocal.Manifest.Version, out var versionLocal) &&
                         Version.TryParse(plugin.Manifest.Version, out var versionRemote) &&
                         Version.TryParse(plugin.Manifest.ApiVersion, out var apiVersion) &&
-                        Version.TryParse(AppBase.AppVersion, out var appVersion) &&
                         versionRemote > versionLocal)  // TODO: 在 2.0 发布后，添加 api 版本校验！
                     {
                         pluginLocal.IsUpdateAvailable = true;
