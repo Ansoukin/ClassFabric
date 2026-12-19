@@ -213,4 +213,368 @@
     <value>无法浏览备份文件</value>
     <comment>浏览备份文件失败吐司标题（axaml.cs）</comment>
   </data>
+  <data name="WebDavErrorServerUrlEmpty" xml:space="preserve">
+    <value>请填写 WebDAV 服务器地址。</value>
+    <comment>WebDAV 服务层-服务器地址为空</comment>
+  </data>
+  <data name="WebDavErrorServerUrlInvalid" xml:space="preserve">
+    <value>服务器地址格式无效，请输入完整的 https:// 地址。</value>
+    <comment>WebDAV 服务层-服务器地址无效</comment>
+  </data>
+  <data name="WebDavErrorHttpsRequired" xml:space="preserve">
+    <value>为保护备份数据安全，公网服务器必须使用 HTTPS 加密连接；仅本机或局域网 NAS 允许使用 HTTP。</value>
+    <comment>WebDAV 服务层-公网强制 HTTPS</comment>
+  </data>
+  <data name="WebDavTestSuccessLocalHttp" xml:space="preserve">
+    <value>连接成功！当前使用局域网 HTTP 连接，请确保处于受信任的内网环境。</value>
+    <comment>WebDAV 服务层-测试连接成功(局域网 HTTP)</comment>
+  </data>
+  <data name="WebDavTestSuccess" xml:space="preserve">
+    <value>连接成功，远端备份目录已就绪！</value>
+    <comment>WebDAV 服务层-测试连接成功</comment>
+  </data>
+  <data name="WebDavUploadSuccess" xml:space="preserve">
+    <value>已成功上传至 WebDAV。</value>
+    <comment>WebDAV 服务层-上传成功</comment>
+  </data>
+  <data name="WebDavUploadSuccessFmt" xml:space="preserve">
+    <value>备份已成功上传至 WebDAV：{0}</value>
+    <comment>WebDAV 服务层-上传成功带文件名</comment>
+  </data>
+  <data name="WebDavListEmpty" xml:space="preserve">
+    <value>远端备份目录中暂无备份文件。</value>
+    <comment>WebDAV 服务层-列表为空</comment>
+  </data>
+  <data name="WebDavDeleteSuccess" xml:space="preserve">
+    <value>已删除远端备份文件。</value>
+    <comment>WebDAV 服务层-删除成功</comment>
+  </data>
+  <data name="WebDavErrorUnauthorized" xml:space="preserve">
+    <value>账号或密码验证失败。若使用坚果云等网盘，请确认填写的是专用应用密码。</value>
+    <comment>WebDAV 服务层-401 未授权</comment>
+  </data>
+  <data name="WebDavErrorForbidden" xml:space="preserve">
+    <value>无权访问目标目录，请检查账号权限或远端备份路径设置。</value>
+    <comment>WebDAV 服务层-403 拒绝访问</comment>
+  </data>
+  <data name="WebDavErrorNotFound" xml:space="preserve">
+    <value>远端路径不存在，请检查服务器地址和远端备份目录。</value>
+    <comment>WebDAV 服务层-404 不存在</comment>
+  </data>
+  <data name="WebDavErrorNotWebDav" xml:space="preserve">
+    <value>该地址不支持 WebDAV 协议，请确认填写了正确的 WebDAV 入口地址。</value>
+    <comment>WebDAV 服务层-不支持 WebDAV</comment>
+  </data>
+  <data name="WebDavErrorInsufficientStorage" xml:space="preserve">
+    <value>远端存储空间不足，请清理网盘空间后重试。</value>
+    <comment>WebDAV 服务层-507 空间不足</comment>
+  </data>
+  <data name="WebDavErrorRateLimited" xml:space="preserve">
+    <value>请求过于频繁，请稍后再试。</value>
+    <comment>WebDAV 服务层-429 限流</comment>
+  </data>
+  <data name="WebDavErrorRedirected" xml:space="preserve">
+    <value>服务器返回了重定向，请直接填写最终的 WebDAV 地址。</value>
+    <comment>WebDAV 服务层-3xx 重定向</comment>
+  </data>
+  <data name="WebDavErrorHttpStatusFmt" xml:space="preserve">
+    <value>服务器返回异常状态（HTTP {0}），请稍后重试或检查服务器配置。</value>
+    <comment>WebDAV 服务层-HTTP 状态码</comment>
+  </data>
+  <data name="WebDavErrorTimeout" xml:space="preserve">
+    <value>连接超时，请检查网络连接或服务器地址。</value>
+    <comment>WebDAV 服务层-超时</comment>
+  </data>
+  <data name="WebDavErrorTlsFailed" xml:space="preserve">
+    <value>HTTPS 安全证书校验失败，请检查服务器证书或系统时间是否正确。</value>
+    <comment>WebDAV 服务层-TLS 失败</comment>
+  </data>
+  <data name="WebDavErrorNetwork" xml:space="preserve">
+    <value>无法连接到 WebDAV 服务器，请检查网络与服务器地址。</value>
+    <comment>WebDAV 服务层-网络错误</comment>
+  </data>
+  <data name="WebDavErrorUnsupportedPlatform" xml:space="preserve">
+    <value>当前平台暂不支持 WebDAV 备份功能。</value>
+    <comment>WebDAV 服务层-平台不支持</comment>
+  </data>
+  <data name="WebDavErrorUploadFailed" xml:space="preserve">
+    <value>打包或上传备份时发生错误，请稍后重试。</value>
+    <comment>WebDAV 服务层-上传异常</comment>
+  </data>
+  <data name="WebDavErrorInvalidArchive" xml:space="preserve">
+    <value>远端文件不是有效的 ClassFabric 备份归档，已取消恢复。</value>
+    <comment>WebDAV 服务层-归档校验失败</comment>
+  </data>
+  <data name="WebDavRestoreStagedSuccess" xml:space="preserve">
+    <value>远端备份已下载并校验完成，即将重启应用执行恢复。</value>
+    <comment>WebDAV 服务层-恢复已暂存</comment>
+  </data>
+  <data name="WebDavErrorDownloadFailed" xml:space="preserve">
+    <value>下载远端备份失败，请检查网络后重试。</value>
+    <comment>WebDAV 服务层-下载失败</comment>
+  </data>
+  <data name="WebDavRestoreCompletedToastTitle" xml:space="preserve">
+    <value>已从 WebDAV 恢复备份</value>
+    <comment>WebDAV 服务层-恢复完成 Toast 标题</comment>
+  </data>
+  <data name="WebDavRestoreCompletedToastBodyFmt" xml:space="preserve">
+    <value>已成功恢复备份「{0}」，恢复前的本机数据已保留在本地 Backups 文件夹中。</value>
+    <comment>WebDAV 服务层-恢复完成 Toast 内容</comment>
+  </data>
+  <data name="WebDavRestoreFailedToastTitle" xml:space="preserve">
+    <value>WebDAV 备份恢复失败</value>
+    <comment>WebDAV 服务层-恢复失败 Toast 标题</comment>
+  </data>
+  <data name="WebDavRestoreFailedToastBody" xml:space="preserve">
+    <value>未能应用选中的 WebDAV 备份，原配置未受影响或已保留本地恢复前快照。</value>
+    <comment>WebDAV 服务层-恢复失败 Toast 内容</comment>
+  </data>
+  <data name="WebDavSection" xml:space="preserve">
+    <value>WebDAV 云端备份</value>
+    <comment>存储页-WebDAV 分区标题</comment>
+  </data>
+  <data name="WebDavSecurityInfoTitle" xml:space="preserve">
+    <value>数据安全与隐私提示</value>
+    <comment>WebDAV-安全提示标题</comment>
+  </data>
+  <data name="WebDavSecurityInfoMessage" xml:space="preserve">
+    <value>备份归档包含应用设置与自定义 API 密钥，建议使用受信任的 HTTPS 私人网盘或 NAS（如坚果云请使用专用应用密码）。WebDAV 账号和密码仅安全保存在本机，不会写入备份文件。</value>
+    <comment>WebDAV-安全提示正文</comment>
+  </data>
+  <data name="WebDavConnectionHeader" xml:space="preserve">
+    <value>连接配置</value>
+    <comment>WebDAV-连接配置 Expander 标题</comment>
+  </data>
+  <data name="WebDavConnectionDescription" xml:space="preserve">
+    <value>启用后可将配置与档案备份上传至 WebDAV 服务器，或在其他设备上恢复。</value>
+    <comment>WebDAV-连接配置 Expander 描述</comment>
+  </data>
+  <data name="WebDavServerUrlHeader" xml:space="preserve">
+    <value>服务器地址</value>
+    <comment>WebDAV-服务器地址</comment>
+  </data>
+  <data name="WebDavServerUrlDescription" xml:space="preserve">
+    <value>完整的 WebDAV HTTPS 入口地址（仅本机或局域网 NAS 允许使用 HTTP）。</value>
+    <comment>WebDAV-服务器地址描述</comment>
+  </data>
+  <data name="WebDavServerUrlPlaceholder" xml:space="preserve">
+    <value>https://dav.example.com/dav/</value>
+    <comment>WebDAV-服务器地址占位符</comment>
+  </data>
+  <data name="WebDavRemoteDirHeader" xml:space="preserve">
+    <value>远端备份目录</value>
+    <comment>WebDAV-远端目录</comment>
+  </data>
+  <data name="WebDavRemoteDirDescription" xml:space="preserve">
+    <value>用于在服务器上存放备份归档的子目录路径。</value>
+    <comment>WebDAV-远端目录描述</comment>
+  </data>
+  <data name="WebDavRemoteDirPlaceholder" xml:space="preserve">
+    <value>/ClassFabric/Backups</value>
+    <comment>WebDAV-远端目录占位符</comment>
+  </data>
+  <data name="WebDavUsernameHeader" xml:space="preserve">
+    <value>用户名</value>
+    <comment>WebDAV-用户名</comment>
+  </data>
+  <data name="WebDavUsernamePlaceholder" xml:space="preserve">
+    <value>请输入 WebDAV 用户名</value>
+    <comment>WebDAV-用户名占位符</comment>
+  </data>
+  <data name="WebDavPasswordHeader" xml:space="preserve">
+    <value>密码 / 应用密码</value>
+    <comment>WebDAV-密码</comment>
+  </data>
+  <data name="WebDavPasswordDescription" xml:space="preserve">
+    <value>仅加密保存在本机，不会随备份上传。</value>
+    <comment>WebDAV-密码描述</comment>
+  </data>
+  <data name="WebDavPasswordPlaceholder" xml:space="preserve">
+    <value>请输入密码或专用应用密码</value>
+    <comment>WebDAV-密码占位符</comment>
+  </data>
+  <data name="WebDavDeviceNameHeader" xml:space="preserve">
+    <value>本机设备标识</value>
+    <comment>WebDAV-设备标识</comment>
+  </data>
+  <data name="WebDavDeviceNameDescription" xml:space="preserve">
+    <value>用于区分不同设备上传的备份，并仅按此标识清理本机旧的自动备份。</value>
+    <comment>WebDAV-设备标识描述</comment>
+  </data>
+  <data name="WebDavSaveConfigButton" xml:space="preserve">
+    <value>保存配置</value>
+    <comment>WebDAV-保存配置按钮</comment>
+  </data>
+  <data name="WebDavTestConnectionButton" xml:space="preserve">
+    <value>测试连接</value>
+    <comment>WebDAV-测试连接按钮</comment>
+  </data>
+  <data name="WebDavConfigSavedToast" xml:space="preserve">
+    <value>WebDAV 配置已保存。</value>
+    <comment>WebDAV-保存成功 Toast</comment>
+  </data>
+  <data name="WebDavConfigSaveFailedTitle" xml:space="preserve">
+    <value>无法保存 WebDAV 配置</value>
+    <comment>WebDAV-保存失败 Toast 标题</comment>
+  </data>
+  <data name="WebDavTestFailedTitle" xml:space="preserve">
+    <value>连接测试失败</value>
+    <comment>WebDAV-测试失败 Toast 标题</comment>
+  </data>
+  <data name="WebDavActionsHeader" xml:space="preserve">
+    <value>云端上传与恢复</value>
+    <comment>WebDAV-上传与恢复 Expander 标题</comment>
+  </data>
+  <data name="WebDavActionsDescription" xml:space="preserve">
+    <value>手动上传当前数据快照到远端，或浏览并恢复已有云端备份。</value>
+    <comment>WebDAV-上传与恢复 Expander 描述</comment>
+  </data>
+  <data name="WebDavUploadNow" xml:space="preserve">
+    <value>立即备份并上传到 WebDAV</value>
+    <comment>WebDAV-立即上传项</comment>
+  </data>
+  <data name="WebDavManageAndRestore" xml:space="preserve">
+    <value>管理与从 WebDAV 恢复…</value>
+    <comment>WebDAV-管理与恢复项</comment>
+  </data>
+  <data name="WebDavManageAndRestoreDescription" xml:space="preserve">
+    <value>查看远端备份列表、删除不需要的文件，或选择备份重启恢复。</value>
+    <comment>WebDAV-管理与恢复描述</comment>
+  </data>
+  <data name="WebDavLastManualUploadTime" xml:space="preserve">
+    <value>上次手动上传时间</value>
+    <comment>WebDAV-上次手动上传</comment>
+  </data>
+  <data name="WebDavNeverUploaded" xml:space="preserve">
+    <value>从未上传</value>
+    <comment>WebDAV-从未上传</comment>
+  </data>
+  <data name="WebDavUploadFailedTitle" xml:space="preserve">
+    <value>上传备份失败</value>
+    <comment>WebDAV-上传失败 Toast 标题</comment>
+  </data>
+  <data name="WebDavAutoUploadHeader" xml:space="preserve">
+    <value>自动云端上传</value>
+    <comment>WebDAV-自动上传 Expander 标题</comment>
+  </data>
+  <data name="WebDavAutoUploadDescription" xml:space="preserve">
+    <value>按指定周期在后台自动打包并上传备份（独立于本地启动自动备份）。</value>
+    <comment>WebDAV-自动上传 Expander 描述</comment>
+  </data>
+  <data name="WebDavAutoUploadInterval" xml:space="preserve">
+    <value>自动上传间隔</value>
+    <comment>WebDAV-自动上传间隔</comment>
+  </data>
+  <data name="WebDavAutoUploadIntervalDescription" xml:space="preserve">
+    <value>两次自动云端上传之间的最短间隔天数。</value>
+    <comment>WebDAV-自动上传间隔描述</comment>
+  </data>
+  <data name="WebDavRemoteAutoLimit" xml:space="preserve">
+    <value>每台设备保留自动备份数</value>
+    <comment>WebDAV-远端保留份数</comment>
+  </data>
+  <data name="WebDavRemoteAutoLimitDescription" xml:space="preserve">
+    <value>超过份数时自动清理本机最旧的自动备份（始终至少保留最新 1 份）。设为 0 表示不限制。</value>
+    <comment>WebDAV-远端保留份数描述</comment>
+  </data>
+  <data name="WebDavRemoteAutoMaxAge" xml:space="preserve">
+    <value>远端自动备份保留天数</value>
+    <comment>WebDAV-远端保留天数</comment>
+  </data>
+  <data name="WebDavRemoteAutoMaxAgeDescription" xml:space="preserve">
+    <value>自动清理本机超过此天数的自动备份（始终至少保留最新 1 份）。设为 0 表示不限制。</value>
+    <comment>WebDAV-远端保留天数描述</comment>
+  </data>
+  <data name="WebDavLastAutoUploadTime" xml:space="preserve">
+    <value>上次自动上传时间</value>
+    <comment>WebDAV-上次自动上传</comment>
+  </data>
+  <data name="WebDavLastErrorTitle" xml:space="preserve">
+    <value>最近一次自动上传失败</value>
+    <comment>WebDAV-最近错误标题</comment>
+  </data>
+  <data name="WebDavDrawerTitle" xml:space="preserve">
+    <value>WebDAV 远端备份</value>
+    <comment>WebDAV-抽屉标题</comment>
+  </data>
+  <data name="WebDavDrawerRefreshToolTip" xml:space="preserve">
+    <value>刷新列表</value>
+    <comment>WebDAV-抽屉刷新按钮提示</comment>
+  </data>
+  <data name="WebDavBadgeAuto" xml:space="preserve">
+    <value>自动</value>
+    <comment>WebDAV-徽章 自动</comment>
+  </data>
+  <data name="WebDavBadgeManual" xml:space="preserve">
+    <value>手动</value>
+    <comment>WebDAV-徽章 手动</comment>
+  </data>
+  <data name="WebDavBadgeCurrentDevice" xml:space="preserve">
+    <value>本机</value>
+    <comment>WebDAV-徽章 本机</comment>
+  </data>
+  <data name="WebDavRestoreModeLabel" xml:space="preserve">
+    <value>恢复模式</value>
+    <comment>WebDAV-恢复模式标签</comment>
+  </data>
+  <data name="WebDavRestoreModeMerge" xml:space="preserve">
+    <value>覆盖合并（保留远端未包含的本地文件）</value>
+    <comment>WebDAV-恢复模式 合并</comment>
+  </data>
+  <data name="WebDavRestoreModeClean" xml:space="preserve">
+    <value>清空后完全恢复</value>
+    <comment>WebDAV-恢复模式 完全恢复</comment>
+  </data>
+  <data name="WebDavRestoreHint" xml:space="preserve">
+    <value>恢复前会自动在本地创建恢复前快照（PreRestore）并重启应用执行恢复，不会覆盖本机的 WebDAV 连接配置。</value>
+    <comment>WebDAV-恢复提示说明</comment>
+  </data>
+  <data name="WebDavDeleteSelectedButton" xml:space="preserve">
+    <value>删除所选</value>
+    <comment>WebDAV-抽屉删除按钮</comment>
+  </data>
+  <data name="WebDavRestoreSelectedButton" xml:space="preserve">
+    <value>恢复所选备份</value>
+    <comment>WebDAV-抽屉恢复按钮</comment>
+  </data>
+  <data name="WebDavListFailedTitle" xml:space="preserve">
+    <value>获取远端备份列表失败</value>
+    <comment>WebDAV-列表失败 Toast 标题</comment>
+  </data>
+  <data name="WebDavDeleteConfirmTitle" xml:space="preserve">
+    <value>确认删除远端备份</value>
+    <comment>WebDAV-删除确认对话框标题</comment>
+  </data>
+  <data name="WebDavDeleteConfirmMessageFmt" xml:space="preserve">
+    <value>确定要从 WebDAV 服务器永久删除「{0}」吗？此操作无法撤销。</value>
+    <comment>WebDAV-删除确认对话框内容</comment>
+  </data>
+  <data name="WebDavDeleteConfirmButton" xml:space="preserve">
+    <value>确认删除</value>
+    <comment>WebDAV-删除确认按钮</comment>
+  </data>
+  <data name="WebDavDeleteFailedTitle" xml:space="preserve">
+    <value>删除远端备份失败</value>
+    <comment>WebDAV-删除失败 Toast 标题</comment>
+  </data>
+  <data name="WebDavRestoreConfirmTitle" xml:space="preserve">
+    <value>确认从 WebDAV 恢复备份</value>
+    <comment>WebDAV-恢复确认对话框标题</comment>
+  </data>
+  <data name="WebDavRestoreConfirmMessageFmt" xml:space="preserve">
+    <value>即将下载「{0}」并重启应用执行恢复（模式：{1}）。恢复前的本机数据会自动保存至本地 Backups 文件夹，且本机 WebDAV 配置不会被覆盖。是否继续？</value>
+    <comment>WebDAV-恢复确认对话框内容</comment>
+  </data>
+  <data name="WebDavRestoreConfirmButton" xml:space="preserve">
+    <value>下载并重启恢复</value>
+    <comment>WebDAV-恢复确认按钮</comment>
+  </data>
+  <data name="WebDavRestoreFailedTitle" xml:space="preserve">
+    <value>准备恢复备份失败</value>
+    <comment>WebDAV-恢复失败 Toast 标题</comment>
+  </data>
+  <data name="WebDavDialogCancel" xml:space="preserve">
+    <value>取消</value>
+    <comment>WebDAV-对话框取消按钮</comment>
+  </data>
 </root>

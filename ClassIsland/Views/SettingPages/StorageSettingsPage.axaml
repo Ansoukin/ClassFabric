@@ -8,10 +8,176 @@
       xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
       xmlns:helpers="clr-namespace:ClassIsland.Shared.Helpers;assembly=ClassIsland.Shared"
       xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+      xmlns:icons="clr-namespace:ClassIsland.Core.Icons;assembly=ClassIsland.Core"
       xmlns:locSto="clr-namespace:ClassIsland.Assets.Localization.SettingsPage.Storage"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      d:DataContext="{d:DesignInstance local:StorageSettingsPage}">
+      d:DataContext="{d:DesignInstance local:StorageSettingsPage}"
+      Unloaded="StorageSettingsPage_OnUnloaded">
+
+    <ci:SettingsPageBase.Resources>
+        <Grid x:Key="WebDavBackupsDrawer" x:Shared="False"
+              Width="520" Margin="16"
+              RowDefinitions="Auto,Auto,Auto,*,Auto">
+            <!-- Header -->
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0 0 0 12">
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.CloudRegular}" FontSize="20"/>
+                    <TextBlock Text="{x:Static locSto:Localization.WebDavDrawerTitle}"
+                               Theme="{StaticResource SubtitleTextBlockStyle}"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+                <Button Grid.Column="1"
+                        Click="ButtonRefreshWebDavList_OnClick"
+                        IsEnabled="{Binding !ViewModel.IsWebDavLoadingList}"
+                        ToolTip.Tip="{x:Static locSto:Localization.WebDavDrawerRefreshToolTip}">
+                    <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.ArrowClockwiseRegular}" FontSize="16"/>
+                </Button>
+            </Grid>
+
+            <!-- Error InfoBar -->
+            <controls:FAInfoBar Grid.Row="1"
+                                Severity="Error"
+                                IsClosable="False"
+                                Margin="0 0 0 8"
+                                IsOpen="{Binding ViewModel.WebDavListErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                IsVisible="{Binding ViewModel.WebDavListErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                Message="{Binding ViewModel.WebDavListErrorMessage}"/>
+
+            <!-- Loading indicator -->
+            <Grid Grid.Row="2"
+                  Margin="0 12"
+                  IsVisible="{Binding ViewModel.IsWebDavLoadingList}">
+                <controls:FAProgressRing IsIndeterminate="True" Width="28" Height="28"
+                                         HorizontalAlignment="Center"/>
+            </Grid>
+
+            <!-- Backup list + empty state -->
+            <Grid Grid.Row="3">
+                <ListBox ItemsSource="{Binding ViewModel.RemoteBackups}"
+                         SelectedItem="{Binding ViewModel.SelectedRemoteBackup, Mode=TwoWay}"
+                         IsVisible="{Binding !ViewModel.IsWebDavLoadingList}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" Margin="0 4">
+                                <TextBlock Grid.Row="0" Grid.Column="0"
+                                           Text="{Binding FileName}"
+                                           FontWeight="Medium"
+                                           TextTrimming="{x:Static TextTrimming.CharacterEllipsis}"
+                                           VerticalAlignment="Center"/>
+                                <TextBlock Grid.Row="0" Grid.Column="1"
+                                           Text="{Binding FormattedSize}"
+                                           Opacity="0.7"
+                                           Margin="8 0 0 0"
+                                           VerticalAlignment="Center"/>
+                                <Grid Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                                      ColumnDefinitions="Auto,Auto,Auto,*" Margin="0 4 0 0">
+                                    <Border Grid.Column="0"
+                                            CornerRadius="4" Padding="6 1" Margin="0 0 6 0"
+                                            Background="{DynamicResource ControlFillColorSecondaryBrush}">
+                                        <Panel>
+                                            <TextBlock Text="{x:Static locSto:Localization.WebDavBadgeAuto}"
+                                                       FontSize="11"
+                                                       IsVisible="{Binding IsAuto}"/>
+                                            <TextBlock Text="{x:Static locSto:Localization.WebDavBadgeManual}"
+                                                       FontSize="11"
+                                                       IsVisible="{Binding !IsAuto}"/>
+                                        </Panel>
+                                    </Border>
+                                    <Border Grid.Column="1"
+                                            CornerRadius="4" Padding="6 1" Margin="0 0 6 0"
+                                            Background="{DynamicResource AccentFillColorDefaultBrush}"
+                                            IsVisible="{Binding IsCurrentDevice}">
+                                        <TextBlock Text="{x:Static locSto:Localization.WebDavBadgeCurrentDevice}"
+                                                   FontSize="11"
+                                                   Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"/>
+                                    </Border>
+                                    <TextBlock Grid.Column="2"
+                                               Text="{Binding DeviceName}"
+                                               Opacity="0.75"
+                                               FontSize="12"
+                                               Margin="0 0 8 0"
+                                               VerticalAlignment="Center"
+                                               IsVisible="{Binding DeviceName, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                                    <TextBlock Grid.Column="3"
+                                               Text="{Binding DisplayTime}"
+                                               Opacity="0.65"
+                                               FontSize="12"
+                                               HorizontalAlignment="Right"
+                                               VerticalAlignment="Center"/>
+                                </Grid>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <TextBlock Text="{x:Static locSto:Localization.WebDavListEmpty}"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           Opacity="0.65"
+                           TextWrapping="Wrap">
+                    <TextBlock.IsVisible>
+                        <MultiBinding Converter="{x:Static BoolConverters.And}">
+                            <Binding Path="!ViewModel.IsWebDavLoadingList"/>
+                            <Binding Path="!ViewModel.RemoteBackups.Count"/>
+                            <Binding Path="ViewModel.WebDavListErrorMessage" Converter="{x:Static StringConverters.IsNullOrEmpty}"/>
+                        </MultiBinding>
+                    </TextBlock.IsVisible>
+                </TextBlock>
+            </Grid>
+
+            <!-- Restore footer -->
+            <StackPanel Grid.Row="4" Spacing="8" Margin="0 12 0 0">
+                <Separator/>
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                    <TextBlock Grid.Column="0"
+                               Text="{x:Static locSto:Localization.WebDavRestoreModeLabel}"
+                               VerticalAlignment="Center"/>
+                    <ComboBox Grid.Column="1"
+                              HorizontalAlignment="Stretch"
+                              SelectedIndex="{Binding ViewModel.WebDavRestoreMode, Mode=TwoWay}">
+                        <ComboBoxItem Content="{x:Static locSto:Localization.WebDavRestoreModeMerge}"/>
+                        <ComboBoxItem Content="{x:Static locSto:Localization.WebDavRestoreModeClean}"/>
+                    </ComboBox>
+                </Grid>
+                <TextBlock Text="{x:Static locSto:Localization.WebDavRestoreHint}"
+                           FontSize="12"
+                           Opacity="0.7"
+                           TextWrapping="Wrap"/>
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                    <controls:FAProgressRing Grid.Column="0"
+                                             IsIndeterminate="True"
+                                             Width="20" Height="20"
+                                             HorizontalAlignment="Left"
+                                             VerticalAlignment="Center"
+                                             IsVisible="{Binding ViewModel.IsWebDavBusy}"/>
+                    <Button Grid.Column="1"
+                            Click="ButtonDeleteWebDavBackup_OnClick">
+                        <Button.IsEnabled>
+                            <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                <Binding Path="!ViewModel.IsWebDavBusy"/>
+                                <Binding Path="ViewModel.SelectedRemoteBackup" Converter="{x:Static ObjectConverters.IsNotNull}"/>
+                            </MultiBinding>
+                        </Button.IsEnabled>
+                        <ci:IconText Glyph="{x:Static icons:FluentIcons.DeleteRegular}"
+                                     Text="{x:Static locSto:Localization.WebDavDeleteSelectedButton}"/>
+                    </Button>
+                    <Button Grid.Column="2"
+                            Classes="accent"
+                            Click="ButtonRestoreWebDavBackup_OnClick">
+                        <Button.IsEnabled>
+                            <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                <Binding Path="!ViewModel.IsWebDavBusy"/>
+                                <Binding Path="ViewModel.SelectedRemoteBackup" Converter="{x:Static ObjectConverters.IsNotNull}"/>
+                            </MultiBinding>
+                        </Button.IsEnabled>
+                        <ci:IconText Glyph="{x:Static icons:FluentIcons.CloudArrowDownRegular}"
+                                     Text="{x:Static locSto:Localization.WebDavRestoreSelectedButton}"/>
+                    </Button>
+                </Grid>
+            </StackPanel>
+        </Grid>
+    </ci:SettingsPageBase.Resources>
 
     <ScrollViewer>
         <StackPanel Classes="settings-container animated-intro">
@@ -106,6 +272,197 @@
                 <controls:FASettingsExpanderItem Content="{x:Static locSto:Localization.BackupFilesSize}"
                                                Footer="{Binding ViewModel.SettingsService.Settings.BackupFilesSize}"/>
             </controls:FASettingsExpander>
+
+            <!-- WebDAV 云端备份 -->
+            <StackPanel Spacing="4"
+                        Margin="0 12 0 0"
+                        IsVisible="{Binding ViewModel.IsWebDavSupported}">
+                <ci:IconText Glyph="{x:Static icons:FluentIcons.CloudRegular}"
+                             Text="{x:Static locSto:Localization.WebDavSection}"
+                             Margin="0 0 0 4"/>
+
+                <controls:FAInfoBar IsOpen="True"
+                                    IsClosable="False"
+                                    Severity="Informational"
+                                    Title="{x:Static locSto:Localization.WebDavSecurityInfoTitle}"
+                                    Message="{x:Static locSto:Localization.WebDavSecurityInfoMessage}"/>
+
+                <!-- 连接配置 -->
+                <controls:FASettingsExpander IconSource="{ci:FluentIconSource {x:Static icons:FluentIcons.ServerRegular}}"
+                                             Header="{x:Static locSto:Localization.WebDavConnectionHeader}"
+                                             Description="{x:Static locSto:Localization.WebDavConnectionDescription}"
+                                             IsExpanded="{Binding ViewModel.WebDavIsEnabled, Mode=OneWay}">
+                    <controls:FASettingsExpander.Footer>
+                        <ToggleSwitch IsChecked="{Binding ViewModel.WebDavIsEnabled, Mode=TwoWay}"
+                                      IsCheckedChanged="ToggleWebDavEnabled_OnIsCheckedChanged"/>
+                    </controls:FASettingsExpander.Footer>
+
+                    <controls:FASettingsExpanderItem Content="{x:Static locSto:Localization.WebDavServerUrlHeader}"
+                                                     IconSource="{ci:FluentIconSource {x:Static icons:FluentIcons.LinkRegular}}"
+                                                     Description="{x:Static locSto:Localization.WebDavServerUrlDescription}">
+                        <controls:FASettingsExpanderItem.Footer>
+                            <TextBox Width="280"
+                                     Text="{Binding ViewModel.WebDavServerUrl, Mode=TwoWay}"
+                                     PlaceholderText="{x:Static locSto:Localization.WebDavServerUrlPlaceholder}"/>
+                        </controls:FASettingsExpanderItem.Footer>
+                    </controls:FASettingsExpanderItem>
+
+                    <controls:FASettingsExpanderItem Content="{x:Static locSto:Localization.WebDavRemoteDirHeader}"
+                                                     IconSource="{ci:FluentIconSource {x:Static icons:FluentIcons.FolderRegular}}"
+                                                     Description="{x:Static locSto:Localization.WebDavRemoteDirDescription}">
+                        <controls:FASettingsExpanderItem.Footer>
+                            <TextBox Width="280"
+                                     Text="{Binding ViewModel.WebDavRemoteDirectory, Mode=TwoWay}"
+                                     PlaceholderText="{x:Static locSto:Localization.WebDavRemoteDirPlaceholder}"/>
+                        </controls:FASettingsExpanderItem.Footer>
+                    </controls:FASettingsExpanderItem>
+
+                    <controls:FASettingsExpanderItem Content="{x:Static locSto:Localization.WebDavUsernameHeader}"
+                                                     IconSource="{ci:FluentIconSource {x:Static icons:FluentIcons.PersonRegular}}">
+                        <controls:FASettingsExpanderItem.Footer>
+                            <TextBox Width="280"
+                                     Text="{Binding ViewModel.WebDavUsername, Mode=TwoWay}"
+                                     PlaceholderText="{x:Static locSto:Localization.WebDavUsernamePlaceholder}"/>
+                        </controls:FASettingsExpanderItem.Footer>
+                    </controls:FASettingsExpanderItem>
+
+                    <controls:FASettingsExpanderItem Content="{x:Static locSto:Localization.WebDavPasswordHeader}"
+                                                     IconSource="{ci:FluentIconSource {x:Static icons:FluentIcons.KeyRegular}}"
+                                                     Description="{x:Static locSto:Localization.WebDavPasswordDescription}">
+                        <controls:FASettingsExpanderItem.Footer>
+                            <TextBox Width="280"
+                                     PasswordChar="•"
+                                     Text="{Binding ViewModel.WebDavPassword, Mode=TwoWay}"
+                                     PlaceholderText="{x:Static locSto:Localization.WebDavPasswordPlaceholder}"/>
+                        </controls:FASettingsExpanderItem.Footer>
+                    </controls:FASettingsExpanderItem>
+
+                    <controls:FASettingsExpanderItem Content="{x:Static locSto:Localization.WebDavDeviceNameHeader}"
+                                                     IconSource="{ci:FluentIconSource {x:Static icons:FluentIcons.DesktopRegular}}"
+                                                     Description="{x:Static locSto:Localization.WebDavDeviceNameDescription}">
+                        <controls:FASettingsExpanderItem.Footer>
+                            <TextBox Width="280"
+                                     Text="{Binding ViewModel.WebDavDeviceName, Mode=TwoWay}"/>
+                        </controls:FASettingsExpanderItem.Footer>
+                    </controls:FASettingsExpanderItem>
+
+                    <controls:FASettingsExpanderItem>
+                        <controls:FASettingsExpanderItem.Footer>
+                            <Grid ColumnDefinitions="Auto,Auto,Auto" ColumnSpacing="8">
+                                <controls:FAProgressRing Grid.Column="0"
+                                                         IsIndeterminate="True"
+                                                         Width="18" Height="18"
+                                                         VerticalAlignment="Center"
+                                                         IsVisible="{Binding ViewModel.IsWebDavTesting}"/>
+                                <Button Grid.Column="1"
+                                        Click="ButtonSaveWebDavConfig_OnClick"
+                                        IsEnabled="{Binding !ViewModel.IsWebDavBusy}">
+                                    <ci:IconText Glyph="{x:Static icons:FluentIcons.SaveRegular}"
+                                                 Text="{x:Static locSto:Localization.WebDavSaveConfigButton}"/>
+                                </Button>
+                                <Button Grid.Column="2"
+                                        Classes="accent"
+                                        Click="ButtonTestWebDavConnection_OnClick"
+                                        IsEnabled="{Binding !ViewModel.IsWebDavTesting}">
+                                    <ci:IconText Glyph="{x:Static icons:FluentIcons.PlugConnectedRegular}"
+                                                 Text="{x:Static locSto:Localization.WebDavTestConnectionButton}"/>
+                                </Button>
+                            </Grid>
+                        </controls:FASettingsExpanderItem.Footer>
+                    </controls:FASettingsExpanderItem>
+                </controls:FASettingsExpander>
+
+                <!-- 手动上传与恢复 -->
+                <controls:FASettingsExpander IconSource="{ci:FluentIconSource {x:Static icons:FluentIcons.CloudArrowUpRegular}}"
+                                             Header="{x:Static locSto:Localization.WebDavActionsHeader}"
+                                             Description="{x:Static locSto:Localization.WebDavActionsDescription}"
+                                             IsEnabled="{Binding ViewModel.WebDavIsEnabled}"
+                                             IsExpanded="True">
+                    <controls:FASettingsExpander.Footer>
+                        <controls:FAProgressRing IsIndeterminate="True"
+                                                 Width="20" Height="20"
+                                                 IsVisible="{Binding ViewModel.IsWebDavBusy}"/>
+                    </controls:FASettingsExpander.Footer>
+
+                    <controls:FASettingsExpanderItem Content="{x:Static locSto:Localization.WebDavUploadNow}"
+                                                     IconSource="{ci:FluentIconSource {x:Static icons:FluentIcons.CloudArrowUpRegular}}"
+                                                     IsClickEnabled="True"
+                                                     Click="ButtonWebDavUploadNow_OnClick"
+                                                     IsEnabled="{Binding !ViewModel.IsWebDavBusy}"/>
+
+                    <controls:FASettingsExpanderItem Content="{x:Static locSto:Localization.WebDavManageAndRestore}"
+                                                     IconSource="{ci:FluentIconSource {x:Static icons:FluentIcons.CloudArrowDownRegular}}"
+                                                     Description="{x:Static locSto:Localization.WebDavManageAndRestoreDescription}"
+                                                     IsClickEnabled="True"
+                                                     ActionIconSource="{ci:FluentIconSource {x:Static icons:FluentIcons.ChevronRightRegular}}"
+                                                     Click="ButtonOpenWebDavDrawer_OnClick"
+                                                     IsEnabled="{Binding !ViewModel.IsWebDavBusy}"/>
+
+                    <controls:FASettingsExpanderItem Content="{x:Static locSto:Localization.WebDavLastManualUploadTime}"
+                                                     Footer="{Binding ViewModel.WebDavLastManualUploadTimeText}"/>
+                </controls:FASettingsExpander>
+
+                <!-- 自动云端上传 -->
+                <controls:FASettingsExpander IconSource="{ci:FluentIconSource {x:Static icons:FluentIcons.CloudSyncRegular}}"
+                                             Header="{x:Static locSto:Localization.WebDavAutoUploadHeader}"
+                                             Description="{x:Static locSto:Localization.WebDavAutoUploadDescription}"
+                                             IsEnabled="{Binding ViewModel.WebDavIsEnabled}"
+                                             IsExpanded="{Binding ViewModel.WebDavIsAutoUploadEnabled, Mode=OneWay}">
+                    <controls:FASettingsExpander.Footer>
+                        <ToggleSwitch IsChecked="{Binding ViewModel.WebDavIsAutoUploadEnabled, Mode=TwoWay}"
+                                      IsCheckedChanged="ToggleWebDavAutoUpload_OnIsCheckedChanged"/>
+                    </controls:FASettingsExpander.Footer>
+
+                    <controls:FASettingsExpanderItem Content="{x:Static locSto:Localization.WebDavAutoUploadInterval}"
+                                                     IconSource="{ci:FluentIconSource {x:Static icons:FluentIcons.ClockRegular}}"
+                                                     Description="{x:Static locSto:Localization.WebDavAutoUploadIntervalDescription}">
+                        <controls:FASettingsExpanderItem.Footer>
+                            <ci:Field Suffix="{x:Static locSto:Localization.DayUnit}">
+                                <controls:FANumberBox Minimum="1" Maximum="365"
+                                                      Width="150"
+                                                      SpinButtonPlacementMode="Inline"
+                                                      Value="{Binding ViewModel.WebDavAutoUploadIntervalDays, Converter={x:Static ci:NotNaNConverter.Instance}}"/>
+                            </ci:Field>
+                        </controls:FASettingsExpanderItem.Footer>
+                    </controls:FASettingsExpanderItem>
+
+                    <controls:FASettingsExpanderItem Content="{x:Static locSto:Localization.WebDavRemoteAutoLimit}"
+                                                     IconSource="{ci:FluentIconSource {x:Static icons:FluentIcons.ArchiveRegular}}"
+                                                     Description="{x:Static locSto:Localization.WebDavRemoteAutoLimitDescription}">
+                        <controls:FASettingsExpanderItem.Footer>
+                            <ci:Field Suffix="{x:Static locSto:Localization.CountUnit}">
+                                <controls:FANumberBox Minimum="0" Maximum="500"
+                                                      Width="150"
+                                                      SpinButtonPlacementMode="Inline"
+                                                      Value="{Binding ViewModel.WebDavRemoteAutoBackupLimit, Converter={x:Static ci:NotNaNConverter.Instance}}"/>
+                            </ci:Field>
+                        </controls:FASettingsExpanderItem.Footer>
+                    </controls:FASettingsExpanderItem>
+
+                    <controls:FASettingsExpanderItem Content="{x:Static locSto:Localization.WebDavRemoteAutoMaxAge}"
+                                                     IconSource="{ci:FluentIconSource {x:Static icons:FluentIcons.HistoryRegular}}"
+                                                     Description="{x:Static locSto:Localization.WebDavRemoteAutoMaxAgeDescription}">
+                        <controls:FASettingsExpanderItem.Footer>
+                            <ci:Field Suffix="{x:Static locSto:Localization.DayUnit}">
+                                <controls:FANumberBox Minimum="0" Maximum="3650"
+                                                      Width="150"
+                                                      SpinButtonPlacementMode="Inline"
+                                                      Value="{Binding ViewModel.WebDavRemoteAutoBackupMaxAgeDays, Converter={x:Static ci:NotNaNConverter.Instance}}"/>
+                            </ci:Field>
+                        </controls:FASettingsExpanderItem.Footer>
+                    </controls:FASettingsExpanderItem>
+
+                    <controls:FASettingsExpanderItem Content="{x:Static locSto:Localization.WebDavLastAutoUploadTime}"
+                                                     Footer="{Binding ViewModel.WebDavLastAutoUploadTimeText}"/>
+                </controls:FASettingsExpander>
+
+                <controls:FAInfoBar Severity="Warning"
+                                    IsClosable="False"
+                                    IsOpen="{Binding ViewModel.WebDavLastErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                    IsVisible="{Binding ViewModel.WebDavLastErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                    Title="{x:Static locSto:Localization.WebDavLastErrorTitle}"
+                                    Message="{Binding ViewModel.WebDavLastErrorMessage}"/>
+            </StackPanel>
             
         </StackPanel>
     </ScrollViewer>

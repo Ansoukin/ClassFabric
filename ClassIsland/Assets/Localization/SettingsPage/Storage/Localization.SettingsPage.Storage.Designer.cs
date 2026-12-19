@@ -275,5 +275,824 @@ namespace ClassIsland.Assets.Localization.SettingsPage.Storage {
                 return ResourceManager.GetString("ViewBackupFilesFailed", resourceCulture);
             }
         }
+        /// <summary>
+        ///   查找类似 请填写 WebDAV 服务器地址。 的本地化字符串。
+        /// </summary>
+        public static string WebDavErrorServerUrlEmpty {
+            get {
+                return ResourceManager.GetString("WebDavErrorServerUrlEmpty", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 服务器地址格式无效，请输入完整的 https:// 地址。 的本地化字符串。
+        /// </summary>
+        public static string WebDavErrorServerUrlInvalid {
+            get {
+                return ResourceManager.GetString("WebDavErrorServerUrlInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 为保护备份数据安全，公网服务器必须使用 HTTPS 加密连接；仅本机或局域网 NAS 允许使用 HTTP。 的本地化字符串。
+        /// </summary>
+        public static string WebDavErrorHttpsRequired {
+            get {
+                return ResourceManager.GetString("WebDavErrorHttpsRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 连接成功！当前使用局域网 HTTP 连接，请确保处于受信任的内网环境。 的本地化字符串。
+        /// </summary>
+        public static string WebDavTestSuccessLocalHttp {
+            get {
+                return ResourceManager.GetString("WebDavTestSuccessLocalHttp", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 连接成功，远端备份目录已就绪！ 的本地化字符串。
+        /// </summary>
+        public static string WebDavTestSuccess {
+            get {
+                return ResourceManager.GetString("WebDavTestSuccess", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 已成功上传至 WebDAV。 的本地化字符串。
+        /// </summary>
+        public static string WebDavUploadSuccess {
+            get {
+                return ResourceManager.GetString("WebDavUploadSuccess", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 备份已成功上传至 WebDAV：{0} 的本地化字符串。
+        /// </summary>
+        public static string WebDavUploadSuccessFmt {
+            get {
+                return ResourceManager.GetString("WebDavUploadSuccessFmt", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 远端备份目录中暂无备份文件。 的本地化字符串。
+        /// </summary>
+        public static string WebDavListEmpty {
+            get {
+                return ResourceManager.GetString("WebDavListEmpty", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 已删除远端备份文件。 的本地化字符串。
+        /// </summary>
+        public static string WebDavDeleteSuccess {
+            get {
+                return ResourceManager.GetString("WebDavDeleteSuccess", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 账号或密码验证失败。若使用坚果云等网盘，请确认填写的是专用应用密码。 的本地化字符串。
+        /// </summary>
+        public static string WebDavErrorUnauthorized {
+            get {
+                return ResourceManager.GetString("WebDavErrorUnauthorized", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 无权访问目标目录，请检查账号权限或远端备份路径设置。 的本地化字符串。
+        /// </summary>
+        public static string WebDavErrorForbidden {
+            get {
+                return ResourceManager.GetString("WebDavErrorForbidden", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 远端路径不存在，请检查服务器地址和远端备份目录。 的本地化字符串。
+        /// </summary>
+        public static string WebDavErrorNotFound {
+            get {
+                return ResourceManager.GetString("WebDavErrorNotFound", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 该地址不支持 WebDAV 协议，请确认填写了正确的 WebDAV 入口地址。 的本地化字符串。
+        /// </summary>
+        public static string WebDavErrorNotWebDav {
+            get {
+                return ResourceManager.GetString("WebDavErrorNotWebDav", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 远端存储空间不足，请清理网盘空间后重试。 的本地化字符串。
+        /// </summary>
+        public static string WebDavErrorInsufficientStorage {
+            get {
+                return ResourceManager.GetString("WebDavErrorInsufficientStorage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 请求过于频繁，请稍后再试。 的本地化字符串。
+        /// </summary>
+        public static string WebDavErrorRateLimited {
+            get {
+                return ResourceManager.GetString("WebDavErrorRateLimited", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 服务器返回了重定向，请直接填写最终的 WebDAV 地址。 的本地化字符串。
+        /// </summary>
+        public static string WebDavErrorRedirected {
+            get {
+                return ResourceManager.GetString("WebDavErrorRedirected", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 服务器返回异常状态（HTTP {0}），请稍后重试或检查服务器配置。 的本地化字符串。
+        /// </summary>
+        public static string WebDavErrorHttpStatusFmt {
+            get {
+                return ResourceManager.GetString("WebDavErrorHttpStatusFmt", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 连接超时，请检查网络连接或服务器地址。 的本地化字符串。
+        /// </summary>
+        public static string WebDavErrorTimeout {
+            get {
+                return ResourceManager.GetString("WebDavErrorTimeout", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 HTTPS 安全证书校验失败，请检查服务器证书或系统时间是否正确。 的本地化字符串。
+        /// </summary>
+        public static string WebDavErrorTlsFailed {
+            get {
+                return ResourceManager.GetString("WebDavErrorTlsFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 无法连接到 WebDAV 服务器，请检查网络与服务器地址。 的本地化字符串。
+        /// </summary>
+        public static string WebDavErrorNetwork {
+            get {
+                return ResourceManager.GetString("WebDavErrorNetwork", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 当前平台暂不支持 WebDAV 备份功能。 的本地化字符串。
+        /// </summary>
+        public static string WebDavErrorUnsupportedPlatform {
+            get {
+                return ResourceManager.GetString("WebDavErrorUnsupportedPlatform", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 打包或上传备份时发生错误，请稍后重试。 的本地化字符串。
+        /// </summary>
+        public static string WebDavErrorUploadFailed {
+            get {
+                return ResourceManager.GetString("WebDavErrorUploadFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 远端文件不是有效的 ClassFabric 备份归档，已取消恢复。 的本地化字符串。
+        /// </summary>
+        public static string WebDavErrorInvalidArchive {
+            get {
+                return ResourceManager.GetString("WebDavErrorInvalidArchive", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 远端备份已下载并校验完成，即将重启应用执行恢复。 的本地化字符串。
+        /// </summary>
+        public static string WebDavRestoreStagedSuccess {
+            get {
+                return ResourceManager.GetString("WebDavRestoreStagedSuccess", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 下载远端备份失败，请检查网络后重试。 的本地化字符串。
+        /// </summary>
+        public static string WebDavErrorDownloadFailed {
+            get {
+                return ResourceManager.GetString("WebDavErrorDownloadFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 已从 WebDAV 恢复备份 的本地化字符串。
+        /// </summary>
+        public static string WebDavRestoreCompletedToastTitle {
+            get {
+                return ResourceManager.GetString("WebDavRestoreCompletedToastTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 已成功恢复备份「{0}」，恢复前的本机数据已保留在本地 Backups 文件夹中。 的本地化字符串。
+        /// </summary>
+        public static string WebDavRestoreCompletedToastBodyFmt {
+            get {
+                return ResourceManager.GetString("WebDavRestoreCompletedToastBodyFmt", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 WebDAV 备份恢复失败 的本地化字符串。
+        /// </summary>
+        public static string WebDavRestoreFailedToastTitle {
+            get {
+                return ResourceManager.GetString("WebDavRestoreFailedToastTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 未能应用选中的 WebDAV 备份，原配置未受影响或已保留本地恢复前快照。 的本地化字符串。
+        /// </summary>
+        public static string WebDavRestoreFailedToastBody {
+            get {
+                return ResourceManager.GetString("WebDavRestoreFailedToastBody", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 WebDAV 云端备份 的本地化字符串。
+        /// </summary>
+        public static string WebDavSection {
+            get {
+                return ResourceManager.GetString("WebDavSection", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 数据安全与隐私提示 的本地化字符串。
+        /// </summary>
+        public static string WebDavSecurityInfoTitle {
+            get {
+                return ResourceManager.GetString("WebDavSecurityInfoTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 备份归档包含应用设置与自定义 API 密钥，建议使用受信任的 HTTPS 私人网盘或 NAS（如坚果云请使用专用应... 的本地化字符串。
+        /// </summary>
+        public static string WebDavSecurityInfoMessage {
+            get {
+                return ResourceManager.GetString("WebDavSecurityInfoMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 连接配置 的本地化字符串。
+        /// </summary>
+        public static string WebDavConnectionHeader {
+            get {
+                return ResourceManager.GetString("WebDavConnectionHeader", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 启用后可将配置与档案备份上传至 WebDAV 服务器，或在其他设备上恢复。 的本地化字符串。
+        /// </summary>
+        public static string WebDavConnectionDescription {
+            get {
+                return ResourceManager.GetString("WebDavConnectionDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 服务器地址 的本地化字符串。
+        /// </summary>
+        public static string WebDavServerUrlHeader {
+            get {
+                return ResourceManager.GetString("WebDavServerUrlHeader", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 完整的 WebDAV HTTPS 入口地址（仅本机或局域网 NAS 允许使用 HTTP）。 的本地化字符串。
+        /// </summary>
+        public static string WebDavServerUrlDescription {
+            get {
+                return ResourceManager.GetString("WebDavServerUrlDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 https://dav.example.com/dav/ 的本地化字符串。
+        /// </summary>
+        public static string WebDavServerUrlPlaceholder {
+            get {
+                return ResourceManager.GetString("WebDavServerUrlPlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 远端备份目录 的本地化字符串。
+        /// </summary>
+        public static string WebDavRemoteDirHeader {
+            get {
+                return ResourceManager.GetString("WebDavRemoteDirHeader", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 用于在服务器上存放备份归档的子目录路径。 的本地化字符串。
+        /// </summary>
+        public static string WebDavRemoteDirDescription {
+            get {
+                return ResourceManager.GetString("WebDavRemoteDirDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 /ClassFabric/Backups 的本地化字符串。
+        /// </summary>
+        public static string WebDavRemoteDirPlaceholder {
+            get {
+                return ResourceManager.GetString("WebDavRemoteDirPlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 用户名 的本地化字符串。
+        /// </summary>
+        public static string WebDavUsernameHeader {
+            get {
+                return ResourceManager.GetString("WebDavUsernameHeader", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 请输入 WebDAV 用户名 的本地化字符串。
+        /// </summary>
+        public static string WebDavUsernamePlaceholder {
+            get {
+                return ResourceManager.GetString("WebDavUsernamePlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 密码 / 应用密码 的本地化字符串。
+        /// </summary>
+        public static string WebDavPasswordHeader {
+            get {
+                return ResourceManager.GetString("WebDavPasswordHeader", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 仅加密保存在本机，不会随备份上传。 的本地化字符串。
+        /// </summary>
+        public static string WebDavPasswordDescription {
+            get {
+                return ResourceManager.GetString("WebDavPasswordDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 请输入密码或专用应用密码 的本地化字符串。
+        /// </summary>
+        public static string WebDavPasswordPlaceholder {
+            get {
+                return ResourceManager.GetString("WebDavPasswordPlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 本机设备标识 的本地化字符串。
+        /// </summary>
+        public static string WebDavDeviceNameHeader {
+            get {
+                return ResourceManager.GetString("WebDavDeviceNameHeader", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 用于区分不同设备上传的备份，并仅按此标识清理本机旧的自动备份。 的本地化字符串。
+        /// </summary>
+        public static string WebDavDeviceNameDescription {
+            get {
+                return ResourceManager.GetString("WebDavDeviceNameDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 保存配置 的本地化字符串。
+        /// </summary>
+        public static string WebDavSaveConfigButton {
+            get {
+                return ResourceManager.GetString("WebDavSaveConfigButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 测试连接 的本地化字符串。
+        /// </summary>
+        public static string WebDavTestConnectionButton {
+            get {
+                return ResourceManager.GetString("WebDavTestConnectionButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 WebDAV 配置已保存。 的本地化字符串。
+        /// </summary>
+        public static string WebDavConfigSavedToast {
+            get {
+                return ResourceManager.GetString("WebDavConfigSavedToast", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 无法保存 WebDAV 配置 的本地化字符串。
+        /// </summary>
+        public static string WebDavConfigSaveFailedTitle {
+            get {
+                return ResourceManager.GetString("WebDavConfigSaveFailedTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 连接测试失败 的本地化字符串。
+        /// </summary>
+        public static string WebDavTestFailedTitle {
+            get {
+                return ResourceManager.GetString("WebDavTestFailedTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 云端上传与恢复 的本地化字符串。
+        /// </summary>
+        public static string WebDavActionsHeader {
+            get {
+                return ResourceManager.GetString("WebDavActionsHeader", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 手动上传当前数据快照到远端，或浏览并恢复已有云端备份。 的本地化字符串。
+        /// </summary>
+        public static string WebDavActionsDescription {
+            get {
+                return ResourceManager.GetString("WebDavActionsDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 立即备份并上传到 WebDAV 的本地化字符串。
+        /// </summary>
+        public static string WebDavUploadNow {
+            get {
+                return ResourceManager.GetString("WebDavUploadNow", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 管理与从 WebDAV 恢复… 的本地化字符串。
+        /// </summary>
+        public static string WebDavManageAndRestore {
+            get {
+                return ResourceManager.GetString("WebDavManageAndRestore", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 查看远端备份列表、删除不需要的文件，或选择备份重启恢复。 的本地化字符串。
+        /// </summary>
+        public static string WebDavManageAndRestoreDescription {
+            get {
+                return ResourceManager.GetString("WebDavManageAndRestoreDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 上次手动上传时间 的本地化字符串。
+        /// </summary>
+        public static string WebDavLastManualUploadTime {
+            get {
+                return ResourceManager.GetString("WebDavLastManualUploadTime", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 从未上传 的本地化字符串。
+        /// </summary>
+        public static string WebDavNeverUploaded {
+            get {
+                return ResourceManager.GetString("WebDavNeverUploaded", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 上传备份失败 的本地化字符串。
+        /// </summary>
+        public static string WebDavUploadFailedTitle {
+            get {
+                return ResourceManager.GetString("WebDavUploadFailedTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 自动云端上传 的本地化字符串。
+        /// </summary>
+        public static string WebDavAutoUploadHeader {
+            get {
+                return ResourceManager.GetString("WebDavAutoUploadHeader", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 按指定周期在后台自动打包并上传备份（独立于本地启动自动备份）。 的本地化字符串。
+        /// </summary>
+        public static string WebDavAutoUploadDescription {
+            get {
+                return ResourceManager.GetString("WebDavAutoUploadDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 自动上传间隔 的本地化字符串。
+        /// </summary>
+        public static string WebDavAutoUploadInterval {
+            get {
+                return ResourceManager.GetString("WebDavAutoUploadInterval", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 两次自动云端上传之间的最短间隔天数。 的本地化字符串。
+        /// </summary>
+        public static string WebDavAutoUploadIntervalDescription {
+            get {
+                return ResourceManager.GetString("WebDavAutoUploadIntervalDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 每台设备保留自动备份数 的本地化字符串。
+        /// </summary>
+        public static string WebDavRemoteAutoLimit {
+            get {
+                return ResourceManager.GetString("WebDavRemoteAutoLimit", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 超过份数时自动清理本机最旧的自动备份（始终至少保留最新 1 份）。设为 0 表示不限制。 的本地化字符串。
+        /// </summary>
+        public static string WebDavRemoteAutoLimitDescription {
+            get {
+                return ResourceManager.GetString("WebDavRemoteAutoLimitDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 远端自动备份保留天数 的本地化字符串。
+        /// </summary>
+        public static string WebDavRemoteAutoMaxAge {
+            get {
+                return ResourceManager.GetString("WebDavRemoteAutoMaxAge", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 自动清理本机超过此天数的自动备份（始终至少保留最新 1 份）。设为 0 表示不限制。 的本地化字符串。
+        /// </summary>
+        public static string WebDavRemoteAutoMaxAgeDescription {
+            get {
+                return ResourceManager.GetString("WebDavRemoteAutoMaxAgeDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 上次自动上传时间 的本地化字符串。
+        /// </summary>
+        public static string WebDavLastAutoUploadTime {
+            get {
+                return ResourceManager.GetString("WebDavLastAutoUploadTime", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 最近一次自动上传失败 的本地化字符串。
+        /// </summary>
+        public static string WebDavLastErrorTitle {
+            get {
+                return ResourceManager.GetString("WebDavLastErrorTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 WebDAV 远端备份 的本地化字符串。
+        /// </summary>
+        public static string WebDavDrawerTitle {
+            get {
+                return ResourceManager.GetString("WebDavDrawerTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 刷新列表 的本地化字符串。
+        /// </summary>
+        public static string WebDavDrawerRefreshToolTip {
+            get {
+                return ResourceManager.GetString("WebDavDrawerRefreshToolTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 自动 的本地化字符串。
+        /// </summary>
+        public static string WebDavBadgeAuto {
+            get {
+                return ResourceManager.GetString("WebDavBadgeAuto", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 手动 的本地化字符串。
+        /// </summary>
+        public static string WebDavBadgeManual {
+            get {
+                return ResourceManager.GetString("WebDavBadgeManual", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 本机 的本地化字符串。
+        /// </summary>
+        public static string WebDavBadgeCurrentDevice {
+            get {
+                return ResourceManager.GetString("WebDavBadgeCurrentDevice", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 恢复模式 的本地化字符串。
+        /// </summary>
+        public static string WebDavRestoreModeLabel {
+            get {
+                return ResourceManager.GetString("WebDavRestoreModeLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 覆盖合并（保留远端未包含的本地文件） 的本地化字符串。
+        /// </summary>
+        public static string WebDavRestoreModeMerge {
+            get {
+                return ResourceManager.GetString("WebDavRestoreModeMerge", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 清空后完全恢复 的本地化字符串。
+        /// </summary>
+        public static string WebDavRestoreModeClean {
+            get {
+                return ResourceManager.GetString("WebDavRestoreModeClean", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 恢复前会自动在本地创建恢复前快照（PreRestore）并重启应用执行恢复，不会覆盖本机的 WebDAV 连接配置。 的本地化字符串。
+        /// </summary>
+        public static string WebDavRestoreHint {
+            get {
+                return ResourceManager.GetString("WebDavRestoreHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 删除所选 的本地化字符串。
+        /// </summary>
+        public static string WebDavDeleteSelectedButton {
+            get {
+                return ResourceManager.GetString("WebDavDeleteSelectedButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 恢复所选备份 的本地化字符串。
+        /// </summary>
+        public static string WebDavRestoreSelectedButton {
+            get {
+                return ResourceManager.GetString("WebDavRestoreSelectedButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 获取远端备份列表失败 的本地化字符串。
+        /// </summary>
+        public static string WebDavListFailedTitle {
+            get {
+                return ResourceManager.GetString("WebDavListFailedTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 确认删除远端备份 的本地化字符串。
+        /// </summary>
+        public static string WebDavDeleteConfirmTitle {
+            get {
+                return ResourceManager.GetString("WebDavDeleteConfirmTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 确定要从 WebDAV 服务器永久删除「{0}」吗？此操作无法撤销。 的本地化字符串。
+        /// </summary>
+        public static string WebDavDeleteConfirmMessageFmt {
+            get {
+                return ResourceManager.GetString("WebDavDeleteConfirmMessageFmt", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 确认删除 的本地化字符串。
+        /// </summary>
+        public static string WebDavDeleteConfirmButton {
+            get {
+                return ResourceManager.GetString("WebDavDeleteConfirmButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 删除远端备份失败 的本地化字符串。
+        /// </summary>
+        public static string WebDavDeleteFailedTitle {
+            get {
+                return ResourceManager.GetString("WebDavDeleteFailedTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 确认从 WebDAV 恢复备份 的本地化字符串。
+        /// </summary>
+        public static string WebDavRestoreConfirmTitle {
+            get {
+                return ResourceManager.GetString("WebDavRestoreConfirmTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 即将下载「{0}」并重启应用执行恢复（模式：{1}）。恢复前的本机数据会自动保存至本地 Backups 文件夹，且... 的本地化字符串。
+        /// </summary>
+        public static string WebDavRestoreConfirmMessageFmt {
+            get {
+                return ResourceManager.GetString("WebDavRestoreConfirmMessageFmt", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 下载并重启恢复 的本地化字符串。
+        /// </summary>
+        public static string WebDavRestoreConfirmButton {
+            get {
+                return ResourceManager.GetString("WebDavRestoreConfirmButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 准备恢复备份失败 的本地化字符串。
+        /// </summary>
+        public static string WebDavRestoreFailedTitle {
+            get {
+                return ResourceManager.GetString("WebDavRestoreFailedTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 取消 的本地化字符串。
+        /// </summary>
+        public static string WebDavDialogCancel {
+            get {
+                return ResourceManager.GetString("WebDavDialogCancel", resourceCulture);
+            }
+        }
+
     }
 }

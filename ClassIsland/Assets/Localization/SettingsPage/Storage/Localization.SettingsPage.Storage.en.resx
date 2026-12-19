@@ -213,4 +213,368 @@
     <value>Unable to browse backup files</value>
     <comment>浏览备份文件失败吐司标题（axaml.cs）</comment>
   </data>
+  <data name="WebDavErrorServerUrlEmpty" xml:space="preserve">
+    <value>Please enter the WebDAV server URL.</value>
+    <comment>WebDAV 服务层-服务器地址为空</comment>
+  </data>
+  <data name="WebDavErrorServerUrlInvalid" xml:space="preserve">
+    <value>Invalid server URL format. Please enter a complete https:// address.</value>
+    <comment>WebDAV 服务层-服务器地址无效</comment>
+  </data>
+  <data name="WebDavErrorHttpsRequired" xml:space="preserve">
+    <value>To protect backup data, public servers must use HTTPS. HTTP is only allowed for localhost or LAN NAS addresses.</value>
+    <comment>WebDAV 服务层-公网强制 HTTPS</comment>
+  </data>
+  <data name="WebDavTestSuccessLocalHttp" xml:space="preserve">
+    <value>Connected successfully! You are using a local HTTP connection; please ensure you are on a trusted network.</value>
+    <comment>WebDAV 服务层-测试连接成功(局域网 HTTP)</comment>
+  </data>
+  <data name="WebDavTestSuccess" xml:space="preserve">
+    <value>Connected successfully. The remote backup directory is ready!</value>
+    <comment>WebDAV 服务层-测试连接成功</comment>
+  </data>
+  <data name="WebDavUploadSuccess" xml:space="preserve">
+    <value>Uploaded to WebDAV successfully.</value>
+    <comment>WebDAV 服务层-上传成功</comment>
+  </data>
+  <data name="WebDavUploadSuccessFmt" xml:space="preserve">
+    <value>Backup uploaded to WebDAV: {0}</value>
+    <comment>WebDAV 服务层-上传成功带文件名</comment>
+  </data>
+  <data name="WebDavListEmpty" xml:space="preserve">
+    <value>No backup files were found in the remote directory.</value>
+    <comment>WebDAV 服务层-列表为空</comment>
+  </data>
+  <data name="WebDavDeleteSuccess" xml:space="preserve">
+    <value>Remote backup deleted.</value>
+    <comment>WebDAV 服务层-删除成功</comment>
+  </data>
+  <data name="WebDavErrorUnauthorized" xml:space="preserve">
+    <value>Authentication failed. If you are using a cloud drive such as Jianguoyun, make sure you entered an app-specific password.</value>
+    <comment>WebDAV 服务层-401 未授权</comment>
+  </data>
+  <data name="WebDavErrorForbidden" xml:space="preserve">
+    <value>Access to the target directory was denied. Check account permissions or the remote backup path.</value>
+    <comment>WebDAV 服务层-403 拒绝访问</comment>
+  </data>
+  <data name="WebDavErrorNotFound" xml:space="preserve">
+    <value>The remote path was not found. Check the server URL and remote backup directory.</value>
+    <comment>WebDAV 服务层-404 不存在</comment>
+  </data>
+  <data name="WebDavErrorNotWebDav" xml:space="preserve">
+    <value>This address does not support WebDAV. Please make sure you entered a valid WebDAV endpoint URL.</value>
+    <comment>WebDAV 服务层-不支持 WebDAV</comment>
+  </data>
+  <data name="WebDavErrorInsufficientStorage" xml:space="preserve">
+    <value>Insufficient remote storage space. Free up space and try again.</value>
+    <comment>WebDAV 服务层-507 空间不足</comment>
+  </data>
+  <data name="WebDavErrorRateLimited" xml:space="preserve">
+    <value>Too many requests. Please try again later.</value>
+    <comment>WebDAV 服务层-429 限流</comment>
+  </data>
+  <data name="WebDavErrorRedirected" xml:space="preserve">
+    <value>The server returned a redirect. Please enter the final WebDAV URL directly.</value>
+    <comment>WebDAV 服务层-3xx 重定向</comment>
+  </data>
+  <data name="WebDavErrorHttpStatusFmt" xml:space="preserve">
+    <value>The server returned an unexpected status (HTTP {0}). Please try again later or check the server configuration.</value>
+    <comment>WebDAV 服务层-HTTP 状态码</comment>
+  </data>
+  <data name="WebDavErrorTimeout" xml:space="preserve">
+    <value>Connection timed out. Check your network connection or server URL.</value>
+    <comment>WebDAV 服务层-超时</comment>
+  </data>
+  <data name="WebDavErrorTlsFailed" xml:space="preserve">
+    <value>HTTPS certificate verification failed. Check the server certificate and your system clock.</value>
+    <comment>WebDAV 服务层-TLS 失败</comment>
+  </data>
+  <data name="WebDavErrorNetwork" xml:space="preserve">
+    <value>Unable to connect to the WebDAV server. Check your network and server URL.</value>
+    <comment>WebDAV 服务层-网络错误</comment>
+  </data>
+  <data name="WebDavErrorUnsupportedPlatform" xml:space="preserve">
+    <value>WebDAV backup is not supported on this platform.</value>
+    <comment>WebDAV 服务层-平台不支持</comment>
+  </data>
+  <data name="WebDavErrorUploadFailed" xml:space="preserve">
+    <value>An error occurred while packaging or uploading the backup. Please try again later.</value>
+    <comment>WebDAV 服务层-上传异常</comment>
+  </data>
+  <data name="WebDavErrorInvalidArchive" xml:space="preserve">
+    <value>The remote file is not a valid ClassFabric backup archive. Restore was canceled.</value>
+    <comment>WebDAV 服务层-归档校验失败</comment>
+  </data>
+  <data name="WebDavRestoreStagedSuccess" xml:space="preserve">
+    <value>Remote backup downloaded and verified. Restarting to apply the restore.</value>
+    <comment>WebDAV 服务层-恢复已暂存</comment>
+  </data>
+  <data name="WebDavErrorDownloadFailed" xml:space="preserve">
+    <value>Failed to download the remote backup. Check your network and try again.</value>
+    <comment>WebDAV 服务层-下载失败</comment>
+  </data>
+  <data name="WebDavRestoreCompletedToastTitle" xml:space="preserve">
+    <value>Backup restored from WebDAV</value>
+    <comment>WebDAV 服务层-恢复完成 Toast 标题</comment>
+  </data>
+  <data name="WebDavRestoreCompletedToastBodyFmt" xml:space="preserve">
+    <value>Successfully restored backup "{0}". Previous local data was kept in the local Backups folder.</value>
+    <comment>WebDAV 服务层-恢复完成 Toast 内容</comment>
+  </data>
+  <data name="WebDavRestoreFailedToastTitle" xml:space="preserve">
+    <value>WebDAV restore failed</value>
+    <comment>WebDAV 服务层-恢复失败 Toast 标题</comment>
+  </data>
+  <data name="WebDavRestoreFailedToastBody" xml:space="preserve">
+    <value>Could not apply the selected WebDAV backup. Your original configuration is unchanged or a local pre-restore snapshot was kept.</value>
+    <comment>WebDAV 服务层-恢复失败 Toast 内容</comment>
+  </data>
+  <data name="WebDavSection" xml:space="preserve">
+    <value>WebDAV cloud backup</value>
+    <comment>存储页-WebDAV 分区标题</comment>
+  </data>
+  <data name="WebDavSecurityInfoTitle" xml:space="preserve">
+    <value>Security and privacy notice</value>
+    <comment>WebDAV-安全提示标题</comment>
+  </data>
+  <data name="WebDavSecurityInfoMessage" xml:space="preserve">
+    <value>Backup archives include app settings and custom API keys. Use a trusted HTTPS private cloud drive or NAS (for Jianguoyun, use an app-specific password). Your WebDAV credentials are stored securely on this device only and are never included in backups.</value>
+    <comment>WebDAV-安全提示正文</comment>
+  </data>
+  <data name="WebDavConnectionHeader" xml:space="preserve">
+    <value>Connection settings</value>
+    <comment>WebDAV-连接配置 Expander 标题</comment>
+  </data>
+  <data name="WebDavConnectionDescription" xml:space="preserve">
+    <value>When enabled, you can upload configuration and profile backups to a WebDAV server or restore them on another device.</value>
+    <comment>WebDAV-连接配置 Expander 描述</comment>
+  </data>
+  <data name="WebDavServerUrlHeader" xml:space="preserve">
+    <value>Server URL</value>
+    <comment>WebDAV-服务器地址</comment>
+  </data>
+  <data name="WebDavServerUrlDescription" xml:space="preserve">
+    <value>Full WebDAV HTTPS endpoint URL (HTTP is only allowed for localhost or LAN NAS addresses).</value>
+    <comment>WebDAV-服务器地址描述</comment>
+  </data>
+  <data name="WebDavServerUrlPlaceholder" xml:space="preserve">
+    <value>https://dav.example.com/dav/</value>
+    <comment>WebDAV-服务器地址占位符</comment>
+  </data>
+  <data name="WebDavRemoteDirHeader" xml:space="preserve">
+    <value>Remote backup directory</value>
+    <comment>WebDAV-远端目录</comment>
+  </data>
+  <data name="WebDavRemoteDirDescription" xml:space="preserve">
+    <value>Subdirectory path on the server used to store backup archives.</value>
+    <comment>WebDAV-远端目录描述</comment>
+  </data>
+  <data name="WebDavRemoteDirPlaceholder" xml:space="preserve">
+    <value>/ClassFabric/Backups</value>
+    <comment>WebDAV-远端目录占位符</comment>
+  </data>
+  <data name="WebDavUsernameHeader" xml:space="preserve">
+    <value>Username</value>
+    <comment>WebDAV-用户名</comment>
+  </data>
+  <data name="WebDavUsernamePlaceholder" xml:space="preserve">
+    <value>Enter WebDAV username</value>
+    <comment>WebDAV-用户名占位符</comment>
+  </data>
+  <data name="WebDavPasswordHeader" xml:space="preserve">
+    <value>Password / app password</value>
+    <comment>WebDAV-密码</comment>
+  </data>
+  <data name="WebDavPasswordDescription" xml:space="preserve">
+    <value>Encrypted and stored locally only; never uploaded with backups.</value>
+    <comment>WebDAV-密码描述</comment>
+  </data>
+  <data name="WebDavPasswordPlaceholder" xml:space="preserve">
+    <value>Enter password or app-specific password</value>
+    <comment>WebDAV-密码占位符</comment>
+  </data>
+  <data name="WebDavDeviceNameHeader" xml:space="preserve">
+    <value>Device identifier</value>
+    <comment>WebDAV-设备标识</comment>
+  </data>
+  <data name="WebDavDeviceNameDescription" xml:space="preserve">
+    <value>Distinguishes backups uploaded from different devices and scopes automatic cleanup to this device.</value>
+    <comment>WebDAV-设备标识描述</comment>
+  </data>
+  <data name="WebDavSaveConfigButton" xml:space="preserve">
+    <value>Save settings</value>
+    <comment>WebDAV-保存配置按钮</comment>
+  </data>
+  <data name="WebDavTestConnectionButton" xml:space="preserve">
+    <value>Test connection</value>
+    <comment>WebDAV-测试连接按钮</comment>
+  </data>
+  <data name="WebDavConfigSavedToast" xml:space="preserve">
+    <value>WebDAV settings saved.</value>
+    <comment>WebDAV-保存成功 Toast</comment>
+  </data>
+  <data name="WebDavConfigSaveFailedTitle" xml:space="preserve">
+    <value>Unable to save WebDAV settings</value>
+    <comment>WebDAV-保存失败 Toast 标题</comment>
+  </data>
+  <data name="WebDavTestFailedTitle" xml:space="preserve">
+    <value>Connection test failed</value>
+    <comment>WebDAV-测试失败 Toast 标题</comment>
+  </data>
+  <data name="WebDavActionsHeader" xml:space="preserve">
+    <value>Cloud upload and restore</value>
+    <comment>WebDAV-上传与恢复 Expander 标题</comment>
+  </data>
+  <data name="WebDavActionsDescription" xml:space="preserve">
+    <value>Manually upload a snapshot to the server, or browse and restore existing cloud backups.</value>
+    <comment>WebDAV-上传与恢复 Expander 描述</comment>
+  </data>
+  <data name="WebDavUploadNow" xml:space="preserve">
+    <value>Back up and upload to WebDAV now</value>
+    <comment>WebDAV-立即上传项</comment>
+  </data>
+  <data name="WebDavManageAndRestore" xml:space="preserve">
+    <value>Manage and restore from WebDAV…</value>
+    <comment>WebDAV-管理与恢复项</comment>
+  </data>
+  <data name="WebDavManageAndRestoreDescription" xml:space="preserve">
+    <value>Browse remote backups, delete unwanted files, or select a backup to restart and restore.</value>
+    <comment>WebDAV-管理与恢复描述</comment>
+  </data>
+  <data name="WebDavLastManualUploadTime" xml:space="preserve">
+    <value>Last manual upload</value>
+    <comment>WebDAV-上次手动上传</comment>
+  </data>
+  <data name="WebDavNeverUploaded" xml:space="preserve">
+    <value>Never uploaded</value>
+    <comment>WebDAV-从未上传</comment>
+  </data>
+  <data name="WebDavUploadFailedTitle" xml:space="preserve">
+    <value>Backup upload failed</value>
+    <comment>WebDAV-上传失败 Toast 标题</comment>
+  </data>
+  <data name="WebDavAutoUploadHeader" xml:space="preserve">
+    <value>Automatic cloud upload</value>
+    <comment>WebDAV-自动上传 Expander 标题</comment>
+  </data>
+  <data name="WebDavAutoUploadDescription" xml:space="preserve">
+    <value>Automatically package and upload backups in the background on a schedule (independent from local startup backups).</value>
+    <comment>WebDAV-自动上传 Expander 描述</comment>
+  </data>
+  <data name="WebDavAutoUploadInterval" xml:space="preserve">
+    <value>Automatic upload interval</value>
+    <comment>WebDAV-自动上传间隔</comment>
+  </data>
+  <data name="WebDavAutoUploadIntervalDescription" xml:space="preserve">
+    <value>Minimum number of days between automatic cloud uploads.</value>
+    <comment>WebDAV-自动上传间隔描述</comment>
+  </data>
+  <data name="WebDavRemoteAutoLimit" xml:space="preserve">
+    <value>Automatic backups kept per device</value>
+    <comment>WebDAV-远端保留份数</comment>
+  </data>
+  <data name="WebDavRemoteAutoLimitDescription" xml:space="preserve">
+    <value>Older automatic backups from this device are removed when exceeding this count (at least 1 is always kept). Set to 0 for no limit.</value>
+    <comment>WebDAV-远端保留份数描述</comment>
+  </data>
+  <data name="WebDavRemoteAutoMaxAge" xml:space="preserve">
+    <value>Automatic backup retention days</value>
+    <comment>WebDAV-远端保留天数</comment>
+  </data>
+  <data name="WebDavRemoteAutoMaxAgeDescription" xml:space="preserve">
+    <value>Automatic backups from this device older than this many days are removed (at least 1 is always kept). Set to 0 for no limit.</value>
+    <comment>WebDAV-远端保留天数描述</comment>
+  </data>
+  <data name="WebDavLastAutoUploadTime" xml:space="preserve">
+    <value>Last automatic upload</value>
+    <comment>WebDAV-上次自动上传</comment>
+  </data>
+  <data name="WebDavLastErrorTitle" xml:space="preserve">
+    <value>Last automatic upload failed</value>
+    <comment>WebDAV-最近错误标题</comment>
+  </data>
+  <data name="WebDavDrawerTitle" xml:space="preserve">
+    <value>WebDAV remote backups</value>
+    <comment>WebDAV-抽屉标题</comment>
+  </data>
+  <data name="WebDavDrawerRefreshToolTip" xml:space="preserve">
+    <value>Refresh list</value>
+    <comment>WebDAV-抽屉刷新按钮提示</comment>
+  </data>
+  <data name="WebDavBadgeAuto" xml:space="preserve">
+    <value>Auto</value>
+    <comment>WebDAV-徽章 自动</comment>
+  </data>
+  <data name="WebDavBadgeManual" xml:space="preserve">
+    <value>Manual</value>
+    <comment>WebDAV-徽章 手动</comment>
+  </data>
+  <data name="WebDavBadgeCurrentDevice" xml:space="preserve">
+    <value>This device</value>
+    <comment>WebDAV-徽章 本机</comment>
+  </data>
+  <data name="WebDavRestoreModeLabel" xml:space="preserve">
+    <value>Restore mode</value>
+    <comment>WebDAV-恢复模式标签</comment>
+  </data>
+  <data name="WebDavRestoreModeMerge" xml:space="preserve">
+    <value>Overwrite and merge (keep local files not in backup)</value>
+    <comment>WebDAV-恢复模式 合并</comment>
+  </data>
+  <data name="WebDavRestoreModeClean" xml:space="preserve">
+    <value>Clean restore (replace existing files)</value>
+    <comment>WebDAV-恢复模式 完全恢复</comment>
+  </data>
+  <data name="WebDavRestoreHint" xml:space="preserve">
+    <value>A local PreRestore snapshot is created automatically before restarting to apply the backup. Your local WebDAV connection settings will not be overwritten.</value>
+    <comment>WebDAV-恢复提示说明</comment>
+  </data>
+  <data name="WebDavDeleteSelectedButton" xml:space="preserve">
+    <value>Delete selected</value>
+    <comment>WebDAV-抽屉删除按钮</comment>
+  </data>
+  <data name="WebDavRestoreSelectedButton" xml:space="preserve">
+    <value>Restore selected</value>
+    <comment>WebDAV-抽屉恢复按钮</comment>
+  </data>
+  <data name="WebDavListFailedTitle" xml:space="preserve">
+    <value>Failed to load remote backups</value>
+    <comment>WebDAV-列表失败 Toast 标题</comment>
+  </data>
+  <data name="WebDavDeleteConfirmTitle" xml:space="preserve">
+    <value>Delete remote backup</value>
+    <comment>WebDAV-删除确认对话框标题</comment>
+  </data>
+  <data name="WebDavDeleteConfirmMessageFmt" xml:space="preserve">
+    <value>Are you sure you want to permanently delete "{0}" from the WebDAV server? This cannot be undone.</value>
+    <comment>WebDAV-删除确认对话框内容</comment>
+  </data>
+  <data name="WebDavDeleteConfirmButton" xml:space="preserve">
+    <value>Delete</value>
+    <comment>WebDAV-删除确认按钮</comment>
+  </data>
+  <data name="WebDavDeleteFailedTitle" xml:space="preserve">
+    <value>Failed to delete remote backup</value>
+    <comment>WebDAV-删除失败 Toast 标题</comment>
+  </data>
+  <data name="WebDavRestoreConfirmTitle" xml:space="preserve">
+    <value>Restore backup from WebDAV</value>
+    <comment>WebDAV-恢复确认对话框标题</comment>
+  </data>
+  <data name="WebDavRestoreConfirmMessageFmt" xml:space="preserve">
+    <value>"{0}" will be downloaded and the app will restart to restore (mode: {1}). Current local data will be saved to the local Backups folder, and local WebDAV settings will be preserved. Continue?</value>
+    <comment>WebDAV-恢复确认对话框内容</comment>
+  </data>
+  <data name="WebDavRestoreConfirmButton" xml:space="preserve">
+    <value>Download and restart</value>
+    <comment>WebDAV-恢复确认按钮</comment>
+  </data>
+  <data name="WebDavRestoreFailedTitle" xml:space="preserve">
+    <value>Failed to prepare restore</value>
+    <comment>WebDAV-恢复失败 Toast 标题</comment>
+  </data>
+  <data name="WebDavDialogCancel" xml:space="preserve">
+    <value>Cancel</value>
+    <comment>WebDAV-对话框取消按钮</comment>
+  </data>
 </root>
