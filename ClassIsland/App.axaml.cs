@@ -19,6 +19,7 @@ using ClassIsland.ViewModels;
 using ClassIsland.Services;
 using ClassIsland.Services.AppUpdating;
 using ClassIsland.Services.Management;
+using ClassIsland.Services.WebDav;
 using ClassIsland.Services.SpeechService;
 using ClassIsland.Views;
 // using ClassIsland.Views.SettingPages;
@@ -266,6 +267,10 @@ public partial class App : AppBase, IAppHost
         Environment.CurrentDirectory = Path.GetDirectoryName(Environment.ProcessPath) ?? "./";
         ActivatePackageType();
         ActivateAppDirectories();
+        if (!Design.IsDesignMode && !System.OperatingSystem.IsAndroid())
+        {
+            PendingBackupRestoreHelper.ApplyIfPending();
+        }
         if (!Design.IsDesignMode && !System.OperatingSystem.IsMacOS() && !System.OperatingSystem.IsAndroid())
         {
             this.EnableHotReload();
@@ -1071,6 +1076,34 @@ public partial class App : AppBase, IAppHost
         catch (Exception ex)
         {
             Logger.LogError(ex, "无法创建自动备份。");
+        }
+
+        if (PendingBackupRestoreHelper.LastOutcome is { } restoreOutcome)
+        {
+            PendingBackupRestoreHelper.ClearOutcome();
+            try
+            {
+                if (restoreOutcome.Success)
+                {
+                    await PlatformServices.DesktopToastService.ShowToastAsync(
+                        ClassIsland.Assets.Localization.SettingsPage.Storage.Localization.WebDavRestoreCompletedToastTitle,
+                        string.Format(
+                            ClassIsland.Assets.Localization.SettingsPage.Storage.Localization.WebDavRestoreCompletedToastBodyFmt,
+                            restoreOutcome.SourceLabel));
+                }
+                else
+                {
+                    Logger.LogWarning("WebDAV 冷恢复失败（来源：{Source}）：{Error}",
+                        restoreOutcome.SourceLabel, restoreOutcome.ErrorMessage);
+                    await PlatformServices.DesktopToastService.ShowToastAsync(
+                        ClassIsland.Assets.Localization.SettingsPage.Storage.Localization.WebDavRestoreFailedToastTitle,
+                        ClassIsland.Assets.Localization.SettingsPage.Storage.Localization.WebDavRestoreFailedToastBody);
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.LogWarning(ex, "展示 WebDAV 冷恢复结果通知失败。");
+            }
         }
 
         if (ApplicationCommand.UpdateDeleteTarget != null)

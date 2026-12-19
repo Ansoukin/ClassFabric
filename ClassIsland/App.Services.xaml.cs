@@ -52,6 +52,7 @@ using ClassIsland.Services.Management;
 using ClassIsland.Services.Metadata;
 using ClassIsland.Services.NotificationProviders;
 using ClassIsland.Services.SpeechService;
+using ClassIsland.Services.WebDav;
 using ClassIsland.ViewModels;
 using ClassIsland.ViewModels.EditMode;
 using ClassIsland.ViewModels.SettingsPages;
@@ -109,6 +110,10 @@ public partial class App
         services.AddSingleton<IWeatherProvider, QWeatherProvider>();
         services.AddSingleton<IWeatherService, WeatherService>();
         services.AddSingleton<FileFolderService>();
+        services.AddSingleton<WebDavCredentialStore>();
+        services.AddSingleton<WebDavClient>();
+        services.AddSingleton<WebDavBackupService>();
+        services.AddHostedService(provider => provider.GetRequiredService<WebDavBackupService>());
         services.AddSingleton<IAttachedSettingsHostService, AttachedSettingsHostService>();
         services.AddSingleton<IProfileService, ProfileService>();
         services.AddSingleton<ISplashService, SplashService>();
