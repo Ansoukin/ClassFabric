@@ -391,10 +391,10 @@
                                  Text="{x:Static locAut:Localization.ReadAutomationHelp}"
                                  Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
                 </Button>
-                <Border Padding="10 10 10 14"
+                <Border Padding="14 12"
                         Background="{DynamicResource SystemFillColorCautionBackgroundBrush}"
                         CornerRadius="4">
-                    <StackPanel Spacing="-7">
+                    <StackPanel Spacing="6">
                         <ci:IconText Glyph="&#xF430;"
                                      Text="{x:Static locAut:Localization.NoticeWarningTitle}" />
                         <TextBlock LineSpacing="3"
