@@ -4,6 +4,7 @@ using ClassIsland.Assets.Localization.Windows.UtilityWindows;
 using ClassIsland.Core;
 using ClassIsland.Core.Helpers.UI;
 using ClassIsland.Services;
+using ClassIsland.Services.WebDav;
 using FluentAvalonia.UI.Controls;
 using System;
 using System.Collections.Generic;
@@ -191,6 +192,14 @@ public partial class HomePage : UserControl
             if (Directory.Exists(PluginService.PluginsRootPath))
             {
                 Directory.Delete(PluginService.PluginsRootPath, true);
+            }
+            if (Directory.Exists(WebDavCredentialStore.SecretsDirectoryPath))
+            {
+                Directory.Delete(WebDavCredentialStore.SecretsDirectoryPath, true);
+            }
+            if (File.Exists(PendingBackupRestoreHelper.PendingRestoreFilePath))
+            {
+                File.Delete(PendingBackupRestoreHelper.PendingRestoreFilePath);
             }
 
             this.ShowSuccessToast(Localization.CommonOperationSucceededToast);
