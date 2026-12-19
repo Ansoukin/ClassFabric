@@ -398,7 +398,7 @@
     <comment>WebDAV-设备标识</comment>
   </data>
   <data name="WebDavDeviceNameDescription" xml:space="preserve">
-    <value>用於區分不同裝置上傳的備份，並僅依此識別碼清理本機舊的自動備份。</value>
+    <value>用於區分不同教室或電腦上傳的備份；變更名稱後，原名稱的自動備份不再參與自動清理，可於遠端清單中手動刪除。</value>
     <comment>WebDAV-设备标识描述</comment>
   </data>
   <data name="WebDavSaveConfigButton" xml:space="preserve">
@@ -576,5 +576,41 @@
   <data name="WebDavDialogCancel" xml:space="preserve">
     <value>取消</value>
     <comment>WebDAV-对话框取消按钮</comment>
+  </data>
+  <data name="WebDavTestSuccessDirNotCreated" xml:space="preserve">
+    <value>WebDAV 伺服器連線成功（遠端備份目錄將於首次上傳時自動建立）。</value>
+    <comment>WebDAV 服务层-测试连接成功(远端目录将在首次上传时创建)</comment>
+  </data>
+  <data name="WebDavTestSuccessLocalHttpDirNotCreated" xml:space="preserve">
+    <value>已透過區域網路 HTTP 連線到 WebDAV 伺服器（遠端備份目錄將於首次上傳時自動建立）。</value>
+    <comment>WebDAV 服务层-测试连接成功(局域网 HTTP，目录将在首次上传时创建)</comment>
+  </data>
+  <data name="WebDavErrorFileTooLarge" xml:space="preserve">
+    <value>遠端備份檔案體積超過安全上限，已中止下載。</value>
+    <comment>WebDAV 服务层-远端文件超过安全体积上限</comment>
+  </data>
+  <data name="WebDavRestoreExpiredToastBody" xml:space="preserve">
+    <value>待執行的 WebDAV 還原任務已超過 24 小時有效期限，已自動略過，目前設定未受影響。</value>
+    <comment>WebDAV 服务层-待执行恢复已过期 Toast 内容</comment>
+  </data>
+  <data name="WebDavRestoreFailedRolledBackToastBodyFmt" xml:space="preserve">
+    <value>未能套用選取的 WebDAV 備份，已自動回復至還原前狀態（快照已保留於本機 Backups 資料夾：{0}）。</value>
+    <comment>WebDAV 服务层-恢复失败且已自动回滚 Toast 内容</comment>
+  </data>
+  <data name="WebDavRestoreFailedWithSnapshotToastBodyFmt" xml:space="preserve">
+    <value>未能套用選取的 WebDAV 備份，請從本機 Backups 資料夾中的還原前快照「{0}」手動還原。</value>
+    <comment>WebDAV 服务层-恢复失败带快照提示 Toast 内容</comment>
+  </data>
+  <data name="WebDavConfigLoadFailedTitle" xml:space="preserve">
+    <value>無法讀取本機 WebDAV 設定檔</value>
+    <comment>WebDAV-读取配置失败 InfoBar 标题</comment>
+  </data>
+  <data name="WebDavConfigLoadFailedMessage" xml:space="preserve">
+    <value>為避免覆蓋原有設定，已暫停自動儲存。請先點選「重新載入」重試；僅在確認要覆蓋原設定時再手動點選「儲存設定」。</value>
+    <comment>WebDAV-读取配置失败 InfoBar 内容</comment>
+  </data>
+  <data name="WebDavConfigReloadButton" xml:space="preserve">
+    <value>重新載入</value>
+    <comment>WebDAV-重新加载配置按钮</comment>
   </data>
 </root>

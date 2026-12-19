@@ -1093,11 +1093,36 @@ public partial class App : AppBase, IAppHost
                 }
                 else
                 {
-                    Logger.LogWarning("WebDAV 冷恢复失败（来源：{Source}）：{Error}",
-                        restoreOutcome.SourceLabel, restoreOutcome.ErrorMessage);
+                    Logger.LogWarning("WebDAV 冷恢复失败（来源：{Source}，已回滚：{RolledBack}，已过期：{Expired}）：{Error}",
+                        restoreOutcome.SourceLabel, restoreOutcome.RolledBack, restoreOutcome.Expired, restoreOutcome.ErrorMessage);
+                    var snapshotName = string.IsNullOrWhiteSpace(restoreOutcome.PreRestoreSnapshotPath)
+                        ? null
+                        : Path.GetFileName(restoreOutcome.PreRestoreSnapshotPath);
+                    string failBody;
+                    if (restoreOutcome.Expired)
+                    {
+                        failBody = ClassIsland.Assets.Localization.SettingsPage.Storage.Localization.WebDavRestoreExpiredToastBody;
+                    }
+                    else if (restoreOutcome.RolledBack && snapshotName != null)
+                    {
+                        failBody = string.Format(
+                            ClassIsland.Assets.Localization.SettingsPage.Storage.Localization.WebDavRestoreFailedRolledBackToastBodyFmt,
+                            snapshotName);
+                    }
+                    else if (snapshotName != null)
+                    {
+                        failBody = string.Format(
+                            ClassIsland.Assets.Localization.SettingsPage.Storage.Localization.WebDavRestoreFailedWithSnapshotToastBodyFmt,
+                            snapshotName);
+                    }
+                    else
+                    {
+                        failBody = ClassIsland.Assets.Localization.SettingsPage.Storage.Localization.WebDavRestoreFailedToastBody;
+                    }
+
                     await PlatformServices.DesktopToastService.ShowToastAsync(
                         ClassIsland.Assets.Localization.SettingsPage.Storage.Localization.WebDavRestoreFailedToastTitle,
-                        ClassIsland.Assets.Localization.SettingsPage.Storage.Localization.WebDavRestoreFailedToastBody);
+                        failBody);
                 }
             }
             catch (Exception ex)

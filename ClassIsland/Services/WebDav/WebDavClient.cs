@@ -41,6 +41,12 @@ public sealed class WebDavClient : IDisposable
         </d:propfind>
         """;
 
+    private static readonly TimeSpan MetadataTimeout = TimeSpan.FromSeconds(30);
+    private static readonly TimeSpan TransferTimeout = TimeSpan.FromMinutes(5);
+    private static readonly TimeSpan CleanupTimeout = TimeSpan.FromSeconds(10);
+    private const int MaxRetryAttempts = 3;
+    public const long MaxDownloadBytes = 512L * 1024 * 1024;
+
     private readonly HttpClient _httpClient;
     private readonly ILogger<WebDavClient> _logger;
 
@@ -55,7 +61,8 @@ public sealed class WebDavClient : IDisposable
         };
         _httpClient = new HttpClient(handler)
         {
-            Timeout = TimeSpan.FromSeconds(30)
+            // 按单次请求类型分别控制超时（元数据 30 秒，上传/下载 5 分钟）。
+            Timeout = Timeout.InfiniteTimeSpan
         };
         _httpClient.DefaultRequestHeaders.UserAgent.ParseAdd($"ClassFabric/{SanitizeUserAgentVersion(AppBase.AppVersion)}");
     }
@@ -118,25 +125,43 @@ public sealed class WebDavClient : IDisposable
 
         try
         {
-            using var rootReq = CreateRequest(PropfindMethod, baseUri, config);
-            rootReq.Headers.Add("Depth", "0");
-            rootReq.Content = new StringContent(PropfindBody, Encoding.UTF8, "application/xml");
-
-            using var rootResp = await _httpClient.SendAsync(rootReq, ct);
+            // 严格只读：仅用 PROPFIND Depth:0 探测根入口与目标目录，不在测试连接时执行 MKCOL 建目录。
+            using var rootResp = await SendWithRetryAsync(
+                () => CreatePropfindRequest(baseUri, config, depth: "0"),
+                MetadataTimeout,
+                HttpCompletionOption.ResponseContentRead,
+                ct);
             if (!IsPropfindSuccess(rootResp.StatusCode))
             {
                 return MapHttpError(rootResp.StatusCode, baseUri.ToString());
             }
 
-            var ensureResult = await EnsureDirectoryExistsAsync(baseUri, config, ct);
-            if (!ensureResult.Success)
+            var directoryNotCreatedYet = false;
+            if (SplitRemoteSegments(config.RemoteDirectory).Length > 0)
             {
-                return ensureResult;
+                var dirUri = BuildDirectoryUri(baseUri, config.RemoteDirectory);
+                using var dirResp = await SendWithRetryAsync(
+                    () => CreatePropfindRequest(dirUri, config, depth: "0"),
+                    MetadataTimeout,
+                    HttpCompletionOption.ResponseContentRead,
+                    ct);
+                if (dirResp.StatusCode == HttpStatusCode.NotFound)
+                {
+                    directoryNotCreatedYet = true;
+                }
+                else if (!IsPropfindSuccess(dirResp.StatusCode))
+                {
+                    return MapHttpError(dirResp.StatusCode, dirUri.ToString());
+                }
             }
 
-            var msg = isLocalHttp
-                ? Localization.WebDavTestSuccessLocalHttp
-                : Localization.WebDavTestSuccess;
+            var msg = (isLocalHttp, directoryNotCreatedYet) switch
+            {
+                (true, true) => Localization.WebDavTestSuccessLocalHttpDirNotCreated,
+                (true, false) => Localization.WebDavTestSuccessLocalHttp,
+                (false, true) => Localization.WebDavTestSuccessDirNotCreated,
+                (false, false) => Localization.WebDavTestSuccess
+            };
             return WebDavOperationResult.Ok(msg);
         }
         catch (Exception ex)
@@ -156,6 +181,8 @@ public sealed class WebDavClient : IDisposable
             return WebDavOperationResult.Fail(urlError);
         }
 
+        Uri? tempUri = null;
+        var tempUploaded = false;
         try
         {
             var ensure = await EnsureDirectoryExistsAsync(baseUri, config, ct);
@@ -166,30 +193,41 @@ public sealed class WebDavClient : IDisposable
 
             var targetUri = BuildFileUri(baseUri, config.RemoteDirectory, remoteFileName);
             var tempFileName = remoteFileName + ".tmp";
-            var tempUri = BuildFileUri(baseUri, config.RemoteDirectory, tempFileName);
+            tempUri = BuildFileUri(baseUri, config.RemoteDirectory, tempFileName);
 
             // 先传临时文件再 MOVE 原子落盘，避免中途断网留下残缺 .zip；
             // 若服务端不支持 MOVE（如部分精简/代理挂载 WebDAV），则清理临时文件并降级直 PUT。
-            var tempPutResp = await PutFileRawAsync(tempUri, localFilePath, config, ct);
+            using var tempPutResp = await PutFileWithRetryAsync(tempUri, localFilePath, config, ct);
             if (!tempPutResp.IsSuccessStatusCode)
             {
+                await TryDeleteSilentAsync(tempUri, config);
                 return MapHttpError(tempPutResp.StatusCode, tempUri.ToString());
             }
 
-            using var moveReq = CreateRequest(MoveMethod, tempUri, config);
-            moveReq.Headers.TryAddWithoutValidation("Destination", targetUri.AbsoluteUri);
-            moveReq.Headers.TryAddWithoutValidation("Overwrite", "T");
+            tempUploaded = true;
 
-            using var moveResp = await _httpClient.SendAsync(moveReq, ct);
+            using var moveResp = await SendWithRetryAsync(
+                () =>
+                {
+                    var moveReq = CreateRequest(MoveMethod, tempUri, config);
+                    moveReq.Headers.TryAddWithoutValidation("Destination", targetUri.AbsoluteUri);
+                    moveReq.Headers.TryAddWithoutValidation("Overwrite", "T");
+                    return moveReq;
+                },
+                MetadataTimeout,
+                HttpCompletionOption.ResponseContentRead,
+                ct);
             if (moveResp.IsSuccessStatusCode)
             {
+                tempUploaded = false;
                 return WebDavOperationResult.Ok(Localization.WebDavUploadSuccess);
             }
 
             _logger.LogInformation("WebDAV 服务端对 MOVE 返回 {StatusCode}，已降级为直接 PUT 上传。", (int)moveResp.StatusCode);
-            await TryDeleteSilentAsync(tempUri, config, ct);
+            await TryDeleteSilentAsync(tempUri, config);
+            tempUploaded = false;
 
-            var directPutResp = await PutFileRawAsync(targetUri, localFilePath, config, ct);
+            using var directPutResp = await PutFileWithRetryAsync(targetUri, localFilePath, config, ct);
             if (!directPutResp.IsSuccessStatusCode)
             {
                 return MapHttpError(directPutResp.StatusCode, targetUri.ToString());
@@ -199,6 +237,10 @@ public sealed class WebDavClient : IDisposable
         }
         catch (Exception ex)
         {
+            if (tempUri != null && tempUploaded)
+            {
+                await TryDeleteSilentAsync(tempUri, config);
+            }
             return MapException(ex, "UploadFile");
         }
     }
@@ -215,11 +257,11 @@ public sealed class WebDavClient : IDisposable
         try
         {
             var dirUri = BuildDirectoryUri(baseUri, config.RemoteDirectory);
-            using var req = CreateRequest(PropfindMethod, dirUri, config);
-            req.Headers.Add("Depth", "1");
-            req.Content = new StringContent(PropfindBody, Encoding.UTF8, "application/xml");
-
-            using var resp = await _httpClient.SendAsync(req, ct);
+            using var resp = await SendWithRetryAsync(
+                () => CreatePropfindRequest(dirUri, config, depth: "1"),
+                MetadataTimeout,
+                HttpCompletionOption.ResponseContentRead,
+                ct);
             if (resp.StatusCode == HttpStatusCode.NotFound)
             {
                 // 目录尚未创建时视为空列表而非致命错误
@@ -255,13 +297,6 @@ public sealed class WebDavClient : IDisposable
         try
         {
             var fileUri = BuildFileUri(baseUri, config.RemoteDirectory, remoteFileName);
-            using var req = CreateRequest(HttpMethod.Get, fileUri, config);
-            using var resp = await _httpClient.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct);
-            if (!resp.IsSuccessStatusCode)
-            {
-                return MapHttpError(resp.StatusCode, fileUri.ToString());
-            }
-
             var dir = Path.GetDirectoryName(localDestinationPath);
             if (!string.IsNullOrEmpty(dir))
             {
@@ -269,26 +304,80 @@ public sealed class WebDavClient : IDisposable
             }
 
             var tempPath = localDestinationPath + ".downloading";
-            try
-            {
-                await using (var remoteStream = await resp.Content.ReadAsStreamAsync(ct))
-                await using (var fileStream = new FileStream(tempPath, FileMode.Create, FileAccess.Write, FileShare.None, 81920, useAsync: true))
-                {
-                    await remoteStream.CopyToAsync(fileStream, ct);
-                }
+            Exception? lastException = null;
 
-                File.Move(tempPath, localDestinationPath, overwrite: true);
-            }
-            catch
+            for (var attempt = 1; attempt <= MaxRetryAttempts; attempt++)
             {
-                if (File.Exists(tempPath))
+                try
                 {
-                    File.Delete(tempPath);
+                    using var attemptCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                    attemptCts.CancelAfter(TransferTimeout);
+                    var attemptCt = attemptCts.Token;
+
+                    using var req = CreateRequest(HttpMethod.Get, fileUri, config);
+                    using var resp = await _httpClient.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, attemptCt);
+
+                    if (!resp.IsSuccessStatusCode)
+                    {
+                        if (IsTransientStatusCode(resp.StatusCode) && attempt < MaxRetryAttempts)
+                        {
+                            await DelayBeforeRetryAsync(attempt, ct);
+                            continue;
+                        }
+
+                        return MapHttpError(resp.StatusCode, fileUri.ToString());
+                    }
+
+                    if (resp.Content.Headers.ContentLength is { } contentLength && contentLength > MaxDownloadBytes)
+                    {
+                        return WebDavOperationResult.Fail(Localization.WebDavErrorFileTooLarge);
+                    }
+
+                    try
+                    {
+                        long totalRead = 0;
+                        var buffer = new byte[81920];
+                        await using (var remoteStream = await resp.Content.ReadAsStreamAsync(attemptCt))
+                        await using (var fileStream = new FileStream(tempPath, FileMode.Create, FileAccess.Write, FileShare.None, 81920, useAsync: true))
+                        {
+                            int read;
+                            while ((read = await remoteStream.ReadAsync(buffer, attemptCt)) > 0)
+                            {
+                                totalRead += read;
+                                if (totalRead > MaxDownloadBytes)
+                                {
+                                    throw new InvalidDataException("Download size exceeds safety limit.");
+                                }
+
+                                await fileStream.WriteAsync(buffer.AsMemory(0, read), attemptCt);
+                            }
+                        }
+
+                        File.Move(tempPath, localDestinationPath, overwrite: true);
+                        return WebDavOperationResult.Ok("");
+                    }
+                    catch
+                    {
+                        if (File.Exists(tempPath))
+                        {
+                            try { File.Delete(tempPath); } catch { /* ignored */ }
+                        }
+                        throw;
+                    }
                 }
-                throw;
+                catch (InvalidDataException)
+                {
+                    return WebDavOperationResult.Fail(Localization.WebDavErrorFileTooLarge);
+                }
+                catch (Exception ex) when (IsRetryableException(ex, ct) && attempt < MaxRetryAttempts)
+                {
+                    lastException = ex;
+                    _logger.LogWarning(ex, "WebDAV 下载第 {Attempt} 次尝试失败，准备退避重试。", attempt);
+                    await DelayBeforeRetryAsync(attempt, ct);
+                }
             }
 
-            return WebDavOperationResult.Ok("");
+            return MapException(lastException ?? new TimeoutException("Download retries exhausted."), "DownloadFile");
         }
         catch (Exception ex)
         {
@@ -309,8 +398,11 @@ public sealed class WebDavClient : IDisposable
         try
         {
             var fileUri = BuildFileUri(baseUri, config.RemoteDirectory, remoteFileName);
-            using var req = CreateRequest(HttpMethod.Delete, fileUri, config);
-            using var resp = await _httpClient.SendAsync(req, ct);
+            using var resp = await SendWithRetryAsync(
+                () => CreateRequest(HttpMethod.Delete, fileUri, config),
+                MetadataTimeout,
+                HttpCompletionOption.ResponseContentRead,
+                ct);
             if (resp.IsSuccessStatusCode || resp.StatusCode == HttpStatusCode.NotFound)
             {
                 return WebDavOperationResult.Ok(Localization.WebDavDeleteSuccess);
@@ -336,11 +428,12 @@ public sealed class WebDavClient : IDisposable
         foreach (var segment in segments)
         {
             current = new Uri(current, Uri.EscapeDataString(segment) + "/");
-            using var checkReq = CreateRequest(PropfindMethod, current, config);
-            checkReq.Headers.Add("Depth", "0");
-            checkReq.Content = new StringContent(PropfindBody, Encoding.UTF8, "application/xml");
-
-            using var checkResp = await _httpClient.SendAsync(checkReq, ct);
+            var checkUri = current;
+            using var checkResp = await SendWithRetryAsync(
+                () => CreatePropfindRequest(checkUri, config, depth: "0"),
+                MetadataTimeout,
+                HttpCompletionOption.ResponseContentRead,
+                ct);
             if (IsPropfindSuccess(checkResp.StatusCode))
             {
                 continue;
@@ -351,8 +444,11 @@ public sealed class WebDavClient : IDisposable
                 return MapHttpError(checkResp.StatusCode, current.ToString());
             }
 
-            using var mkcolReq = CreateRequest(MkcolMethod, current, config);
-            using var mkcolResp = await _httpClient.SendAsync(mkcolReq, ct);
+            using var mkcolResp = await SendWithRetryAsync(
+                () => CreateRequest(MkcolMethod, checkUri, config),
+                MetadataTimeout,
+                HttpCompletionOption.ResponseContentRead,
+                ct);
             if (mkcolResp.IsSuccessStatusCode || mkcolResp.StatusCode == HttpStatusCode.MethodNotAllowed)
             {
                 // 201 Created 或 405 Method Not Allowed（部分服务端在目录已存在时返回 405）均视为目录就绪
@@ -365,22 +461,120 @@ public sealed class WebDavClient : IDisposable
         return WebDavOperationResult.Ok("");
     }
 
-    private async Task<HttpResponseMessage> PutFileRawAsync(Uri targetUri, string localFilePath, WebDavBackupConfig config, CancellationToken ct)
+    private async Task<HttpResponseMessage> PutFileWithRetryAsync(Uri targetUri, string localFilePath, WebDavBackupConfig config, CancellationToken ct)
     {
-        using var req = CreateRequest(HttpMethod.Put, targetUri, config);
-        await using var stream = new FileStream(localFilePath, FileMode.Open, FileAccess.Read, FileShare.Read, 81920, useAsync: true);
-        using var content = new StreamContent(stream);
-        content.Headers.ContentType = new MediaTypeHeaderValue("application/zip");
-        req.Content = content;
-        return await _httpClient.SendAsync(req, ct);
+        for (var attempt = 1; attempt <= MaxRetryAttempts; attempt++)
+        {
+            try
+            {
+                using var attemptCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                attemptCts.CancelAfter(TransferTimeout);
+
+                using var req = CreateRequest(HttpMethod.Put, targetUri, config);
+                await using var stream = new FileStream(localFilePath, FileMode.Open, FileAccess.Read, FileShare.Read, 81920, useAsync: true);
+                using var content = new StreamContent(stream);
+                content.Headers.ContentType = new MediaTypeHeaderValue("application/zip");
+                req.Content = content;
+
+                var resp = await _httpClient.SendAsync(req, HttpCompletionOption.ResponseContentRead, attemptCts.Token);
+                if (!resp.IsSuccessStatusCode && IsTransientStatusCode(resp.StatusCode) && attempt < MaxRetryAttempts)
+                {
+                    var code = (int)resp.StatusCode;
+                    resp.Dispose();
+                    _logger.LogWarning("WebDAV 上传第 {Attempt} 次收到 HTTP {StatusCode}，准备退避重试。", attempt, code);
+                    await DelayBeforeRetryAsync(attempt, ct);
+                    continue;
+                }
+
+                return resp;
+            }
+            catch (Exception ex) when (IsRetryableException(ex, ct) && attempt < MaxRetryAttempts)
+            {
+                _logger.LogWarning(ex, "WebDAV 上传第 {Attempt} 次尝试失败，准备退避重试。", attempt);
+                await DelayBeforeRetryAsync(attempt, ct);
+            }
+        }
+
+        throw new TimeoutException("WebDAV upload retries exhausted.");
     }
 
-    private async Task TryDeleteSilentAsync(Uri uri, WebDavBackupConfig config, CancellationToken ct)
+    private async Task<HttpResponseMessage> SendWithRetryAsync(
+        Func<HttpRequestMessage> requestFactory,
+        TimeSpan perAttemptTimeout,
+        HttpCompletionOption completionOption,
+        CancellationToken ct)
+    {
+        for (var attempt = 1; attempt <= MaxRetryAttempts; attempt++)
+        {
+            try
+            {
+                using var attemptCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                attemptCts.CancelAfter(perAttemptTimeout);
+
+                using var req = requestFactory();
+                var resp = await _httpClient.SendAsync(req, completionOption, attemptCts.Token);
+                if (!resp.IsSuccessStatusCode && IsTransientStatusCode(resp.StatusCode) && attempt < MaxRetryAttempts)
+                {
+                    var code = (int)resp.StatusCode;
+                    resp.Dispose();
+                    _logger.LogWarning("WebDAV 请求第 {Attempt} 次收到 HTTP {StatusCode}，准备退避重试。", attempt, code);
+                    await DelayBeforeRetryAsync(attempt, ct);
+                    continue;
+                }
+
+                return resp;
+            }
+            catch (Exception ex) when (IsRetryableException(ex, ct) && attempt < MaxRetryAttempts)
+            {
+                _logger.LogWarning(ex, "WebDAV 请求第 {Attempt} 次尝试失败，准备退避重试。", attempt);
+                await DelayBeforeRetryAsync(attempt, ct);
+            }
+        }
+
+        throw new TimeoutException("WebDAV request retries exhausted.");
+    }
+
+    private static bool IsTransientStatusCode(HttpStatusCode statusCode) =>
+        statusCode is HttpStatusCode.RequestTimeout
+            or HttpStatusCode.TooManyRequests
+            or HttpStatusCode.BadGateway
+            or HttpStatusCode.ServiceUnavailable
+            or HttpStatusCode.GatewayTimeout;
+
+    private static bool IsRetryableException(Exception ex, CancellationToken outerCt)
+    {
+        if (outerCt.IsCancellationRequested)
+        {
+            return false;
+        }
+
+        // TLS 证书错误属于确定性安全失败，绝不重试。
+        if (ex is AuthenticationException || ex.InnerException is AuthenticationException)
+        {
+            return false;
+        }
+
+        return ex is HttpRequestException or OperationCanceledException;
+    }
+
+    private static Task DelayBeforeRetryAsync(int attempt, CancellationToken ct) =>
+        Task.Delay(TimeSpan.FromSeconds(1 << (attempt - 1)), ct);
+
+    private static HttpRequestMessage CreatePropfindRequest(Uri uri, WebDavBackupConfig config, string depth)
+    {
+        var req = CreateRequest(PropfindMethod, uri, config);
+        req.Headers.Add("Depth", depth);
+        req.Content = new StringContent(PropfindBody, Encoding.UTF8, "application/xml");
+        return req;
+    }
+
+    private async Task TryDeleteSilentAsync(Uri uri, WebDavBackupConfig config)
     {
         try
         {
+            using var cts = new CancellationTokenSource(CleanupTimeout);
             using var req = CreateRequest(HttpMethod.Delete, uri, config);
-            using var _ = await _httpClient.SendAsync(req, ct);
+            using var _ = await _httpClient.SendAsync(req, cts.Token);
         }
         catch
         {
@@ -567,7 +761,7 @@ public sealed class WebDavClient : IDisposable
     private WebDavOperationResult MapException(Exception ex, string operation)
     {
         _logger.LogWarning(ex, "WebDAV {Operation} 失败。", operation);
-        if (ex is OperationCanceledException)
+        if (ex is OperationCanceledException or TimeoutException)
         {
             return WebDavOperationResult.Fail(Localization.WebDavErrorTimeout, ex.Message);
         }

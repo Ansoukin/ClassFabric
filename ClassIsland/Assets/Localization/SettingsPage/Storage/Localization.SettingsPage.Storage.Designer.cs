@@ -196,7 +196,7 @@ namespace ClassIsland.Assets.Localization.SettingsPage.Storage {
         }
 
         /// <summary>
-        ///   查找类似 进行手动备份。备份的内容包括 Config/ 文件夹内的配置文件、 Profiles/ 文件夹内的档案文件和 Setti... 的本地化字符串。
+        ///   查找类似 进行手动备份。备份的内容包括 Config/ 文件夹内的配置文件、 Profiles/ 文件夹内的档案文件和 Se... 的本地化字符串。
         /// </summary>
         public static string ManualBackupDescription {
             get {
@@ -275,6 +275,7 @@ namespace ClassIsland.Assets.Localization.SettingsPage.Storage {
                 return ResourceManager.GetString("ViewBackupFilesFailed", resourceCulture);
             }
         }
+
         /// <summary>
         ///   查找类似 请填写 WebDAV 服务器地址。 的本地化字符串。
         /// </summary>
@@ -690,7 +691,7 @@ namespace ClassIsland.Assets.Localization.SettingsPage.Storage {
         }
 
         /// <summary>
-        ///   查找类似 用于区分不同设备上传的备份，并仅按此标识清理本机旧的自动备份。 的本地化字符串。
+        ///   查找类似 用于区分不同教室或电脑上传的备份；更改名称后，原名称的自动备份不会再参与自动清理，可在远端列表中手动删除。 的本地化字符串。
         /// </summary>
         public static string WebDavDeviceNameDescription {
             get {
@@ -1094,5 +1095,85 @@ namespace ClassIsland.Assets.Localization.SettingsPage.Storage {
             }
         }
 
+        /// <summary>
+        ///   查找类似 WebDAV 服务器连接成功（远端备份目录将在首次上传时自动创建）。 的本地化字符串。
+        /// </summary>
+        public static string WebDavTestSuccessDirNotCreated {
+            get {
+                return ResourceManager.GetString("WebDavTestSuccessDirNotCreated", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 已通过局域网 HTTP 连接到 WebDAV 服务器（远端备份目录将在首次上传时自动创建）。 的本地化字符串。
+        /// </summary>
+        public static string WebDavTestSuccessLocalHttpDirNotCreated {
+            get {
+                return ResourceManager.GetString("WebDavTestSuccessLocalHttpDirNotCreated", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 远端备份文件体积超过安全上限，已中止下载。 的本地化字符串。
+        /// </summary>
+        public static string WebDavErrorFileTooLarge {
+            get {
+                return ResourceManager.GetString("WebDavErrorFileTooLarge", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 待执行的 WebDAV 恢复任务已超过 24 小时有效期，已自动忽略，当前配置未受影响。 的本地化字符串。
+        /// </summary>
+        public static string WebDavRestoreExpiredToastBody {
+            get {
+                return ResourceManager.GetString("WebDavRestoreExpiredToastBody", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 未能应用选中的 WebDAV 备份，已自动回滚至恢复前状态（快照已保留在本地 Backups 文件夹：{0}）。 的本地化字符串。
+        /// </summary>
+        public static string WebDavRestoreFailedRolledBackToastBodyFmt {
+            get {
+                return ResourceManager.GetString("WebDavRestoreFailedRolledBackToastBodyFmt", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 未能应用选中的 WebDAV 备份，请从本地 Backups 文件夹中的恢复前快照「{0}」手动恢复。 的本地化字符串。
+        /// </summary>
+        public static string WebDavRestoreFailedWithSnapshotToastBodyFmt {
+            get {
+                return ResourceManager.GetString("WebDavRestoreFailedWithSnapshotToastBodyFmt", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 无法读取本机 WebDAV 配置文件 的本地化字符串。
+        /// </summary>
+        public static string WebDavConfigLoadFailedTitle {
+            get {
+                return ResourceManager.GetString("WebDavConfigLoadFailedTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 为防止覆盖原有配置，已暂停自动保存。请先点击“重新加载”重试；仅在确认要覆盖原配置时再手动点击“保存配置”。 的本地化字符串。
+        /// </summary>
+        public static string WebDavConfigLoadFailedMessage {
+            get {
+                return ResourceManager.GetString("WebDavConfigLoadFailedMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 重新加载 的本地化字符串。
+        /// </summary>
+        public static string WebDavConfigReloadButton {
+            get {
+                return ResourceManager.GetString("WebDavConfigReloadButton", resourceCulture);
+            }
+        }
     }
 }

@@ -42,26 +42,47 @@ public sealed partial class WebDavCredentialStore(ILogger<WebDavCredentialStore>
     private static string FallbackKeyFilePath =>
         Path.Combine(SecretsDirectoryPath, "webdav.key");
 
-    public WebDavBackupConfig LoadConfig()
+    public WebDavBackupConfig LoadConfig() => TryLoadConfig().Config;
+
+    /// <summary>
+    /// 加载本机 WebDAV 配置并明确区分“加载成功 / 尚未创建 / 读取失败”，
+    /// 供设置页与后台服务避免在瞬时读取失败时用空配置反写磁盘。
+    /// </summary>
+    public WebDavConfigLoadResult TryLoadConfig()
     {
         lock (_ioLock)
         {
             if (!File.Exists(ConfigFilePath))
             {
-                return NormalizeConfig(new WebDavBackupConfig());
+                return new WebDavConfigLoadResult(
+                    WebDavConfigLoadStatus.NotFound,
+                    NormalizeConfig(new WebDavBackupConfig()));
             }
 
             try
             {
                 var json = File.ReadAllText(ConfigFilePath, Encoding.UTF8);
-                var config = JsonSerializer.Deserialize<WebDavBackupConfig>(json, JsonOptions) ?? new WebDavBackupConfig();
+                var config = JsonSerializer.Deserialize<WebDavBackupConfig>(json, JsonOptions);
+                if (config == null)
+                {
+                    return new WebDavConfigLoadResult(
+                        WebDavConfigLoadStatus.Failed,
+                        NormalizeConfig(new WebDavBackupConfig()),
+                        "WebDAV configuration file is empty or null.");
+                }
+
                 config.Password = UnprotectSecret(config.EncryptedPassword, config.PasswordProtection);
-                return NormalizeConfig(config);
+                return new WebDavConfigLoadResult(
+                    WebDavConfigLoadStatus.Loaded,
+                    NormalizeConfig(config));
             }
             catch (Exception ex)
             {
-                logger.LogWarning(ex, "读取 WebDAV 本机配置失败，已回退到默认配置。");
-                return NormalizeConfig(new WebDavBackupConfig());
+                logger.LogWarning(ex, "读取 WebDAV 本机配置失败，已返回失败状态以阻止自动覆盖。");
+                return new WebDavConfigLoadResult(
+                    WebDavConfigLoadStatus.Failed,
+                    NormalizeConfig(new WebDavBackupConfig()),
+                    ex.Message);
             }
         }
     }

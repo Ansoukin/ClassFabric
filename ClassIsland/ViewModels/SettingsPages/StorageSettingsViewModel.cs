@@ -46,6 +46,7 @@ public partial class StorageSettingsViewModel(
     [ObservableProperty] private bool _isWebDavBusy = false;
     [ObservableProperty] private bool _isWebDavTesting = false;
     [ObservableProperty] private bool _isWebDavLoadingList = false;
+    [ObservableProperty] private bool _isWebDavConfigLoadFailed = false;
     [ObservableProperty] private string _webDavListErrorMessage = "";
     [ObservableProperty] private int _webDavRestoreMode = 0;
     [ObservableProperty] private WebDavRemoteBackupItem? _selectedRemoteBackup;
@@ -55,14 +56,16 @@ public partial class StorageSettingsViewModel(
     private DateTime? _lastAutoUploadTime;
     private DateTime? _lastManualUploadTime;
 
-    public void LoadWebDavConfig()
+    public bool LoadWebDavConfig()
     {
         if (!IsWebDavSupported)
         {
-            return;
+            return true;
         }
 
-        var config = WebDavBackupService.LoadConfig();
+        var loadResult = WebDavBackupService.TryLoadConfig();
+        IsWebDavConfigLoadFailed = loadResult.IsLoadFailed;
+        var config = loadResult.Config;
         WebDavIsEnabled = config.IsEnabled;
         WebDavServerUrl = config.ServerUrl;
         WebDavUsername = config.Username;
@@ -78,6 +81,7 @@ public partial class StorageSettingsViewModel(
         WebDavRemoteAutoBackupLimit = Math.Max(0, config.RemoteAutoBackupLimit);
         WebDavRemoteAutoBackupMaxAgeDays = Math.Max(0, config.RemoteAutoBackupMaxAgeDays);
         ApplyStatusFromConfig(config);
+        return !loadResult.IsLoadFailed;
     }
 
     public void RefreshWebDavStatus()
@@ -87,8 +91,11 @@ public partial class StorageSettingsViewModel(
             return;
         }
 
-        var config = WebDavBackupService.LoadConfig();
-        ApplyStatusFromConfig(config);
+        var loadResult = WebDavBackupService.TryLoadConfig();
+        if (loadResult.Status == WebDavConfigLoadStatus.Loaded)
+        {
+            ApplyStatusFromConfig(loadResult.Config);
+        }
     }
 
     public WebDavBackupConfig BuildWebDavConfig()
@@ -117,13 +124,17 @@ public partial class StorageSettingsViewModel(
 
     public WebDavBackupConfig SaveWebDavConfig()
     {
-        var latest = WebDavBackupService.LoadConfig();
-        _lastAutoUploadTime = latest.LastAutoUploadTime;
-        _lastManualUploadTime = latest.LastManualUploadTime;
-        WebDavLastErrorMessage = latest.LastErrorMessage;
+        var loadResult = WebDavBackupService.TryLoadConfig();
+        if (loadResult.Status == WebDavConfigLoadStatus.Loaded)
+        {
+            _lastAutoUploadTime = loadResult.Config.LastAutoUploadTime;
+            _lastManualUploadTime = loadResult.Config.LastManualUploadTime;
+            WebDavLastErrorMessage = loadResult.Config.LastErrorMessage;
+        }
 
         var config = BuildWebDavConfig();
         WebDavBackupService.SaveConfig(config);
+        IsWebDavConfigLoadFailed = false;
         return config;
     }
 

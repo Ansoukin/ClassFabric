@@ -37,6 +37,8 @@ public sealed partial class WebDavBackupService(
 
     public WebDavBackupConfig LoadConfig() => credentialStore.LoadConfig();
 
+    public WebDavConfigLoadResult TryLoadConfig() => credentialStore.TryLoadConfig();
+
     public void SaveConfig(WebDavBackupConfig config) => credentialStore.SaveConfig(config);
 
     public Task StartAsync(CancellationToken cancellationToken)
@@ -241,7 +243,8 @@ public sealed partial class WebDavBackupService(
                 BackupZipPath = localZipPath,
                 RestoreMode = restoreMode,
                 SourceLabel = safeFileName,
-                CreatedAtUtc = DateTime.UtcNow
+                CreatedAtUtc = DateTime.UtcNow,
+                DeleteSourceZipAfterRestore = true
             });
 
             return WebDavOperationResult.Ok(Localization.WebDavRestoreStagedSuccess);
@@ -345,7 +348,13 @@ public sealed partial class WebDavBackupService(
     {
         try
         {
-            var config = credentialStore.LoadConfig();
+            var loadResult = credentialStore.TryLoadConfig();
+            if (loadResult.Status != WebDavConfigLoadStatus.Loaded)
+            {
+                return;
+            }
+
+            var config = loadResult.Config;
             if (!config.IsEnabled || !config.IsAutoUploadEnabled || string.IsNullOrWhiteSpace(config.ServerUrl))
             {
                 return;
@@ -374,8 +383,14 @@ public sealed partial class WebDavBackupService(
     {
         try
         {
-            var persisted = credentialStore.LoadConfig();
-            // 仅在持久化配置存在且地址一致时回写状态时间戳，避免测试未保存配置污染磁盘。
+            var loadResult = credentialStore.TryLoadConfig();
+            // 若配置文件读取失败或尚未创建，绝不反写磁盘，避免在瞬时锁文件场景下用空配置覆盖真实配置。
+            if (loadResult.Status != WebDavConfigLoadStatus.Loaded)
+            {
+                return;
+            }
+
+            var persisted = loadResult.Config;
             if (string.IsNullOrWhiteSpace(persisted.ServerUrl) && !string.IsNullOrWhiteSpace(currentConfig.ServerUrl))
             {
                 return;

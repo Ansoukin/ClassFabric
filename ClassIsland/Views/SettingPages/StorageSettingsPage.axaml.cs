@@ -50,7 +50,7 @@ public partial class StorageSettingsPage : SettingsPageBase
     {
         if (ViewModel.IsWebDavSupported)
         {
-            TrySaveWebDavConfig(showSuccessToast: false);
+            TrySaveWebDavConfig(showSuccessToast: false, isAutoSave: true);
         }
     }
 
@@ -94,8 +94,14 @@ public partial class StorageSettingsPage : SettingsPageBase
         AppBase.Current.Restart(["-m", "-r"]);
     }
 
-    private WebDavBackupConfig? TrySaveWebDavConfig(bool showSuccessToast)
+    private WebDavBackupConfig? TrySaveWebDavConfig(bool showSuccessToast, bool isAutoSave = false)
     {
+        if (isAutoSave && ViewModel.IsWebDavConfigLoadFailed)
+        {
+            // 原配置文件读取失败时严禁自动覆盖落盘，避免用空表单冲掉用户真实配置。
+            return null;
+        }
+
         try
         {
             var config = ViewModel.SaveWebDavConfig();
@@ -113,13 +119,41 @@ public partial class StorageSettingsPage : SettingsPageBase
         }
     }
 
+    private WebDavBackupConfig? GetConfigForOperation()
+    {
+        if (ViewModel.IsWebDavConfigLoadFailed)
+        {
+            // 读取失败锁定态下仅用当前表单内存副本执行测试/浏览操作，不覆盖原配置文件。
+            return ViewModel.BuildWebDavConfig();
+        }
+
+        return TrySaveWebDavConfig(showSuccessToast: false, isAutoSave: true);
+    }
+
+    private void ButtonReloadWebDavConfig_OnClick(object sender, RoutedEventArgs e)
+    {
+        _isInitializing = true;
+        try
+        {
+            var ok = ViewModel.LoadWebDavConfig();
+            if (!ok)
+            {
+                this.ShowErrorToast(Localization.WebDavConfigLoadFailedTitle);
+            }
+        }
+        finally
+        {
+            _isInitializing = false;
+        }
+    }
+
     private void ToggleWebDavEnabled_OnIsCheckedChanged(object? sender, RoutedEventArgs e)
     {
         if (_isInitializing)
         {
             return;
         }
-        TrySaveWebDavConfig(showSuccessToast: false);
+        TrySaveWebDavConfig(showSuccessToast: false, isAutoSave: true);
     }
 
     private void ToggleWebDavAutoUpload_OnIsCheckedChanged(object? sender, RoutedEventArgs e)
@@ -128,17 +162,17 @@ public partial class StorageSettingsPage : SettingsPageBase
         {
             return;
         }
-        TrySaveWebDavConfig(showSuccessToast: false);
+        TrySaveWebDavConfig(showSuccessToast: false, isAutoSave: true);
     }
 
     private void ButtonSaveWebDavConfig_OnClick(object sender, RoutedEventArgs e)
     {
-        TrySaveWebDavConfig(showSuccessToast: true);
+        TrySaveWebDavConfig(showSuccessToast: true, isAutoSave: false);
     }
 
     private async void ButtonTestWebDavConnection_OnClick(object sender, RoutedEventArgs e)
     {
-        var config = TrySaveWebDavConfig(showSuccessToast: false);
+        var config = GetConfigForOperation();
         if (config == null)
         {
             return;
@@ -170,7 +204,7 @@ public partial class StorageSettingsPage : SettingsPageBase
 
     private async void ButtonWebDavUploadNow_OnClick(object sender, RoutedEventArgs e)
     {
-        var config = TrySaveWebDavConfig(showSuccessToast: false);
+        var config = GetConfigForOperation();
         if (config == null)
         {
             return;
@@ -203,7 +237,7 @@ public partial class StorageSettingsPage : SettingsPageBase
 
     private async void ButtonOpenWebDavDrawer_OnClick(object sender, RoutedEventArgs e)
     {
-        var config = TrySaveWebDavConfig(showSuccessToast: false);
+        var config = GetConfigForOperation();
         if (config == null)
         {
             return;
@@ -215,7 +249,7 @@ public partial class StorageSettingsPage : SettingsPageBase
 
     private async void ButtonRefreshWebDavList_OnClick(object sender, RoutedEventArgs e)
     {
-        var config = TrySaveWebDavConfig(showSuccessToast: false);
+        var config = GetConfigForOperation();
         if (config == null)
         {
             return;
@@ -281,7 +315,7 @@ public partial class StorageSettingsPage : SettingsPageBase
             return;
         }
 
-        var config = TrySaveWebDavConfig(showSuccessToast: false);
+        var config = GetConfigForOperation();
         if (config == null)
         {
             return;
@@ -348,7 +382,7 @@ public partial class StorageSettingsPage : SettingsPageBase
             return;
         }
 
-        var config = TrySaveWebDavConfig(showSuccessToast: false);
+        var config = GetConfigForOperation();
         if (config == null)
         {
             return;

@@ -84,6 +84,27 @@ public sealed record WebDavOperationResult(bool Success, string Message, string?
 }
 
 /// <summary>
+/// WebDAV 本机配置文件加载状态，用于区分“首次未配置”与“已有文件但读取失败”，防止瞬时读失败触发自动保存冲掉真实配置。
+/// </summary>
+public enum WebDavConfigLoadStatus
+{
+    Loaded,
+    NotFound,
+    Failed
+}
+
+/// <summary>
+/// WebDAV 本机配置加载结果。
+/// </summary>
+public sealed record WebDavConfigLoadResult(
+    WebDavConfigLoadStatus Status,
+    WebDavBackupConfig Config,
+    string? ErrorMessage = null)
+{
+    public bool IsLoadFailed => Status == WebDavConfigLoadStatus.Failed;
+}
+
+/// <summary>
 /// 重启早期冷恢复指令（写于 AppRootFolderPath/.pending-restore.json，应用启动早期读取并立即删除）。
 /// </summary>
 public class PendingBackupRestoreRequest
@@ -96,6 +117,9 @@ public class PendingBackupRestoreRequest
     public string SourceLabel { get; set; } = "";
 
     public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
+
+    /// <summary>恢复成功后是否自动清理暂存的源备份包（如 Backups/WebDav_*.zip）。</summary>
+    public bool DeleteSourceZipAfterRestore { get; set; }
 }
 
 /// <summary>
@@ -105,4 +129,6 @@ public sealed record PendingBackupRestoreOutcome(
     bool Success,
     string SourceLabel,
     string? PreRestoreSnapshotPath,
-    string? ErrorMessage);
+    string? ErrorMessage,
+    bool RolledBack = false,
+    bool Expired = false);

@@ -398,7 +398,7 @@
     <comment>WebDAV-设备标识</comment>
   </data>
   <data name="WebDavDeviceNameDescription" xml:space="preserve">
-    <value>Distinguishes backups uploaded from different devices and scopes automatic cleanup to this device.</value>
+    <value>Identifies backups uploaded from different classrooms or PCs. After renaming, auto-backups under the old name are no longer auto-cleaned and can be removed manually from the remote list.</value>
     <comment>WebDAV-设备标识描述</comment>
   </data>
   <data name="WebDavSaveConfigButton" xml:space="preserve">
@@ -576,5 +576,41 @@
   <data name="WebDavDialogCancel" xml:space="preserve">
     <value>Cancel</value>
     <comment>WebDAV-对话框取消按钮</comment>
+  </data>
+  <data name="WebDavTestSuccessDirNotCreated" xml:space="preserve">
+    <value>Connected to WebDAV server (the remote backup folder will be created on first upload).</value>
+    <comment>WebDAV 服务层-测试连接成功(远端目录将在首次上传时创建)</comment>
+  </data>
+  <data name="WebDavTestSuccessLocalHttpDirNotCreated" xml:space="preserve">
+    <value>Connected to the WebDAV server over local HTTP (the remote backup folder will be created on first upload).</value>
+    <comment>WebDAV 服务层-测试连接成功(局域网 HTTP，目录将在首次上传时创建)</comment>
+  </data>
+  <data name="WebDavErrorFileTooLarge" xml:space="preserve">
+    <value>The remote backup file exceeds the safety size limit and the download was aborted.</value>
+    <comment>WebDAV 服务层-远端文件超过安全体积上限</comment>
+  </data>
+  <data name="WebDavRestoreExpiredToastBody" xml:space="preserve">
+    <value>The pending WebDAV restore expired after 24 hours and was skipped. Your current configuration was not modified.</value>
+    <comment>WebDAV 服务层-待执行恢复已过期 Toast 内容</comment>
+  </data>
+  <data name="WebDavRestoreFailedRolledBackToastBodyFmt" xml:space="preserve">
+    <value>Failed to apply the selected WebDAV backup. Your previous data has been automatically restored (snapshot saved in local Backups: {0}).</value>
+    <comment>WebDAV 服务层-恢复失败且已自动回滚 Toast 内容</comment>
+  </data>
+  <data name="WebDavRestoreFailedWithSnapshotToastBodyFmt" xml:space="preserve">
+    <value>Failed to apply the selected WebDAV backup. Please restore manually from the pre-restore snapshot "{0}" in your local Backups folder.</value>
+    <comment>WebDAV 服务层-恢复失败带快照提示 Toast 内容</comment>
+  </data>
+  <data name="WebDavConfigLoadFailedTitle" xml:space="preserve">
+    <value>Could not load local WebDAV configuration</value>
+    <comment>WebDAV-读取配置失败 InfoBar 标题</comment>
+  </data>
+  <data name="WebDavConfigLoadFailedMessage" xml:space="preserve">
+    <value>Auto-save has been paused to avoid overwriting your existing configuration. Click "Reload" to retry, or click "Save configuration" only if you intend to overwrite it.</value>
+    <comment>WebDAV-读取配置失败 InfoBar 内容</comment>
+  </data>
+  <data name="WebDavConfigReloadButton" xml:space="preserve">
+    <value>Reload</value>
+    <comment>WebDAV-重新加载配置按钮</comment>
   </data>
 </root>

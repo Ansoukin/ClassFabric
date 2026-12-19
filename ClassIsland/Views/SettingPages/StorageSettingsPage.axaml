@@ -283,6 +283,18 @@
 
                 <controls:FAInfoBar IsOpen="True"
                                     IsClosable="False"
+                                    Severity="Warning"
+                                    IsVisible="{Binding ViewModel.IsWebDavConfigLoadFailed}"
+                                    Title="{x:Static locSto:Localization.WebDavConfigLoadFailedTitle}"
+                                    Message="{x:Static locSto:Localization.WebDavConfigLoadFailedMessage}">
+                    <controls:FAInfoBar.ActionButton>
+                        <Button Click="ButtonReloadWebDavConfig_OnClick"
+                                Content="{x:Static locSto:Localization.WebDavConfigReloadButton}"/>
+                    </controls:FAInfoBar.ActionButton>
+                </controls:FAInfoBar>
+
+                <controls:FAInfoBar IsOpen="True"
+                                    IsClosable="False"
                                     Severity="Informational"
                                     Title="{x:Static locSto:Localization.WebDavSecurityInfoTitle}"
                                     Message="{x:Static locSto:Localization.WebDavSecurityInfoMessage}"/>
