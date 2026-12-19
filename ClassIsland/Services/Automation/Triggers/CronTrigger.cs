@@ -1,8 +1,5 @@
 using System;
 using System.ComponentModel;
-using System.Threading;
-using System.Threading.Tasks;
-using Avalonia.Threading;
 using ClassIsland.Core.Abstractions.Automation;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Attributes;
@@ -16,18 +13,20 @@ namespace ClassIsland.Services.Automation.Triggers;
 [TriggerInfo("classisland.cron", "定时触发", "\ue125")]
 public class CronTrigger : TriggerBase<CronTriggerSettings>
 {
-    // Task.Delay 的正常调度误差在毫秒级；超过该容差视为应用内时间发生过跳变
-    // （时间偏移调整、NTP 校时、系统时间修改、休眠唤醒），错过的时间点不做补触发。
-    private const double OccurrenceToleranceSeconds = 5;
+    // 允许低性能设备在触发点瞬时卡顿的容差；超过该窗口视为休眠唤醒或时钟向前跳变，
+    // 错过的时间点不补发，直接重新对齐至下一次发生时间。
+    private const double OccurrenceToleranceSeconds = 15;
 
-    // Task.Delay 单次上限约为 49.71 天（uint.MaxValue - 1 ms），按 12 小时分段睡眠：
-    // 既规避跨月/跨年表达式触发 ArgumentOutOfRangeException，也让长周期调度定期重对齐时间。
-    private static readonly TimeSpan MaxDelay = TimeSpan.FromHours(12);
+    // 常规 NTP 微小回拨不触发重算，防止触发点附近重复触发；超出则视为时钟倒流并重新对齐。
+    private static readonly TimeSpan BackwardJumpTolerance = TimeSpan.FromSeconds(2);
 
-    private CancellationTokenSource? _stopCancellationTokenSource;
+    private Crontab? _crontab;
+    private DateTime? _nextOccurrence;
+    private DateTime _lastCheckTime;
 
     ILogger<CronTrigger> Logger { get; } = App.GetService<ILogger<CronTrigger>>();
     IExactTimeService ExactTimeService { get; } = App.GetService<IExactTimeService>();
+    ILessonsService LessonsService { get; } = App.GetService<ILessonsService>();
 
     /// <summary>
     /// 按段数选择解析格式：6 段按"秒在前"解释，7 段再带年份，其余走默认五段式。
@@ -48,58 +47,65 @@ public class CronTrigger : TriggerBase<CronTriggerSettings>
     public override void Loaded()
     {
         Settings.PropertyChanged += SettingsOnPropertyChanged;
+        LessonsService.PostMainTimerTicked += LessonsServiceOnPostMainTimerTicked;
         LoadCron();
     }
 
-    private async Task CronWorkerAsync(Crontab crontab, CancellationToken cancellationToken)
+    private void LessonsServiceOnPostMainTimerTicked(object? sender, EventArgs e)
     {
-        try
+        var crontab = _crontab;
+        if (crontab == null)
         {
-            while (!cancellationToken.IsCancellationRequested)
+            return;
+        }
+
+        var now = ExactTimeService.GetCurrentLocalDateTime();
+        if (now + BackwardJumpTolerance < _lastCheckTime)
+        {
+            Logger.LogInformation("检测到时间倒流（{PreviousTime} -> {CurrentTime}），重新对齐 cron 触发时间。",
+                _lastCheckTime, now);
+            _nextOccurrence = ComputeNextOccurrence(crontab, now, logNoFuture: true);
+        }
+
+        _lastCheckTime = now;
+
+        if (_nextOccurrence == null || now < _nextOccurrence.Value)
+        {
+            return;
+        }
+
+        var expectedOccurrence = _nextOccurrence.Value;
+        // 先推进到下一次发生点再执行 Trigger()，防止同步异常或重入导致同一时刻重复触发。
+        _nextOccurrence = ComputeNextOccurrence(crontab, now, logNoFuture: true);
+
+        var delaySeconds = (now - expectedOccurrence).TotalSeconds;
+        if (delaySeconds <= OccurrenceToleranceSeconds)
+        {
+            Trigger();
+        }
+        else
+        {
+            Logger.LogWarning(
+                "cron 错过预期触发时间（预期 {Expected}，实际 {Actual}，延迟 {DelaySeconds:F1} 秒，超过 {ToleranceSeconds} 秒容差），已跳过并重新对齐至 {NextOccurrence}。",
+                expectedOccurrence, now, delaySeconds, OccurrenceToleranceSeconds, _nextOccurrence);
+        }
+    }
+
+    private DateTime? ComputeNextOccurrence(Crontab crontab, DateTime now, bool logNoFuture)
+    {
+        var next = crontab.GetNextOccurrence(now);
+        // TimeCrontab 对已过去年份等无未来发生点的表达式返回 9999-12-31 23:59:59 哨兵。
+        if (next.Year >= 9999 || next <= now)
+        {
+            if (logNoFuture)
             {
-                var now = ExactTimeService.GetCurrentLocalDateTime();
-                var expectedOccurrence = crontab.GetNextOccurrence(now);
-                var sleep = expectedOccurrence - now;
-                if (expectedOccurrence.Year >= 9999 || sleep <= TimeSpan.Zero)
-                {
-                    Logger.LogInformation("cron 表达式没有未来的触发时间，已停止调度。");
-                    break;
-                }
-
-                if (sleep > MaxDelay)
-                {
-                    await Task.Delay(MaxDelay, cancellationToken);
-                    continue;
-                }
-
-                await Task.Delay(sleep, cancellationToken);
-                if (cancellationToken.IsCancellationRequested)
-                {
-                    break;
-                }
-
-                // 时间偏移调整、NTP 校时、系统时间修改都会让应用内时间相对墙钟跳变，
-                // 按睡眠时长醒来后实际时刻可能已经偏离预期发生点（时间偏移调整时表现为
-                // 新旧两条时间线各触发一次）。偏离预期发生点时不触发，按当前时间重新对齐。
-                var after = ExactTimeService.GetCurrentLocalDateTime();
-                if (Math.Abs((after - expectedOccurrence).TotalSeconds) <= OccurrenceToleranceSeconds)
-                {
-                    Dispatcher.UIThread.Invoke(Trigger);
-                }
-                else
-                {
-                    Logger.LogInformation("cron 触发前对齐校验未通过（预期 {}，实际 {}），已按当前时间重新对齐", expectedOccurrence, after);
-                }
+                Logger.LogWarning("cron 表达式「{Expression}」在 {CurrentTime} 之后没有未来的触发时间，已停止调度。",
+                    Settings.CronExpression, now);
             }
+            return null;
         }
-        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
-        {
-            // 表达式更新或触发器卸载触发的正常取消，静默退出。
-        }
-        catch (Exception ex)
-        {
-            Logger.LogError(ex, "cron 定时触发器调度循环发生未预期异常。");
-        }
+
+        return next;
     }
 
     private void SettingsOnPropertyChanged(object? sender, PropertyChangedEventArgs e)
@@ -107,48 +113,24 @@ public class CronTrigger : TriggerBase<CronTriggerSettings>
         LoadCron();
     }
 
-    private void CancelWorker()
-    {
-        var previous = Interlocked.Exchange(ref _stopCancellationTokenSource, null);
-        if (previous == null)
-        {
-            return;
-        }
-
-        try
-        {
-            previous.Cancel();
-        }
-        catch (ObjectDisposedException)
-        {
-            // ignored
-        }
-        finally
-        {
-            previous.Dispose();
-        }
-    }
-
     private void LoadCron()
     {
-        CancelWorker();
+        _crontab = null;
+        _nextOccurrence = null;
 
         try
         {
             var crontab = ParseCron(Settings.CronExpression);
             var now = ExactTimeService.GetCurrentLocalDateTime();
-            var next = crontab.GetNextOccurrence(now);
-            if (next.Year >= 9999 || next <= now)
-            {
-                Logger.LogInformation("cron 表达式解析成功，但没有未来的触发时间，已跳过调度。");
-                return;
-            }
+            _crontab = crontab;
+            _lastCheckTime = now;
+            _nextOccurrence = ComputeNextOccurrence(crontab, now, logNoFuture: true);
 
-            Logger.LogInformation("cron 表达式解析成功，下次触发时间：{}", next.ToString("yyyy-MM-dd HH:mm:ss"));
-            var cts = new CancellationTokenSource();
-            _stopCancellationTokenSource = cts;
-            var token = cts.Token;
-            _ = Task.Run(() => CronWorkerAsync(crontab, token));
+            if (_nextOccurrence != null)
+            {
+                Logger.LogInformation("cron 表达式解析成功，下次触发时间：{NextOccurrence}",
+                    _nextOccurrence.Value.ToString("yyyy-MM-dd HH:mm:ss"));
+            }
         }
         catch (Exception ex)
         {
@@ -159,6 +141,8 @@ public class CronTrigger : TriggerBase<CronTriggerSettings>
     public override void UnLoaded()
     {
         Settings.PropertyChanged -= SettingsOnPropertyChanged;
-        CancelWorker();
+        LessonsService.PostMainTimerTicked -= LessonsServiceOnPostMainTimerTicked;
+        _crontab = null;
+        _nextOccurrence = null;
     }
 }
