@@ -2,117 +2,110 @@
 
 <div align="center">
 
-# <image src="ClassIsland/Assets/AppLogo_AppLogo.svg" height="28" width="28"/> ClassFabric
-
-<!-- ![软件截图 - 主界面](https://github.com/ClassIsland/ClassIsland/assets/55006226/65e2bdba-be83-444c-b42f-b893aaace9c3) -->
+# <img src="ClassIsland/Assets/AppLogo_AppLogo.svg" height="28" width="28" alt="ClassFabric Logo" /> ClassFabric
 
 ![Banner](https://res.classisland.tech/banners/banner-v2-1.webp)
 
-[![Stars](https://img.shields.io/github/stars/Ansoukin/ClassFabric?label=Stars)](https://github.com/Ansoukin/ClassFabric)
+[![Stars](https://img.shields.io/github/stars/Ansoukin/ClassFabric?style=flat-square&label=Stars)](https://github.com/Ansoukin/ClassFabric)
 [![正式版 Release](https://img.shields.io/github/v/release/Ansoukin/ClassFabric?style=flat-square&color=%233fb950&label=正式版)](https://github.com/Ansoukin/ClassFabric/releases/latest)
 [![测试版 Release](https://img.shields.io/github/v/release/Ansoukin/ClassFabric?include_prereleases&style=flat-square&label=测试版)](https://github.com/Ansoukin/ClassFabric/releases/)
-[![下载量](https://img.shields.io/github/downloads/Ansoukin/ClassFabric/total?style=social&label=下载量&logo=github)](https://github.com/Ansoukin/ClassFabric/releases/latest)<br/>
+[![下载量](https://img.shields.io/github/downloads/Ansoukin/ClassFabric/total?style=flat-square&label=下载量&logo=github)](https://github.com/Ansoukin/ClassFabric/releases/latest)
+<br/>
 ![.NET 版本](https://img.shields.io/badge/.NET-10-512bd4?style=flat-square)
 ![GitHub Repo size](https://img.shields.io/github/repo-size/Ansoukin/ClassFabric?style=flat-square&color=3cb371)
-[![GitHub Repo Languages](https://img.shields.io/github/languages/top/Ansoukin/ClassFabric?style=flat-square)](https://github.com/Ansoukin/ClassFabric/search?l=c%23)
-[![翻译](https://img.shields.io/badge/翻译-Weblate-%232ccce3?style=flat-square&logo=weblate)](https://hosted.weblate.org/engage/classfabric/)
+[![主要语言](https://img.shields.io/github/languages/top/Ansoukin/ClassFabric?style=flat-square)](https://github.com/Ansoukin/ClassFabric/search?l=c%23)
 [![翻译进度](https://hosted.weblate.org/widget/classfabric/svg-badge.svg)](https://hosted.weblate.org/engage/classfabric/)
 
-ClassFabric 是一款适用于班级多媒体屏幕的课表信息显示工具，在 Windows 设备上即可呈现课表、提醒、天气等信息。<br/>
-名字中的 “Fabric” 取自 Minecraft 模组加载器 Fabric，寓意把社区与个人的功能连接在一起。
+**专为班级多媒体大屏打造的 Windows 课表信息显示工具**
 
-> [!NOTE]
-> ClassFabric 是 [ClassIsland](https://github.com/ClassIsland/ClassIsland) 的个人修改版。我们持续同步上游的最新功能，并在此基础上加入个人与社区的改动。
->
-> 底层代码与上游保持一致，从 ClassIsland 切换过来无需复杂设置：已有的课表、自动化、插件和主题都能直接沿用。
->
-> 文中指向 ClassIsland 官网、文档、社区的链接属于**上游资源**，内容同样适用于本项目；但上游站点的下载入口提供的是 ClassIsland，不是 ClassFabric。请从下方的 GitHub Releases 下载本项目。
+简洁呈现课表、提醒、天气与倒计日等日常信息。名字中的 “Fabric” 取自 Minecraft 模组加载器 Fabric，寓意将社区与个人的灵感连接在一起。
 
-#### 💬[ClassIsland QQ 频道](https://pd.qq.com/s/grr6qwqwj) | [ClassIsland QQ 群组 1 群](https://qm.qq.com/q/4NsDQKiAuQ) | [2 群](https://qm.qq.com/q/MhWCvrk7mu)
+**[🌐 官网](https://cf.ansoukin.top)** · **[📚 文档](https://cf.ansoukin.top/docs/)** · **[📥 下载](https://github.com/Ansoukin/ClassFabric/releases/)** · **[🇨🇳 国内镜像](https://gitcode.com/Ansoukin/ClassFabric/releases)** · **[🌍 参与翻译](https://hosted.weblate.org/engage/classfabric/)** · **[🐛 反馈问题](https://github.com/Ansoukin/ClassFabric/issues/new/choose)**
 
-#### [🌐 ClassFabric 官网](https://cf.ansoukin.top) | [🌐 上游官网](https://classisland.tech/) | [📚 上游文档](https://docs.classisland.tech) | [🚀 上游下载](https://classisland.tech/download) | [🗳 上游功能投票](https://github.com/ClassIsland/voting/discussions?discussions_q=is%3Aopen+sort%3Atop)
-
-###### [观看上游介绍视频，快速了解 ClassIsland →](https://www.bilibili.com/video/BV12fFoefEGn/)
+<sub>上游资源：[ClassIsland 官网](https://classisland.tech/) · [上游文档](https://docs.classisland.tech) · [上游功能投票](https://github.com/ClassIsland/voting/discussions?discussions_q=is%3Aopen+sort%3Atop) · [上游介绍视频 →](https://www.bilibili.com/video/BV12fFoefEGn/)</sub>
 
 </div>
 
-## 功能
+> [!NOTE]
+> **与 ClassIsland 的关系**：ClassFabric 是 [ClassIsland](https://github.com/ClassIsland/ClassIsland) 的个人维护修改版，持续同步上游更新，并加入个人与社区的改进。
+>
+> 底层与上游保持一致，从 ClassIsland 切换过来几乎无需额外设置——已有的课表、自动化、插件与主题都可以直接沿用。文中标明「上游」的站点与 QQ 群组同样适用于日常使用交流；但**下载 ClassFabric 请使用本仓库的 GitHub Releases 或 GitCode 镜像**，上游站点的下载入口提供的是 ClassIsland 本体。
+
+---
+
+## ClassFabric 专属特性
+
+在完整继承 ClassIsland 核心能力的基础上，ClassFabric 重点打磨了多语言、云端备份、更新体验与日常细节：
+
+### 已实现
+
+- **全界面多语言**：迁移至 [Weblate](https://hosted.weblate.org/engage/classfabric/) 协作翻译，已全面覆盖**简体中文、繁體中文与 English**（46 组资源，涵盖设置页、档案编辑器、主界面组件、自动化编辑器、弹窗与向导）。
+- **WebDAV 云端备份与恢复**：桌面端支持通过 WebDAV 备份与跨设备恢复配置，内置凭据保护、归档校验与失败回滚机制。
+- **现代化首次启动向导（OOBE）**：全新引导流程，支持实时切换语言、原生矢量动效，并集成数据迁移、备份恢复与加入集控入口。
+- **四级更新通道与国内镜像**：支持**正式版 / 候选版（RC）/ 测试版（Beta）/ 开发预览版（Alpha）**自由切换，新增 **GitCode Releases** 国内镜像源（旧 Gitee 配置自动迁移），并升级卡片化更新日志展示。
+- **更多天气数据源**：除内置的小米天气外，新增 **OpenWeather** 与 **和风天气（QWeather）**。
+- **自动化与交互打磨**：升级「高级计时关机」（支持仅在无人操作时执行）、翻新多项自动化触发器与行动编辑器、优化插件市场详情预览，并修复大屏长时间运行后窗口缩放滞后等问题。
+- **专属文档站**：应用内帮助入口统一接入 [ClassFabric 官方文档站](https://cf.ansoukin.top/docs/)。
+
+### 计划中
+
+- 更多云端能力：远程提醒、云端集中管理等。
+
+---
+
+## 基础功能一览
 
 > [!TIP]
->
-> 您可以点击下方链接，或查看上游的 [ClassIsland 文档](https://docs.classisland.tech)（同样适用于 ClassFabric）了解更多。
+> 以下基础功能与上游保持一致，日常使用可查阅 [ClassFabric 官方文档](https://cf.ansoukin.top/docs/) 或上游 [ClassIsland 文档](https://docs.classisland.tech)。
 
-### 课表信息显示
+- **课表显示与提醒**
+  - 清晰展示当天课表与当前正在进行的课程信息。
+  - 在上下课等关键时间点发出 [提醒](https://docs.classisland.tech/app/notifications)，自由组合音效、强调特效、语音与置顶样式，打造 [强调提醒](https://docs.classisland.tech/app/notifications#强调提醒)。
+  - 自定义隐藏条件，支持临时隐藏与鼠标穿透，不打扰正常授课。
+- **课表编辑与管理**
+  - 简洁直观的 [档案与课表编辑器](https://cf.ansoukin.top/docs/app/profile/)，支持多周轮换与快速录入时间表。
+  - 支持从 Excel 表格、[CSES](https://github.com/SmartTeachCN/CSES) 等来源 [导入课表](https://docs.classisland.tech/app/profile/#%E4%BB%8E%E8%A1%A8%E6%A0%BC%E5%AF%BC%E5%85%A5)，也可导出为 Excel。
+  - 支持单日或跨天临时换课、提前预定需要临时启用的课表。
+- **个性化与扩展**
+  - 通过 [组件](https://docs.classisland.tech/app/basic#组件)（日期、时间、天气简报、倒计日等）自由编排显示内容，支持多行显示、轮播与滚动。
+  - 支持插件扩展与主题定制，按班级喜好打造专属外观。
+- **实用工具与体验**
+  - 通过 [自动化](https://cf.ansoukin.top/docs/app/automation.html) 在指定时间或事件发生时自动执行操作（发送提醒、打开应用/文件/网页等）。
+  - 内置[天气](https://docs.classisland.tech/app/advanced#天气)信息、降水提示、6 小时 / 3 天预报与极端天气预警。
+  - 支持自动校时、手动对齐铃声、密码保护设置、系统主题色适配、流畅过渡动画与自动更新。
 
-- [x] 显示当天的课表与正在进行的课程信息
-- [x] 在上下课等重要时间点发出 [提醒](https://docs.classisland.tech/app/notifications)，可自选音效、强调特效、语音与置顶效果，打造 [强调提醒](https://docs.classisland.tech/app/notifications#强调提醒)
-- [x] 可自定义课表的隐藏条件，支持临时隐藏与鼠标穿透，不影响授课
-
-### 课表编辑与管理
-
-- [x] 简洁直观的 [课表编辑工具](https://docs.classisland.tech/app/classplan)
-- [x] 从 Excel 表格、[CSES](https://github.com/SmartTeachCN/CSES) 或其他软件 [导入课表](https://docs.classisland.tech/app/profile/#%E4%BB%8E%E8%A1%A8%E6%A0%BC%E5%AF%BC%E5%85%A5)
-- [x] 将课表信息导出到 Excel 表格
-- [x] 多周轮换、快速录入时间表、丰富的自定义设置
-- [x] 单日或跨天临时换课
-- [x] 提前预定需要临时启用的课表
-
-### 自定义
-
-- [x] 通过 [组件](https://docs.classisland.tech/app/basic#组件)（日期、时间、天气简报、倒计日等）自定义显示的内容，支持多行显示、组件轮播与组件滚动
-- [x] 通过 [插件](https://docs.classisland.tech/app/basic#组件) 扩展应用功能，打造专属于你的 ClassFabric
-- [x] 通过主题系统定制主界面外观
-
-### 其它功能
-
-- [x] 通过[自动化](https://docs.classisland.tech/app/automation.html)在特定事件或特定时间自动执行操作，如显示提醒、打开应用、文件或网页，提升教学效率
-- [x] 显示当前的[天气](https://docs.classisland.tech/app/advanced#天气)信息、降水提示、6 小时 / 3 天天气预报与极端天气预警，支持根据定位获取
-- [x] 自动同步软件时间、手动对齐铃声
-- [x] 使用密码等认证方式保护应用设置和课表配置
-- [x] 丝滑流畅的过渡动画
-- [x] 自动获取与系统配色搭配的主题色
-- [x] 自动软件更新
-
-### ClassFabric 的改动
-
-- [x] 多语言界面：基于 Crowdin，已支持简体中文、繁体中文与英文（实验性，仍有部分界面在适配中）
-- [x] 更多天气源：除内置的小米天气外，新增 OpenWeather 与和风天气（QWeather）
-- [x] 更清晰的插件市场详情预览
-- [ ] 云功能（计划中）：远程提醒、云端集中管理、云备份
-- [ ] ……
+---
 
 ## 软件截图
 
-> 截图来自上游 ClassIsland，界面以 ClassFabric 实际版本为准。背景图片来自 [Pixiv@辰暮 sora](https://pixiv.net/artworks/110847880)
+> 截图来自上游 ClassIsland，实际界面请以 ClassFabric 当前版本为准。背景图片来自 [Pixiv@辰暮 sora](https://pixiv.net/artworks/110847880)。
 
-### 主界面
-
-##### 1. 软件效果
+**主界面效果**
 
 ![软件截图 - 整体效果](https://res.classisland.tech/screenshots/ClassIsland/Snipaste_2025-03-28_11-47-04.png)
 
-##### 2. 演示上课提醒视频
+**上课提醒演示**
 
 <video src="https://res.classisland.tech/screenshots/ClassIsland/notifications.mp4" loop label="软件截图 - 上课提醒" autoplay muted></video>
 
 <details>
-<summary>查看更多软件截图……</summary>
+<summary>展开查看更多界面截图</summary>
 
 ### 档案编辑器
 
-##### 1. 课表编辑
+**课表编辑**
 
 ![软件截图 - 课表编辑](https://res.classisland.tech/screenshots/ClassIsland/1.png)
 
-##### 2. 时间表编辑
+**时间表编辑**
 
 ![软件截图 - 时间表编辑](https://res.classisland.tech/screenshots/ClassIsland/3.png)
 
-##### 3. 科目编辑
+**科目编辑**
 
 ![软件截图 - 科目编辑](https://res.classisland.tech/screenshots/ClassIsland/4.png)
 
-##### 4. 预定调课
+**预定调课与跨天换课**
 
 ![软件截图 - 跨天换课](https://res.classisland.tech/screenshots/ClassIsland/5.png)
 
@@ -120,79 +113,91 @@ ClassFabric 是一款适用于班级多媒体屏幕的课表信息显示工具�
 
 ### 设置界面
 
-##### 1. 基本设置
+**基本设置**
 
 ![软件截图 - 应用设置](https://res.classisland.tech/screenshots/ClassIsland/Snipaste_2025-03-29_09-33-56.png)
 
-##### 2. 组件设置
+**组件设置**
 
 ![软件截图 - 组件设置](https://res.classisland.tech/screenshots/ClassIsland/Snipaste_2025-03-28_11-47-25.png)
 
 </details>
 
+---
+
 ## 开始使用
 
-**开始之前，请确认您的设备满足以下要求：**
+### 1. 系统与运行环境
 
-- Windows 10 或更高版本
+- **操作系统**：推荐使用 **Windows 10 或更高版本**。
+- **安装版本选择**：
+  - `full`（框架依赖版）：体积更小，需先安装 [.NET 10.0 桌面运行时](https://dotnet.microsoft.com/zh-cn/download/dotnet/10.0)。
+  - `selfContained`（自包含版）：已内置运行时，解压或安装后即可直接运行，适合不便额外安装运行环境的班级电脑。
 
-框架依赖（`full`）版本需要先安装 [.NET 10.0 桌面运行时](https://dotnet.microsoft.com/zh-cn/download/dotnet/10.0)；自包含（`selfContained`）版本已内置运行时，无需另外安装。
-
-ClassFabric 与部分会修改窗口材质的窗口美化工具（如 Mica For Everyone）**不兼容**。如需同时使用，请把 ClassFabric 加入这些工具的排除列表。
-
-> [!IMPORTANT]
-> **详细安装说明请参阅上游的 [ClassIsland 安装指南](https://docs.classisland.tech/app/setup)。**
+> [!WARNING]
+> **兼容性提示**
 >
-> 不建议在低于 Windows 10 的系统上运行本应用。在 Windows 7 中，.NET 运行时会出现**严重的内存泄漏问题**；如果仍要在 Windows 7 上使用，请参阅 [在 Windows 7 中安装 ClassIsland](https://docs.classisland.tech/app/setup#检查系统需求)。
+> - ClassFabric 与部分会修改窗口材质的窗口美化工具（如 Mica For Everyone）**不兼容**。如需同时使用，请将 ClassFabric 加入这些工具的排除列表。
+> - 不建议在低于 Windows 10 的系统上运行。在 Windows 7 中，.NET 运行时会出现**严重的内存泄漏问题**；如仍需使用，请参阅上游指南：[在 Windows 7 中安装 ClassIsland](https://docs.classisland.tech/app/setup#检查系统需求)。
 
+### 2. 下载 ClassFabric
 
-您可以通过以下渠道获取本软件，请根据自己的网络环境选择。
+请根据网络环境选择以下**官方下载渠道**（在对应版本的 Assets 中获取安装包）：
 
-- [**GitHub Releases（推荐）**](https://github.com/Ansoukin/ClassFabric/releases/)（在 Release 的 Assets 中下载安装包）
-- [上游 ClassIsland 官网](https://classisland.tech/download)（该入口提供的是 ClassIsland，不是 ClassFabric）
+- [**GitHub Releases（推荐）**](https://github.com/Ansoukin/ClassFabric/releases/)
+- [**GitCode Releases（国内镜像）**](https://gitcode.com/Ansoukin/ClassFabric/releases)
 
-## 获取帮助＆加入社区
+首次安装后，可在软件内按需选择**正式版 / RC / Beta / Alpha** 更新通道并自动接收更新。详细安装步骤亦可参考上游的 [安装指南](https://docs.classisland.tech/app/setup)。
 
-遇到问题时，可以先查阅**帮助文档**：
+> 提示：上游 [ClassIsland 官网下载页](https://classisland.tech/download) 提供的是 ClassIsland 本体，并非 ClassFabric。
 
-- [ClassIsland 帮助文档](https://docs.classisland.tech/app)（上游文档，同样适用于 ClassFabric）
+---
 
-也可以到下面这些地方**寻求帮助**（QQ 频道与群组属于上游 ClassIsland 社区）：
+## 获取帮助与社区
+
+遇到使用问题时，建议先查阅文档：
+
+- **[ClassFabric 官方文档](https://cf.ansoukin.top/docs/)**（应用内帮助默认入口）
+- [ClassIsland 上游文档](https://docs.classisland.tech/app)（基础功能说明同样适用）
+
+需要反馈 Bug、提出建议或与大家交流，欢迎前往以下渠道（QQ 频道与群组为上游 ClassIsland 社区）：
 
 [![GitHub Issues](https://img.shields.io/github/issues-search/Ansoukin/ClassFabric?query=is%3Aopen&style=flat-square&logo=github&label=Issues&color=%233fb950)](https://github.com/Ansoukin/ClassFabric/issues)
 [![GitHub Discussions](https://img.shields.io/github/discussions/Ansoukin/ClassFabric?style=flat-square&logo=Github&label=Discussions)](https://github.com/Ansoukin/ClassFabric/discussions)
-[![加入 QQ 频道](https://img.shields.io/badge/ClassIsland_QQ_%E9%A2%91%E9%81%93-classisland-%230066cc?style=flat-square&logo=TencentQQ)](https://pd.qq.com/s/scb3wzia)
+[![加入 QQ 频道](https://img.shields.io/badge/ClassIsland_QQ_%E9%A2%91%E9%81%93-classisland-%230066cc?style=flat-square&logo=TencentQQ)](https://pd.qq.com/s/grr6qwqwj)
 [![加入 QQ 群](https://img.shields.io/badge/ClassIsland_QQ_%E7%BE%A4_1-958840932-%230066cc?style=flat-square&logo=TencentQQ)](https://qm.qq.com/q/4NsDQKiAuQ)
 [![加入 QQ 群](https://img.shields.io/badge/ClassIsland_QQ_%E7%BE%A4_2-769582982-%230066cc?style=flat-square&logo=TencentQQ)](https://qm.qq.com/q/MhWCvrk7mu)
 
-如果确定遇到的是 **Bug**，或想提出**新功能**，请[提交 Issue](https://github.com/Ansoukin/ClassFabric/issues/new/choose)。
+如果确定遇到的是 **Bug** 或想提**新功能建议**，可以直接[提交 Issue](https://github.com/Ansoukin/ClassFabric/issues/new/choose)。
 
-## 开发
+---
 
-各分支的开发状态如下：
+## 参与翻译
 
-| 分支 | 开发状态 | 状态 |
-|----|------|----|
-| [`master`](https://github.com/Ansoukin/ClassFabric/tree/master) | 发布分支，保存当前发布版本。 | [![Build](https://github.com/Ansoukin/ClassFabric/actions/workflows/build_release.yml/badge.svg?branch=master)](https://github.com/Ansoukin/ClassFabric/actions/workflows/build_release.yml) |
-| [`V2.2-Mikhail`](https://github.com/Ansoukin/ClassFabric/tree/V2.2-Mikhail) | 在此分支上开发 2.2 - Mikhail 版本。 | [![Build](https://github.com/Ansoukin/ClassFabric/actions/workflows/build_release.yml/badge.svg?branch=V2.2-Mikhail)](https://github.com/Ansoukin/ClassFabric/actions/workflows/build_release.yml) |
-
-要在本地编译应用，请参考上游文档[配置 ClassIsland 本体开发环境](https://docs.classisland.tech/dev/get-started/development.html)。
-
-如果您想为 ClassFabric 贡献代码，请先阅读[贡献指南](CONTRIBUTING.md)。我们欢迎任何新功能或改进的 [Pull Request](https://github.com/Ansoukin/ClassFabric/pulls)；对上游同样有价值的改动，我们也会择机整理后提交回上游。
-
-项目结构可以参考 [DeepWiki](https://deepwiki.com/Ansoukin/ClassFabric)。 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/Ansoukin/ClassFabric)
-
-## 翻译
-
-ClassFabric 的界面翻译通过 [Weblate](https://hosted.weblate.org/engage/classfabric/) 进行，简体中文为源语言，欢迎参与英文与繁体中文的翻译。
+ClassFabric 的界面本地化通过 [Weblate](https://hosted.weblate.org/engage/classfabric/) 协作完成，以简体中文为源语言，现已全面覆盖简体中文、繁體中文与 English。欢迎帮助我们校对措辞、让译文更自然！
 
 [![翻译进度](https://hosted.weblate.org/widget/classfabric/multi-blue.svg)](https://hosted.weblate.org/engage/classfabric/)
 
-[![Main 翻译进度](https://hosted.weblate.org/widget/classfabric/main/open-graph.png)](https://hosted.weblate.org/engage/classfabric/main/)
+- **在线参与**：前往 [Weblate 项目页](https://hosted.weblate.org/projects/classfabric/) 选择对应组件即可开始翻译或校对。
+- **覆盖范围**：已接入全界面共 46 组本地化资源（设置页、档案编辑器、主界面组件、自动化编辑器、向导与提示弹窗等）。
+- **同步机制**：译文随源码保存在本仓库 `ClassIsland/Assets/Localization/` 目录下，随版本发布。
 
-- **参与翻译**：访问 [Weblate 项目页](https://hosted.weblate.org/projects/classfabric/)，选择组件即可在线翻译
-- **翻译内容**：当前覆盖主界面（Main），其余资源组将逐步接入
-- 译文与源码一同保存在本仓库 `ClassIsland/Assets/Localization/` 下，随版本发布
+---
+
+## 开发与贡献
+
+**主要分支**
+
+- [`master`](https://github.com/Ansoukin/ClassFabric/tree/master) — 发布分支，保存当前稳定版本。 [![Build](https://github.com/Ansoukin/ClassFabric/actions/workflows/build_release.yml/badge.svg?branch=master)](https://github.com/Ansoukin/ClassFabric/actions/workflows/build_release.yml)
+- [`V2.2-Mikhail`](https://github.com/Ansoukin/ClassFabric/tree/V2.2-Mikhail) — 当前活跃开发分支（推进 2.2 · Mikhail 系列与 `2.1.1.6` 正式版）。 [![Build](https://github.com/Ansoukin/ClassFabric/actions/workflows/build_release.yml/badge.svg?branch=V2.2-Mikhail)](https://github.com/Ansoukin/ClassFabric/actions/workflows/build_release.yml)
+
+**参与方式**
+
+- **本地构建**：请参考上游文档[配置开发环境](https://docs.classisland.tech/dev/get-started/development.html)。
+- **代码贡献**：提交前请先阅读[贡献指南](CONTRIBUTING.md)，欢迎发起 [Pull Request](https://github.com/Ansoukin/ClassFabric/pulls)。对上游同样有价值的改动，我们也会择机整理后反馈给上游。
+- **结构导览**：可通过 DeepWiki 快速了解仓库结构：[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/Ansoukin/ClassFabric)
+
+---
 
 ## 致谢
 
@@ -295,44 +300,33 @@ ClassFabric 的界面翻译通过 [Weblate](https://hosted.weblate.org/engage/cl
 
 感谢 [Weblate](https://weblate.org/) 提供的免费翻译平台。
 
-更详细的致谢信息请在[【应用设置】->【关于 ClassFabric】](classisland://app/settings/about)界面中查看。
+更详细的致谢信息请在[【应用设置】→【关于 ClassFabric】](classisland://app/settings/about)界面中查看。
 
-## 供应商 / Suppliers
+---
 
-感谢以下供应商对本项目的支持。
+## 服务支持
 
-<table>
-  <tr>
-    <td>
-      <img alt="qvps.top" src="https://www.qvps.top/assets/logo-mark.svg?v=7d2eedfd" width="50" />
-    </td>
-    <td>
-    由 <a href="https://qvps.top">qvps.top</a> 提供云服务器支持。
-    </td>
-  </tr>
-</table>
+<p>
+  <a href="https://qvps.top"><img alt="qvps.top" src="https://www.qvps.top/assets/logo-mark.svg?v=7d2eedfd" width="32" align="absmiddle" /></a>
+  &nbsp;由 <a href="https://qvps.top">qvps.top</a> 为本项目提供云服务器支持。
+</p>
 
-## 隐私政策
+---
 
-[隐私政策](./doc/Privacy.md)
+## 隐私政策与许可证
 
-## 许可证
+- **隐私政策**：请参阅 [隐私政策](./doc/Privacy.md)。
+- **LGPL-3.0**：以下组件基于 GNU Lesser General Public License v3.0 获得许可：
+  - [ClassIsland.PluginSdk](ClassIsland.PluginSdk)
+  - [ClassIsland.Core](ClassIsland.Core)
+  - [ClassIsland.Shared.IPC](ClassIsland.Shared.IPC)
+  - [ClassIsland.Shared](ClassIsland.Shared)
+- **GPL-3.0**：本项目的其余部分（包括但不限于应用本体）基于 [GNU General Public License v3.0](LICENSE.txt) 获得许可。
 
-本项目中的以下项目基于 GNU Lesser General Public License v3.0 获得许可：
-
-- [ClassIsland.PluginSdk](ClassIsland.PluginSdk)
-- [ClassIsland.Core](ClassIsland.Core)
-- [ClassIsland.Shared.IPC](ClassIsland.Shared.IPC)
-- [ClassIsland.Shared](ClassIsland.Shared)
-
-本项目的其余部分（包括但不限于应用本体）基于 [GNU General Public License v3.0](LICENSE.txt) 获得许可。
-
-## Stars 历史
-
-[![Star 历史](https://starchart.cc/Ansoukin/ClassFabric.svg?variant=adaptive)](https://starchart.cc/Ansoukin/ClassFabric)
+---
 
 <div align="center">
 
-如果这个项目对您有帮助，请点亮 Star ⭐
+如果这个项目对您有帮助，欢迎点亮 Star ⭐
 
 </div>
