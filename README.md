@@ -178,6 +178,8 @@ ClassFabric 的界面本地化通过 [Weblate](https://hosted.weblate.org/engage
 
 [![翻译进度](https://hosted.weblate.org/widget/classfabric/multi-blue.svg)](https://hosted.weblate.org/engage/classfabric/)
 
+[![ClassFabric 翻译总览](https://hosted.weblate.org/widget/classfabric/open-graph.png)](https://hosted.weblate.org/engage/classfabric/)
+
 - **在线参与**：前往 [Weblate 项目页](https://hosted.weblate.org/projects/classfabric/) 选择对应组件即可开始翻译或校对。
 - **覆盖范围**：已接入全界面共 46 组本地化资源（设置页、档案编辑器、主界面组件、自动化编辑器、向导与提示弹窗等）。
 - **同步机制**：译文随源码保存在本仓库 `ClassIsland/Assets/Localization/` 目录下，随版本发布。
