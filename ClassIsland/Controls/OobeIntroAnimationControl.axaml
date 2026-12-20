@@ -3,21 +3,26 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:controls="clr-namespace:ClassIsland.Controls"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="80"
              x:Class="ClassIsland.Controls.OobeIntroAnimationControl"
-             Loaded="Control_OnLoaded"
-             Opacity="0">
+             Loaded="Control_OnLoaded">
     <UserControl.RenderTransform>
-        <ScaleTransform/>
+        <TransformGroup>
+            <ScaleTransform/>
+            <TranslateTransform/>
+        </TransformGroup>
     </UserControl.RenderTransform>
     <UserControl.Styles>
+        <Style Selector="controls|OobeIntroAnimationControl">
+            <Setter Property="Opacity" Value="0"/>
+        </Style>
         <Style Selector="controls|OobeIntroAnimationControl.anim">
             <Style.Animations>
-                <Animation Duration="0:0:3.0" Easing="0.00, 0.83, 0.17, 0.90"
+                <Animation Duration="0:0:1.65" Easing="0.00, 0.83, 0.17, 0.96"
                            FillMode="Both">
                     <KeyFrame Cue="0%">
-                        <Setter Property="ScaleTransform.ScaleX" Value="1.25"/>
-                        <Setter Property="ScaleTransform.ScaleY" Value="1.25"/>
+                        <Setter Property="ScaleTransform.ScaleX" Value="1.14"/>
+                        <Setter Property="ScaleTransform.ScaleY" Value="1.14"/>
                         <Setter Property="Opacity" Value="0.0"/>
                     </KeyFrame>
                     <KeyFrame Cue="100%">
@@ -28,72 +33,83 @@
                 </Animation>
             </Style.Animations>
         </Style>
+        <Style Selector="controls|OobeIntroAnimationControl.instant">
+            <Setter Property="Opacity" Value="1"/>
+        </Style>
+
         <Style Selector="Border.block">
-            <Setter Property="Width" Value="32"/>
-            <Setter Property="Height" Value="32"/>
+            <Setter Property="Width" Value="30"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="CornerRadius" Value="7"/>
             <Setter Property="Background" Value="{DynamicResource ControlStrongFillColorDefaultBrush}"/>
             <Setter Property="Opacity" Value="0"/>
             <Setter Property="RenderTransformOrigin" Value="0, 12"/>
             <Setter Property="RenderTransform">
                 <TransformGroup>
-                    <TranslateTransform Y="50"/>
-                    <ScaleTransform />
+                    <TranslateTransform Y="38"/>
+                    <ScaleTransform/>
                     <Rotate3DTransform/>
                 </TransformGroup>
             </Setter>
             <Style Selector="^.anim.sp-anim">
                 <Setter Property="Panel.ZIndex" Value="33550336"/>
                 <Style.Animations>
-                    <Animation Delay="0:0:0.307" Duration="0:0:0.25"
+                    <Animation Delay="0:0:0.24" Duration="0:0:0.24"
                                Easing="0.76, 0, 0.24, 1"
                                FillMode="Forward">
                         <KeyFrame Cue="0%">
                             <Setter Property="ScaleTransform.ScaleX" Value="1"/>
                         </KeyFrame>
                         <KeyFrame Cue="100%">
-                            <Setter Property="ScaleTransform.ScaleX" Value="2.17"/>
-                            <Setter Property="Background" Value="#00bfff"/>
+                            <Setter Property="ScaleTransform.ScaleX" Value="2.18"/>
+                            <Setter Property="Background" Value="{DynamicResource AccentFillColorDefaultBrush}"/>
                         </KeyFrame>
                     </Animation>
                 </Style.Animations>
             </Style>
-            <Style Selector="^.anim.sp-anim2">
-                
-            </Style>
         </Style>
-        
     </UserControl.Styles>
-    <Grid>
+
+    <Grid MinHeight="52">
         <StackPanel x:Name="Rects" Orientation="Horizontal"
                     VerticalAlignment="Center" HorizontalAlignment="Center"
-                    TextElement.FontSize="32"
-                    TextElement.FontWeight="Medium"
-                    Spacing="4">
-            <Border Classes="block" />
-            <Border Classes="block" />
-            <Border Classes="block" />
-            <Border Classes="block" />
-            <Border Classes="block" />
-            <Border Classes="block sp-anim" />
-            <Border Classes="block sp-anim2" />
-            <Border Classes="block" />
-            <Border Classes="block" />
-            <Border Classes="block" />
-            <Border Classes="block" />
+                    Spacing="5">
+            <Border Classes="block"/>
+            <Border Classes="block"/>
+            <Border Classes="block"/>
+            <Border Classes="block"/>
+            <Border Classes="block"/>
+            <Border Classes="block sp-anim"/>
+            <Border Classes="block sp-anim2"/>
+            <Border Classes="block"/>
+            <Border Classes="block"/>
+            <Border Classes="block"/>
+            <Border Classes="block"/>
         </StackPanel>
 
         <StackPanel x:Name="Texts" Orientation="Horizontal"
                     VerticalAlignment="Center" HorizontalAlignment="Center"
-                    TextElement.FontSize="32">
+                    TextElement.FontSize="36">
             <StackPanel.Styles>
-                <Style Selector="StackPanel" >
-                    <Setter Property="Spacing" Value="4"/>
+                <Style Selector="TextBlock">
+                    <Setter Property="MinWidth" Value="30"/>
+                    <Setter Property="FontWeight" Value="SemiBold"/>
+                    <Setter Property="Opacity" Value="0"/>
+                    <Setter Property="TextAlignment" Value="Center"/>
+                    <Setter Property="RenderTransform">
+                        <Setter.Value>
+                            <Rotate3DTransform/>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+                <Style Selector="StackPanel">
+                    <Setter Property="Spacing" Value="5"/>
                     <Style Selector="^.anim">
                         <Style.Animations>
-                            <Animation Duration="0:0:0.7" Easing="0.33, 1, 0.68, 1"
+                            <Animation Duration="0:0:0.55" Easing="0.22, 1, 0.36, 1"
                                        FillMode="Both">
                                 <KeyFrame Cue="0%">
-                                    <Setter Property="Spacing" Value="4"/>
+                                    <Setter Property="Spacing" Value="5"/>
                                 </KeyFrame>
                                 <KeyFrame Cue="100%">
                                     <Setter Property="Spacing" Value="0"/>
@@ -102,10 +118,10 @@
                         </Style.Animations>
                         <Style Selector="^.anim TextBlock">
                             <Style.Animations>
-                                <Animation Duration="0:0:0.7" Easing="0.33, 1, 0.68, 1"
+                                <Animation Duration="0:0:0.55" Easing="0.22, 1, 0.36, 1"
                                            FillMode="Both">
                                     <KeyFrame Cue="0%">
-                                        <Setter Property="MinWidth" Value="32"/>
+                                        <Setter Property="MinWidth" Value="30"/>
                                     </KeyFrame>
                                     <KeyFrame Cue="100%">
                                         <Setter Property="MinWidth" Value="0"/>
@@ -114,18 +130,13 @@
                             </Style.Animations>
                         </Style>
                     </Style>
-                </Style>
-                <Style Selector="TextBlock">
-                    <Setter Property="MinWidth" Value="32"/>
-                    <Setter Property="FontWeight" Value="Medium"/>
-                    <Setter Property="Opacity" Value="0"/>
-                    <Setter Property="TextAlignment" Value="Center"/>
-                    <Setter Property="RenderTransform">
-                        <Setter.Value>
-                            <Rotate3DTransform/>
-                        </Setter.Value>
-                    </Setter>
-                    
+                    <Style Selector="^.instant">
+                        <Setter Property="Spacing" Value="0"/>
+                    </Style>
+                    <Style Selector="^.instant TextBlock">
+                        <Setter Property="MinWidth" Value="0"/>
+                        <Setter Property="Opacity" Value="1"/>
+                    </Style>
                 </Style>
             </StackPanel.Styles>
             <TextBlock Text="C" Classes="text"/>

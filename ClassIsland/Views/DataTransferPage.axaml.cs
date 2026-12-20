@@ -730,6 +730,34 @@ public partial class DataTransferPage : UserControl
         settings.CurrentComponentConfig = Path.GetFileNameWithoutExtension(name);
     }
     
+    internal void ExecuteClassWidgetsImport(string root, bool isProfile, bool isSettings, bool isOtherConfig)
+    {
+        var parser = new IniDataParser
+        {
+            Configuration =
+            {
+                SkipInvalidLines = true
+            }
+        };
+        var ini = parser.Parse(File.ReadAllText(Path.Combine(root, "config", "config.ini")));
+        if (isProfile)
+        {
+            ImportClassWidgetsProfile(root, ini);
+            var general = ini["General"];
+            var profileName = "cw_" + TryGetStringFromSection(general, "schedule", "新课表 - 1.json");
+            var settingsService = IAppHost.GetService<SettingsService>();
+            settingsService.Settings.SelectedProfile = profileName;
+        }
+        if (isSettings)
+        {
+            ImportClassWidgetsSettings(root, ini);
+        }
+        if (isOtherConfig)
+        {
+            ImportClassWidgetsComponents(root, ini);
+        }
+    }
+
     private async Task PerformClassWidgetsImportAction()
     {
         if (string.IsNullOrWhiteSpace(ViewModel.ImportSourcePath))

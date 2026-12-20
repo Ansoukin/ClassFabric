@@ -3,49 +3,276 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:ci="http://classisland.tech/schemas/xaml/core"
-             xmlns:views="clr-namespace:ClassIsland.Views"
+             xmlns:icons="clr-namespace:ClassIsland.Core.Icons;assembly=ClassIsland.Core"
+             xmlns:controls="clr-namespace:ClassIsland.Controls"
              xmlns:welcomePages="clr-namespace:ClassIsland.Views.WelcomePages"
-             xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
              xmlns:locWlc="clr-namespace:ClassIsland.Assets.Localization.Windows.Welcome"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             mc:Ignorable="d" d:DesignWidth="920" d:DesignHeight="580"
              x:Class="ClassIsland.Views.WelcomePages.GeneralPage">
-    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
-                Classes="settings-container animated-intro"
-                DataContext="{Binding RelativeSource={RelativeSource AncestorType=welcomePages:GeneralPage}}"
-                MaxWidth="600">
-        <TextBlock Text="{x:Static locWlc:Localization.GeneralPageTitle}" HorizontalAlignment="Center"
-                   Margin="0 0 0 4"
-                   Theme="{StaticResource SubtitleTextBlockStyle}"/>
-        <TextBlock Text="{x:Static locWlc:Localization.GeneralPageDescription}" HorizontalAlignment="Center"
-                   Margin="0 0 0 8"/>
-        
-        <controls:FASettingsExpander IconSource="{ci:FluentIconSource &#xE304;}"
-                                        Header="{x:Static locWlc:Localization.TermStartHeader}"
-                                        Description="{x:Static locWlc:Localization.TermStartDescription}">
-            <controls:FASettingsExpander.Footer>
+    <UserControl.Styles>
+        <Style Selector="Border#ShieldBadge">
+            <Setter Property="Opacity" Value="0"/>
+            <Setter Property="RenderTransform" Value="scale(0)"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.22"/>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.32" Easing="0.34, 1.56, 0.64, 1"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Border#ShieldBadge.on">
+            <Setter Property="Opacity" Value="1"/>
+            <Setter Property="RenderTransform" Value="scale(1)"/>
+        </Style>
+        <Style Selector="Border#ShieldBadge.on.hot">
+            <Setter Property="RenderTransform" Value="scale(1.1)"/>
+        </Style>
+    </UserControl.Styles>
+
+    <controls:OobeStepLayout x:Name="StepLayout"
+                             DataContext="{Binding RelativeSource={RelativeSource AncestorType=welcomePages:GeneralPage}}"
+                             Title="{x:Static locWlc:Localization.GeneralPageTitle}"
+                             Description="{x:Static locWlc:Localization.GeneralPageDescription}">
+        <controls:OobeStepLayout.VisualContent>
+            <Grid Width="196" Height="228" HorizontalAlignment="Center" ClipToBounds="False">
+                <Border Width="174" Height="200"
+                        VerticalAlignment="Bottom"
+                        HorizontalAlignment="Center"
+                        Margin="0 0 0 0"
+                        CornerRadius="10"
+                        Opacity="0.45"
+                        Background="{DynamicResource SolidBackgroundFillColorTertiaryBrush}"
+                        BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"/>
+                <Border Width="184" Height="205"
+                        VerticalAlignment="Bottom"
+                        HorizontalAlignment="Center"
+                        Margin="0 0 0 4"
+                        CornerRadius="10"
+                        Opacity="0.72"
+                        Background="{DynamicResource SolidBackgroundFillColorTertiaryBrush}"
+                        BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"/>
+
                 <StackPanel Orientation="Horizontal"
-                            Spacing="4">
-                    <CalendarDatePicker SelectedDate="{Binding ViewModel.SettingsService.Settings.SingleWeekStartTime}"
-                                MinWidth="120"/>
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Top"
+                            Spacing="72"
+                            Margin="0 1 0 0"
+                            ZIndex="4">
+                    <Border Width="8" Height="20" CornerRadius="4" Background="{DynamicResource TextFillColorSecondaryBrush}" Opacity="0.72"/>
+                    <Border Width="8" Height="20" CornerRadius="4" Background="{DynamicResource TextFillColorSecondaryBrush}" Opacity="0.72"/>
                 </StackPanel>
-            </controls:FASettingsExpander.Footer>
-        </controls:FASettingsExpander>
-        <controls:FASettingsExpander IconSource="{ci:FluentIconSource &#xE4E8;}"
-                                   Header="{x:Static locWlc:Localization.AnalyticsHeader}"
-                                   Description="{x:Static locWlc:Localization.AnalyticsDescription}">
-            <controls:FASettingsExpander.Footer>
-                <ToggleSwitch IsChecked="{Binding ViewModel.SettingsService.Settings.IsSentryEnabled}"/>
-            </controls:FASettingsExpander.Footer>
-        </controls:FASettingsExpander>
-        
-        <StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Center">
-            <Button Click="ButtonNext_OnClick"
-                    ToolTip.Tip="{x:Static locWlc:Localization.CommonNextStep}"
-                    Content="{ci:FluentIcon &#xE130;, FontSize=18}"
-                    Width="48" Height="48"
-                    CornerRadius="24"
-                    Classes="accent" 
-                    Margin="0 8 0 0"/>
-        </StackPanel>
-    </StackPanel>
+
+                <Border x:Name="CalendarCard"
+                        Width="192" Height="210"
+                        VerticalAlignment="Bottom"
+                        HorizontalAlignment="Center"
+                        Margin="0 0 0 8"
+                        CornerRadius="10"
+                        ClipToBounds="True"
+                        ZIndex="1"
+                        RenderTransformOrigin="50%,50%"
+                        Background="{DynamicResource SolidBackgroundFillColorTertiaryBrush}"
+                        BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        BoxShadow="0 10 26 0 #22000000">
+                    <Border.RenderTransform>
+                        <ScaleTransform ScaleX="1" ScaleY="1"/>
+                    </Border.RenderTransform>
+                    <Grid RowDefinitions="46, *, Auto">
+                        <Border Grid.Row="0" Background="{DynamicResource AccentFillColorDefaultBrush}">
+                            <TextBlock x:Name="CalendarMonthText"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Margin="0 4 0 0"/>
+                        </Border>
+                        <TextBlock x:Name="CalendarDayText"
+                                   Grid.Row="1"
+                                   FontSize="66"
+                                   FontWeight="SemiBold"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock x:Name="CalendarWeekdayText"
+                                   Grid.Row="2"
+                                   FontSize="13.5"
+                                   Opacity="0.66"
+                                   HorizontalAlignment="Center"
+                                   Margin="0 0 0 18"/>
+                    </Grid>
+                </Border>
+
+                <Border x:Name="CalendarFlipSheet"
+                        Width="192" Height="210"
+                        VerticalAlignment="Bottom"
+                        HorizontalAlignment="Center"
+                        Margin="0 0 0 8"
+                        CornerRadius="10"
+                        ClipToBounds="True"
+                        ZIndex="2"
+                        IsVisible="False"
+                        IsHitTestVisible="False"
+                        RenderTransformOrigin="50%,0%"
+                        Background="{DynamicResource SolidBackgroundFillColorTertiaryBrush}"
+                        BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        BoxShadow="0 14 30 0 #30000000">
+                    <Border.RenderTransform>
+                        <TransformGroup>
+                            <Rotate3DTransform Depth="640"/>
+                            <TranslateTransform/>
+                        </TransformGroup>
+                    </Border.RenderTransform>
+                    <Grid>
+                        <Grid RowDefinitions="46, *, Auto">
+                            <Border Grid.Row="0" Background="{DynamicResource AccentFillColorDefaultBrush}">
+                                <TextBlock x:Name="FlipMonthText"
+                                           FontSize="14"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           Margin="0 4 0 0"/>
+                            </Border>
+                            <TextBlock x:Name="FlipDayText"
+                                       Grid.Row="1"
+                                       FontSize="66"
+                                       FontWeight="SemiBold"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"/>
+                            <TextBlock x:Name="FlipWeekdayText"
+                                       Grid.Row="2"
+                                       FontSize="13.5"
+                                       Opacity="0.66"
+                                       HorizontalAlignment="Center"
+                                       Margin="0 0 0 18"/>
+                        </Grid>
+                        <Border x:Name="CalendarFlipShade"
+                                Background="#000000"
+                                Opacity="0"
+                                IsHitTestVisible="False"/>
+                    </Grid>
+                </Border>
+
+                <Border x:Name="ShieldBadge"
+                        Width="46" Height="46"
+                        CornerRadius="23"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Bottom"
+                        Margin="0 0 -14 -4"
+                        ZIndex="5"
+                        Background="{DynamicResource SolidBackgroundFillColorTertiaryBrush}"
+                        BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        BoxShadow="0 6 18 0 #28000000">
+                    <Viewbox x:Name="ShieldCanvas"
+                             Width="27" Height="27"
+                             HorizontalAlignment="Center"
+                             VerticalAlignment="Center"
+                             RenderTransformOrigin="50%,50%">
+                        <Viewbox.RenderTransform>
+                            <ScaleTransform ScaleX="1" ScaleY="1"/>
+                        </Viewbox.RenderTransform>
+                        <Canvas Width="24" Height="24">
+                            <Path x:Name="ShieldBaseOutline"
+                                  Data="M 12,2.1 C 12.25,2.1 12.5,2.16 12.72,2.27 L 18.85,5.1 C 19.55,5.42 20,6.12 20,6.9 V 11.4 C 20,16.05 16.85,19.75 12.42,21.55 C 12.15,21.66 11.85,21.66 11.58,21.55 C 7.15,19.75 4,16.05 4,11.4 V 6.9 C 4,6.12 4.45,5.42 5.15,5.1 L 11.28,2.27 C 11.5,2.16 11.75,2.1 12,2.1 Z"
+                                  Stroke="{DynamicResource TextFillColorPrimaryBrush}"
+                                  StrokeThickness="1.65"
+                                  StrokeLineCap="Round"
+                                  StrokeJoin="Round"
+                                  Opacity="0.9"/>
+                            <Path x:Name="ShieldBaseCheck"
+                                  Data="M 8.6,12.1 L 10.95,14.45 L 15.65,9.55"
+                                  Stroke="{DynamicResource TextFillColorPrimaryBrush}"
+                                  StrokeThickness="1.85"
+                                  StrokeLineCap="Round"
+                                  StrokeJoin="Round"
+                                  Opacity="0.9"/>
+
+                            <Path x:Name="ShieldAccentFill"
+                                  Data="M 12,2.1 C 12.25,2.1 12.5,2.16 12.72,2.27 L 18.85,5.1 C 19.55,5.42 20,6.12 20,6.9 V 11.4 C 20,16.05 16.85,19.75 12.42,21.55 C 12.15,21.66 11.85,21.66 11.58,21.55 C 7.15,19.75 4,16.05 4,11.4 V 6.9 C 4,6.12 4.45,5.42 5.15,5.1 L 11.28,2.27 C 11.5,2.16 11.75,2.1 12,2.1 Z"
+                                  Fill="{DynamicResource AccentFillColorDefaultBrush}"
+                                  Opacity="0"/>
+                            <Path x:Name="ShieldAccentOutline"
+                                  Data="M 12,2.1 C 12.25,2.1 12.5,2.16 12.72,2.27 L 18.85,5.1 C 19.55,5.42 20,6.12 20,6.9 V 11.4 C 20,16.05 16.85,19.75 12.42,21.55 C 12.15,21.66 11.85,21.66 11.58,21.55 C 7.15,19.75 4,16.05 4,11.4 V 6.9 C 4,6.12 4.45,5.42 5.15,5.1 L 11.28,2.27 C 11.5,2.16 11.75,2.1 12,2.1 Z"
+                                  Stroke="{DynamicResource AccentFillColorDefaultBrush}"
+                                  StrokeThickness="1.8"
+                                  StrokeLineCap="Round"
+                                  StrokeJoin="Round"
+                                  StrokeDashArray="36,36"
+                                  StrokeDashOffset="36"/>
+                            <Path x:Name="ShieldAccentCheck"
+                                  Data="M 8.6,12.1 L 10.95,14.45 L 15.65,9.55"
+                                  Stroke="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
+                                  StrokeThickness="2.1"
+                                  StrokeLineCap="Round"
+                                  StrokeJoin="Round"
+                                  StrokeDashArray="9,9"
+                                  StrokeDashOffset="9"/>
+                        </Canvas>
+                    </Viewbox>
+                </Border>
+            </Grid>
+        </controls:OobeStepLayout.VisualContent>
+
+        <controls:OobeStepLayout.FormContent>
+            <StackPanel Spacing="24">
+                <StackPanel Spacing="10"
+                            PointerEntered="DateSection_OnPointerEntered"
+                            PointerExited="Section_OnPointerExited">
+                    <TextBlock Text="{x:Static locWlc:Localization.TermStartHeader}"
+                               FontSize="14.5"
+                               FontWeight="SemiBold"/>
+                    <CalendarDatePicker HorizontalAlignment="Stretch"
+                                        SelectedDate="{Binding ViewModel.SettingsService.Settings.SingleWeekStartTime}"/>
+                    <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="8">
+                        <Button x:Name="ChipThisMonday"
+                                Classes="oobe-chip"
+                                Content="{x:Static locWlc:Localization.GeneralChipThisMonday}"
+                                Click="QuickDateChip_OnClick"/>
+                        <Button x:Name="ChipNextMonday"
+                                Classes="oobe-chip"
+                                Content="{x:Static locWlc:Localization.GeneralChipNextMonday}"
+                                Click="QuickDateChip_OnClick"/>
+                        <Button x:Name="ChipNextTerm"
+                                Classes="oobe-chip"
+                                Click="QuickDateChip_OnClick"/>
+                    </WrapPanel>
+                </StackPanel>
+
+                <StackPanel Spacing="6"
+                            PointerEntered="CrashSection_OnPointerEntered"
+                            PointerExited="Section_OnPointerExited">
+                    <Grid ColumnDefinitions="*, Auto" MinHeight="42">
+                        <TextBlock Grid.Column="0"
+                                   Text="{x:Static locWlc:Localization.AnalyticsHeader}"
+                                   FontSize="14.5"
+                                   VerticalAlignment="Center"/>
+                        <ToggleSwitch Grid.Column="1"
+                                      VerticalAlignment="Center"
+                                      IsChecked="{Binding ViewModel.SettingsService.Settings.IsSentryEnabled}"/>
+                    </Grid>
+                    <Button Theme="{StaticResource TransparentButton}"
+                            HorizontalAlignment="Left"
+                            Padding="0 2"
+                            Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                            Click="ButtonPrivacyDetails_OnClick">
+                        <StackPanel Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+                            <TextBlock Text="{x:Static locWlc:Localization.GeneralPrivacyDetailsLink}" FontSize="13.5"/>
+                            <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.ChevronRightRegular}" FontSize="13" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </StackPanel>
+        </controls:OobeStepLayout.FormContent>
+
+        <controls:OobeStepLayout.FooterContent>
+            <Button Classes="accent oobe-primary"
+                    Content="{x:Static locWlc:Localization.CommonNextStep}"
+                    Click="ButtonNext_OnClick"/>
+        </controls:OobeStepLayout.FooterContent>
+    </controls:OobeStepLayout>
 </UserControl>

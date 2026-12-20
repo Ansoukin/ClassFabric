@@ -343,4 +343,245 @@
   <data name="FinishSlide3Description" xml:space="preserve">
     <value>Congratulations! Basic setup is complete. Thank you for choosing ClassFabric. Click [&#xE423;] to finish the setup wizard.</value>
   </data>
+  <data name="WelcomeSubtitle" xml:space="preserve">
+    <value>A modern, fluid open-source timetable display built for classroom screens. Let's get you set up in a few quick steps.</value>
+    <comment>OOBE 欢迎页-副标题</comment>
+  </data>
+  <data name="WelcomeStartSetup" xml:space="preserve">
+    <value>Get started</value>
+    <comment>OOBE 欢迎页-开始配置按钮</comment>
+  </data>
+  <data name="LicenseViewDocument" xml:space="preserve">
+    <value>View full document</value>
+    <comment>OOBE 协议页-查看全文按钮</comment>
+  </data>
+  <data name="LicenseAgreementHint" xml:space="preserve">
+    <value>Please accept both agreements above to continue.</value>
+    <comment>OOBE 协议页-勾选提示</comment>
+  </data>
+  <data name="LicenseAgreeAndContinue" xml:space="preserve">
+    <value>Agree and continue</value>
+    <comment>OOBE 协议页-同意并继续按钮</comment>
+  </data>
+  <data name="ThemeFollowSystemDescription" xml:space="preserve">
+    <value>Automatically matches your operating system theme.</value>
+    <comment>OOBE 外观页-跟随系统描述</comment>
+  </data>
+  <data name="ThemeLightDescription" xml:space="preserve">
+    <value>A bright, crisp appearance ideal for well-lit classrooms.</value>
+    <comment>OOBE 外观页-浅色模式描述</comment>
+  </data>
+  <data name="ThemeDarkDescription" xml:space="preserve">
+    <value>A calm dark appearance that reduces glare on large screens.</value>
+    <comment>OOBE 外观页-深色模式描述</comment>
+  </data>
+  <data name="AppearancePreviewSubject" xml:space="preserve">
+    <value>Math</value>
+    <comment>OOBE 外观页-预览课程示例</comment>
+  </data>
+  <data name="FinishTipProfileTitle" xml:space="preserve">
+    <value>Edit class plans &amp; time layouts</value>
+    <comment>OOBE 完成页-提示1标题</comment>
+  </data>
+  <data name="FinishTipProfileDescription" xml:space="preserve">
+    <value>Click or right-click the timetable bar to open the menu and set up your courses in Profile Editor.</value>
+    <comment>OOBE 完成页-提示1描述</comment>
+  </data>
+  <data name="FinishTipSettingsTitle" xml:space="preserve">
+    <value>Customize reminders, weather &amp; automation</value>
+    <comment>OOBE 完成页-提示2标题</comment>
+  </data>
+  <data name="FinishTipSettingsDescription" xml:space="preserve">
+    <value>Personalize bar components, voice reminders, and automation rules anytime in Settings.</value>
+    <comment>OOBE 完成页-提示2描述</comment>
+  </data>
+  <data name="FinishTipCloudTitle" xml:space="preserve">
+    <value>Local backup &amp; WebDAV cloud sync</value>
+    <comment>OOBE 完成页-提示3标题</comment>
+  </data>
+  <data name="FinishTipCloudDescription" xml:space="preserve">
+    <value>Enable WebDAV auto-backup in Storage settings to migrate configurations across classroom PCs.</value>
+    <comment>OOBE 完成页-提示3描述</comment>
+  </data>
+  <data name="FinishStartUsingButton" xml:space="preserve">
+    <value>Start using ClassFabric</value>
+    <comment>OOBE 完成页-开始使用按钮</comment>
+  </data>
+  <data name="ChapterStart" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="ChapterAgreements" xml:space="preserve">
+    <value>Agreements</value>
+  </data>
+  <data name="ChapterPersonalize" xml:space="preserve">
+    <value>Personalize</value>
+  </data>
+  <data name="ChapterFinish" xml:space="preserve">
+    <value>Finish</value>
+  </data>
+  <data name="LanguagePageTitle" xml:space="preserve">
+    <value>Choose your language</value>
+  </data>
+  <data name="LanguagePageSubtitle" xml:space="preserve">
+    <value>The interface switches right away</value>
+  </data>
+  <data name="LanguageRecommendedBadge" xml:space="preserve">
+    <value>Recommended</value>
+  </data>
+  <data name="LanguageCaptionHint" xml:space="preserve">
+    <value>You can change this anytime in Settings</value>
+  </data>
+  <data name="WelcomeOpenSourceBadge" xml:space="preserve">
+    <value>Open source · Free</value>
+  </data>
+  <data name="WelcomeTagline" xml:space="preserve">
+    <value>Every class, perfectly in place</value>
+  </data>
+  <data name="WelcomeDataMigrationSubtitle" xml:space="preserve">
+    <value>Import from backup or v1</value>
+  </data>
+  <data name="WelcomeJoinManagementSubtitle" xml:space="preserve">
+    <value>Connect to school server</value>
+  </data>
+  <data name="WelcomeRecoverySubtitle" xml:space="preserve">
+    <value>Reset or repair app</value>
+  </data>
+  <data name="OpenSourceHeroTitle" xml:space="preserve">
+    <value>Open source. Free forever.</value>
+  </data>
+  <data name="OpenSourceHeroBody" xml:space="preserve">
+    <value>ClassFabric has no official paid services. If you paid for it, contact the seller for a refund.</value>
+  </data>
+  <data name="OpenSourceHeroLink" xml:space="preserve">
+    <value>Get the official release</value>
+  </data>
+  <data name="LicenseViewAction" xml:space="preserve">
+    <value>View</value>
+  </data>
+  <data name="SheetAcceptAction" xml:space="preserve">
+    <value>I&apos;ve read and accept</value>
+  </data>
+  <data name="GeneralChipThisMonday" xml:space="preserve">
+    <value>This Monday</value>
+  </data>
+  <data name="GeneralChipNextMonday" xml:space="preserve">
+    <value>Next Monday</value>
+  </data>
+  <data name="GeneralCaptionWeekFormat" xml:space="preserve">
+    <value>Today is week {0} of the semester</value>
+  </data>
+  <data name="GeneralCaptionDaysBeforeFormat" xml:space="preserve">
+    <value>{0} days until the semester starts</value>
+  </data>
+  <data name="GeneralCaptionCrashHint" xml:space="preserve">
+    <value>Crash reports contain no personal info and only help fix bugs</value>
+  </data>
+  <data name="GeneralPrivacyDetailsLink" xml:space="preserve">
+    <value>Privacy details</value>
+  </data>
+  <data name="AppearanceResetButton" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="AppearanceCaptionDefault" xml:space="preserve">
+    <value>Drag a slider to preview on the screen</value>
+  </data>
+  <data name="AppearanceCaptionScaleFormat" xml:space="preserve">
+    <value>Readable from about {0} m away</value>
+  </data>
+  <data name="AppearanceCaptionOpacity" xml:space="preserve">
+    <value>Lower values let the wallpaper show through</value>
+  </data>
+  <data name="AppearanceCaptionRadius" xml:space="preserve">
+    <value>A larger radius looks softer</value>
+  </data>
+  <data name="AppearanceAnnotationDistanceFormat" xml:space="preserve">
+    <value>{0} · ≈ {1} m</value>
+  </data>
+  <data name="SystemShortcutsSection" xml:space="preserve">
+    <value>Shortcuts</value>
+  </data>
+  <data name="SystemTileDesktop" xml:space="preserve">
+    <value>Desktop</value>
+  </data>
+  <data name="SystemTileStartMenu" xml:space="preserve">
+    <value>Start menu</value>
+  </data>
+  <data name="SystemTileClassSwap" xml:space="preserve">
+    <value>Class swap</value>
+  </data>
+  <data name="SystemCaptionDefault" xml:space="preserve">
+    <value>Hover or click an option to preview its effect</value>
+  </data>
+  <data name="SystemCaptionDesktop" xml:space="preserve">
+    <value>Adds a ClassFabric icon to the desktop</value>
+  </data>
+  <data name="SystemCaptionStartMenu" xml:space="preserve">
+    <value>Find ClassFabric from the Start menu</value>
+  </data>
+  <data name="SystemCaptionClassSwap" xml:space="preserve">
+    <value>Adds a one-click class-swap shortcut on the desktop</value>
+  </data>
+  <data name="SystemCaptionAutoStart" xml:space="preserve">
+    <value>The island appears at the top after startup</value>
+  </data>
+  <data name="SystemCaptionUrlScheme" xml:space="preserve">
+    <value>Allows classisland:// links to open features directly</value>
+  </data>
+  <data name="JoinManagementPageTitle" xml:space="preserve">
+    <value>Join management</value>
+  </data>
+  <data name="JoinManagementPageSubtitle" xml:space="preserve">
+    <value>Import a management profile to sync schedules and policies</value>
+  </data>
+  <data name="JoinManagementConfigSection" xml:space="preserve">
+    <value>Management profile</value>
+  </data>
+  <data name="JoinManagementNoFileSelected" xml:space="preserve">
+    <value>No profile selected (*.json)</value>
+  </data>
+  <data name="JoinManagementBrowseButton" xml:space="preserve">
+    <value>Browse</value>
+  </data>
+  <data name="JoinManagementClassIdentityLabel" xml:space="preserve">
+    <value>Class identifier (optional)</value>
+  </data>
+  <data name="JoinManagementClassIdentityPlaceholder" xml:space="preserve">
+    <value>e.g., Grade 10 Class 3</value>
+  </data>
+  <data name="JoinManagementConnectButton" xml:space="preserve">
+    <value>Connect &amp; join</value>
+  </data>
+  <data name="JoinManagementCaptionDefault" xml:space="preserve">
+    <value>Select the JSON configuration file provided by your administrator</value>
+  </data>
+  <data name="JoinManagementCaptionLoadedFormat" xml:space="preserve">
+    <value>Ready: {0}</value>
+  </data>
+  <data name="JoinManagementCaptionIdentity" xml:space="preserve">
+    <value>Identifies this classroom screen on the management server</value>
+  </data>
+  <data name="JoinManagementStageServer" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="JoinManagementStageClassroom" xml:space="preserve">
+    <value>This screen</value>
+  </data>
+  <data name="FinishReadyTitle" xml:space="preserve">
+    <value>You&apos;re all set</value>
+  </data>
+  <data name="FinishReadySubtitle" xml:space="preserve">
+    <value>The timetable island will appear at the top of your screen</value>
+  </data>
+  <data name="FinishTileEditProfile" xml:space="preserve">
+    <value>Edit timetable</value>
+  </data>
+  <data name="FinishTileOpenSettings" xml:space="preserve">
+    <value>Open Settings</value>
+  </data>
+  <data name="FinishTileOpenDocs" xml:space="preserve">
+    <value>User guide</value>
+  </data>
+  <data name="FinishFooterOpenSource" xml:space="preserve">
+    <value>ClassFabric is free &amp; open source</value>
+  </data>
 </root>

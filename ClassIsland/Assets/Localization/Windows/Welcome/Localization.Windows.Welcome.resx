@@ -343,4 +343,245 @@
   <data name="FinishSlide3Description" xml:space="preserve">
     <value>恭喜！应用的基本设置已完成，感谢您选用 ClassFabric。点击【&#xE423;】以结束设置向导。</value>
   </data>
+  <data name="WelcomeSubtitle" xml:space="preserve">
+    <value>现代、灵动、面向教室大屏的开源课表显示工具。让我们用几步快速完成初始配置。</value>
+    <comment>OOBE 欢迎页-副标题</comment>
+  </data>
+  <data name="WelcomeStartSetup" xml:space="preserve">
+    <value>开始配置</value>
+    <comment>OOBE 欢迎页-开始配置按钮</comment>
+  </data>
+  <data name="LicenseViewDocument" xml:space="preserve">
+    <value>查看协议全文</value>
+    <comment>OOBE 协议页-查看全文按钮</comment>
+  </data>
+  <data name="LicenseAgreementHint" xml:space="preserve">
+    <value>请勾选以上两项协议后继续。</value>
+    <comment>OOBE 协议页-勾选提示</comment>
+  </data>
+  <data name="LicenseAgreeAndContinue" xml:space="preserve">
+    <value>同意并继续</value>
+    <comment>OOBE 协议页-同意并继续按钮</comment>
+  </data>
+  <data name="ThemeFollowSystemDescription" xml:space="preserve">
+    <value>自动随操作系统明暗模式切换，白天清晰、夜间护眼。</value>
+    <comment>OOBE 外观页-跟随系统描述</comment>
+  </data>
+  <data name="ThemeLightDescription" xml:space="preserve">
+    <value>清爽通透的浅色界面，适合光线充足的教室环境。</value>
+    <comment>OOBE 外观页-浅色模式描述</comment>
+  </data>
+  <data name="ThemeDarkDescription" xml:space="preserve">
+    <value>沉稳柔和的深色界面，减少大屏长时间显示的眩光。</value>
+    <comment>OOBE 外观页-深色模式描述</comment>
+  </data>
+  <data name="AppearancePreviewSubject" xml:space="preserve">
+    <value>语文</value>
+    <comment>OOBE 外观页-预览课程示例</comment>
+  </data>
+  <data name="FinishTipProfileTitle" xml:space="preserve">
+    <value>编辑班级课表与时间表</value>
+    <comment>OOBE 完成页-提示1标题</comment>
+  </data>
+  <data name="FinishTipProfileDescription" xml:space="preserve">
+    <value>点击或右键桌面顶部课表岛即可打开主菜单，快速进入档案编辑器录入每日课程。</value>
+    <comment>OOBE 完成页-提示1描述</comment>
+  </data>
+  <data name="FinishTipSettingsTitle" xml:space="preserve">
+    <value>按需定制提醒、天气与自动化</value>
+    <comment>OOBE 完成页-提示2标题</comment>
+  </data>
+  <data name="FinishTipSettingsDescription" xml:space="preserve">
+    <value>在应用设置中自由组合主界面组件、上下课语音提醒与自动化规则。</value>
+    <comment>OOBE 完成页-提示2描述</comment>
+  </data>
+  <data name="FinishTipCloudTitle" xml:space="preserve">
+    <value>支持本地备份与 WebDAV 云端同步</value>
+    <comment>OOBE 完成页-提示3标题</comment>
+  </data>
+  <data name="FinishTipCloudDescription" xml:space="preserve">
+    <value>可在“存储”设置中启用 WebDAV 自动备份，轻松在多台教室大屏间迁移配置。</value>
+    <comment>OOBE 完成页-提示3描述</comment>
+  </data>
+  <data name="FinishStartUsingButton" xml:space="preserve">
+    <value>开始使用 ClassFabric</value>
+    <comment>OOBE 完成页-开始使用按钮</comment>
+  </data>
+  <data name="ChapterStart" xml:space="preserve">
+    <value>开始</value>
+  </data>
+  <data name="ChapterAgreements" xml:space="preserve">
+    <value>协议</value>
+  </data>
+  <data name="ChapterPersonalize" xml:space="preserve">
+    <value>个性化</value>
+  </data>
+  <data name="ChapterFinish" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="LanguagePageTitle" xml:space="preserve">
+    <value>选择你的语言</value>
+  </data>
+  <data name="LanguagePageSubtitle" xml:space="preserve">
+    <value>界面会立即切换</value>
+  </data>
+  <data name="LanguageRecommendedBadge" xml:space="preserve">
+    <value>推荐</value>
+  </data>
+  <data name="LanguageCaptionHint" xml:space="preserve">
+    <value>之后可以随时在设置中更改</value>
+  </data>
+  <data name="WelcomeOpenSourceBadge" xml:space="preserve">
+    <value>开源 · 永久免费</value>
+  </data>
+  <data name="WelcomeTagline" xml:space="preserve">
+    <value>让每一节课都井井有条</value>
+  </data>
+  <data name="WelcomeDataMigrationSubtitle" xml:space="preserve">
+    <value>从旧版或备份导入</value>
+  </data>
+  <data name="WelcomeJoinManagementSubtitle" xml:space="preserve">
+    <value>连接学校集控配置</value>
+  </data>
+  <data name="WelcomeRecoverySubtitle" xml:space="preserve">
+    <value>重置或修复应用</value>
+  </data>
+  <data name="OpenSourceHeroTitle" xml:space="preserve">
+    <value>开源，且永久免费</value>
+  </data>
+  <data name="OpenSourceHeroBody" xml:space="preserve">
+    <value>ClassFabric 不提供任何官方付费服务。如果您曾为此付费，请优先联系卖家或申请退款以维护您的合法权益。</value>
+  </data>
+  <data name="OpenSourceHeroLink" xml:space="preserve">
+    <value>获取官方版本</value>
+  </data>
+  <data name="LicenseViewAction" xml:space="preserve">
+    <value>查看</value>
+  </data>
+  <data name="SheetAcceptAction" xml:space="preserve">
+    <value>已阅读并同意</value>
+  </data>
+  <data name="GeneralChipThisMonday" xml:space="preserve">
+    <value>本周一</value>
+  </data>
+  <data name="GeneralChipNextMonday" xml:space="preserve">
+    <value>下周一</value>
+  </data>
+  <data name="GeneralCaptionWeekFormat" xml:space="preserve">
+    <value>今天是本学期第 {0} 周</value>
+  </data>
+  <data name="GeneralCaptionDaysBeforeFormat" xml:space="preserve">
+    <value>距离开学还有 {0} 天</value>
+  </data>
+  <data name="GeneralCaptionCrashHint" xml:space="preserve">
+    <value>崩溃报告不含任何个人信息，仅用于定位与修复问题</value>
+  </data>
+  <data name="GeneralPrivacyDetailsLink" xml:space="preserve">
+    <value>隐私详情</value>
+  </data>
+  <data name="AppearanceResetButton" xml:space="preserve">
+    <value>恢复默认</value>
+  </data>
+  <data name="AppearanceCaptionDefault" xml:space="preserve">
+    <value>拖动滑块，左侧大屏即时预览</value>
+  </data>
+  <data name="AppearanceCaptionScaleFormat" xml:space="preserve">
+    <value>约 {0} 米外仍清晰可读</value>
+  </data>
+  <data name="AppearanceCaptionOpacity" xml:space="preserve">
+    <value>数值越低，越能透出桌面背景</value>
+  </data>
+  <data name="AppearanceCaptionRadius" xml:space="preserve">
+    <value>更大的圆角看起来更柔和</value>
+  </data>
+  <data name="AppearanceAnnotationDistanceFormat" xml:space="preserve">
+    <value>{0} · ≈ {1} m</value>
+  </data>
+  <data name="SystemShortcutsSection" xml:space="preserve">
+    <value>快捷方式</value>
+  </data>
+  <data name="SystemTileDesktop" xml:space="preserve">
+    <value>桌面</value>
+  </data>
+  <data name="SystemTileStartMenu" xml:space="preserve">
+    <value>开始菜单</value>
+  </data>
+  <data name="SystemTileClassSwap" xml:space="preserve">
+    <value>换课</value>
+  </data>
+  <data name="SystemCaptionDefault" xml:space="preserve">
+    <value>悬停或点击选项，预览系统集成效果</value>
+  </data>
+  <data name="SystemCaptionDesktop" xml:space="preserve">
+    <value>在桌面放置 ClassFabric 图标</value>
+  </data>
+  <data name="SystemCaptionStartMenu" xml:space="preserve">
+    <value>可以在开始菜单中搜索并打开 ClassFabric</value>
+  </data>
+  <data name="SystemCaptionClassSwap" xml:space="preserve">
+    <value>在桌面放置换课快捷方式，一键调课</value>
+  </data>
+  <data name="SystemCaptionAutoStart" xml:space="preserve">
+    <value>开机后课表岛自动出现在屏幕顶部</value>
+  </data>
+  <data name="SystemCaptionUrlScheme" xml:space="preserve">
+    <value>点击 classisland:// 链接即可直达对应功能</value>
+  </data>
+  <data name="JoinManagementPageTitle" xml:space="preserve">
+    <value>加入集控组织</value>
+  </data>
+  <data name="JoinManagementPageSubtitle" xml:space="preserve">
+    <value>导入管理员提供的集控配置文件以自动同步课表与策略</value>
+  </data>
+  <data name="JoinManagementConfigSection" xml:space="preserve">
+    <value>集控配置文件</value>
+  </data>
+  <data name="JoinManagementNoFileSelected" xml:space="preserve">
+    <value>尚未选择配置文件（*.json）</value>
+  </data>
+  <data name="JoinManagementBrowseButton" xml:space="preserve">
+    <value>选择文件</value>
+  </data>
+  <data name="JoinManagementClassIdentityLabel" xml:space="preserve">
+    <value>班级标识（可选）</value>
+  </data>
+  <data name="JoinManagementClassIdentityPlaceholder" xml:space="preserve">
+    <value>例如：高一(3)班</value>
+  </data>
+  <data name="JoinManagementConnectButton" xml:space="preserve">
+    <value>连接并加入</value>
+  </data>
+  <data name="JoinManagementCaptionDefault" xml:space="preserve">
+    <value>请选择学校或组织管理员提供的 JSON 配置文件</value>
+  </data>
+  <data name="JoinManagementCaptionLoadedFormat" xml:space="preserve">
+    <value>已就绪：{0}</value>
+  </data>
+  <data name="JoinManagementCaptionIdentity" xml:space="preserve">
+    <value>班级标识用于向集控服务器区分当前教室终端</value>
+  </data>
+  <data name="JoinManagementStageServer" xml:space="preserve">
+    <value>集控中心</value>
+  </data>
+  <data name="JoinManagementStageClassroom" xml:space="preserve">
+    <value>本机大屏</value>
+  </data>
+  <data name="FinishReadyTitle" xml:space="preserve">
+    <value>一切就绪</value>
+  </data>
+  <data name="FinishReadySubtitle" xml:space="preserve">
+    <value>课表岛将在重启后出现在屏幕顶部</value>
+  </data>
+  <data name="FinishTileEditProfile" xml:space="preserve">
+    <value>编辑课表</value>
+  </data>
+  <data name="FinishTileOpenSettings" xml:space="preserve">
+    <value>打开设置</value>
+  </data>
+  <data name="FinishTileOpenDocs" xml:space="preserve">
+    <value>使用文档</value>
+  </data>
+  <data name="FinishFooterOpenSource" xml:space="preserve">
+    <value>ClassFabric 开源免费</value>
+  </data>
 </root>

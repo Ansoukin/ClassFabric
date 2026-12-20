@@ -2,101 +2,596 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
              xmlns:ci="http://classisland.tech/schemas/xaml/core"
+             xmlns:icons="clr-namespace:ClassIsland.Core.Icons;assembly=ClassIsland.Core"
+             xmlns:controls="clr-namespace:ClassIsland.Controls"
              xmlns:welcomePages="clr-namespace:ClassIsland.Views.WelcomePages"
              xmlns:views="clr-namespace:ClassIsland.Views"
              xmlns:locWlc="clr-namespace:ClassIsland.Assets.Localization.Windows.Welcome"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             mc:Ignorable="d" d:DesignWidth="920" d:DesignHeight="580"
              x:Class="ClassIsland.Views.WelcomePages.SystemPage">
     <UserControl.Styles>
-        <Style Selector="CheckBox">
-            <Setter Property="Padding" Value="8 0"/>
+        <Style Selector="Border.tile-check-badge">
+            <Setter Property="Width" Value="20"/>
+            <Setter Property="Height" Value="20"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Background" Value="{DynamicResource AccentFillColorDefaultBrush}"/>
+            <Setter Property="Opacity" Value="0"/>
+            <Setter Property="RenderTransform" Value="scale(0)"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.18"/>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.25" Easing="0.34, 1.56, 0.64, 1"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.oobe-tile.selected Border.tile-check-badge">
+            <Setter Property="Opacity" Value="1"/>
+            <Setter Property="RenderTransform" Value="scale(1)"/>
+        </Style>
+
+        <Style Selector="Border#DeskScrim">
+            <Setter Property="Opacity" Value="0"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.22"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Border#DeskScrim.spot">
+            <Setter Property="Opacity" Value="0.46"/>
+        </Style>
+
+        <Style Selector="Border.desk-shortcut">
+            <Setter Property="Opacity" Value="0"/>
+            <Setter Property="RenderTransform" Value="scale(0.72)"/>
+            <Setter Property="Padding" Value="4"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.22"/>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.32" Easing="0.16, 1, 0.3, 1"/>
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.2"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Border.desk-shortcut.show">
+            <Setter Property="Opacity" Value="1"/>
+            <Setter Property="RenderTransform" Value="scale(1)"/>
+        </Style>
+        <Style Selector="Border.desk-shortcut.ghost">
+            <Setter Property="Opacity" Value="0.45"/>
+            <Setter Property="RenderTransform" Value="scale(1)"/>
+            <Setter Property="BorderBrush" Value="#AAFFFFFF"/>
+        </Style>
+        <Style Selector="Border.desk-shortcut.lit">
+            <Setter Property="ZIndex" Value="4"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}"/>
+            <Setter Property="Background" Value="#2A0078D4"/>
+        </Style>
+
+        <Style Selector="Border#DeskBootIsland">
+            <Setter Property="Opacity" Value="0"/>
+            <Setter Property="RenderTransform" Value="translateY(-28px)"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.28"/>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.42" Easing="0.16, 1, 0.3, 1"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Border#DeskBootIsland.show">
+            <Setter Property="Opacity" Value="1"/>
+            <Setter Property="RenderTransform" Value="translateY(0px)"/>
+            <Setter Property="ZIndex" Value="4"/>
+        </Style>
+
+        <Style Selector="Border#DeskTrayIndicator">
+            <Setter Property="Opacity" Value="0.22"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.22"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Border#DeskTrayIndicator.show">
+            <Setter Property="Opacity" Value="1"/>
+        </Style>
+
+        <Style Selector="Border#DeskStartMenu">
+            <Setter Property="Opacity" Value="0"/>
+            <Setter Property="RenderTransform" Value="translateY(128px) scale(0.95)"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.14"/>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.44" Easing="0.16, 1, 0.3, 1"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Border#DeskStartMenu.show">
+            <Setter Property="Opacity" Value="1"/>
+            <Setter Property="RenderTransform" Value="translateY(0px) scale(1)"/>
+        </Style>
+
+        <Style Selector="Border#DeskProtocolWindow">
+            <Setter Property="Opacity" Value="0"/>
+            <Setter Property="RenderTransform" Value="scale(0.92)"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.24"/>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.34" Easing="0.16, 1, 0.3, 1"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Border#DeskProtocolWindow.show">
+            <Setter Property="Opacity" Value="1"/>
+            <Setter Property="RenderTransform" Value="scale(1)"/>
+            <Setter Property="ZIndex" Value="4"/>
         </Style>
     </UserControl.Styles>
-    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
-                Classes="settings-container animated-intro"
-                DataContext="{Binding RelativeSource={RelativeSource AncestorType=welcomePages:SystemPage}}"
-                MaxWidth="600">
-        <TextBlock Text="{x:Static locWlc:Localization.SystemPageTitle}" HorizontalAlignment="Center"
-                   Margin="0 0 0 4"
-                   Theme="{StaticResource SubtitleTextBlockStyle}"/>
-        <TextBlock Text="{x:Static locWlc:Localization.SystemPageDescription}" HorizontalAlignment="Center"
-                   Margin="0 0 0 8"/>
-        
-        <CheckBox IsChecked="{Binding ViewModel.CreateStartupShortcut}">
-            <CheckBox.IsVisible>
-                <OnPlatform Default="True">
-                    <On Options="macOS" Content="False"/>
-                </OnPlatform>
-            </CheckBox.IsVisible>
-            <ci:Thing IconSource="{ci:FluentIconSource &#xE342;}" Header="{x:Static locWlc:Localization.AutoStartHeader}"
-                      Description="{x:Static locWlc:Localization.AutoStartDescription}" />
-        </CheckBox>
-        <!--<CheckBox>
-            <controls:SettingsControl HasSwitcher="False"
-                                      IconGlyph="Link" Header="文件关联"
-                                      Description="注册*.cip文件格式关联，便于导入档案文件。" />
-        </CheckBox>-->
-        <CheckBox IsChecked="{Binding ViewModel.CreateDesktopShortcut}">
-            <CheckBox.IsVisible>
-                <OnPlatform Default="True">
-                    <On Options="macOS" Content="False"/>
-                </OnPlatform>
-            </CheckBox.IsVisible>
-            <ci:Thing IconSource="{ci:FluentIconSource &#xE62F;}" Header="{x:Static locWlc:Localization.DesktopShortcutHeader}"
-                      Description="{x:Static locWlc:Localization.DesktopShortcutDescription}" />
-        </CheckBox>
-        <CheckBox IsChecked="{Binding ViewModel.CreateStartMenuShortcut}">
-            <CheckBox.IsVisible>
-                <MultiBinding Converter="{x:Static BoolConverters.And}">
-                    <Binding Converter="{x:Static ObjectConverters.NotEqual}" Source="{x:Static ci:AppBase.Current}"
-                             Path="PackagingType" ConverterParameter="deb"/>
-                    <Binding Converter="{x:Static ObjectConverters.NotEqual}" Source="{x:Static ci:AppBase.Current}"
-                             Path="OperatingSystem" ConverterParameter="macos"/>
-                </MultiBinding>
-            </CheckBox.IsVisible>
-            <ci:Thing IconSource="{ci:FluentIconSource &#xE064;}"
-                      Header="{x:Static locWlc:Localization.StartMenuShortcutHeader}"
-                      Description="{x:Static locWlc:Localization.StartMenuShortcutDescription}" />
-        </CheckBox>
-        <CheckBox IsChecked="{Binding ViewModel.RegisterUrlScheme}">
-            <CheckBox.IsVisible>
-                <OnPlatform Default="False">
-                    <On Options="Windows" Content="True"/>
-                </OnPlatform>
-            </CheckBox.IsVisible>
-            <ci:Thing IconSource="{ci:FluentIconSource &#xEAB0;}"
-                      Header="{x:Static locWlc:Localization.RegisterUrlSchemeHeader}"
-                      Description="{x:Static locWlc:Localization.RegisterUrlSchemeDescription}" />
-        </CheckBox>
-        <CheckBox Margin="22 0 0 0"
-                  IsChecked="{Binding ViewModel.CreateClassSwapShortcut}"
-                  IsEnabled="{Binding ViewModel.RegisterUrlScheme}">
-            <CheckBox.IsVisible>
-                <OnPlatform Default="False">
-                    <On Options="Windows" Content="True"/>
-                </OnPlatform>
-            </CheckBox.IsVisible>
-            <ci:Thing IconSource="{ci:FluentIconSource &#xE15F;}"
-                      Header="{x:Static locWlc:Localization.ClassSwapShortcutHeader}"
-                      Description="{x:Static locWlc:Localization.ClassSwapShortcutDescription}" />
-        </CheckBox>
-        
-        <StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Center">
-            <Button Command="{x:Static views:WelcomeWindow.WelcomeNavigateBackCommand}"
-                    ToolTip.Tip="{x:Static locWlc:Localization.CommonPreviousStep}"
-                    Content="{ci:FluentIcon &#xE108;, FontSize=18}"
-                    Width="48" Height="48"
-                    CornerRadius="24"
-                    Margin="0 8 0 0"/>
+
+    <controls:OobeStepLayout x:Name="StepLayout"
+                             DataContext="{Binding RelativeSource={RelativeSource AncestorType=welcomePages:SystemPage}}"
+                             Title="{x:Static locWlc:Localization.SystemPageTitle}"
+                             Description="{x:Static locWlc:Localization.SystemPageDescription}">
+        <controls:OobeStepLayout.VisualContent>
+            <StackPanel HorizontalAlignment="Center" Spacing="0">
+                <Border Width="308" Height="198"
+                        Padding="6"
+                        CornerRadius="10"
+                        Background="#202328"
+                        BoxShadow="0 12 28 0 #2A000000">
+                    <Border CornerRadius="5" ClipToBounds="True">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                                <GradientStop Color="#142744" Offset="0"/>
+                                <GradientStop Color="#1D4B7D" Offset="0.6"/>
+                                <GradientStop Color="#115E8F" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Grid>
+                            <Ellipse Width="180" Height="180" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                     Margin="0 0 -58 -86" Fill="#3A60A5FA" IsHitTestVisible="False"/>
+                            <Ellipse Width="136" Height="136" HorizontalAlignment="Left" VerticalAlignment="Top"
+                                     Margin="-46 -64 0 0" Fill="#2838BDF8" IsHitTestVisible="False"/>
+
+                            <StackPanel HorizontalAlignment="Left"
+                                        VerticalAlignment="Top"
+                                        Margin="10 10 0 0"
+                                        Spacing="2"
+                                        ZIndex="1">
+                                <StackPanel Spacing="2" HorizontalAlignment="Center" Width="44" Margin="0 0 0 2" Opacity="0.48" IsHitTestVisible="False">
+                                    <Border Width="18" Height="18" CornerRadius="4" Background="#38FFFFFF" HorizontalAlignment="Center">
+                                        <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.DesktopRegular}"
+                                                       FontSize="10" Foreground="#F8FAFC"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <Border Width="22" Height="2.5" CornerRadius="1.5" Background="#88FFFFFF" HorizontalAlignment="Center"/>
+                                </StackPanel>
+
+                                <Border x:Name="DeskIconApp"
+                                        Classes="desk-shortcut"
+                                        HorizontalAlignment="Center"
+                                        Padding="4 3">
+                                    <StackPanel Spacing="2" HorizontalAlignment="Center" Width="44">
+                                        <Grid Width="20" Height="20" HorizontalAlignment="Center">
+                                            <Image Source="/Assets/AppLogo.png" Width="18" Height="18"/>
+                                            <Border Width="7" Height="7" CornerRadius="1.5"
+                                                    HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                                                    Background="#F2FFFFFF">
+                                                <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.OpenRegular}"
+                                                               FontSize="5" Foreground="#1E293B"
+                                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                        </Grid>
+                                        <TextBlock Text="ClassFabric" FontSize="7.5" Foreground="#F1F5F9"
+                                                   HorizontalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border x:Name="DeskIconSwap"
+                                        Classes="desk-shortcut"
+                                        HorizontalAlignment="Center"
+                                        Padding="4 3">
+                                    <StackPanel Spacing="2" HorizontalAlignment="Center" Width="44">
+                                        <Grid Width="20" Height="20" HorizontalAlignment="Center">
+                                            <Border Width="18" Height="18" CornerRadius="4"
+                                                    Background="{DynamicResource SolidBackgroundFillColorTertiaryBrush}"
+                                                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                                                    BorderThickness="1">
+                                                <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.ArrowSwapRegular}"
+                                                               FontSize="10"
+                                                               Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <Border Width="7" Height="7" CornerRadius="1.5"
+                                                    HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                                                    Background="#F2FFFFFF">
+                                                <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.OpenRegular}"
+                                                               FontSize="5" Foreground="#1E293B"
+                                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                        </Grid>
+                                        <TextBlock Text="{x:Static locWlc:Localization.SystemTileClassSwap}" FontSize="7.5" Foreground="#F1F5F9"
+                                                   HorizontalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+
+                            <Border x:Name="DeskScrim"
+                                    Background="#000000"
+                                    ZIndex="2"
+                                    IsHitTestVisible="False"/>
+
+                            <Border x:Name="DeskBootIsland"
+                                    Height="22"
+                                    CornerRadius="7"
+                                    Padding="9 0"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Top"
+                                    Margin="0 10 0 0"
+                                    ZIndex="4"
+                                    Background="{DynamicResource SolidBackgroundFillColorTertiaryBrush}"
+                                    BorderBrush="{DynamicResource AccentFillColorDefaultBrush}"
+                                    BorderThickness="1.2"
+                                    BoxShadow="0 6 16 0 #2C000000"
+                                    IsHitTestVisible="False">
+                                <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                    <Image Source="/Assets/AppLogo.png" Width="12" Height="12" VerticalAlignment="Center"/>
+                                    <TextBlock Text="ClassFabric" FontSize="10" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                    <Border Width="14" Height="3.5" CornerRadius="2"
+                                            Background="{DynamicResource AccentFillColorDefaultBrush}"
+                                            VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Grid x:Name="DeskBootOverlay"
+                                  Background="#080A0F"
+                                  Opacity="0"
+                                  ZIndex="7"
+                                  IsHitTestVisible="False">
+                                <Grid Width="44" Height="44" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <Ellipse Width="42" Height="42"
+                                             Stroke="#2EFFFFFF"
+                                             StrokeThickness="2"/>
+                                    <Grid x:Name="DeskBootSpinnerFade" Width="44" Height="44" Opacity="0">
+                                        <Canvas x:Name="DeskBootSpinner"
+                                                Width="44" Height="44"
+                                                RenderTransformOrigin="50%,50%">
+                                            <Canvas.RenderTransform>
+                                                <RotateTransform Angle="0"/>
+                                            </Canvas.RenderTransform>
+                                            <Path Data="M 22,1 A 21,21 0 0 1 43,22"
+                                                  Stroke="#FFFFFFFF"
+                                                  StrokeThickness="2.2"
+                                                  StrokeLineCap="Round"/>
+                                        </Canvas>
+                                    </Grid>
+                                    <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.PowerRegular}"
+                                                   FontSize="20"
+                                                   Foreground="#F8FAFC"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"/>
+                                </Grid>
+                            </Grid>
+
+                            <Border x:Name="DeskProtocolWindow"
+                                    Width="206" Height="108"
+                                    CornerRadius="7"
+                                    ClipToBounds="False"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Margin="0 10 0 12"
+                                    ZIndex="3"
+                                    Background="{DynamicResource SolidBackgroundFillColorTertiaryBrush}"
+                                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                                    BorderThickness="1"
+                                    BoxShadow="0 10 24 0 #30000000">
+                                <Grid RowDefinitions="24, *">
+                                    <Border Grid.Row="0" Padding="7 0"
+                                            CornerRadius="6 6 0 0"
+                                            Background="{DynamicResource SolidBackgroundFillColorBaseBrush}"
+                                            BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                                            BorderThickness="0 0 0 1">
+                                        <Grid ColumnDefinitions="Auto, *">
+                                            <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                                                <Ellipse Width="5.5" Height="5.5" Fill="{DynamicResource ControlStrongFillColorDefaultBrush}" Opacity="0.5"/>
+                                                <Ellipse Width="5.5" Height="5.5" Fill="{DynamicResource ControlStrongFillColorDefaultBrush}" Opacity="0.5"/>
+                                            </StackPanel>
+                                            <Border Grid.Column="1" CornerRadius="6" Padding="6 1" Margin="8 3 0 3"
+                                                    Background="{DynamicResource SubtleFillColorSecondaryBrush}">
+                                                <TextBlock Text="classisland://app/settings" FontSize="9.5" Opacity="0.78"
+                                                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                            </Border>
+                                        </Grid>
+                                    </Border>
+                                    <Grid Grid.Row="1" Margin="10 9" RowDefinitions="Auto, *, Auto">
+                                        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                            <Image Source="/Assets/AppLogo.png" Width="22" Height="22"/>
+                                            <StackPanel Spacing="2" VerticalAlignment="Center">
+                                                <TextBlock Text="ClassFabric" FontSize="10.5" FontWeight="SemiBold"/>
+                                                <TextBlock Text="classisland://" FontSize="9" Opacity="0.62"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                        <Grid Grid.Row="2" HorizontalAlignment="Left" ClipToBounds="False">
+                                            <Border x:Name="DeskUrlLinkButton"
+                                                    CornerRadius="4"
+                                                    Padding="9 3"
+                                                    RenderTransformOrigin="50%,50%"
+                                                    Background="{DynamicResource AccentFillColorDefaultBrush}">
+                                                <Border.RenderTransform>
+                                                    <ScaleTransform ScaleX="1" ScaleY="1"/>
+                                                </Border.RenderTransform>
+                                                <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                                                    <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.OpenRegular}"
+                                                                   FontSize="9.5" Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"/>
+                                                    <TextBlock Text="classisland://app/profile" FontSize="9.5" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"/>
+                                                </StackPanel>
+                                            </Border>
+
+                                            <Ellipse x:Name="DeskUrlClickRipple"
+                                                     Width="20" Height="20"
+                                                     HorizontalAlignment="Center"
+                                                     VerticalAlignment="Center"
+                                                     Stroke="#EEFFFFFF"
+                                                     StrokeThickness="1.8"
+                                                     Opacity="0"
+                                                     RenderTransformOrigin="50%,50%"
+                                                     IsHitTestVisible="False">
+                                                <Ellipse.RenderTransform>
+                                                    <ScaleTransform ScaleX="0.4" ScaleY="0.4"/>
+                                                </Ellipse.RenderTransform>
+                                            </Ellipse>
+
+                                            <Canvas x:Name="DeskUrlCursor"
+                                                    Width="16" Height="16"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"
+                                                    Margin="12 12 0 0"
+                                                    Opacity="0"
+                                                    RenderTransformOrigin="12%,10%"
+                                                    IsHitTestVisible="False">
+                                                <Canvas.RenderTransform>
+                                                    <TransformGroup>
+                                                        <ScaleTransform ScaleX="1" ScaleY="1"/>
+                                                        <TranslateTransform X="44" Y="28"/>
+                                                    </TransformGroup>
+                                                </Canvas.RenderTransform>
+                                                <Path Data="M 2,1.5 L 13,8.5 L 8,9.8 L 5.4,14.5 Z"
+                                                      Fill="#FFFFFF"
+                                                      Stroke="#CC0F172A"
+                                                      StrokeThickness="1"
+                                                      StrokeJoin="Round"/>
+                                            </Canvas>
+                                        </Grid>
+                                    </Grid>
+                                </Grid>
+                            </Border>
+
+                            <Border x:Name="DeskStartMenu"
+                                    Width="178" Height="118"
+                                    CornerRadius="7"
+                                    Padding="10"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Bottom"
+                                    Margin="0 0 0 28"
+                                    ZIndex="3"
+                                    Background="{DynamicResource SolidBackgroundFillColorTertiaryBrush}"
+                                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                                    BorderThickness="1"
+                                    BoxShadow="0 10 24 0 #30000000">
+                                <StackPanel Spacing="9">
+                                    <Border Height="16" CornerRadius="8" Padding="7 0"
+                                            Background="{DynamicResource SubtleFillColorSecondaryBrush}"
+                                            BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                                            BorderThickness="1">
+                                        <TextBlock Text="ClassFabric" FontSize="8.5" Opacity="0.68" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <UniformGrid Rows="2" Columns="4">
+                                        <Border Margin="3" Height="34" CornerRadius="5" Background="{DynamicResource SubtleFillColorSecondaryBrush}"/>
+                                        <Border x:Name="StartMenuAppPin" Margin="3" Height="34" CornerRadius="5"
+                                                Background="{DynamicResource SubtleFillColorSecondaryBrush}"
+                                                BorderBrush="{DynamicResource AccentFillColorDefaultBrush}"
+                                                BorderThickness="1">
+                                            <Image Source="/Assets/AppLogo.png" Width="20" Height="20"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <Border Margin="3" Height="34" CornerRadius="5" Background="{DynamicResource SubtleFillColorSecondaryBrush}"/>
+                                        <Border Margin="3" Height="34" CornerRadius="5" Background="{DynamicResource SubtleFillColorSecondaryBrush}"/>
+                                        <Border Margin="3" Height="34" CornerRadius="5" Background="{DynamicResource SubtleFillColorSecondaryBrush}"/>
+                                        <Border Margin="3" Height="34" CornerRadius="5" Background="{DynamicResource SubtleFillColorSecondaryBrush}"/>
+                                        <Border Margin="3" Height="34" CornerRadius="5" Background="{DynamicResource SubtleFillColorSecondaryBrush}"/>
+                                        <Border Margin="3" Height="34" CornerRadius="5" Background="{DynamicResource SubtleFillColorSecondaryBrush}"/>
+                                    </UniformGrid>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Height="22"
+                                    VerticalAlignment="Bottom"
+                                    ZIndex="5"
+                                    Padding="8 0"
+                                    Background="{DynamicResource SolidBackgroundFillColorTertiaryBrush}"
+                                    Opacity="0.94">
+                                <Grid ColumnDefinitions="*, Auto, *">
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="7" VerticalAlignment="Center">
+                                        <Canvas Width="11" Height="11" VerticalAlignment="Center">
+                                            <Border Canvas.Left="0" Canvas.Top="0" Width="5" Height="5" CornerRadius="0.8 0 0 0" Background="#60CDFF"/>
+                                            <Border Canvas.Left="6" Canvas.Top="0" Width="5" Height="5" CornerRadius="0 0.8 0 0" Background="#4CC2FF"/>
+                                            <Border Canvas.Left="0" Canvas.Top="6" Width="5" Height="5" CornerRadius="0 0 0 0.8" Background="#38B2F6"/>
+                                            <Border Canvas.Left="6" Canvas.Top="6" Width="5" Height="5" CornerRadius="0 0 0.8 0" Background="#0078D4"/>
+                                        </Canvas>
+                                        <Border Width="10" Height="10" CornerRadius="2" Background="{DynamicResource ControlStrongFillColorDefaultBrush}" Opacity="0.32"/>
+                                        <Border Width="10" Height="10" CornerRadius="2" Background="{DynamicResource ControlStrongFillColorDefaultBrush}" Opacity="0.32"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                        <Border x:Name="DeskTrayIndicator" CornerRadius="3" Padding="2 1">
+                                            <StackPanel Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+                                                <Image Source="/Assets/AppLogo.png" Width="10" Height="10" VerticalAlignment="Center"/>
+                                                <Ellipse Width="3.5" Height="3.5" Fill="{DynamicResource AccentFillColorDefaultBrush}" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <TextBlock x:Name="DeskTaskbarClock"
+                                                   Text="08:15"
+                                                   FontSize="8.5"
+                                                   Opacity="0.72"
+                                                   VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </Border>
+                <Border Width="36" Height="12" Background="#1B1E23" HorizontalAlignment="Center"/>
+                <Border Width="108" Height="5" CornerRadius="3" Background="#252930" HorizontalAlignment="Center"/>
+            </StackPanel>
+        </controls:OobeStepLayout.VisualContent>
+
+        <controls:OobeStepLayout.FormContent>
+            <StackPanel Spacing="22">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="{x:Static locWlc:Localization.SystemShortcutsSection}"
+                               FontSize="14.5"
+                               FontWeight="SemiBold"/>
+                    <Grid ColumnDefinitions="*, 12, *, 12, *" Margin="0">
+                        <Button x:Name="TileDesktop"
+                                Grid.Column="0"
+                                Height="82"
+                                Classes="oobe-tile"
+                                Classes.selected="{Binding ViewModel.CreateDesktopShortcut}"
+                                Click="TileDesktop_OnClick"
+                                PointerEntered="Desktop_OnPointerEntered"
+                                PointerExited="Option_OnPointerExited">
+                            <Button.IsVisible>
+                                <OnPlatform Default="True">
+                                    <On Options="macOS" Content="False"/>
+                                </OnPlatform>
+                            </Button.IsVisible>
+                            <Grid>
+                                <StackPanel Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.DesktopRegular}"
+                                                   FontSize="22" Opacity="0.82" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="{x:Static locWlc:Localization.SystemTileDesktop}"
+                                               FontSize="13" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                                <Border Classes="tile-check-badge" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0 2 2 0">
+                                    <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.CheckmarkRegular}"
+                                                   FontSize="11"
+                                                   Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Grid>
+                        </Button>
+
+                        <Button x:Name="TileStartMenu"
+                                Grid.Column="2"
+                                Height="82"
+                                Classes="oobe-tile"
+                                Classes.selected="{Binding ViewModel.CreateStartMenuShortcut}"
+                                Click="TileStartMenu_OnClick"
+                                PointerEntered="StartMenu_OnPointerEntered"
+                                PointerExited="Option_OnPointerExited">
+                            <Button.IsVisible>
+                                <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                    <Binding Converter="{x:Static ObjectConverters.NotEqual}" Source="{x:Static ci:AppBase.Current}"
+                                             Path="PackagingType" ConverterParameter="deb"/>
+                                    <Binding Converter="{x:Static ObjectConverters.NotEqual}" Source="{x:Static ci:AppBase.Current}"
+                                             Path="OperatingSystem" ConverterParameter="macos"/>
+                                </MultiBinding>
+                            </Button.IsVisible>
+                            <Grid>
+                                <StackPanel Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.AppsRegular}"
+                                                   FontSize="22" Opacity="0.82" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="{x:Static locWlc:Localization.SystemTileStartMenu}"
+                                               FontSize="13" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                                <Border Classes="tile-check-badge" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0 2 2 0">
+                                    <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.CheckmarkRegular}"
+                                                   FontSize="11"
+                                                   Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Grid>
+                        </Button>
+
+                        <Button x:Name="TileClassSwap"
+                                Grid.Column="4"
+                                Height="82"
+                                Classes="oobe-tile"
+                                IsEnabled="{Binding ViewModel.RegisterUrlScheme}"
+                                Click="TileClassSwap_OnClick"
+                                PointerEntered="ClassSwap_OnPointerEntered"
+                                PointerExited="Option_OnPointerExited">
+                            <Button.IsVisible>
+                                <OnPlatform Default="False">
+                                    <On Options="Windows" Content="True"/>
+                                </OnPlatform>
+                            </Button.IsVisible>
+                            <Grid>
+                                <StackPanel Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.ArrowSwapRegular}"
+                                                   FontSize="22" Opacity="0.82" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="{x:Static locWlc:Localization.SystemTileClassSwap}"
+                                               FontSize="13" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                                <Border Classes="tile-check-badge" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0 2 2 0">
+                                    <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.CheckmarkRegular}"
+                                                   FontSize="11"
+                                                   Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Grid>
+                        </Button>
+                    </Grid>
+                </StackPanel>
+
+                <StackPanel Spacing="4">
+                    <Grid ColumnDefinitions="*, Auto" MinHeight="44"
+                          Background="Transparent"
+                          PointerEntered="AutoStart_OnPointerEntered"
+                          PointerExited="Option_OnPointerExited">
+                        <Grid.IsVisible>
+                            <OnPlatform Default="True">
+                                <On Options="macOS" Content="False"/>
+                            </OnPlatform>
+                        </Grid.IsVisible>
+                        <TextBlock Grid.Column="0"
+                                   Text="{x:Static locWlc:Localization.AutoStartHeader}"
+                                   FontSize="14.5"
+                                   VerticalAlignment="Center"/>
+                        <ToggleSwitch Grid.Column="1"
+                                      VerticalAlignment="Center"
+                                      IsChecked="{Binding ViewModel.CreateStartupShortcut}"/>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*, Auto" MinHeight="44"
+                          Background="Transparent"
+                          PointerEntered="UrlScheme_OnPointerEntered"
+                          PointerExited="Option_OnPointerExited">
+                        <Grid.IsVisible>
+                            <OnPlatform Default="False">
+                                <On Options="Windows" Content="True"/>
+                            </OnPlatform>
+                        </Grid.IsVisible>
+                        <TextBlock Grid.Column="0"
+                                   Text="{x:Static locWlc:Localization.RegisterUrlSchemeHeader}"
+                                   FontSize="14.5"
+                                   VerticalAlignment="Center"/>
+                        <ToggleSwitch Grid.Column="1"
+                                      VerticalAlignment="Center"
+                                      IsChecked="{Binding ViewModel.RegisterUrlScheme}"/>
+                    </Grid>
+                </StackPanel>
+            </StackPanel>
+        </controls:OobeStepLayout.FormContent>
+
+        <controls:OobeStepLayout.FooterContent>
             <Button Command="{x:Static views:WelcomeWindow.WelcomeNavigateForwardCommand}"
-                    ToolTip.Tip="{x:Static locWlc:Localization.CommonNextStep}"
-                    Content="{ci:FluentIcon &#xE130;, FontSize=18}"
-                    Width="48" Height="48"
-                    CornerRadius="24"
-                    Classes="accent" 
-                    Margin="0 8 0 0"/>
-        </StackPanel>
-    </StackPanel>
+                    Classes="accent oobe-primary"
+                    Content="{x:Static locWlc:Localization.CommonNextStep}"/>
+        </controls:OobeStepLayout.FooterContent>
+    </controls:OobeStepLayout>
 </UserControl>

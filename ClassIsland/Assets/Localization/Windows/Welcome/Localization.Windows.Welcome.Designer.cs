@@ -707,5 +707,680 @@ namespace ClassIsland.Assets.Localization.Windows.Welcome {
                 return ResourceManager.GetString("FinishSlide3Description", resourceCulture);
             }
         }
+        /// <summary>
+        ///   查找类似 现代、灵动、面向教室大屏的开源课表显示工具。让我们用几步快速完成初始配置。 的本地化字符串。
+        /// </summary>
+        public static string WelcomeSubtitle {
+            get {
+                return ResourceManager.GetString("WelcomeSubtitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 开始配置 的本地化字符串。
+        /// </summary>
+        public static string WelcomeStartSetup {
+            get {
+                return ResourceManager.GetString("WelcomeStartSetup", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 查看协议全文 的本地化字符串。
+        /// </summary>
+        public static string LicenseViewDocument {
+            get {
+                return ResourceManager.GetString("LicenseViewDocument", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 请勾选以上两项协议后继续。 的本地化字符串。
+        /// </summary>
+        public static string LicenseAgreementHint {
+            get {
+                return ResourceManager.GetString("LicenseAgreementHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 同意并继续 的本地化字符串。
+        /// </summary>
+        public static string LicenseAgreeAndContinue {
+            get {
+                return ResourceManager.GetString("LicenseAgreeAndContinue", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 自动随操作系统明暗模式切换，白天清晰、夜间护眼。 的本地化字符串。
+        /// </summary>
+        public static string ThemeFollowSystemDescription {
+            get {
+                return ResourceManager.GetString("ThemeFollowSystemDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 清爽通透的浅色界面，适合光线充足的教室环境。 的本地化字符串。
+        /// </summary>
+        public static string ThemeLightDescription {
+            get {
+                return ResourceManager.GetString("ThemeLightDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 沉稳柔和的深色界面，减少大屏长时间显示的眩光。 的本地化字符串。
+        /// </summary>
+        public static string ThemeDarkDescription {
+            get {
+                return ResourceManager.GetString("ThemeDarkDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 语文 的本地化字符串。
+        /// </summary>
+        public static string AppearancePreviewSubject {
+            get {
+                return ResourceManager.GetString("AppearancePreviewSubject", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 编辑班级课表与时间表 的本地化字符串。
+        /// </summary>
+        public static string FinishTipProfileTitle {
+            get {
+                return ResourceManager.GetString("FinishTipProfileTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 点击或右键桌面顶部课表岛即可打开主菜单，快速进入档案编辑器录入每日课程。 的本地化字符串。
+        /// </summary>
+        public static string FinishTipProfileDescription {
+            get {
+                return ResourceManager.GetString("FinishTipProfileDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 按需定制提醒、天气与自动化 的本地化字符串。
+        /// </summary>
+        public static string FinishTipSettingsTitle {
+            get {
+                return ResourceManager.GetString("FinishTipSettingsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 在应用设置中自由组合主界面组件、上下课语音提醒与自动化规则。 的本地化字符串。
+        /// </summary>
+        public static string FinishTipSettingsDescription {
+            get {
+                return ResourceManager.GetString("FinishTipSettingsDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 支持本地备份与 WebDAV 云端同步 的本地化字符串。
+        /// </summary>
+        public static string FinishTipCloudTitle {
+            get {
+                return ResourceManager.GetString("FinishTipCloudTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 可在“存储”设置中启用 WebDAV 自动备份，轻松在多台教室大屏间迁移配置。 的本地化字符串。
+        /// </summary>
+        public static string FinishTipCloudDescription {
+            get {
+                return ResourceManager.GetString("FinishTipCloudDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 开始使用 ClassFabric 的本地化字符串。
+        /// </summary>
+        public static string FinishStartUsingButton {
+            get {
+                return ResourceManager.GetString("FinishStartUsingButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 开始 的本地化字符串。
+        /// </summary>
+        public static string ChapterStart {
+            get {
+                return ResourceManager.GetString("ChapterStart", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 协议 的本地化字符串。
+        /// </summary>
+        public static string ChapterAgreements {
+            get {
+                return ResourceManager.GetString("ChapterAgreements", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 个性化 的本地化字符串。
+        /// </summary>
+        public static string ChapterPersonalize {
+            get {
+                return ResourceManager.GetString("ChapterPersonalize", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 完成 的本地化字符串。
+        /// </summary>
+        public static string ChapterFinish {
+            get {
+                return ResourceManager.GetString("ChapterFinish", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 选择你的语言 的本地化字符串。
+        /// </summary>
+        public static string LanguagePageTitle {
+            get {
+                return ResourceManager.GetString("LanguagePageTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 界面会立即切换 的本地化字符串。
+        /// </summary>
+        public static string LanguagePageSubtitle {
+            get {
+                return ResourceManager.GetString("LanguagePageSubtitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 推荐 的本地化字符串。
+        /// </summary>
+        public static string LanguageRecommendedBadge {
+            get {
+                return ResourceManager.GetString("LanguageRecommendedBadge", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 之后可以随时在设置中更改 的本地化字符串。
+        /// </summary>
+        public static string LanguageCaptionHint {
+            get {
+                return ResourceManager.GetString("LanguageCaptionHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 开源 · 永久免费 的本地化字符串。
+        /// </summary>
+        public static string WelcomeOpenSourceBadge {
+            get {
+                return ResourceManager.GetString("WelcomeOpenSourceBadge", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 让每一节课都井井有条 的本地化字符串。
+        /// </summary>
+        public static string WelcomeTagline {
+            get {
+                return ResourceManager.GetString("WelcomeTagline", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 从旧版或备份导入 的本地化字符串。
+        /// </summary>
+        public static string WelcomeDataMigrationSubtitle {
+            get {
+                return ResourceManager.GetString("WelcomeDataMigrationSubtitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 连接学校集控配置 的本地化字符串。
+        /// </summary>
+        public static string WelcomeJoinManagementSubtitle {
+            get {
+                return ResourceManager.GetString("WelcomeJoinManagementSubtitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 重置或修复应用 的本地化字符串。
+        /// </summary>
+        public static string WelcomeRecoverySubtitle {
+            get {
+                return ResourceManager.GetString("WelcomeRecoverySubtitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 开源，且永久免费 的本地化字符串。
+        /// </summary>
+        public static string OpenSourceHeroTitle {
+            get {
+                return ResourceManager.GetString("OpenSourceHeroTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 ClassFabric 不提供任何官方付费服务。如果您曾为此付费，请优先联系卖家或申请退款以维护您的合法权益。 的本地化字符串。
+        /// </summary>
+        public static string OpenSourceHeroBody {
+            get {
+                return ResourceManager.GetString("OpenSourceHeroBody", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 获取官方版本 的本地化字符串。
+        /// </summary>
+        public static string OpenSourceHeroLink {
+            get {
+                return ResourceManager.GetString("OpenSourceHeroLink", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 查看 的本地化字符串。
+        /// </summary>
+        public static string LicenseViewAction {
+            get {
+                return ResourceManager.GetString("LicenseViewAction", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 已阅读并同意 的本地化字符串。
+        /// </summary>
+        public static string SheetAcceptAction {
+            get {
+                return ResourceManager.GetString("SheetAcceptAction", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 本周一 的本地化字符串。
+        /// </summary>
+        public static string GeneralChipThisMonday {
+            get {
+                return ResourceManager.GetString("GeneralChipThisMonday", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 下周一 的本地化字符串。
+        /// </summary>
+        public static string GeneralChipNextMonday {
+            get {
+                return ResourceManager.GetString("GeneralChipNextMonday", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 今天是本学期第 {0} 周 的本地化字符串。
+        /// </summary>
+        public static string GeneralCaptionWeekFormat {
+            get {
+                return ResourceManager.GetString("GeneralCaptionWeekFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 距离开学还有 {0} 天 的本地化字符串。
+        /// </summary>
+        public static string GeneralCaptionDaysBeforeFormat {
+            get {
+                return ResourceManager.GetString("GeneralCaptionDaysBeforeFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 崩溃报告不含任何个人信息，仅用于定位与修复问题 的本地化字符串。
+        /// </summary>
+        public static string GeneralCaptionCrashHint {
+            get {
+                return ResourceManager.GetString("GeneralCaptionCrashHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 隐私详情 的本地化字符串。
+        /// </summary>
+        public static string GeneralPrivacyDetailsLink {
+            get {
+                return ResourceManager.GetString("GeneralPrivacyDetailsLink", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 恢复默认 的本地化字符串。
+        /// </summary>
+        public static string AppearanceResetButton {
+            get {
+                return ResourceManager.GetString("AppearanceResetButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 拖动滑块，左侧大屏即时预览 的本地化字符串。
+        /// </summary>
+        public static string AppearanceCaptionDefault {
+            get {
+                return ResourceManager.GetString("AppearanceCaptionDefault", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 约 {0} 米外仍清晰可读 的本地化字符串。
+        /// </summary>
+        public static string AppearanceCaptionScaleFormat {
+            get {
+                return ResourceManager.GetString("AppearanceCaptionScaleFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 数值越低，越能透出桌面背景 的本地化字符串。
+        /// </summary>
+        public static string AppearanceCaptionOpacity {
+            get {
+                return ResourceManager.GetString("AppearanceCaptionOpacity", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 更大的圆角看起来更柔和 的本地化字符串。
+        /// </summary>
+        public static string AppearanceCaptionRadius {
+            get {
+                return ResourceManager.GetString("AppearanceCaptionRadius", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 {0} · ≈ {1} m 的本地化字符串。
+        /// </summary>
+        public static string AppearanceAnnotationDistanceFormat {
+            get {
+                return ResourceManager.GetString("AppearanceAnnotationDistanceFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 快捷方式 的本地化字符串。
+        /// </summary>
+        public static string SystemShortcutsSection {
+            get {
+                return ResourceManager.GetString("SystemShortcutsSection", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 桌面 的本地化字符串。
+        /// </summary>
+        public static string SystemTileDesktop {
+            get {
+                return ResourceManager.GetString("SystemTileDesktop", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 开始菜单 的本地化字符串。
+        /// </summary>
+        public static string SystemTileStartMenu {
+            get {
+                return ResourceManager.GetString("SystemTileStartMenu", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 换课 的本地化字符串。
+        /// </summary>
+        public static string SystemTileClassSwap {
+            get {
+                return ResourceManager.GetString("SystemTileClassSwap", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 悬停或点击选项，预览系统集成效果 的本地化字符串。
+        /// </summary>
+        public static string SystemCaptionDefault {
+            get {
+                return ResourceManager.GetString("SystemCaptionDefault", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 在桌面放置 ClassFabric 图标 的本地化字符串。
+        /// </summary>
+        public static string SystemCaptionDesktop {
+            get {
+                return ResourceManager.GetString("SystemCaptionDesktop", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 可以在开始菜单中搜索并打开 ClassFabric 的本地化字符串。
+        /// </summary>
+        public static string SystemCaptionStartMenu {
+            get {
+                return ResourceManager.GetString("SystemCaptionStartMenu", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 在桌面放置换课快捷方式，一键调课 的本地化字符串。
+        /// </summary>
+        public static string SystemCaptionClassSwap {
+            get {
+                return ResourceManager.GetString("SystemCaptionClassSwap", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 开机后课表岛自动出现在屏幕顶部 的本地化字符串。
+        /// </summary>
+        public static string SystemCaptionAutoStart {
+            get {
+                return ResourceManager.GetString("SystemCaptionAutoStart", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 点击 classisland:// 链接即可直达对应功能 的本地化字符串。
+        /// </summary>
+        public static string SystemCaptionUrlScheme {
+            get {
+                return ResourceManager.GetString("SystemCaptionUrlScheme", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 加入集控组织 的本地化字符串。
+        /// </summary>
+        public static string JoinManagementPageTitle {
+            get {
+                return ResourceManager.GetString("JoinManagementPageTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 导入管理员提供的集控配置文件以自动同步课表与策略 的本地化字符串。
+        /// </summary>
+        public static string JoinManagementPageSubtitle {
+            get {
+                return ResourceManager.GetString("JoinManagementPageSubtitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 集控配置文件 的本地化字符串。
+        /// </summary>
+        public static string JoinManagementConfigSection {
+            get {
+                return ResourceManager.GetString("JoinManagementConfigSection", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 尚未选择配置文件（*.json） 的本地化字符串。
+        /// </summary>
+        public static string JoinManagementNoFileSelected {
+            get {
+                return ResourceManager.GetString("JoinManagementNoFileSelected", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 选择文件 的本地化字符串。
+        /// </summary>
+        public static string JoinManagementBrowseButton {
+            get {
+                return ResourceManager.GetString("JoinManagementBrowseButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 班级标识（可选） 的本地化字符串。
+        /// </summary>
+        public static string JoinManagementClassIdentityLabel {
+            get {
+                return ResourceManager.GetString("JoinManagementClassIdentityLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 例如：高一(3)班 的本地化字符串。
+        /// </summary>
+        public static string JoinManagementClassIdentityPlaceholder {
+            get {
+                return ResourceManager.GetString("JoinManagementClassIdentityPlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 连接并加入 的本地化字符串。
+        /// </summary>
+        public static string JoinManagementConnectButton {
+            get {
+                return ResourceManager.GetString("JoinManagementConnectButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 请选择学校或组织管理员提供的 JSON 配置文件 的本地化字符串。
+        /// </summary>
+        public static string JoinManagementCaptionDefault {
+            get {
+                return ResourceManager.GetString("JoinManagementCaptionDefault", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 已就绪：{0} 的本地化字符串。
+        /// </summary>
+        public static string JoinManagementCaptionLoadedFormat {
+            get {
+                return ResourceManager.GetString("JoinManagementCaptionLoadedFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 班级标识用于向集控服务器区分当前教室终端 的本地化字符串。
+        /// </summary>
+        public static string JoinManagementCaptionIdentity {
+            get {
+                return ResourceManager.GetString("JoinManagementCaptionIdentity", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 集控中心 的本地化字符串。
+        /// </summary>
+        public static string JoinManagementStageServer {
+            get {
+                return ResourceManager.GetString("JoinManagementStageServer", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 本机大屏 的本地化字符串。
+        /// </summary>
+        public static string JoinManagementStageClassroom {
+            get {
+                return ResourceManager.GetString("JoinManagementStageClassroom", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 一切就绪 的本地化字符串。
+        /// </summary>
+        public static string FinishReadyTitle {
+            get {
+                return ResourceManager.GetString("FinishReadyTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 课表岛将在重启后出现在屏幕顶部 的本地化字符串。
+        /// </summary>
+        public static string FinishReadySubtitle {
+            get {
+                return ResourceManager.GetString("FinishReadySubtitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 编辑课表 的本地化字符串。
+        /// </summary>
+        public static string FinishTileEditProfile {
+            get {
+                return ResourceManager.GetString("FinishTileEditProfile", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 打开设置 的本地化字符串。
+        /// </summary>
+        public static string FinishTileOpenSettings {
+            get {
+                return ResourceManager.GetString("FinishTileOpenSettings", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 使用文档 的本地化字符串。
+        /// </summary>
+        public static string FinishTileOpenDocs {
+            get {
+                return ResourceManager.GetString("FinishTileOpenDocs", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 ClassFabric 开源免费 的本地化字符串。
+        /// </summary>
+        public static string FinishFooterOpenSource {
+            get {
+                return ResourceManager.GetString("FinishFooterOpenSource", resourceCulture);
+            }
+        }
+
     }
 }

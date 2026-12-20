@@ -6,23 +6,23 @@ using System.Threading.Tasks;
 using System.Windows.Input;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Labs.Input;
-using Avalonia.Markup.Xaml;
 using Avalonia.Platform;
 using ClassIsland.Assets.Localization.Windows.Welcome;
-using ClassIsland.Core.Extensions.UI;
 using ClassIsland.Core;
 using ClassIsland.Core.Abstractions.Controls;
-using ClassIsland.Core.Controls;
+using ClassIsland.Core.Extensions;
+using ClassIsland.Core.Extensions.UI;
 using ClassIsland.Core.Helpers.UI;
 using ClassIsland.Core.Models.UI;
 using ClassIsland.Helpers;
 using ClassIsland.Shared;
 using ClassIsland.ViewModels;
 using ClassIsland.Views.WelcomePages;
-using DynamicData;
 using FluentAvalonia.UI.Controls;
+using FluentAvalonia.UI.Media.Animation;
 using Microsoft.Extensions.Logging;
 using WindowsShortcutFactory;
 
@@ -30,11 +30,10 @@ namespace ClassIsland.Views;
 
 public partial class WelcomeWindow : ViewBase, IFANavigationPageFactory
 {
-   
     public static readonly ICommand WelcomeNavigateBackCommand = new RoutedCommand(nameof(WelcomeNavigateBackCommand));
-    
+
     public static readonly ICommand WelcomeNavigateForwardCommand = new RoutedCommand(nameof(WelcomeNavigateForwardCommand));
-    
+
     public static readonly ICommand FinishWelcomeWizardCommand = new RoutedCommand(nameof(FinishWelcomeWizardCommand));
 
     public WelcomeViewModel ViewModel { get; } = IAppHost.GetService<WelcomeViewModel>();
@@ -44,10 +43,12 @@ public partial class WelcomeWindow : ViewBase, IFANavigationPageFactory
     public bool IsOnboarding { get; set; } = false;
 
     public bool IsRefreshing { get; set; } = false;
-    
-    private Dictionary<Type, object?> PageCache { get; } = new();
 
-    
+    private bool _isRefreshCompleted;
+    private Action? _sheetAcceptAction;
+
+    private Dictionary<(Type PageType, string LanguageCode), object?> PageCache { get; } = new();
+
     public WelcomeWindow()
     {
         InitializeComponent();
@@ -58,7 +59,19 @@ public partial class WelcomeWindow : ViewBase, IFANavigationPageFactory
 
     public void SetWelcomeExperience(bool isRefreshing, bool isOnboarding, bool isRefreshCompleted)
     {
-        Pages = [   
+        _isRefreshCompleted = isRefreshCompleted;
+        Pages = BuildStandardPages(isRefreshing, isOnboarding, isRefreshCompleted);
+
+        ViewModel.IsOnboarding = IsOnboarding = isOnboarding;
+        IsRefreshing = isRefreshing;
+        ViewModel.UpdateStepProgress(0, Pages.Count, Pages);
+    }
+
+    private static List<Type> BuildStandardPages(bool isRefreshing, bool isOnboarding, bool isRefreshCompleted)
+    {
+        List<Type> pages =
+        [
+            typeof(LanguagePage),
             typeof(WelcomePage),
             typeof(LicensePage),
             typeof(RefreshingPage),
@@ -70,41 +83,164 @@ public partial class WelcomeWindow : ViewBase, IFANavigationPageFactory
         ];
         if (isRefreshCompleted || !isRefreshing)
         {
-            Pages.Remove(typeof(RefreshingPage));
+            pages.Remove(typeof(RefreshingPage));
         }
         if (isRefreshCompleted || !isOnboarding)
         {
-            Pages.Remove(typeof(WelcomePage));
-            Pages.Remove(typeof(LicensePage));
+            pages.Remove(typeof(LanguagePage));
+            pages.Remove(typeof(WelcomePage));
+            pages.Remove(typeof(LicensePage));
         }
         if (!isOnboarding)
         {
-            Pages.Remove(typeof(SystemPage));
+            pages.Remove(typeof(SystemPage));
         }
-        
-        ViewModel.IsOnboarding = IsOnboarding = isOnboarding;
-        IsRefreshing = isRefreshing;
+
+        return pages;
     }
-    
-    // Create a page based on a Type, but you can create it however you want
+
+    public void RestoreStandardPages()
+    {
+        Pages = BuildStandardPages(IsRefreshing, IsOnboarding, _isRefreshCompleted);
+        RefreshStepProgress();
+    }
+
+    public void NavigateToBranch(params Type[] branchPages)
+    {
+        CloseDocumentSheet();
+        Pages.Clear();
+        Pages.AddRange(branchPages);
+        var current = ViewModel.CurrentPage;
+        var currentIndex = current != null ? Pages.IndexOf(current) : -1;
+        var nextIndex = currentIndex >= 0 ? Math.Min(currentIndex + 1, Pages.Count - 1) : 0;
+        var target = Pages[nextIndex];
+        ViewModel.CurrentPage = target;
+        ViewModel.UpdateStepProgress(nextIndex, Pages.Count, Pages);
+        MainFrame.Navigate(target, null, new FASlideNavigationTransitionInfo
+        {
+            Effect = FASlideNavigationTransitionEffect.FromRight,
+            FromHorizontalOffset = 44
+        });
+    }
+
+    public void ClearCachedPagesExcept(Type keepType)
+    {
+        var keysToRemove = new List<(Type PageType, string LanguageCode)>();
+        foreach (var key in PageCache.Keys)
+        {
+            if (key.PageType != keepType)
+            {
+                keysToRemove.Add(key);
+            }
+        }
+
+        foreach (var key in keysToRemove)
+        {
+            PageCache.Remove(key);
+        }
+
+        MainFrame.BackStack.Clear();
+        MainFrame.ForwardStack.Clear();
+        ViewModel.RefreshChapterLabels();
+        SheetCloseButton.Content = Localization.OssLicenseDialogClose;
+        SheetAcceptButton.Content = Localization.SheetAcceptAction;
+    }
+
+    public void RefreshStepProgress()
+    {
+        var current = ViewModel.CurrentPage ?? (Pages.Count > 0 ? Pages[0] : null);
+        var index = current != null ? Math.Max(0, Pages.IndexOf(current)) : 0;
+        ViewModel.UpdateStepProgress(index, Pages.Count, Pages);
+    }
+
+    public async Task OpenDocumentSheetAsync(string title, Uri assetUri, bool isMarkdown, Action? onAccept = null)
+    {
+        SheetTitleText.Text = title;
+        SheetCloseButton.Content = Localization.OssLicenseDialogClose;
+        SheetAcceptButton.Content = Localization.SheetAcceptAction;
+        _sheetAcceptAction = onAccept;
+        SheetAcceptButton.IsVisible = onAccept != null;
+
+        var content = await AssetLoader.ReadAllTextAsync(assetUri);
+        if (isMarkdown)
+        {
+            SheetPlainTextContainer.IsVisible = false;
+            SheetMarkdownViewer.Markdown = content;
+            SheetMarkdownViewer.IsVisible = true;
+        }
+        else
+        {
+            SheetMarkdownViewer.IsVisible = false;
+            SheetPlainTextBlock.Text = content;
+            SheetPlainTextScroll.Offset = Vector.Zero;
+            SheetPlainTextContainer.IsVisible = true;
+        }
+
+        DocumentSheet.Classes.Add("open");
+    }
+
+    private void TitleBarDragStrip_OnPointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (e.Handled || !e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
+        {
+            return;
+        }
+
+        if (TopLevel.GetTopLevel(this) is not Window window)
+        {
+            return;
+        }
+
+        if (e.ClickCount == 2 && CanResize && CanMaximize)
+        {
+            window.WindowState = window.WindowState == WindowState.Maximized
+                ? WindowState.Normal
+                : WindowState.Maximized;
+            e.Handled = true;
+            return;
+        }
+
+        window.BeginMoveDrag(e);
+        e.Handled = true;
+    }
+
+    public void CloseDocumentSheet()
+    {
+        DocumentSheet.Classes.Remove("open");
+        _sheetAcceptAction = null;
+    }
+
+    private void ButtonCloseSheet_OnClick(object? sender, RoutedEventArgs e)
+    {
+        CloseDocumentSheet();
+    }
+
+    private void ButtonAcceptSheet_OnClick(object? sender, RoutedEventArgs e)
+    {
+        var action = _sheetAcceptAction;
+        CloseDocumentSheet();
+        action?.Invoke();
+    }
+
     public Control? GetPage(Type srcType)
     {
-        if (PageCache.TryGetValue(srcType, out var v) && v is Control control)
+        var lang = ViewModel.SettingsService.Settings.LanguageCode ?? Services.LanguageService.DefaultLanguageCode;
+        var cacheKey = (srcType, lang);
+        if (PageCache.TryGetValue(cacheKey, out var v) && v is Control control)
         {
             return control;
         }
-        var page =  Activator.CreateInstance(srcType);
+        var page = Activator.CreateInstance(srcType);
         if (page is IWelcomePage welcomePage)
         {
             welcomePage.ViewModel = ViewModel;
         }
 
         ViewModel.CurrentPage = srcType;
-        PageCache[srcType] = page;
+        PageCache[cacheKey] = page;
         return page as Control;
     }
 
-    // Create a page based on an object, such as a view model
     public Control? GetPageFromObject(object target)
     {
         return null;
@@ -116,26 +252,53 @@ public partial class WelcomeWindow : ViewBase, IFANavigationPageFactory
         {
             ViewModel.CreateStartupShortcut = false;
         }
-        
-        MainFrame.Navigate(Pages[0]);
+
+        if (Pages.Count > 0)
+        {
+            ViewModel.CurrentPage = Pages[0];
+            ViewModel.UpdateStepProgress(0, Pages.Count, Pages);
+            MainFrame.Navigate(Pages[0], null, new FAEntranceNavigationTransitionInfo { FromVerticalOffset = 16 });
+        }
     }
 
     private void CommandBindingNavigateForward_OnExecuted(object? sender, ExecutedRoutedEventArgs e)
     {
+        CloseDocumentSheet();
         var current = ViewModel.CurrentPage ?? Pages[0];
         var index = Math.Min(Pages.IndexOf(current) + 1, Pages.Count - 1);
         var type = Pages[index];
         ViewModel.CurrentPage = type;
-        MainFrame.Navigate(type);
+        ViewModel.UpdateStepProgress(index, Pages.Count, Pages);
+        FANavigationTransitionInfo transition = type == typeof(FinishPage)
+            ? new FASuppressNavigationTransitionInfo()
+            : new FASlideNavigationTransitionInfo
+            {
+                Effect = FASlideNavigationTransitionEffect.FromRight,
+                FromHorizontalOffset = 44
+            };
+        MainFrame.Navigate(type, null, transition);
     }
 
     private void CommandBindingNavigateBack_OnExecuted(object? sender, ExecutedRoutedEventArgs e)
     {
+        CloseDocumentSheet();
         var current = ViewModel.CurrentPage ?? Pages[0];
         var index = Math.Max(Pages.IndexOf(current) - 1, 0);
         var type = Pages[index];
         ViewModel.CurrentPage = type;
-        MainFrame.Navigate(type);
+
+        if (type == typeof(WelcomePage) && (Pages.Contains(typeof(JoinManagementPage)) || Pages.Contains(typeof(DataTransferPage)) || Pages.Contains(typeof(OobeDataTransferPage))))
+        {
+            Pages = BuildStandardPages(IsRefreshing, IsOnboarding, _isRefreshCompleted);
+            index = Math.Max(0, Pages.IndexOf(typeof(WelcomePage)));
+        }
+
+        ViewModel.UpdateStepProgress(index, Pages.Count, Pages);
+        MainFrame.Navigate(type, null, new FASlideNavigationTransitionInfo
+        {
+            Effect = FASlideNavigationTransitionEffect.FromLeft,
+            FromHorizontalOffset = 44
+        });
     }
 
     [SupportedOSPlatform("windows")]
@@ -158,7 +321,7 @@ public partial class WelcomeWindow : ViewBase, IFANavigationPageFactory
         if (ViewModel is { CreateClassSwapShortcut: true, RegisterUrlScheme: true })
             await ShortcutHelpers.CreateClassSwapShortcutAsync();
     }
-    
+
     private async Task CreateShortcutsFreedesktop()
     {
         var startupPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
@@ -182,6 +345,12 @@ public partial class WelcomeWindow : ViewBase, IFANavigationPageFactory
 
     private async void CommandBindingFinishWizard_OnExecuted(object? sender, ExecutedRoutedEventArgs e)
     {
+        CloseDocumentSheet();
+        if (e.Parameter is string uri && !string.IsNullOrWhiteSpace(uri))
+        {
+            ViewModel.PostFinishUri = uri;
+        }
+
         ViewModel.CanClose = true;
         ViewModel.IsWizardCompleted = true;
         if (IsOnboarding)
@@ -210,7 +379,7 @@ public partial class WelcomeWindow : ViewBase, IFANavigationPageFactory
         {
             ViewModel.SettingsService.Settings.LeftRefreshingToastCounts = 0;
         }
-        
+
         Hide();
     }
 

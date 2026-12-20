@@ -3,20 +3,177 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:ci="http://classisland.tech/schemas/xaml/core"
+        xmlns:icons="clr-namespace:ClassIsland.Core.Icons;assembly=ClassIsland.Core"
         xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
         xmlns:views="clr-namespace:ClassIsland.Views"
+        xmlns:locWlc="clr-namespace:ClassIsland.Assets.Localization.Windows.Welcome"
         xmlns:input="clr-namespace:Avalonia.Labs.Input;assembly=Avalonia.Labs.CommandManager"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        xmlns:mdxaml="https://github.com/whistyun/Markdown.Avalonia"
+        xmlns:helpers="clr-namespace:ClassIsland.Core.Helpers;assembly=ClassIsland.Core"
+        mc:Ignorable="d" d:DesignWidth="920" d:DesignHeight="580"
         x:Class="ClassIsland.Views.WelcomeWindow"
         Header="ClassFabric"
+        NavigationPage.HasNavigationBar="False"
+        NavigationPage.BarHeightOverride="48"
         Loaded="Control_OnLoaded"
         d:DataContext="{d:DesignInstance views:WelcomeWindow}"
-        HostWidth="800" 
-        HostHeight="600"
+        HostWidth="920"
+        HostHeight="580"
+        MinWidth="840"
+        MinHeight="540"
         HostStartupLocation="CenterScreen"
         Closing="Window_OnClosing"
-        ShowAsDialog="True"
-        CanResize="False">
+        ShowAsDialog="False"
+        CanResize="True"
+        CanMaximize="True">
+    <ci:ViewBase.Styles>
+        <Style Selector="Border#RightWorkspaceLayer">
+            <Setter Property="Opacity" Value="0"/>
+            <Setter Property="RenderTransform" Value="translateX(48px)"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.3" Easing="0.16, 1, 0.3, 1"/>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.4" Easing="0.16, 1, 0.3, 1"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Border#RightWorkspaceLayer.visible">
+            <Setter Property="Opacity" Value="1"/>
+            <Setter Property="RenderTransform" Value="translateX(0px)"/>
+        </Style>
+
+        <Style Selector="StackPanel#ChapterCrumbsBar">
+            <Setter Property="Opacity" Value="0"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.25"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="StackPanel#ChapterCrumbsBar.visible">
+            <Setter Property="Opacity" Value="1"/>
+        </Style>
+
+        <Style Selector="StackPanel.crumb-item">
+            <Setter Property="Opacity" Value="0.46"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.24"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="StackPanel.crumb-item.done">
+            <Setter Property="Opacity" Value="0.72"/>
+        </Style>
+        <Style Selector="StackPanel.crumb-item.current">
+            <Setter Property="Opacity" Value="1"/>
+        </Style>
+        <Style Selector="Ellipse.crumb-dot">
+            <Setter Property="Width" Value="0"/>
+            <Setter Property="Height" Value="6"/>
+            <Setter Property="Opacity" Value="0"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Width" Duration="0:0:0.24" Easing="0.16, 1, 0.3, 1"/>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.2"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="StackPanel.crumb-item.current Ellipse.crumb-dot">
+            <Setter Property="Width" Value="6"/>
+            <Setter Property="Opacity" Value="1"/>
+            <Setter Property="Margin" Value="0 0 6 0"/>
+        </Style>
+
+        <Style Selector="Border#DocumentSheet">
+            <Setter Property="Opacity" Value="0"/>
+            <Setter Property="IsHitTestVisible" Value="False"/>
+            <Setter Property="RenderTransform" Value="translateX(580px)"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.35" Easing="0.16, 1, 0.3, 1"/>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.2"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Border#DocumentSheet.open">
+            <Setter Property="Opacity" Value="1"/>
+            <Setter Property="IsHitTestVisible" Value="True"/>
+            <Setter Property="RenderTransform" Value="translateX(0px)"/>
+        </Style>
+
+        <Style Selector="Button.oobe-primary">
+            <Setter Property="MinWidth" Value="116"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Padding" Value="20 0"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="FontSize" Value="13.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.oobe-secondary">
+            <Setter Property="MinWidth" Value="96"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Padding" Value="16 0"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="FontSize" Value="13.5"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.oobe-tile">
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="VerticalAlignment" Value="Top"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.1"/>
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.18"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.oobe-tile:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorSecondaryBrush}"/>
+        </Style>
+        <Style Selector="Button.oobe-tile.selected">
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}"/>
+            <Setter Property="BorderThickness" Value="2"/>
+        </Style>
+        <Style Selector="Button.oobe-chip">
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="Padding" Value="12 0"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style Selector="Button.oobe-chip.selected">
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+        </Style>
+        <Style Selector="Button.oobe-doc-row">
+            <Setter Property="Height" Value="48"/>
+            <Setter Property="Padding" Value="12 0 10 0"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        </Style>
+        <Style Selector="Button.oobe-doc-row:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}"/>
+        </Style>
+    </ci:ViewBase.Styles>
+
     <input:CommandManager.CommandBindings>
         <input:CommandBinding Command="{x:Static views:WelcomeWindow.WelcomeNavigateForwardCommand}"
                               Executed="CommandBindingNavigateForward_OnExecuted"/>
@@ -25,5 +182,199 @@
         <input:CommandBinding Command="{x:Static views:WelcomeWindow.FinishWelcomeWizardCommand}"
                               Executed="CommandBindingFinishWizard_OnExecuted"/>
     </input:CommandManager.CommandBindings>
-    <controls:FAFrame x:Name="MainFrame" NavigationPageFactory="{Binding}"/>
+
+    <Grid ClipToBounds="True">
+        <Border Height="48"
+                VerticalAlignment="Top"
+                Margin="0 0 144 0"
+                Background="Transparent"
+                PointerPressed="TitleBarDragStrip_OnPointerPressed"/>
+
+        <Border x:Name="RightWorkspaceLayer"
+                Classes.visible="{Binding ViewModel.ShowWorkspaceLayer}"
+                Margin="360 48 0 0"
+                Background="{DynamicResource LayerFillColorDefaultBrush}"
+                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1 1 0 0"
+                CornerRadius="8 0 0 0"
+                IsHitTestVisible="False"/>
+
+        <controls:FAFrame x:Name="MainFrame"
+                          Background="{x:Null}"
+                          CacheSize="0"
+                          IsNavigationStackEnabled="False"
+                          NavigationPageFactory="{Binding}"/>
+
+        <Border x:Name="TitleBarDragStrip"
+                Height="48"
+                VerticalAlignment="Top"
+                Margin="56 0 144 0"
+                Background="Transparent"
+                PointerPressed="TitleBarDragStrip_OnPointerPressed"/>
+
+        <Button Command="{x:Static views:WelcomeWindow.WelcomeNavigateBackCommand}"
+                IsVisible="{Binding ViewModel.ShowStandaloneBackButton}"
+                ToolTip.Tip="{x:Static locWlc:Localization.CommonPreviousStep}"
+                Theme="{StaticResource TransparentButton}"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Margin="14 10 0 0"
+                Width="34" Height="34"
+                CornerRadius="6"
+                Padding="0">
+            <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.ArrowLeftRegular}" FontSize="15"/>
+        </Button>
+
+        <StackPanel x:Name="ChapterCrumbsBar"
+                    Classes.visible="{Binding ViewModel.ShowChapterCrumbs}"
+                    Orientation="Horizontal"
+                    VerticalAlignment="Top"
+                    HorizontalAlignment="Left"
+                    Height="48"
+                    Margin="24 0 0 0"
+                    Spacing="10"
+                    IsHitTestVisible="False">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center"
+                        Classes="crumb-item"
+                        Classes.current="{Binding ViewModel.IsChapter0Current}"
+                        Classes.done="{Binding ViewModel.IsChapter0Done}">
+                <Ellipse Classes="crumb-dot" Fill="{DynamicResource AccentFillColorDefaultBrush}" VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding ViewModel.Chapter0Label}" FontSize="12" VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <Grid Width="24" Height="1.5" VerticalAlignment="Center">
+                <Border Background="{DynamicResource ControlStrokeColorDefaultBrush}" Opacity="0.7"/>
+                <Border Background="{DynamicResource AccentFillColorDefaultBrush}"
+                        HorizontalAlignment="Left"
+                        Width="{Binding ViewModel.Connector0Width}">
+                    <Border.Transitions>
+                        <Transitions>
+                            <DoubleTransition Property="Width" Duration="0:0:0.4" Easing="0.22, 1, 0.36, 1"/>
+                        </Transitions>
+                    </Border.Transitions>
+                </Border>
+            </Grid>
+
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center"
+                        Classes="crumb-item"
+                        Classes.current="{Binding ViewModel.IsChapter1Current}"
+                        Classes.done="{Binding ViewModel.IsChapter1Done}">
+                <Ellipse Classes="crumb-dot" Fill="{DynamicResource AccentFillColorDefaultBrush}" VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding ViewModel.Chapter1Label}" FontSize="12" VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <Grid Width="24" Height="1.5" VerticalAlignment="Center">
+                <Border Background="{DynamicResource ControlStrokeColorDefaultBrush}" Opacity="0.7"/>
+                <Border Background="{DynamicResource AccentFillColorDefaultBrush}"
+                        HorizontalAlignment="Left"
+                        Width="{Binding ViewModel.Connector1Width}">
+                    <Border.Transitions>
+                        <Transitions>
+                            <DoubleTransition Property="Width" Duration="0:0:0.4" Easing="0.22, 1, 0.36, 1"/>
+                        </Transitions>
+                    </Border.Transitions>
+                </Border>
+            </Grid>
+
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center"
+                        Classes="crumb-item"
+                        Classes.current="{Binding ViewModel.IsChapter2Current}"
+                        Classes.done="{Binding ViewModel.IsChapter2Done}">
+                <Ellipse Classes="crumb-dot" Fill="{DynamicResource AccentFillColorDefaultBrush}" VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding ViewModel.Chapter2Label}" FontSize="12" VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <Grid Width="24" Height="1.5" VerticalAlignment="Center">
+                <Border Background="{DynamicResource ControlStrokeColorDefaultBrush}" Opacity="0.7"/>
+                <Border Background="{DynamicResource AccentFillColorDefaultBrush}"
+                        HorizontalAlignment="Left"
+                        Width="{Binding ViewModel.Connector2Width}">
+                    <Border.Transitions>
+                        <Transitions>
+                            <DoubleTransition Property="Width" Duration="0:0:0.4" Easing="0.22, 1, 0.36, 1"/>
+                        </Transitions>
+                    </Border.Transitions>
+                </Border>
+            </Grid>
+
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center"
+                        Classes="crumb-item"
+                        Classes.current="{Binding ViewModel.IsChapter3Current}">
+                <Ellipse Classes="crumb-dot" Fill="{DynamicResource AccentFillColorDefaultBrush}" VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding ViewModel.Chapter3Label}" FontSize="12" VerticalAlignment="Center"/>
+            </StackPanel>
+        </StackPanel>
+
+        <Border x:Name="DocumentSheet"
+                Margin="360 48 0 0"
+                Background="{DynamicResource SolidBackgroundFillColorTertiaryBrush}"
+                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1 1 0 0"
+                CornerRadius="8 0 0 0"
+                BoxShadow="-10 0 28 0 #26000000">
+            <Grid RowDefinitions="Auto, *, Auto">
+                <Grid Grid.Row="0" ColumnDefinitions="*, Auto" Margin="44 24 24 12">
+                    <TextBlock x:Name="SheetTitleText"
+                               Grid.Column="0"
+                               FontSize="20"
+                               FontWeight="SemiBold"
+                               VerticalAlignment="Center"/>
+                    <Button Grid.Column="1"
+                            Theme="{StaticResource TransparentButton}"
+                            Width="32" Height="32"
+                            Padding="0"
+                            CornerRadius="4"
+                            Click="ButtonCloseSheet_OnClick">
+                        <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.DismissRegular}" FontSize="14"/>
+                    </Button>
+                </Grid>
+
+                <Grid Grid.Row="1" Margin="32 4 28 12">
+                    <Border x:Name="SheetPlainTextContainer"
+                            IsVisible="False"
+                            CornerRadius="6"
+                            Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            ClipToBounds="True">
+                        <ScrollViewer x:Name="SheetPlainTextScroll"
+                                      HorizontalScrollBarVisibility="Auto"
+                                      VerticalScrollBarVisibility="Auto">
+                            <SelectableTextBlock x:Name="SheetPlainTextBlock"
+                                                 Margin="18 14 22 16"
+                                                 FontFamily="Cascadia Mono, Consolas, Menlo, Courier New, monospace"
+                                                 FontSize="11"
+                                                 LineHeight="17.5"
+                                                 Opacity="0.88"
+                                                 TextWrapping="Wrap"/>
+                        </ScrollViewer>
+                    </Border>
+                    <mdxaml:MarkdownScrollViewer x:Name="SheetMarkdownViewer"
+                                                 Margin="12 0 8 0"
+                                                 IsVisible="False"
+                                                 Engine="{x:Static helpers:MarkdownConvertHelper.Engine}">
+                        <mdxaml:MarkdownScrollViewer.Styles>
+                            <StyleInclude Source="avares://ClassIsland.Core/Themes/RichTextStyles.axaml"/>
+                        </mdxaml:MarkdownScrollViewer.Styles>
+                    </mdxaml:MarkdownScrollViewer>
+                </Grid>
+
+                <StackPanel Grid.Row="2"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            Spacing="8"
+                            Margin="44 12 44 26">
+                    <Button x:Name="SheetCloseButton"
+                            Classes="oobe-secondary"
+                            Content="{x:Static locWlc:Localization.OssLicenseDialogClose}"
+                            Click="ButtonCloseSheet_OnClick"/>
+                    <Button x:Name="SheetAcceptButton"
+                            Classes="accent oobe-primary"
+                            IsVisible="False"
+                            Content="{x:Static locWlc:Localization.SheetAcceptAction}"
+                            Click="ButtonAcceptSheet_OnClick"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
 </ci:ViewBase>

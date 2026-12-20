@@ -3,43 +3,341 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:ci="http://classisland.tech/schemas/xaml/core"
+             xmlns:icons="clr-namespace:ClassIsland.Core.Icons;assembly=ClassIsland.Core"
+             xmlns:controls="clr-namespace:ClassIsland.Controls"
              xmlns:views="clr-namespace:ClassIsland.Views"
              xmlns:locWlc="clr-namespace:ClassIsland.Assets.Localization.Windows.Welcome"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             mc:Ignorable="d" d:DesignWidth="920" d:DesignHeight="580"
              x:Class="ClassIsland.Views.WelcomePages.LicensePage">
-    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
-                Classes="settings-container animated-intro">
-        <TextBlock Text="{x:Static locWlc:Localization.LicensePageTitle}" HorizontalAlignment="Center"
-                   Margin="0 0 0 4"
-                   Theme="{StaticResource SubtitleTextBlockStyle}"/>
-        <TextBlock Text="{x:Static locWlc:Localization.LicensePageDescription}" HorizontalAlignment="Center"/>
-        <CheckBox x:Name="ComboBoxOssLicense">
-            <TextBlock VerticalAlignment="Center" Margin="0 4 0 0" >
-                <Run Text="{x:Static locWlc:Localization.AgreeTermsPrefix}"/><HyperlinkButton Content="{x:Static locWlc:Localization.OssLicenseLinkText}" Margin="0 -2 0 0"
-                                        Click="ButtonShowOssLicense_OnClick"/><Run Text="{x:Static locWlc:Localization.AgreeTermsSuffix}"/>
-            </TextBlock>
-        </CheckBox>
-        <CheckBox x:Name="ComboBoxPrivacy">
-            <TextBlock VerticalAlignment="Center" Margin="0 4 0 0" >
-                <Run Text="{x:Static locWlc:Localization.AgreeTermsPrefix}"/><HyperlinkButton Content="{x:Static locWlc:Localization.PrivacyPolicyLinkText}" Margin="0 -2 0 0"
-                                        Click="ButtonShowPrivacyLicense_OnClick"/><Run Text="{x:Static locWlc:Localization.AgreeTermsSuffix}"/>
-            </TextBlock>
-        </CheckBox>
-        <StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Center">
+    <UserControl.Styles>
+        <Style Selector="Border#CodeSymbolGroup.floating">
+            <Style.Animations>
+                <Animation Duration="0:0:2.4" IterationCount="INFINITE" Easing="0.45, 0, 0.55, 1">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="TranslateTransform.Y" Value="0"/>
+                    </KeyFrame>
+                    <KeyFrame Cue="50%">
+                        <Setter Property="TranslateTransform.Y" Value="-6"/>
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="TranslateTransform.Y" Value="0"/>
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+
+        <Style Selector="Ellipse#BoxGlow.floating">
+            <Style.Animations>
+                <Animation Duration="0:0:2.8" IterationCount="INFINITE" Easing="0.45, 0, 0.55, 1">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Opacity" Value="0.16"/>
+                    </KeyFrame>
+                    <KeyFrame Cue="50%">
+                        <Setter Property="Opacity" Value="0.34"/>
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Opacity" Value="0.16"/>
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+
+        <Style Selector="Ellipse#Spark1.floating">
+            <Style.Animations>
+                <Animation Duration="0:0:2.2" IterationCount="INFINITE" Easing="0.22, 1, 0.36, 1">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Opacity" Value="0"/>
+                        <Setter Property="TranslateTransform.Y" Value="8"/>
+                    </KeyFrame>
+                    <KeyFrame Cue="30%">
+                        <Setter Property="Opacity" Value="0.9"/>
+                    </KeyFrame>
+                    <KeyFrame Cue="85%">
+                        <Setter Property="Opacity" Value="0.8"/>
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Opacity" Value="0"/>
+                        <Setter Property="TranslateTransform.Y" Value="-16"/>
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+
+        <Style Selector="Ellipse#Spark2.floating">
+            <Style.Animations>
+                <Animation Delay="0:0:1.1" Duration="0:0:2.2" IterationCount="INFINITE" Easing="0.22, 1, 0.36, 1">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Opacity" Value="0"/>
+                        <Setter Property="TranslateTransform.Y" Value="6"/>
+                    </KeyFrame>
+                    <KeyFrame Cue="30%">
+                        <Setter Property="Opacity" Value="0.85"/>
+                    </KeyFrame>
+                    <KeyFrame Cue="85%">
+                        <Setter Property="Opacity" Value="0.75"/>
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Opacity" Value="0"/>
+                        <Setter Property="TranslateTransform.Y" Value="-18"/>
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+
+        <Style Selector="Border#BoxBody">
+            <Setter Property="BorderBrush" Value="{DynamicResource TextFillColorSecondaryBrush}"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.3"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Grid#OpenSourceBox.accepted Border#BoxBody">
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}"/>
+        </Style>
+
+        <Style Selector="Border#BoxLid">
+            <Setter Property="BorderBrush" Value="{DynamicResource TextFillColorSecondaryBrush}"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.3"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Grid#OpenSourceBox.accepted Border#BoxLid">
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}"/>
+        </Style>
+
+        <Style Selector="Border#AcceptedStamp">
+            <Setter Property="Opacity" Value="0"/>
+            <Setter Property="RenderTransform" Value="scale(0)"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.22"/>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.38" Easing="0.34, 1.56, 0.64, 1"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Grid#OpenSourceBox.accepted Border#AcceptedStamp">
+            <Setter Property="Opacity" Value="1"/>
+            <Setter Property="RenderTransform" Value="scale(1)"/>
+        </Style>
+    </UserControl.Styles>
+
+    <controls:OobeStepLayout x:Name="StepLayout"
+                             StageHorizontalAlignment="Stretch"
+                             StagePadding="40 0 32 32"
+                             Title="{x:Static locWlc:Localization.LicensePageTitle}"
+                             Description="{x:Static locWlc:Localization.LicensePageDescription}">
+        <controls:OobeStepLayout.VisualContent>
+            <StackPanel Spacing="14" HorizontalAlignment="Stretch">
+                <Grid x:Name="OpenSourceBox"
+                      Width="136" Height="114"
+                      HorizontalAlignment="Left"
+                      Margin="-4 0 0 6"
+                      ClipToBounds="False">
+                    <Ellipse x:Name="BoxGlow"
+                             Width="96" Height="56"
+                             HorizontalAlignment="Center"
+                             VerticalAlignment="Top"
+                             Margin="0 16 0 0"
+                             Fill="{DynamicResource AccentFillColorDefaultBrush}"
+                             Opacity="0"
+                             IsHitTestVisible="False">
+                        <Ellipse.OpacityMask>
+                            <RadialGradientBrush Center="50%,60%" GradientOrigin="50%,60%" RadiusX="50%" RadiusY="50%">
+                                <GradientStop Color="#CCFFFFFF" Offset="0"/>
+                                <GradientStop Color="#00FFFFFF" Offset="1"/>
+                            </RadialGradientBrush>
+                        </Ellipse.OpacityMask>
+                    </Ellipse>
+
+                    <Ellipse x:Name="Spark1"
+                             Width="5" Height="5"
+                             Fill="{DynamicResource AccentFillColorDefaultBrush}"
+                             HorizontalAlignment="Left"
+                             VerticalAlignment="Top"
+                             Margin="28 32 0 0"
+                             Opacity="0"
+                             IsHitTestVisible="False">
+                        <Ellipse.RenderTransform>
+                            <TranslateTransform/>
+                        </Ellipse.RenderTransform>
+                    </Ellipse>
+
+                    <Ellipse x:Name="Spark2"
+                             Width="4" Height="4"
+                             Fill="{DynamicResource AccentFillColorDefaultBrush}"
+                             HorizontalAlignment="Right"
+                             VerticalAlignment="Top"
+                             Margin="0 28 28 0"
+                             Opacity="0"
+                             IsHitTestVisible="False">
+                        <Ellipse.RenderTransform>
+                            <TranslateTransform/>
+                        </Ellipse.RenderTransform>
+                    </Ellipse>
+
+                    <Border x:Name="CodeSymbolGroup"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Top"
+                            Margin="0 8 0 0"
+                            Opacity="0">
+                        <Border.RenderTransform>
+                            <TranslateTransform Y="22"/>
+                        </Border.RenderTransform>
+                        <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.CodeRegular}"
+                                       FontSize="34"
+                                       Foreground="{DynamicResource AccentFillColorDefaultBrush}"/>
+                    </Border>
+
+                    <Border x:Name="BoxBody"
+                            Width="82" Height="44"
+                            CornerRadius="0 0 9 9"
+                            VerticalAlignment="Bottom"
+                            HorizontalAlignment="Center"
+                            Margin="0 0 0 8"
+                            Background="{DynamicResource SubtleFillColorSecondaryBrush}"
+                            BorderThickness="1.75"/>
+
+                    <Border x:Name="BoxLid"
+                            Width="92" Height="12"
+                            CornerRadius="3.5"
+                            VerticalAlignment="Bottom"
+                            HorizontalAlignment="Center"
+                            Margin="0 0 0 50"
+                            RenderTransformOrigin="0%,100%"
+                            Background="{DynamicResource SolidBackgroundFillColorTertiaryBrush}"
+                            BorderThickness="1.75">
+                        <Border.RenderTransform>
+                            <RotateTransform Angle="0"/>
+                        </Border.RenderTransform>
+                    </Border>
+
+                    <Border x:Name="AcceptedStamp"
+                            Width="28" Height="28"
+                            CornerRadius="14"
+                            VerticalAlignment="Bottom"
+                            HorizontalAlignment="Center"
+                            Margin="0 0 0 16"
+                            Background="{DynamicResource AccentFillColorDefaultBrush}"
+                            BoxShadow="0 4 12 0 #26000000">
+                        <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.CheckmarkRegular}"
+                                       FontSize="14"
+                                       Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"/>
+                    </Border>
+                </Grid>
+
+                <TextBlock Text="{x:Static locWlc:Localization.OpenSourceHeroTitle}"
+                           FontSize="25"
+                           FontWeight="SemiBold"
+                           LetterSpacing="-0.2"
+                           TextWrapping="Wrap"/>
+
+                <TextBlock Text="{x:Static locWlc:Localization.OpenSourceHeroBody}"
+                           FontSize="13.5"
+                           LineHeight="20"
+                           Opacity="0.72"
+                           TextWrapping="Wrap"/>
+
+                <Button Theme="{StaticResource TransparentButton}"
+                        HorizontalAlignment="Left"
+                        Padding="0 4"
+                        Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                        Click="ButtonOfficialRelease_OnClick">
+                    <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                        <TextBlock Text="{x:Static locWlc:Localization.OpenSourceHeroLink}" FontSize="13.5"/>
+                        <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.ChevronRightRegular}" FontSize="13" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </controls:OobeStepLayout.VisualContent>
+
+        <controls:OobeStepLayout.FormContent>
+            <StackPanel Spacing="4">
+                <Button Classes="oobe-doc-row" Click="ButtonShowOssLicense_OnClick">
+                    <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="12">
+                        <ci:FluentIcon Grid.Column="0"
+                                       Glyph="{x:Static icons:FluentIcons.DocumentBulletListRegular}"
+                                       FontSize="18"
+                                       Opacity="0.74"
+                                       VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="1"
+                                   Text="{x:Static locWlc:Localization.OssLicenseDialogTitle}"
+                                   FontSize="14.5"
+                                   VerticalAlignment="Center"/>
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+                            <TextBlock Text="{x:Static locWlc:Localization.LicenseViewAction}"
+                                       FontSize="13.5"
+                                       Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                                       VerticalAlignment="Center"/>
+                            <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.ChevronRightRegular}"
+                                           FontSize="13"
+                                           Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                                           VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Grid>
+                </Button>
+
+                <Button Classes="oobe-doc-row" Click="ButtonShowPrivacyLicense_OnClick">
+                    <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="12">
+                        <ci:FluentIcon Grid.Column="0"
+                                       Glyph="{x:Static icons:FluentIcons.ShieldLockRegular}"
+                                       FontSize="18"
+                                       Opacity="0.74"
+                                       VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="1"
+                                   Text="{x:Static locWlc:Localization.PrivacyPolicyDialogTitle}"
+                                   FontSize="14.5"
+                                   VerticalAlignment="Center"/>
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+                            <TextBlock Text="{x:Static locWlc:Localization.LicenseViewAction}"
+                                       FontSize="13.5"
+                                       Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                                       VerticalAlignment="Center"/>
+                            <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.ChevronRightRegular}"
+                                           FontSize="13"
+                                           Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                                           VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Grid>
+                </Button>
+
+                <StackPanel Margin="12 20 0 0" Spacing="10">
+                    <CheckBox x:Name="ComboBoxOssLicense"
+                              IsCheckedChanged="AgreementCheckBox_OnIsCheckedChanged">
+                        <TextBlock TextWrapping="Wrap">
+                            <Run Text="{x:Static locWlc:Localization.AgreeTermsPrefix}"/>
+                            <Run Text="{x:Static locWlc:Localization.OssLicenseLinkText}"/>
+                            <Run Text="{x:Static locWlc:Localization.AgreeTermsSuffix}"/>
+                        </TextBlock>
+                    </CheckBox>
+
+                    <CheckBox x:Name="ComboBoxPrivacy"
+                              IsCheckedChanged="AgreementCheckBox_OnIsCheckedChanged">
+                        <TextBlock TextWrapping="Wrap">
+                            <Run Text="{x:Static locWlc:Localization.AgreeTermsPrefix}"/>
+                            <Run Text="{x:Static locWlc:Localization.PrivacyPolicyLinkText}"/>
+                            <Run Text="{x:Static locWlc:Localization.AgreeTermsSuffix}"/>
+                        </TextBlock>
+                    </CheckBox>
+                </StackPanel>
+            </StackPanel>
+        </controls:OobeStepLayout.FormContent>
+
+        <controls:OobeStepLayout.FooterContent>
             <Button Command="{x:Static views:WelcomeWindow.WelcomeNavigateForwardCommand}"
-                    ToolTip.Tip="{x:Static locWlc:Localization.CommonNextStep}"
-                    Content="{ci:FluentIcon &#xE130;, FontSize=18}"
-                    Width="48" Height="48"
-                    CornerRadius="24"
-                    Classes="accent" 
-                    Margin="0 8 0 0">
+                    Classes="accent oobe-primary"
+                    Content="{x:Static locWlc:Localization.LicenseAgreeAndContinue}">
                 <Button.IsEnabled>
-                    <MultiBinding Converter="{x:Static BoolConverters.And}" >
-                        <Binding Path="#ComboBoxOssLicense.IsChecked"/>
-                        <Binding Path="#ComboBoxPrivacy.IsChecked"/>
+                    <MultiBinding Converter="{x:Static BoolConverters.And}">
+                        <Binding ElementName="ComboBoxOssLicense" Path="IsChecked"/>
+                        <Binding ElementName="ComboBoxPrivacy" Path="IsChecked"/>
                     </MultiBinding>
                 </Button.IsEnabled>
             </Button>
-        </StackPanel>
-    </StackPanel>
+        </controls:OobeStepLayout.FooterContent>
+    </controls:OobeStepLayout>
 </UserControl>

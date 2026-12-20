@@ -1,0 +1,277 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:controls="clr-namespace:ClassIsland.Controls"
+             xmlns:locWlc="clr-namespace:ClassIsland.Assets.Localization.Windows.Welcome"
+             mc:Ignorable="d" d:DesignWidth="920" d:DesignHeight="580"
+             x:Class="ClassIsland.Views.WelcomePages.LanguagePage">
+    <UserControl.Styles>
+        <Style Selector="Canvas#OrbitRing">
+            <Style.Animations>
+                <Animation Duration="0:0:46" IterationCount="Infinite">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="RotateTransform.Angle" Value="0"/>
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="RotateTransform.Angle" Value="360"/>
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+
+        <Style Selector="Border.orbit-chip">
+            <Setter Property="Width" Value="32"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="CornerRadius" Value="16"/>
+            <Setter Property="Background" Value="{DynamicResource SolidBackgroundFillColorTertiaryBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BoxShadow" Value="0 3 10 0 #18000000"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.22"/>
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.22"/>
+                </Transitions>
+            </Setter>
+            <Style.Animations>
+                <Animation Duration="0:0:46" IterationCount="Infinite">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="RotateTransform.Angle" Value="0"/>
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="RotateTransform.Angle" Value="-360"/>
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+        <Style Selector="Border.orbit-chip.active">
+            <Setter Property="Background" Value="{DynamicResource AccentFillColorDefaultBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}"/>
+        </Style>
+        <Style Selector="Border.orbit-chip.active TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}"/>
+        </Style>
+
+        <Style Selector="TextBlock#GreetingText.flip">
+            <Style.Animations>
+                <Animation Duration="0:0:0.3" Easing="0.16, 1, 0.3, 1" FillMode="Both">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Opacity" Value="0"/>
+                        <Setter Property="Rotate3DTransform.AngleX" Value="72"/>
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Opacity" Value="1"/>
+                        <Setter Property="Rotate3DTransform.AngleX" Value="0"/>
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+
+        <Style Selector="Button.lang-opt">
+            <Setter Property="Height" Value="48"/>
+            <Setter Property="Padding" Value="16 0"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.1"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.lang-opt:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}"/>
+        </Style>
+        <Style Selector="Button.lang-opt.selected /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}"/>
+        </Style>
+        <Style Selector="Border.lang-pill">
+            <Setter Property="Width" Value="3"/>
+            <Setter Property="Height" Value="16"/>
+            <Setter Property="CornerRadius" Value="2"/>
+            <Setter Property="Background" Value="{DynamicResource AccentFillColorDefaultBrush}"/>
+            <Setter Property="RenderTransform" Value="scaleY(0)"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.24" Easing="0.16, 1, 0.3, 1"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.lang-opt.selected Border.lang-pill">
+            <Setter Property="RenderTransform" Value="scaleY(1)"/>
+        </Style>
+    </UserControl.Styles>
+
+    <controls:OobeStepLayout x:Name="StepLayout"
+                             ShowBackButton="False"
+                             Title="{x:Static locWlc:Localization.LanguagePageTitle}"
+                             Description="{x:Static locWlc:Localization.LanguagePageSubtitle}">
+        <controls:OobeStepLayout.VisualContent>
+            <StackPanel HorizontalAlignment="Center" Spacing="22">
+                <Grid Width="204" Height="204" HorizontalAlignment="Center">
+                    <Ellipse Width="172" Height="172"
+                             Stroke="{DynamicResource ControlStrokeColorDefaultBrush}"
+                             StrokeThickness="1"
+                             StrokeDashArray="2,5"
+                             HorizontalAlignment="Center"
+                             VerticalAlignment="Center"/>
+
+                    <Canvas Width="204" Height="204">
+                        <Ellipse Canvas.Left="52" Canvas.Top="52"
+                                 Width="100" Height="100"
+                                 Fill="{DynamicResource SubtleFillColorSecondaryBrush}"
+                                 Stroke="{DynamicResource TextFillColorSecondaryBrush}"
+                                 StrokeThickness="1.4"
+                                 Opacity="0.85"/>
+                        <Ellipse Canvas.Left="82" Canvas.Top="52"
+                                 Width="40" Height="100"
+                                 Stroke="{DynamicResource TextFillColorSecondaryBrush}"
+                                 StrokeThickness="1.1"
+                                 Opacity="0.48"/>
+                        <Ellipse Canvas.Left="64" Canvas.Top="52"
+                                 Width="76" Height="100"
+                                 Stroke="{DynamicResource TextFillColorSecondaryBrush}"
+                                 StrokeThickness="1.1"
+                                 Opacity="0.48"/>
+                        <Line StartPoint="52,102" EndPoint="152,102"
+                              Stroke="{DynamicResource TextFillColorSecondaryBrush}"
+                              StrokeThickness="1.1"
+                              Opacity="0.48"/>
+                        <Line StartPoint="59,77" EndPoint="145,77"
+                              Stroke="{DynamicResource TextFillColorSecondaryBrush}"
+                              StrokeThickness="1.1"
+                              Opacity="0.48"/>
+                        <Line StartPoint="59,127" EndPoint="145,127"
+                              Stroke="{DynamicResource TextFillColorSecondaryBrush}"
+                              StrokeThickness="1.1"
+                              Opacity="0.48"/>
+                    </Canvas>
+
+                    <Canvas x:Name="OrbitRing" Width="204" Height="204" RenderTransformOrigin="50%,50%">
+                        <Canvas.RenderTransform>
+                            <RotateTransform/>
+                        </Canvas.RenderTransform>
+
+                        <Border x:Name="ChipZhHans"
+                                Classes="orbit-chip"
+                                Canvas.Left="86" Canvas.Top="0"
+                                RenderTransformOrigin="50%,50%">
+                            <Border.RenderTransform>
+                                <RotateTransform/>
+                            </Border.RenderTransform>
+                            <TextBlock Text="简" FontSize="13.5" FontWeight="SemiBold"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+
+                        <Border x:Name="ChipZhHant"
+                                Classes="orbit-chip"
+                                Canvas.Left="160" Canvas.Top="129"
+                                RenderTransformOrigin="50%,50%">
+                            <Border.RenderTransform>
+                                <RotateTransform/>
+                            </Border.RenderTransform>
+                            <TextBlock Text="繁" FontSize="13.5" FontWeight="SemiBold"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+
+                        <Border x:Name="ChipEn"
+                                Classes="orbit-chip"
+                                Canvas.Left="12" Canvas.Top="129"
+                                RenderTransformOrigin="50%,50%">
+                            <Border.RenderTransform>
+                                <RotateTransform/>
+                            </Border.RenderTransform>
+                            <TextBlock Text="A" FontSize="13.5" FontWeight="SemiBold"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </Canvas>
+                </Grid>
+
+                <TextBlock x:Name="GreetingText"
+                           Text="你好"
+                           FontSize="38"
+                           FontWeight="SemiBold"
+                           HorizontalAlignment="Center"
+                           TextAlignment="Center">
+                    <TextBlock.RenderTransform>
+                        <Rotate3DTransform/>
+                    </TextBlock.RenderTransform>
+                </TextBlock>
+            </StackPanel>
+        </controls:OobeStepLayout.VisualContent>
+
+        <controls:OobeStepLayout.FormContent>
+            <StackPanel Spacing="4">
+                <Button x:Name="BtnZhHans"
+                        Classes="lang-opt"
+                        Tag="zh-Hans"
+                        Click="LanguageButton_OnClick"
+                        PointerEntered="LanguageButton_OnPointerEntered"
+                        PointerExited="LanguageButton_OnPointerExited">
+                    <Grid ColumnDefinitions="Auto, *, Auto">
+                        <Border Classes="lang-pill" Margin="-16 0 13 0" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="1" Text="简体中文" FontSize="14.5" VerticalAlignment="Center"/>
+                        <Border x:Name="RecZhHans" Grid.Column="2" IsVisible="False"
+                                CornerRadius="10" Padding="8 2"
+                                Background="{DynamicResource SubtleFillColorSecondaryBrush}"
+                                VerticalAlignment="Center">
+                            <TextBlock x:Name="RecTextZhHans"
+                                       Text="{x:Static locWlc:Localization.LanguageRecommendedBadge}"
+                                       FontSize="12" Opacity="0.72"/>
+                        </Border>
+                    </Grid>
+                </Button>
+
+                <Button x:Name="BtnZhHant"
+                        Classes="lang-opt"
+                        Tag="zh-Hant"
+                        Click="LanguageButton_OnClick"
+                        PointerEntered="LanguageButton_OnPointerEntered"
+                        PointerExited="LanguageButton_OnPointerExited">
+                    <Grid ColumnDefinitions="Auto, *, Auto">
+                        <Border Classes="lang-pill" Margin="-16 0 13 0" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="1" Text="繁體中文" FontSize="14.5" VerticalAlignment="Center"/>
+                        <Border x:Name="RecZhHant" Grid.Column="2" IsVisible="False"
+                                CornerRadius="10" Padding="8 2"
+                                Background="{DynamicResource SubtleFillColorSecondaryBrush}"
+                                VerticalAlignment="Center">
+                            <TextBlock x:Name="RecTextZhHant"
+                                       Text="{x:Static locWlc:Localization.LanguageRecommendedBadge}"
+                                       FontSize="12" Opacity="0.72"/>
+                        </Border>
+                    </Grid>
+                </Button>
+
+                <Button x:Name="BtnEn"
+                        Classes="lang-opt"
+                        Tag="en"
+                        Click="LanguageButton_OnClick"
+                        PointerEntered="LanguageButton_OnPointerEntered"
+                        PointerExited="LanguageButton_OnPointerExited">
+                    <Grid ColumnDefinitions="Auto, *, Auto">
+                        <Border Classes="lang-pill" Margin="-16 0 13 0" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="1" Text="English" FontSize="14.5" VerticalAlignment="Center"/>
+                        <Border x:Name="RecEn" Grid.Column="2" IsVisible="False"
+                                CornerRadius="10" Padding="8 2"
+                                Background="{DynamicResource SubtleFillColorSecondaryBrush}"
+                                VerticalAlignment="Center">
+                            <TextBlock x:Name="RecTextEn"
+                                       Text="{x:Static locWlc:Localization.LanguageRecommendedBadge}"
+                                       FontSize="12" Opacity="0.72"/>
+                        </Border>
+                    </Grid>
+                </Button>
+            </StackPanel>
+        </controls:OobeStepLayout.FormContent>
+
+        <controls:OobeStepLayout.FooterContent>
+            <Button x:Name="ButtonConfirm"
+                    Classes="accent oobe-primary"
+                    Content="{x:Static locWlc:Localization.CommonNextStep}"
+                    Click="ButtonConfirm_OnClick"/>
+        </controls:OobeStepLayout.FooterContent>
+    </controls:OobeStepLayout>
+</UserControl>

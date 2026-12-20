@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text.Json;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using Avalonia.VisualTree;
@@ -36,6 +37,12 @@ public partial class RefreshingPage : UserControl, IWelcomePage
     {
         InitializeComponent();
     }
+
+    private void ProfileRow_OnPointerEntered(object? sender, PointerEventArgs e) => StepLayout.Caption = Localization.RefreshScopeProfileDescription;
+    private void ComponentsRow_OnPointerEntered(object? sender, PointerEventArgs e) => StepLayout.Caption = Localization.RefreshScopeComponentsDescription;
+    private void AutomationsRow_OnPointerEntered(object? sender, PointerEventArgs e) => StepLayout.Caption = Localization.RefreshScopeAutomationsDescription;
+    private void PluginsRow_OnPointerEntered(object? sender, PointerEventArgs e) => StepLayout.Caption = Localization.RefreshScopePluginsDescription;
+    private void Row_OnPointerExited(object? sender, PointerEventArgs e) => StepLayout.Caption = "";
 
     private async void ButtonSelectedReservedItems_OnClick(object? sender, RoutedEventArgs e)
     {

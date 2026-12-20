@@ -1,0 +1,628 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:ci="http://classisland.tech/schemas/xaml/core"
+             xmlns:icons="clr-namespace:ClassIsland.Core.Icons;assembly=ClassIsland.Core"
+             xmlns:controls="clr-namespace:ClassIsland.Controls"
+             xmlns:faControls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+             xmlns:locWlc="clr-namespace:ClassIsland.Assets.Localization.Windows.Welcome"
+             xmlns:locDt="clr-namespace:ClassIsland.Assets.Localization.Views.DataTransfer"
+             mc:Ignorable="d" d:DesignWidth="920" d:DesignHeight="580"
+             x:Class="ClassIsland.Views.WelcomePages.OobeDataTransferPage">
+    <UserControl.Styles>
+        <Style Selector="Button.transfer-source-card">
+            <Setter Property="Height" Value="64"/>
+            <Setter Property="Padding" Value="14 0"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.12"/>
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.16"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.transfer-source-card:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorSecondaryBrush}"/>
+        </Style>
+        <Style Selector="Button.transfer-source-card:pointerover">
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}"/>
+        </Style>
+
+        <Style Selector="Border#CardProfile.idle-float">
+            <Style.Animations>
+                <Animation Duration="0:0:3.0" IterationCount="INFINITE" Easing="0.45, 0, 0.55, 1">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="TranslateTransform.Y" Value="0"/>
+                    </KeyFrame>
+                    <KeyFrame Cue="50%">
+                        <Setter Property="TranslateTransform.Y" Value="-6"/>
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="TranslateTransform.Y" Value="0"/>
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+
+        <Style Selector="Border#CardSettings.idle-sway">
+            <Style.Animations>
+                <Animation Duration="0:0:3.6" IterationCount="INFINITE" Easing="0.45, 0, 0.55, 1">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="RotateTransform.Angle" Value="-13"/>
+                    </KeyFrame>
+                    <KeyFrame Cue="50%">
+                        <Setter Property="RotateTransform.Angle" Value="-16"/>
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="RotateTransform.Angle" Value="-13"/>
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+
+        <Style Selector="Border#CardOther.idle-sway">
+            <Style.Animations>
+                <Animation Duration="0:0:3.8" IterationCount="INFINITE" Easing="0.45, 0, 0.55, 1">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="RotateTransform.Angle" Value="13"/>
+                    </KeyFrame>
+                    <KeyFrame Cue="50%">
+                        <Setter Property="RotateTransform.Angle" Value="16"/>
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="RotateTransform.Angle" Value="13"/>
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+
+        <Style Selector="Border#ProfileScanBar">
+            <Style.Animations>
+                <Animation Duration="0:0:2.6" IterationCount="INFINITE" Easing="0.45, 0, 0.55, 1">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Opacity" Value="0.55"/>
+                    </KeyFrame>
+                    <KeyFrame Cue="50%">
+                        <Setter Property="Opacity" Value="1.0"/>
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Opacity" Value="0.55"/>
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+
+        <Style Selector="Ellipse#Particle1">
+            <Style.Animations>
+                <Animation Duration="0:0:2.4" IterationCount="INFINITE" Easing="0.22, 1, 0.36, 1">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Opacity" Value="0"/>
+                        <Setter Property="TranslateTransform.Y" Value="-14"/>
+                    </KeyFrame>
+                    <KeyFrame Cue="25%">
+                        <Setter Property="Opacity" Value="0.85"/>
+                    </KeyFrame>
+                    <KeyFrame Cue="85%">
+                        <Setter Property="Opacity" Value="0.85"/>
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Opacity" Value="0"/>
+                        <Setter Property="TranslateTransform.Y" Value="24"/>
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+
+        <Style Selector="Ellipse#Particle2">
+            <Style.Animations>
+                <Animation Delay="0:0:0.8" Duration="0:0:2.4" IterationCount="INFINITE" Easing="0.22, 1, 0.36, 1">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Opacity" Value="0"/>
+                        <Setter Property="TranslateTransform.Y" Value="-16"/>
+                    </KeyFrame>
+                    <KeyFrame Cue="25%">
+                        <Setter Property="Opacity" Value="0.75"/>
+                    </KeyFrame>
+                    <KeyFrame Cue="85%">
+                        <Setter Property="Opacity" Value="0.75"/>
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Opacity" Value="0"/>
+                        <Setter Property="TranslateTransform.Y" Value="22"/>
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+
+        <Style Selector="Ellipse#Particle3">
+            <Style.Animations>
+                <Animation Delay="0:0:1.6" Duration="0:0:2.4" IterationCount="INFINITE" Easing="0.22, 1, 0.36, 1">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Opacity" Value="0"/>
+                        <Setter Property="TranslateTransform.Y" Value="-12"/>
+                    </KeyFrame>
+                    <KeyFrame Cue="25%">
+                        <Setter Property="Opacity" Value="0.7"/>
+                    </KeyFrame>
+                    <KeyFrame Cue="85%">
+                        <Setter Property="Opacity" Value="0.7"/>
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Opacity" Value="0"/>
+                        <Setter Property="TranslateTransform.Y" Value="24"/>
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+
+        <Style Selector="Border#FolderFront">
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.28"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Grid#MigrationStage.ready Border#FolderFront">
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}"/>
+        </Style>
+
+        <Style Selector="Border#SourcePillBadge">
+            <Setter Property="Opacity" Value="0"/>
+            <Setter Property="RenderTransform" Value="scale(0.9)"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.22"/>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.3" Easing="0.16, 1, 0.3, 1"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Grid#MigrationStage.sourced Border#SourcePillBadge">
+            <Setter Property="Opacity" Value="1"/>
+            <Setter Property="RenderTransform" Value="scale(1)"/>
+        </Style>
+
+        <Style Selector="Border#ReadySealBadge">
+            <Setter Property="Opacity" Value="0"/>
+            <Setter Property="RenderTransform" Value="scale(0)"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.22"/>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.36" Easing="0.34, 1.56, 0.64, 1"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Grid#MigrationStage.ready Border#ReadySealBadge">
+            <Setter Property="Opacity" Value="1"/>
+            <Setter Property="RenderTransform" Value="scale(1)"/>
+        </Style>
+    </UserControl.Styles>
+
+    <controls:OobeStepLayout x:Name="StepLayout"
+                             Title="{x:Static locWlc:Localization.DataMigrationLink}"
+                             Description="{x:Static locDt:Localization.ImportTab}">
+        <controls:OobeStepLayout.VisualContent>
+            <Grid x:Name="MigrationStage"
+                  Width="252" Height="234"
+                  HorizontalAlignment="Center"
+                  ClipToBounds="False">
+                <Ellipse x:Name="Particle1"
+                         Width="5" Height="5"
+                         Fill="{DynamicResource AccentFillColorDefaultBrush}"
+                         HorizontalAlignment="Left"
+                         VerticalAlignment="Top"
+                         Margin="42 26 0 0"
+                         Opacity="0"
+                         IsHitTestVisible="False">
+                    <Ellipse.RenderTransform>
+                        <TranslateTransform/>
+                    </Ellipse.RenderTransform>
+                </Ellipse>
+                <Ellipse x:Name="Particle2"
+                         Width="4" Height="4"
+                         Fill="{DynamicResource AccentFillColorDefaultBrush}"
+                         HorizontalAlignment="Right"
+                         VerticalAlignment="Top"
+                         Margin="0 22 44 0"
+                         Opacity="0"
+                         IsHitTestVisible="False">
+                    <Ellipse.RenderTransform>
+                        <TranslateTransform/>
+                    </Ellipse.RenderTransform>
+                </Ellipse>
+                <Ellipse x:Name="Particle3"
+                         Width="4.5" Height="4.5"
+                         Fill="{DynamicResource AccentFillColorDefaultBrush}"
+                         HorizontalAlignment="Center"
+                         VerticalAlignment="Top"
+                         Margin="0 10 0 0"
+                         Opacity="0"
+                         IsHitTestVisible="False">
+                    <Ellipse.RenderTransform>
+                        <TranslateTransform/>
+                    </Ellipse.RenderTransform>
+                </Ellipse>
+
+                <Border Width="62" Height="22"
+                        CornerRadius="8 8 0 0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Bottom"
+                        Margin="32 0 0 110"
+                        Background="{DynamicResource SolidBackgroundFillColorBaseBrush}"
+                        BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                        BorderThickness="1 1 1 0"/>
+
+                <Border Width="188" Height="112"
+                        CornerRadius="10"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Bottom"
+                        Margin="0 0 0 8"
+                        Background="{DynamicResource SolidBackgroundFillColorBaseBrush}"
+                        BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        BoxShadow="0 12 28 0 #24000000"/>
+
+                <Border x:Name="CardSettings"
+                        Classes="idle-sway"
+                        Width="82" Height="106"
+                        CornerRadius="8"
+                        Padding="10 10"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top"
+                        Margin="0 36 0 0"
+                        RenderTransformOrigin="50%,100%"
+                        Background="{DynamicResource SolidBackgroundFillColorTertiaryBrush}"
+                        BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        BoxShadow="0 6 16 0 #24000000">
+                    <Border.RenderTransform>
+                        <TransformGroup>
+                            <RotateTransform Angle="-13"/>
+                            <TranslateTransform X="-46" Y="4"/>
+                        </TransformGroup>
+                    </Border.RenderTransform>
+                    <StackPanel Spacing="8">
+                        <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.SettingsRegular}"
+                                       FontSize="16"
+                                       Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                                       Opacity="0.88"
+                                       HorizontalAlignment="Left"/>
+                        <Border Height="5" Width="46" CornerRadius="2.5" HorizontalAlignment="Left"
+                                Background="{DynamicResource TextFillColorSecondaryBrush}" Opacity="0.34"/>
+                        <Border Height="5" Width="34" CornerRadius="2.5" HorizontalAlignment="Left"
+                                Background="{DynamicResource TextFillColorSecondaryBrush}" Opacity="0.24"/>
+                    </StackPanel>
+                </Border>
+
+                <Border x:Name="CardOther"
+                        Classes="idle-sway"
+                        Width="82" Height="106"
+                        CornerRadius="8"
+                        Padding="10 10"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top"
+                        Margin="0 36 0 0"
+                        RenderTransformOrigin="50%,100%"
+                        Background="{DynamicResource SolidBackgroundFillColorTertiaryBrush}"
+                        BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        BoxShadow="0 6 16 0 #24000000">
+                    <Border.RenderTransform>
+                        <TransformGroup>
+                            <RotateTransform Angle="13"/>
+                            <TranslateTransform X="46" Y="4"/>
+                        </TransformGroup>
+                    </Border.RenderTransform>
+                    <StackPanel Spacing="8">
+                        <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.AppsRegular}"
+                                       FontSize="16"
+                                       Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                                       Opacity="0.88"
+                                       HorizontalAlignment="Left"/>
+                        <Border Height="5" Width="44" CornerRadius="2.5" HorizontalAlignment="Left"
+                                Background="{DynamicResource TextFillColorSecondaryBrush}" Opacity="0.34"/>
+                        <Border Height="5" Width="30" CornerRadius="2.5" HorizontalAlignment="Left"
+                                Background="{DynamicResource TextFillColorSecondaryBrush}" Opacity="0.24"/>
+                    </StackPanel>
+                </Border>
+
+                <Border x:Name="CardProfile"
+                        Classes="idle-float"
+                        Width="104" Height="124"
+                        CornerRadius="9"
+                        ClipToBounds="True"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top"
+                        Margin="0 22 0 0"
+                        Background="{DynamicResource SolidBackgroundFillColorTertiaryBrush}"
+                        BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        BoxShadow="0 10 24 0 #2A000000">
+                    <Border.RenderTransform>
+                        <TranslateTransform X="0" Y="0"/>
+                    </Border.RenderTransform>
+                    <Grid RowDefinitions="24, *">
+                        <Border Grid.Row="0" Background="{DynamicResource AccentFillColorDefaultBrush}" Padding="9 0">
+                            <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                                <Border Width="14" Height="5" CornerRadius="2.5"
+                                        Background="{DynamicResource TextOnAccentFillColorPrimaryBrush}" Opacity="0.9"/>
+                                <Border Width="28" Height="5" CornerRadius="2.5"
+                                        Background="{DynamicResource TextOnAccentFillColorPrimaryBrush}" Opacity="0.55"/>
+                            </StackPanel>
+                        </Border>
+                        <StackPanel Grid.Row="1" Margin="10 10" Spacing="7">
+                            <Grid ColumnDefinitions="18, *" ColumnSpacing="6">
+                                <Border x:Name="ProfileScanBar" Grid.Column="0" Height="6" CornerRadius="3"
+                                        Background="{DynamicResource AccentFillColorDefaultBrush}"/>
+                                <Border Grid.Column="1" Height="6" CornerRadius="3"
+                                        Background="{DynamicResource TextFillColorSecondaryBrush}" Opacity="0.38"/>
+                            </Grid>
+                            <Grid ColumnDefinitions="18, *" ColumnSpacing="6">
+                                <Border Grid.Column="0" Height="6" CornerRadius="3"
+                                        Background="{DynamicResource TextFillColorSecondaryBrush}" Opacity="0.28"/>
+                                <Border Grid.Column="1" Height="6" CornerRadius="3"
+                                        Background="{DynamicResource TextFillColorSecondaryBrush}" Opacity="0.30"/>
+                            </Grid>
+                            <Grid ColumnDefinitions="18, *" ColumnSpacing="6">
+                                <Border Grid.Column="0" Height="6" CornerRadius="3"
+                                        Background="{DynamicResource TextFillColorSecondaryBrush}" Opacity="0.24"/>
+                                <Border Grid.Column="1" Height="6" CornerRadius="3" Width="38" HorizontalAlignment="Left"
+                                        Background="{DynamicResource TextFillColorSecondaryBrush}" Opacity="0.24"/>
+                            </Grid>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border x:Name="FolderFront"
+                        Width="196" Height="92"
+                        CornerRadius="11"
+                        Padding="16 14"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Bottom"
+                        Margin="0 0 0 8"
+                        Background="{DynamicResource SolidBackgroundFillColorTertiaryBrush}"
+                        BorderThickness="1.5"
+                        BoxShadow="0 -4 14 0 #18000000, 0 12 28 0 #26000000">
+                    <Grid RowDefinitions="Auto, *, Auto">
+                        <Border Grid.Row="0"
+                                Width="38" Height="3.5"
+                                CornerRadius="2"
+                                HorizontalAlignment="Center"
+                                Background="{DynamicResource TextFillColorSecondaryBrush}"
+                                Opacity="0.32"/>
+
+                        <StackPanel Grid.Row="2"
+                                    Orientation="Horizontal"
+                                    Spacing="8"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Bottom">
+                            <Image Source="/Assets/AppLogo.png" Width="22" Height="22" VerticalAlignment="Center"/>
+                            <TextBlock Text="ClassFabric"
+                                       FontSize="13.5"
+                                       FontWeight="SemiBold"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border x:Name="SourcePillBadge"
+                        CornerRadius="12"
+                        Padding="9 4"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Top"
+                        Margin="0 10 8 0"
+                        Background="{DynamicResource SolidBackgroundFillColorTertiaryBrush}"
+                        BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        BoxShadow="0 4 12 0 #20000000">
+                    <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                        <Image x:Name="StageSourceLogo"
+                               Source="/Assets/AppLogo.png"
+                               Width="13" Height="13"
+                               IsVisible="False"
+                               VerticalAlignment="Center"/>
+                        <ci:FluentIcon x:Name="StageSourceIcon"
+                                       Glyph="{x:Static icons:FluentIcons.AppsRegular}"
+                                       FontSize="12"
+                                       Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                                       IsVisible="False"
+                                       VerticalAlignment="Center"/>
+                        <TextBlock x:Name="StageSourceTag"
+                                   Text="*.cidata"
+                                   FontSize="11"
+                                   FontWeight="Medium"
+                                   Opacity="0.86"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <Border x:Name="ReadySealBadge"
+                        Width="36" Height="36"
+                        CornerRadius="18"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Bottom"
+                        Margin="0 0 18 -4"
+                        Background="{DynamicResource AccentFillColorDefaultBrush}"
+                        BoxShadow="0 6 16 0 #2E000000">
+                    <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.CheckmarkRegular}"
+                                   FontSize="17"
+                                   Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                </Border>
+            </Grid>
+        </controls:OobeStepLayout.VisualContent>
+
+        <controls:OobeStepLayout.FormContent>
+            <Panel>
+                <StackPanel x:Name="SourceSelectPanel" Spacing="10">
+                    <Button Classes="transfer-source-card"
+                            Tag="cf2"
+                            Click="SourceCard_OnClick"
+                            PointerEntered="SourceCard_OnPointerEntered"
+                            PointerExited="SourceCard_OnPointerExited">
+                        <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="14">
+                            <Border Grid.Column="0" Width="38" Height="38" CornerRadius="8"
+                                    Background="{DynamicResource SubtleFillColorSecondaryBrush}">
+                                <Image Source="/Assets/AppLogo.png" Width="24" Height="24"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                <TextBlock Text="ClassFabric 2.x" FontSize="14.5" FontWeight="SemiBold"/>
+                                <TextBlock Text="*.cidata" FontSize="12" Opacity="0.62"/>
+                            </StackPanel>
+                            <ci:FluentIcon Grid.Column="2"
+                                           Glyph="{x:Static icons:FluentIcons.ChevronRightRegular}"
+                                           FontSize="14" Opacity="0.52" VerticalAlignment="Center"/>
+                        </Grid>
+                    </Button>
+
+                    <Button Classes="transfer-source-card"
+                            Tag="ci1"
+                            Click="SourceCard_OnClick"
+                            PointerEntered="SourceCard_OnPointerEntered"
+                            PointerExited="SourceCard_OnPointerExited">
+                        <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="14">
+                            <Border Grid.Column="0" Width="38" Height="38" CornerRadius="8"
+                                    Background="{DynamicResource SubtleFillColorSecondaryBrush}">
+                                <Image Source="/Assets/AppLogo.png" Width="24" Height="24"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                <TextBlock Text="ClassIsland 1.7.0.x" FontSize="14.5" FontWeight="SemiBold"/>
+                                <TextBlock Text="ClassIsland.exe" FontSize="12" Opacity="0.62"/>
+                            </StackPanel>
+                            <ci:FluentIcon Grid.Column="2"
+                                           Glyph="{x:Static icons:FluentIcons.ChevronRightRegular}"
+                                           FontSize="14" Opacity="0.52" VerticalAlignment="Center"/>
+                        </Grid>
+                    </Button>
+
+                    <Button Classes="transfer-source-card"
+                            Tag="cw1"
+                            Click="SourceCard_OnClick"
+                            PointerEntered="SourceCard_OnPointerEntered"
+                            PointerExited="SourceCard_OnPointerExited">
+                        <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="14">
+                            <Border Grid.Column="0" Width="38" Height="38" CornerRadius="8"
+                                    Background="{DynamicResource SubtleFillColorSecondaryBrush}">
+                                <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.AppsRegular}"
+                                               FontSize="20"
+                                               Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                <TextBlock Text="Class Widgets 1.2" FontSize="14.5" FontWeight="SemiBold"/>
+                                <TextBlock Text="config/" FontSize="12" Opacity="0.62"/>
+                            </StackPanel>
+                            <ci:FluentIcon Grid.Column="2"
+                                           Glyph="{x:Static icons:FluentIcons.ChevronRightRegular}"
+                                           FontSize="14" Opacity="0.52" VerticalAlignment="Center"/>
+                        </Grid>
+                    </Button>
+                </StackPanel>
+
+                <StackPanel x:Name="ConfigureImportPanel" IsVisible="False" Spacing="16">
+                    <StackPanel Spacing="6">
+                        <Grid ColumnDefinitions="*, Auto" MinHeight="38">
+                            <TextBlock Grid.Column="0"
+                                       Text="{x:Static locDt:Localization.ProfileDataHeader}"
+                                       FontSize="14" VerticalAlignment="Center"/>
+                            <ToggleSwitch x:Name="ToggleProfile"
+                                          Grid.Column="1"
+                                          IsChecked="True"
+                                          IsCheckedChanged="ImportToggle_OnIsCheckedChanged"
+                                          VerticalAlignment="Center"/>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*, Auto" MinHeight="38">
+                            <TextBlock Grid.Column="0"
+                                       Text="{x:Static locDt:Localization.SettingsDataHeader}"
+                                       FontSize="14" VerticalAlignment="Center"/>
+                            <ToggleSwitch x:Name="ToggleSettings"
+                                          Grid.Column="1"
+                                          IsChecked="True"
+                                          IsCheckedChanged="ImportToggle_OnIsCheckedChanged"
+                                          VerticalAlignment="Center"/>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*, Auto" MinHeight="38">
+                            <TextBlock Grid.Column="0"
+                                       Text="{x:Static locDt:Localization.OtherConfigHeader}"
+                                       FontSize="14" VerticalAlignment="Center"/>
+                            <ToggleSwitch x:Name="ToggleOtherConfig"
+                                          Grid.Column="1"
+                                          IsChecked="True"
+                                          IsCheckedChanged="ImportToggle_OnIsCheckedChanged"
+                                          VerticalAlignment="Center"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <Border CornerRadius="6"
+                            Padding="12 9"
+                            Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1">
+                        <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="10">
+                            <ci:FluentIcon Grid.Column="0"
+                                           Glyph="{x:Static icons:FluentIcons.FolderOpenRegular}"
+                                           FontSize="17"
+                                           Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                                           VerticalAlignment="Center"/>
+                            <TextBlock x:Name="SelectedPathText"
+                                       Grid.Column="1"
+                                       Text="{x:Static locDt:Localization.BrowseHeader}"
+                                       FontSize="13"
+                                       Opacity="0.68"
+                                       TextTrimming="CharacterEllipsis"
+                                       VerticalAlignment="Center"/>
+                            <Button x:Name="BrowseSourceButton"
+                                    Grid.Column="2"
+                                    Height="30"
+                                    Padding="12 0"
+                                    Content="{x:Static locWlc:Localization.JoinManagementBrowseButton}"
+                                    Click="ButtonBrowseSource_OnClick"/>
+                        </Grid>
+                    </Border>
+
+                    <faControls:FAInfoBar x:Name="ErrorInfoBar"
+                                          Severity="Error"
+                                          IsClosable="False"
+                                          IsOpen="False"/>
+
+                    <ProgressBar x:Name="ImportProgressBar"
+                                 IsIndeterminate="True"
+                                 IsVisible="False"/>
+                </StackPanel>
+            </Panel>
+        </controls:OobeStepLayout.FormContent>
+
+        <controls:OobeStepLayout.FooterLeftContent>
+            <Button x:Name="ChangeSourceButton"
+                    Theme="{StaticResource TransparentButton}"
+                    Padding="10 6"
+                    IsVisible="False"
+                    Click="ButtonChangeSource_OnClick">
+                <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                    <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.ArrowLeftRegular}" FontSize="13" VerticalAlignment="Center"/>
+                    <TextBlock Text="{x:Static locWlc:Localization.CommonPreviousStep}" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+        </controls:OobeStepLayout.FooterLeftContent>
+
+        <controls:OobeStepLayout.FooterContent>
+            <Button x:Name="StartImportButton"
+                    Classes="accent oobe-primary"
+                    IsVisible="False"
+                    IsEnabled="False"
+                    Content="{x:Static locDt:Localization.ImportTab}"
+                    Click="ButtonStartImport_OnClick"/>
+        </controls:OobeStepLayout.FooterContent>
+    </controls:OobeStepLayout>
+</UserControl>

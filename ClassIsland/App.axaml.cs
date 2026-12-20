@@ -603,17 +603,7 @@ public partial class App : AppBase, IAppHost
         DiagnosticService.BeginStartup();
         ConsoleService.InitializeConsole();
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
-        var uiCulture = LanguageService.ResolveCulture(LanguageService.ReadLanguageCodeFromSettingsFile());
-        Thread.CurrentThread.CurrentUICulture = uiCulture;
-        // CurrentUICulture 底层是 AsyncLocal，仅随 Init 的 ExecutionContext 流转；Dispatcher/输入
-        // 事件回调使用独立的 ExecutionContext，会回退系统语言。必须同时设置进程级默认，
-        // 用户交互路径（打开设置窗口、托盘菜单等）才能使用所选语言。
-        CultureInfo.DefaultThreadCurrentUICulture = uiCulture;
-        Thread.CurrentThread.CurrentCulture = uiCulture;
-        CultureInfo.DefaultThreadCurrentCulture = uiCulture;
-        // ToggleSwitch 的全局开/关文案在 Core 样式中通过 DynamicResource 引用，此处按当前界面语言写入。
-        Resources["ToggleSwitchOnContent"] = Assets.Localization.Main.Localization.ToggleSwitchOn;
-        Resources["ToggleSwitchOffContent"] = Assets.Localization.Main.Localization.ToggleSwitchOff;
+        LanguageService.ApplyCulture(LanguageService.ReadLanguageCodeFromSettingsFile());
     }
 
     private async Task<bool> RunStartupGateChecksAsync(ITransactionTracer transaction, ISpan spanPreInit, string startupCountFilePath)
@@ -1010,7 +1000,14 @@ public partial class App : AppBase, IAppHost
                 else
                 {
                     Settings.IsWelcomeWindowShowed = true;
-                    Restart();
+                    if (!string.IsNullOrWhiteSpace(w.ViewModel.PostFinishUri))
+                    {
+                        Restart(["--uri", w.ViewModel.PostFinishUri]);
+                    }
+                    else
+                    {
+                        Restart();
+                    }
                 }
                 return (true, spanLaunching);
             }

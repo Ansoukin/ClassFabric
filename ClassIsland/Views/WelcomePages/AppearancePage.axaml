@@ -3,79 +3,278 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:ci="http://classisland.tech/schemas/xaml/core"
-             xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
-             xmlns:views="clr-namespace:ClassIsland.Views"
+             xmlns:icons="clr-namespace:ClassIsland.Core.Icons;assembly=ClassIsland.Core"
+             xmlns:controls="clr-namespace:ClassIsland.Controls"
              xmlns:welcomePages="clr-namespace:ClassIsland.Views.WelcomePages"
+             xmlns:views="clr-namespace:ClassIsland.Views"
              xmlns:locWlc="clr-namespace:ClassIsland.Assets.Localization.Windows.Welcome"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             mc:Ignorable="d" d:DesignWidth="920" d:DesignHeight="580"
              x:Class="ClassIsland.Views.WelcomePages.AppearancePage">
-    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
-                Classes="settings-container animated-intro"
-                DataContext="{Binding RelativeSource={RelativeSource AncestorType=welcomePages:AppearancePage}}"
-                MaxWidth="600">
-        <TextBlock Text="{x:Static locWlc:Localization.AppearancePageTitle}" HorizontalAlignment="Center"
-                   Margin="0 0 0 4"
-                   Theme="{StaticResource SubtitleTextBlockStyle}"/>
-        <TextBlock Text="{x:Static locWlc:Localization.AppearancePageDescription}" HorizontalAlignment="Center"
-                   Margin="0 0 0 8"/>
-        
-        <controls:FASettingsExpander IconSource="{ci:FluentIconSource &#xF4D1;}"
-                                    Header="{x:Static locWlc:Localization.UiScaleHeader}"
-                                    Description="{x:Static locWlc:Localization.UiScaleDescription}">
-            <controls:FASettingsExpander.Footer>
-                <Slider Width="180" Minimum="0.75" Maximum="2.5"
-                        VerticalAlignment="Center"
-                        Classes="auto-tooltip"
-                        ci:SliderDragTooltipAssist.StringFormat="F2"
-                        Value="{Binding ViewModel.SettingsService.Settings.Scale}"
-                        TickFrequency="0.05"
-                        TickPlacement="None"
-                        IsSnapToTickEnabled="True"/>
-            </controls:FASettingsExpander.Footer>
-        </controls:FASettingsExpander>
-        <!-- 背景不透明度 -->
-        <controls:FASettingsExpander IconSource="{ci:FluentIconSource &#xF37D;}"
-                                    Header="{x:Static locWlc:Localization.BackgroundOpacityHeader}"
-                                    Description="{x:Static locWlc:Localization.BackgroundOpacityDescription}">
-            <controls:FASettingsExpander.Footer>
-                <Slider Width="180" Minimum="0" Maximum="1"
-                        Classes="auto-tooltip"
-                        ci:SliderDragTooltipAssist.StringFormat="F2"
-                        Value="{Binding ViewModel.SettingsService.Settings.Opacity}"
-                        TickFrequency="0.05"
-                        IsSnapToTickEnabled="True"/>
-            </controls:FASettingsExpander.Footer>
-        </controls:FASettingsExpander>
-            
-        <!-- 圆角半径 -->
-        <controls:FASettingsExpander IconSource="{ci:FluentIconSource &#xF031;}"
-                                    Header="{x:Static locWlc:Localization.CornerRadiusHeader}"
-                                    Description="{x:Static locWlc:Localization.CornerRadiusDescription}">
-            <controls:FASettingsExpander.Footer>
-                <Slider Grid.Row="0" Width="180" Minimum="0" Maximum="20"
-                        Value="{Binding ViewModel.SettingsService.Settings.RadiusX}"
-                        TickFrequency="0.5"
-                        ci:SliderDragTooltipAssist.StringFormat="F1"
-                        Classes="auto-tooltip"
-                        IsSnapToTickEnabled="True"
-                        VerticalAlignment="Center"/>
-            </controls:FASettingsExpander.Footer>
-        </controls:FASettingsExpander>
-        
-        <StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Center">
-            <Button Command="{x:Static views:WelcomeWindow.WelcomeNavigateBackCommand}"
-                    ToolTip.Tip="{x:Static locWlc:Localization.CommonPreviousStep}"
-                    Content="{ci:FluentIcon &#xE108;, FontSize=18}"
-                    Width="48" Height="48"
-                    CornerRadius="24"
-                    Margin="0 8 0 0"/>
+    <UserControl.Styles>
+        <Style Selector="Border#OpacityStripeBand">
+            <Setter Property="Opacity" Value="0.28"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.25"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Border#OpacityStripeBand.highlight">
+            <Setter Property="Opacity" Value="0.88"/>
+        </Style>
+
+        <Style Selector="Border#RadiusHighlightArc">
+            <Setter Property="Opacity" Value="0"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.18"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Border#RadiusHighlightArc.visible">
+            <Setter Property="Opacity" Value="1"/>
+        </Style>
+
+        <Style Selector="StackPanel#ScreenAnnotation">
+            <Setter Property="Opacity" Value="0"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.2"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="StackPanel#ScreenAnnotation.visible">
+            <Setter Property="Opacity" Value="1"/>
+        </Style>
+    </UserControl.Styles>
+
+    <controls:OobeStepLayout x:Name="StepLayout"
+                             DataContext="{Binding RelativeSource={RelativeSource AncestorType=welcomePages:AppearancePage}}"
+                             Title="{x:Static locWlc:Localization.AppearancePageTitle}"
+                             Description="{x:Static locWlc:Localization.AppearancePageDescription}">
+        <controls:OobeStepLayout.VisualContent>
+            <StackPanel HorizontalAlignment="Center" Spacing="0">
+                <Border Width="308" Height="190"
+                        Padding="7"
+                        CornerRadius="10"
+                        Background="#22252A"
+                        BoxShadow="0 12 28 0 #2C000000">
+                    <Border CornerRadius="4" ClipToBounds="True">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                                <GradientStop Color="#162947" Offset="0"/>
+                                <GradientStop Color="#1E4A7A" Offset="0.58"/>
+                                <GradientStop Color="#115E8F" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Grid>
+                            <Ellipse Width="170" Height="170"
+                                     HorizontalAlignment="Right" VerticalAlignment="Top"
+                                     Margin="0 -66 -46 0"
+                                     Fill="#3A60A5FA"
+                                     IsHitTestVisible="False"/>
+                            <Border Width="160" Height="96"
+                                    CornerRadius="32"
+                                    HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                                    Margin="-34 0 0 -36"
+                                    Background="#2C38BDF8"
+                                    IsHitTestVisible="False">
+                                <Border.RenderTransform>
+                                    <RotateTransform Angle="-14"/>
+                                </Border.RenderTransform>
+                            </Border>
+                            <Border Width="64" Height="64"
+                                    CornerRadius="16"
+                                    HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                    Margin="0 0 34 22"
+                                    Background="#3C60A5FA"
+                                    IsHitTestVisible="False">
+                                <Border.RenderTransform>
+                                    <RotateTransform Angle="18"/>
+                                </Border.RenderTransform>
+                            </Border>
+
+                            <Border x:Name="OpacityStripeBand"
+                                    Height="68"
+                                    VerticalAlignment="Top"
+                                    Margin="46 0 46 0"
+                                    IsHitTestVisible="False">
+                                <Border.Background>
+                                    <DrawingBrush TileMode="Tile" SourceRect="0,0,14,14" DestinationRect="0,0,14,14">
+                                        <DrawingBrush.Drawing>
+                                            <GeometryDrawing Geometry="M0,14 L14,0 M-3.5,3.5 L3.5,-3.5 M10.5,17.5 L17.5,10.5">
+                                                <GeometryDrawing.Pen>
+                                                    <Pen Brush="#7A93C5FD" Thickness="4"/>
+                                                </GeometryDrawing.Pen>
+                                            </GeometryDrawing>
+                                        </DrawingBrush.Drawing>
+                                    </DrawingBrush>
+                                </Border.Background>
+                            </Border>
+
+                            <Grid x:Name="PreviewIslandContainer"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Top"
+                                  Margin="0 16 0 0"
+                                  RenderTransformOrigin="50%,0%">
+                                <Border x:Name="PreviewIslandBackdrop"
+                                        CornerRadius="8"
+                                        Background="{DynamicResource SolidBackgroundFillColorTertiaryBrush}"
+                                        BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                                        BorderThickness="1"
+                                        Opacity="0.5"
+                                        BoxShadow="0 6 18 0 #28000000"/>
+
+                                <StackPanel Orientation="Horizontal"
+                                            Height="32"
+                                            Margin="12 0"
+                                            Spacing="8"
+                                            VerticalAlignment="Center">
+                                    <Image Source="/Assets/AppLogo.png" Width="16" Height="16" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="PreviewClockText"
+                                               Text="08:15"
+                                               FontSize="12"
+                                               FontWeight="SemiBold"
+                                               VerticalAlignment="Center"/>
+                                    <Border Width="1" Height="12"
+                                            Background="{DynamicResource ControlStrokeColorDefaultBrush}"
+                                            Opacity="0.7"
+                                            VerticalAlignment="Center"/>
+                                    <TextBlock Text="ClassFabric"
+                                               FontSize="12"
+                                               FontWeight="SemiBold"
+                                               VerticalAlignment="Center"/>
+                                    <Border Width="18" Height="4.5"
+                                            CornerRadius="2.5"
+                                            Background="{DynamicResource AccentFillColorDefaultBrush}"
+                                            VerticalAlignment="Center"/>
+                                </StackPanel>
+
+                                <Border x:Name="RadiusHighlightArc"
+                                        Width="18" Height="18"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Top"
+                                        Margin="-1 -1 0 0"
+                                        BorderBrush="{DynamicResource AccentFillColorDefaultBrush}"
+                                        BorderThickness="2 2 0 0"
+                                        CornerRadius="8 0 0 0"
+                                        IsHitTestVisible="False"/>
+                            </Grid>
+
+                            <StackPanel x:Name="ScreenAnnotation"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Top"
+                                        Margin="0 60 0 0"
+                                        Spacing="4"
+                                        IsHitTestVisible="False">
+                                <Border x:Name="ScaleRulerBar"
+                                        Width="150" Height="8"
+                                        BorderBrush="#CCFFFFFF"
+                                        BorderThickness="1 0 1 0"
+                                        IsVisible="False">
+                                    <Border Height="1" Background="#CCFFFFFF" VerticalAlignment="Center"/>
+                                </Border>
+                                <Border CornerRadius="10"
+                                        Padding="10 2"
+                                        HorizontalAlignment="Center"
+                                        Background="{DynamicResource SolidBackgroundFillColorTertiaryBrush}"
+                                        BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                                        BorderThickness="1">
+                                    <TextBlock x:Name="AnnotationLabel"
+                                               FontSize="11.5"
+                                               FontWeight="SemiBold"/>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Border>
+                <Border Width="36" Height="14" Background="#1D2025" HorizontalAlignment="Center"/>
+                <Border Width="112" Height="5" CornerRadius="3" Background="#262A30" HorizontalAlignment="Center"/>
+            </StackPanel>
+        </controls:OobeStepLayout.VisualContent>
+
+        <controls:OobeStepLayout.FormContent>
+            <StackPanel Spacing="18">
+                <StackPanel Spacing="2"
+                            PointerEntered="ScaleBlock_OnPointerEntered"
+                            PointerExited="SliderBlock_OnPointerExited">
+                    <Grid ColumnDefinitions="*, Auto">
+                        <TextBlock Grid.Column="0"
+                                   Text="{x:Static locWlc:Localization.UiScaleHeader}"
+                                   FontSize="14.5"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock x:Name="ScaleValueText"
+                                   Grid.Column="1"
+                                   FontSize="13.5"
+                                   Opacity="0.68"
+                                   VerticalAlignment="Center"/>
+                    </Grid>
+                    <Slider Minimum="0.75" Maximum="2.5"
+                            Classes="auto-tooltip"
+                            ci:SliderDragTooltipAssist.StringFormat="F2"
+                            Value="{Binding ViewModel.SettingsService.Settings.Scale}"
+                            TickFrequency="0.05"
+                            TickPlacement="None"
+                            IsSnapToTickEnabled="True"/>
+                </StackPanel>
+
+                <StackPanel Spacing="2"
+                            PointerEntered="OpacityBlock_OnPointerEntered"
+                            PointerExited="SliderBlock_OnPointerExited">
+                    <Grid ColumnDefinitions="*, Auto">
+                        <TextBlock Grid.Column="0"
+                                   Text="{x:Static locWlc:Localization.BackgroundOpacityHeader}"
+                                   FontSize="14.5"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock x:Name="OpacityValueText"
+                                   Grid.Column="1"
+                                   FontSize="13.5"
+                                   Opacity="0.68"
+                                   VerticalAlignment="Center"/>
+                    </Grid>
+                    <Slider Minimum="0" Maximum="1"
+                            Classes="auto-tooltip"
+                            ci:SliderDragTooltipAssist.StringFormat="F2"
+                            Value="{Binding ViewModel.SettingsService.Settings.Opacity}"
+                            TickFrequency="0.05"
+                            IsSnapToTickEnabled="True"/>
+                </StackPanel>
+
+                <StackPanel Spacing="2"
+                            PointerEntered="RadiusBlock_OnPointerEntered"
+                            PointerExited="SliderBlock_OnPointerExited">
+                    <Grid ColumnDefinitions="*, Auto">
+                        <TextBlock Grid.Column="0"
+                                   Text="{x:Static locWlc:Localization.CornerRadiusHeader}"
+                                   FontSize="14.5"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock x:Name="RadiusValueText"
+                                   Grid.Column="1"
+                                   FontSize="13.5"
+                                   Opacity="0.68"
+                                   VerticalAlignment="Center"/>
+                    </Grid>
+                    <Slider Minimum="0" Maximum="20"
+                            Value="{Binding ViewModel.SettingsService.Settings.RadiusX}"
+                            TickFrequency="0.5"
+                            ci:SliderDragTooltipAssist.StringFormat="F1"
+                            Classes="auto-tooltip"
+                            IsSnapToTickEnabled="True"/>
+                </StackPanel>
+            </StackPanel>
+        </controls:OobeStepLayout.FormContent>
+
+        <controls:OobeStepLayout.FooterLeftContent>
+            <Button Theme="{StaticResource TransparentButton}"
+                    Padding="10 6"
+                    Content="{x:Static locWlc:Localization.AppearanceResetButton}"
+                    Click="ButtonReset_OnClick"/>
+        </controls:OobeStepLayout.FooterLeftContent>
+
+        <controls:OobeStepLayout.FooterContent>
             <Button Command="{x:Static views:WelcomeWindow.WelcomeNavigateForwardCommand}"
-                    ToolTip.Tip="{x:Static locWlc:Localization.CommonNextStep}"
-                    Content="{ci:FluentIcon &#xE130;, FontSize=18}"
-                    Width="48" Height="48"
-                    CornerRadius="24"
-                    Classes="accent" 
-                    Margin="0 8 0 0"/>
-        </StackPanel>
-    </StackPanel>
+                    Classes="accent oobe-primary"
+                    Content="{x:Static locWlc:Localization.CommonNextStep}"/>
+        </controls:OobeStepLayout.FooterContent>
+    </controls:OobeStepLayout>
 </UserControl>

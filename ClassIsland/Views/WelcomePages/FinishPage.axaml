@@ -2,94 +2,249 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:welcomePages="clr-namespace:ClassIsland.Views.WelcomePages"
-             xmlns:views="clr-namespace:ClassIsland.Views"
              xmlns:ci="http://classisland.tech/schemas/xaml/core"
+             xmlns:icons="clr-namespace:ClassIsland.Core.Icons;assembly=ClassIsland.Core"
+             xmlns:views="clr-namespace:ClassIsland.Views"
              xmlns:locWlc="clr-namespace:ClassIsland.Assets.Localization.Windows.Welcome"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             mc:Ignorable="d" d:DesignWidth="920" d:DesignHeight="580"
              x:Class="ClassIsland.Views.WelcomePages.FinishPage">
-    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
-                Classes="settings-container animated-intro"
-                DataContext="{Binding RelativeSource={RelativeSource AncestorType=welcomePages:FinishPage}}"
-                MaxWidth="600">
-        <Carousel Width="600" x:Name="Carousel"
-                  VerticalAlignment="Stretch"
-                  ClipToBounds="False"
-                  Margin="0 0 0 8">
-            <Carousel.PageTransition>
-                <CompositePageTransition>
-                    <PageSlide Duration="0:0:0.3" Orientation="Horizontal"
-                               SlideOutEasing="0.76, 0, 0.24, 1"
-                               SlideInEasing="0.76, 0, 0.24, 1"/>
-                    <CrossFade Duration="0:0:0.3"/>
-                </CompositePageTransition>
-            </Carousel.PageTransition>
-            <Carousel.Items>
-                <Border VerticalAlignment="Center">
-                    <StackPanel Classes="settings-container animated-intro" MaxWidth="600">
-                        <Image Source="/Assets/Demo_MainMenu.png" Margin="0 0 0 4"/>
-                        <TextBlock Text="{x:Static locWlc:Localization.FinishSlide1Text}" 
-                                   HorizontalAlignment="Center"
-                        />
-                    </StackPanel>
+    <UserControl.Styles>
+        <Style Selector="Border.reprise-block">
+            <Setter Property="Width" Value="14"/>
+            <Setter Property="Height" Value="14"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Background" Value="{DynamicResource ControlStrongFillColorDefaultBrush}"/>
+            <Setter Property="Opacity" Value="0"/>
+            <Setter Property="RenderTransform">
+                <Setter.Value>
+                    <TransformGroup>
+                        <ScaleTransform ScaleX="0" ScaleY="0"/>
+                        <TranslateTransform X="0"/>
+                    </TransformGroup>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style Selector="Border.reprise-block.accent-seed">
+            <Setter Property="Background" Value="{DynamicResource AccentFillColorDefaultBrush}"/>
+        </Style>
+
+        <Style Selector="Button.finish-quick-tile">
+            <Setter Property="Width" Value="176"/>
+            <Setter Property="Height" Value="84"/>
+            <Setter Property="Padding" Value="16 14"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.12"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.finish-quick-tile:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorSecondaryBrush}"/>
+        </Style>
+
+        <Style Selector="Button#FinishButton ci|FluentIcon.cta-arrow">
+            <Setter Property="RenderTransform" Value="translateX(0px)"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.2" Easing="0.16, 1, 0.3, 1"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button#FinishButton:pointerover ci|FluentIcon.cta-arrow">
+            <Setter Property="RenderTransform" Value="translateX(4px)"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Grid>
+        <Button Command="{x:Static views:WelcomeWindow.WelcomeNavigateBackCommand}"
+                ToolTip.Tip="{x:Static locWlc:Localization.CommonPreviousStep}"
+                Theme="{StaticResource TransparentButton}"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Margin="14 10 0 0"
+                Width="34" Height="34"
+                CornerRadius="6"
+                Padding="0">
+            <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.ArrowLeftRegular}" FontSize="15"/>
+        </Button>
+
+        <StackPanel HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Margin="0 16 0 0"
+                    Spacing="0">
+            <Grid Width="240" Height="68" HorizontalAlignment="Center" ClipToBounds="False">
+                <StackPanel x:Name="RepriseBlocks"
+                            Orientation="Horizontal"
+                            Spacing="4"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+                    <Border Classes="reprise-block"/>
+                    <Border Classes="reprise-block"/>
+                    <Border Classes="reprise-block"/>
+                    <Border Classes="reprise-block"/>
+                    <Border Classes="reprise-block"/>
+                    <Border Classes="reprise-block accent-seed"/>
+                    <Border Classes="reprise-block"/>
+                    <Border Classes="reprise-block"/>
+                    <Border Classes="reprise-block"/>
+                    <Border Classes="reprise-block"/>
+                    <Border Classes="reprise-block"/>
+                </StackPanel>
+
+                <Border x:Name="MergedAccentBar"
+                        Width="154" Height="14"
+                        CornerRadius="7"
+                        Opacity="0"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Background="{DynamicResource AccentFillColorDefaultBrush}">
+                    <Border.RenderTransform>
+                        <TransformGroup>
+                            <ScaleTransform ScaleX="1" ScaleY="1"/>
+                            <TranslateTransform X="0" Y="0"/>
+                        </TransformGroup>
+                    </Border.RenderTransform>
                 </Border>
-                <Border VerticalAlignment="Center">
-                    <StackPanel Classes="settings-container animated-intro" MaxWidth="600">
-                        <Image Source="/Assets/Demo_OpenProfileSettingsWindow.png" Margin="0 0 0 4"/>
-                        <TextBlock Text="{x:Static locWlc:Localization.FinishSlide2Text}" 
-                                   HorizontalAlignment="Center"
-                        />
-                    </StackPanel>
-                </Border>
-                <Border VerticalAlignment="Center">
-                    <StackPanel Classes="settings-container animated-intro" MaxWidth="600">
-                        <TextBlock Text="{x:Static locWlc:Localization.FinishSlide3Title}" HorizontalAlignment="Center"
-                                   Margin="0 0 0 4"
-                                   Theme="{StaticResource SubtitleTextBlockStyle}"/>
-                        <TextBlock Text="{x:Static locWlc:Localization.FinishSlide3Description}" HorizontalAlignment="Center"/>
-                    </StackPanel>
-                </Border>
-            </Carousel.Items>
-        </Carousel>
-        
-        
-        <StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Center">
-            <Button Click="ButtonPrevious_OnClick"
-                    ToolTip.Tip="{x:Static locWlc:Localization.CommonPreviousStep}"
-                    Content="{ci:FluentIcon &#xE108;, FontSize=18}"
-                    Width="48" Height="48"
-                    CornerRadius="24"
-                    Margin="0 8 0 0"/>
-            <Button Click="ButtonNext_OnClick"
-                    ToolTip.Tip="{x:Static locWlc:Localization.CommonNextStep}"
-                    Content="{ci:FluentIcon &#xE130;, FontSize=18}"
-                    Width="48" Height="48"
-                    CornerRadius="24"
-                    Classes="accent" 
-                    Margin="0 8 0 0">
-                <Button.IsVisible>
-                    <Binding Path="#Carousel.SelectedIndex" Converter="{x:Static ObjectConverters.NotEqual}">
-                        <Binding.ConverterParameter>
-                            <x:Int32>2</x:Int32>
-                        </Binding.ConverterParameter>
-                    </Binding>
-                </Button.IsVisible>
-            </Button>
-            <Button Command="{x:Static views:WelcomeWindow.FinishWelcomeWizardCommand}"
-                    ToolTip.Tip="{x:Static locWlc:Localization.CommonFinish}"
-                    Content="{ci:FluentIcon &#xE423;, FontSize=18}"
-                    Width="48" Height="48"
-                    CornerRadius="24"
-                    Classes="accent"
-                    Margin="0 8 0 0">
-                <Button.IsVisible>
-                    <Binding Path="#Carousel.SelectedIndex" Converter="{x:Static ObjectConverters.Equal}">
-                        <Binding.ConverterParameter>
-                            <x:Int32>2</x:Int32>
-                        </Binding.ConverterParameter>
-                    </Binding>
-                </Button.IsVisible>
+
+                <Canvas Width="64" Height="64" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Ellipse x:Name="RingCircle"
+                             Canvas.Left="3" Canvas.Top="3"
+                             Width="58" Height="58"
+                             Stroke="{DynamicResource AccentFillColorDefaultBrush}"
+                             StrokeThickness="2.5"
+                             StrokeLineCap="Round"
+                             StrokeDashArray="74,74"
+                             StrokeDashOffset="74"
+                             RenderTransformOrigin="50%,50%">
+                        <Ellipse.RenderTransform>
+                            <RotateTransform Angle="-90"/>
+                        </Ellipse.RenderTransform>
+                    </Ellipse>
+
+                    <Path x:Name="RingCheck"
+                          Data="M 20,33 L 28,41 L 44,24"
+                          Stroke="{DynamicResource AccentFillColorDefaultBrush}"
+                          StrokeThickness="3"
+                          StrokeLineCap="Round"
+                          StrokeJoin="Round"
+                          StrokeDashArray="14,14"
+                          StrokeDashOffset="14"/>
+                </Canvas>
+            </Grid>
+
+            <TextBlock x:Name="ReadyTitle"
+                       Text="{x:Static locWlc:Localization.FinishReadyTitle}"
+                       FontSize="30"
+                       FontWeight="SemiBold"
+                       Opacity="0"
+                       Margin="0 20 0 0"
+                       HorizontalAlignment="Center">
+                <TextBlock.RenderTransform>
+                    <TranslateTransform Y="14"/>
+                </TextBlock.RenderTransform>
+            </TextBlock>
+
+            <StackPanel Orientation="Horizontal"
+                        Spacing="12"
+                        Margin="0 30 0 0"
+                        HorizontalAlignment="Center">
+                <Button x:Name="TileProfile"
+                        Classes="finish-quick-tile"
+                        Opacity="0"
+                        Command="{x:Static views:WelcomeWindow.FinishWelcomeWizardCommand}"
+                        CommandParameter="classisland://app/profile">
+                    <Button.RenderTransform>
+                        <TranslateTransform Y="16"/>
+                    </Button.RenderTransform>
+                    <Grid RowDefinitions="Auto, *, Auto">
+                        <ci:FluentIcon Grid.Row="0"
+                                       Glyph="{x:Static icons:FluentIcons.EditRegular}"
+                                       FontSize="22"
+                                       Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                                       HorizontalAlignment="Left"/>
+                        <TextBlock Grid.Row="2"
+                                   Text="{x:Static locWlc:Localization.FinishTileEditProfile}"
+                                   FontSize="13.5"
+                                   FontWeight="Medium"/>
+                    </Grid>
+                </Button>
+
+                <Button x:Name="TileSettings"
+                        Classes="finish-quick-tile"
+                        Opacity="0"
+                        Command="{x:Static views:WelcomeWindow.FinishWelcomeWizardCommand}"
+                        CommandParameter="classisland://app/settings">
+                    <Button.RenderTransform>
+                        <TranslateTransform Y="16"/>
+                    </Button.RenderTransform>
+                    <Grid RowDefinitions="Auto, *, Auto">
+                        <ci:FluentIcon Grid.Row="0"
+                                       Glyph="{x:Static icons:FluentIcons.SettingsRegular}"
+                                       FontSize="22"
+                                       Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                                       HorizontalAlignment="Left"/>
+                        <TextBlock Grid.Row="2"
+                                   Text="{x:Static locWlc:Localization.FinishTileOpenSettings}"
+                                   FontSize="13.5"
+                                   FontWeight="Medium"/>
+                    </Grid>
+                </Button>
+
+                <Button x:Name="TileDocs"
+                        Classes="finish-quick-tile"
+                        Opacity="0"
+                        Command="{x:Static views:WelcomeWindow.FinishWelcomeWizardCommand}"
+                        CommandParameter="classisland://app/helps">
+                    <Button.RenderTransform>
+                        <TranslateTransform Y="16"/>
+                    </Button.RenderTransform>
+                    <Grid RowDefinitions="Auto, *, Auto">
+                        <ci:FluentIcon Grid.Row="0"
+                                       Glyph="{x:Static icons:FluentIcons.BookOpenRegular}"
+                                       FontSize="22"
+                                       Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                                       HorizontalAlignment="Left"/>
+                        <TextBlock Grid.Row="2"
+                                   Text="{x:Static locWlc:Localization.FinishTileOpenDocs}"
+                                   FontSize="13.5"
+                                   FontWeight="Medium"/>
+                    </Grid>
+                </Button>
+            </StackPanel>
+
+            <Button x:Name="FinishButton"
+                    Classes="accent oobe-primary"
+                    MinWidth="220"
+                    Height="42"
+                    Padding="24 0"
+                    CornerRadius="8"
+                    Margin="0 30 0 0"
+                    Opacity="0"
+                    HorizontalAlignment="Center"
+                    Command="{x:Static views:WelcomeWindow.FinishWelcomeWizardCommand}">
+                <Button.RenderTransform>
+                    <TranslateTransform Y="14"/>
+                </Button.RenderTransform>
+                <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.SparkleRegular}"
+                                   FontSize="15"
+                                   VerticalAlignment="Center"/>
+                    <TextBlock Text="{x:Static locWlc:Localization.FinishStartUsingButton}"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               VerticalAlignment="Center"/>
+                    <ci:FluentIcon Classes="cta-arrow"
+                                   Glyph="{x:Static icons:FluentIcons.ChevronRightRegular}"
+                                   FontSize="14"
+                                   VerticalAlignment="Center"/>
+                </StackPanel>
             </Button>
         </StackPanel>
-    </StackPanel>
+    </Grid>
 </UserControl>

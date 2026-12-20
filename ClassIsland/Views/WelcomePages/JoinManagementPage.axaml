@@ -1,0 +1,231 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:ci="http://classisland.tech/schemas/xaml/core"
+             xmlns:icons="clr-namespace:ClassIsland.Core.Icons;assembly=ClassIsland.Core"
+             xmlns:controls="clr-namespace:ClassIsland.Controls"
+             xmlns:faControls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+             xmlns:locWlc="clr-namespace:ClassIsland.Assets.Localization.Windows.Welcome"
+             mc:Ignorable="d" d:DesignWidth="920" d:DesignHeight="580"
+             x:Class="ClassIsland.Views.WelcomePages.JoinManagementPage">
+    <UserControl.Styles>
+        <Style Selector="Border#LinkStatusBadge">
+            <Setter Property="Background" Value="{DynamicResource SolidBackgroundFillColorTertiaryBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}"/>
+            <Setter Property="RenderTransform" Value="scale(1)"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.24"/>
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.24"/>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.28" Easing="0.34, 1.56, 0.64, 1"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Border#LinkStatusBadge.ready">
+            <Setter Property="Background" Value="{DynamicResource AccentFillColorDefaultBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}"/>
+            <Setter Property="RenderTransform" Value="scale(1.08)"/>
+        </Style>
+        <Style Selector="Border#LinkStatusBadge.ready ci|FluentIcon">
+            <Setter Property="Foreground" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}"/>
+        </Style>
+
+        <Style Selector="Line#TopologyLinkLine">
+            <Setter Property="Stroke" Value="{DynamicResource ControlStrokeColorDefaultBrush}"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Stroke" Duration="0:0:0.25"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Line#TopologyLinkLine.ready">
+            <Setter Property="Stroke" Value="{DynamicResource AccentFillColorDefaultBrush}"/>
+        </Style>
+    </UserControl.Styles>
+
+    <controls:OobeStepLayout x:Name="StepLayout"
+                             Title="{x:Static locWlc:Localization.JoinManagementPageTitle}"
+                             Description="{x:Static locWlc:Localization.JoinManagementPageSubtitle}">
+        <controls:OobeStepLayout.VisualContent>
+            <Grid Width="244" Height="256" HorizontalAlignment="Center">
+                <Ellipse Width="178" Height="178"
+                         HorizontalAlignment="Center"
+                         VerticalAlignment="Top"
+                         Margin="0 4 0 0"
+                         Stroke="{DynamicResource ControlStrokeColorDefaultBrush}"
+                         StrokeThickness="1"
+                         StrokeDashArray="2,6"
+                         Opacity="0.6"
+                         IsHitTestVisible="False"/>
+
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="0">
+                    <StackPanel HorizontalAlignment="Center" Spacing="6">
+                        <Border Width="64" Height="64"
+                                CornerRadius="32"
+                                HorizontalAlignment="Center"
+                                Background="{DynamicResource SolidBackgroundFillColorTertiaryBrush}"
+                                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1.5"
+                                BoxShadow="0 8 20 0 #1C000000">
+                            <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.ServerRegular}"
+                                           FontSize="25"
+                                           Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="{x:Static locWlc:Localization.JoinManagementStageServer}"
+                                   FontSize="12"
+                                   FontWeight="Medium"
+                                   Opacity="0.76"
+                                   HorizontalAlignment="Center"/>
+                    </StackPanel>
+
+                    <Grid Height="54" HorizontalAlignment="Center">
+                        <Line x:Name="TopologyLinkLine"
+                              StartPoint="1,0" EndPoint="1,54"
+                              Width="2"
+                              StrokeThickness="1.5"
+                              StrokeDashArray="2,4"
+                              HorizontalAlignment="Center"/>
+                        <Border x:Name="LinkStatusBadge"
+                                Width="28" Height="28"
+                                CornerRadius="14"
+                                BorderThickness="1.2"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                BoxShadow="0 4 12 0 #1A000000">
+                            <ci:FluentIcon x:Name="LinkStatusIcon"
+                                           Glyph="{x:Static icons:FluentIcons.PlugConnectedRegular}"
+                                           FontSize="13"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                        </Border>
+                    </Grid>
+
+                    <StackPanel HorizontalAlignment="Center" Spacing="0">
+                        <Border Width="210" Height="116"
+                                Padding="5"
+                                CornerRadius="9"
+                                Background="#202328"
+                                BoxShadow="0 10 24 0 #26000000">
+                            <Border CornerRadius="4" ClipToBounds="True">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                                        <GradientStop Color="#142744" Offset="0"/>
+                                        <GradientStop Color="#1D4B7D" Offset="0.6"/>
+                                        <GradientStop Color="#115E8F" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <Grid>
+                                    <Ellipse Width="120" Height="120"
+                                             HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                             Margin="0 0 -36 -54" Fill="#3660A5FA" IsHitTestVisible="False"/>
+                                    <Border Height="22"
+                                            CornerRadius="6"
+                                            Padding="8 0"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Top"
+                                            Margin="0 9 0 0"
+                                            Background="{DynamicResource SolidBackgroundFillColorTertiaryBrush}"
+                                            BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                                            BorderThickness="1">
+                                        <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                                            <Image Source="/Assets/AppLogo.png" Width="12" Height="12" VerticalAlignment="Center"/>
+                                            <TextBlock Text="ClassFabric" FontSize="9.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <Border CornerRadius="10"
+                                            Padding="10 3"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Bottom"
+                                            Margin="12 0 12 10"
+                                            Background="#AA111827"
+                                            BorderBrush="#33FFFFFF"
+                                            BorderThickness="1">
+                                        <TextBlock x:Name="StageDeviceLabel"
+                                                   Text="{x:Static locWlc:Localization.JoinManagementStageClassroom}"
+                                                   FontSize="10.5"
+                                                   FontWeight="Medium"
+                                                   Foreground="#F8FAFC"
+                                                   TextTrimming="CharacterEllipsis"/>
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </Border>
+                        <Border Width="28" Height="9" Background="#1B1E23" HorizontalAlignment="Center"/>
+                        <Border Width="82" Height="4" CornerRadius="2" Background="#252930" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </controls:OobeStepLayout.VisualContent>
+
+        <controls:OobeStepLayout.FormContent>
+            <StackPanel x:Name="FormPanel" Spacing="20">
+                <StackPanel Spacing="8"
+                            PointerEntered="ConfigSection_OnPointerEntered"
+                            PointerExited="Section_OnPointerExited">
+                    <TextBlock Text="{x:Static locWlc:Localization.JoinManagementConfigSection}"
+                               FontSize="14"
+                               FontWeight="SemiBold"/>
+                    <Border CornerRadius="6"
+                            Padding="14 10"
+                            Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1">
+                        <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="10">
+                            <ci:FluentIcon Grid.Column="0"
+                                           Glyph="{x:Static icons:FluentIcons.DocumentBulletListRegular}"
+                                           FontSize="18"
+                                           Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                                           VerticalAlignment="Center"/>
+                            <TextBlock x:Name="ConfigPathText"
+                                       Grid.Column="1"
+                                       Text="{x:Static locWlc:Localization.JoinManagementNoFileSelected}"
+                                       FontSize="13"
+                                       Opacity="0.72"
+                                       TextTrimming="CharacterEllipsis"
+                                       VerticalAlignment="Center"/>
+                            <controls:FileBrowserButton x:Name="BrowseButton"
+                                                        Grid.Column="2"
+                                                        FileTypes="{x:Static controls:JoinManagementDialog.ManagementConfigFileTypes}"
+                                                        FileSelected="FileBrowserButton_OnFileSelected"
+                                                        Height="30"
+                                                        Padding="12 0">
+                                <ci:IconText Glyph="{x:Static icons:FluentIcons.FolderOpenRegular}"
+                                             Text="{x:Static locWlc:Localization.JoinManagementBrowseButton}"/>
+                            </controls:FileBrowserButton>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Spacing="8"
+                            PointerEntered="IdentitySection_OnPointerEntered"
+                            PointerExited="Section_OnPointerExited">
+                    <TextBlock Text="{x:Static locWlc:Localization.JoinManagementClassIdentityLabel}"
+                               FontSize="14"
+                               FontWeight="SemiBold"/>
+                    <TextBox x:Name="ClassIdentityTextBox"
+                             PlaceholderText="{x:Static locWlc:Localization.JoinManagementClassIdentityPlaceholder}"
+                             TextChanged="ClassIdentityTextBox_OnTextChanged"/>
+                </StackPanel>
+
+                <faControls:FAInfoBar x:Name="ErrorInfoBar"
+                                      Severity="Error"
+                                      IsClosable="False"
+                                      IsOpen="False"/>
+
+                <ProgressBar x:Name="ConnectProgressBar"
+                             IsIndeterminate="True"
+                             IsVisible="False"/>
+            </StackPanel>
+        </controls:OobeStepLayout.FormContent>
+
+        <controls:OobeStepLayout.FooterContent>
+            <Button x:Name="ConnectButton"
+                    Classes="accent oobe-primary"
+                    IsEnabled="False"
+                    Content="{x:Static locWlc:Localization.JoinManagementConnectButton}"
+                    Click="ButtonConnect_OnClick"/>
+        </controls:OobeStepLayout.FooterContent>
+    </controls:OobeStepLayout>
+</UserControl>
