@@ -31,46 +31,46 @@
 > [!NOTE]
 > **与 ClassIsland 的关系**：ClassFabric 是 [ClassIsland](https://github.com/ClassIsland/ClassIsland) 的个人维护修改版，持续同步上游进展，并在自动化、多语言、云端备份、更新分发与日常体验上做了大量独立增强。
 >
-> 自 `2.1.1.4` 起工程实名回归上游命名体系，**无需兼容垫片即可直接加载上游插件市场插件**；已有的课表、自动化与主题同样可以直接沿用。文中标明「上游」的站点与 QQ 群组仍适用于日常交流；但**下载 ClassFabric 请使用本仓库的 GitHub Releases 或 GitCode 国内镜像**，上游下载页提供的是 ClassIsland 本体。
+> 底层与上游保持一致，**已有的课表、自动化与主题都可以直接沿用**；不过**当前版本暂不支持安装社区插件**（常用的「系统工具」、FancyAnima 涟漪特效、PixelFlow 像素流动主题等已直接内置进主程序）。文中标明「上游」的站点与 QQ 群组同样适用于日常交流；下载 ClassFabric 请前往本仓库的 GitHub Releases 或 GitCode 国内镜像。
 
 ---
 
 ## 与上游 ClassIsland 的核心差异
 
-在完整保留 ClassIsland 基础体验的同时，ClassFabric 针对教室大屏长期值守、国内网络环境与多语言使用场景，增加了以下专属能力与打磨：
+在保留 ClassIsland 基础体验的同时，ClassFabric 增加了以下专属能力与改进：
 
 ### 自动化与系统工具
 
-- **原生内置「系统工具」**：无需再单独安装插件，主程序直接内置 **37 项行动**（模拟操作、显示设置、电源选项、文件操作、系统个性化、实用工具、媒体工具）与 **4 个触发器**（全局热键、USB 存储设备接入、长时间未操作、悬浮窗按钮点击），ID 沿用原插件值。
-- **全屏分类浮层选择器**：点击行动或触发器打开全屏浮层，支持按分类分组浏览、实时搜索、按压/悬停动效与窄栏自动图标化，也可一键切回旧版下拉菜单。
-- **第四代自动化编辑器翻新**：重做定时触发（Cron）、收到信号、Uri 调用、特定时间点前、广播信号、计时关机、删除文件、切换壁纸等多项编辑界面；定时触发器改由主时钟驱动，消除系统休眠盲区。
-- **高级计时关机与命令提权**：升级「高级计时关机」，支持仅在无人操作时执行并优化超过 1 小时时的倒计时显示；命令行动在权限不足时支持弹窗确认后自动以管理员身份重跑。
+- **原生内置「系统工具」**：主程序直接内置 **37 项行动**（模拟操作、显示设置、电源选项、文件操作、个性化、媒体与实用工具）与 **4 个触发器**（全局热键、USB 存储设备接入、长时间未操作、悬浮窗按钮点击）。
+- **全屏分类浮层选择器**：支持按分类浏览与实时搜索行动和触发器，适配窄屏窗口，也可一键切回旧版下拉菜单。
+- **自动化编辑器翻新**：重做定时触发（Cron）、收到信号、Uri 调用、特定时间点前、广播信号、计时关机、删除文件、切换壁纸等编辑界面，定时触发在系统休眠唤醒后也更可靠。
+- **高级计时关机与命令提权**：升级「高级计时关机」，支持仅在无人操作时执行并优化长倒计时显示；命令行动在权限不足时支持确认后自动以管理员身份运行。
 
 ### 多语言与本地化
 
-- **全界面三语支持**：通过 [Weblate](https://hosted.weblate.org/engage/classfabric/) 协作本地化，完整覆盖**简体中文、繁體中文与 English**（46 组资源、3,763 条文案，涵盖设置页、档案编辑器、主界面组件、自动化编辑器、弹窗与向导）。
-- **区域文化细节适配**：新增**繁体中文默认预置档案模板**（新建档案自动匹配繁体学科与课表群组名）及**三语入门教程**，并针对英文与窄列按钮做了布局防截断优化。
+- **全界面三语支持**：通过 [Weblate](https://hosted.weblate.org/engage/classfabric/) 协作本地化，完整覆盖**简体中文、繁體中文与 English**（46 组资源、3,763 条文案）。
+- **繁体中文与教程适配**：新增繁体中文默认预置档案模板（新建档案自动匹配繁体学科与课表群组名），并提供三语入门教程。
 
 ### 云端备份、更新与分发
 
-- **WebDAV 云端备份与跨设备恢复**：桌面端内置 WebDAV 备份与跨设备恢复能力，提供凭据保护、归档校验、重试超时、防覆盖与失败回滚机制；完全重置应用时会一并清理凭据与待恢复标记。
-- **四级更新通道**：正式启用 **正式版 / 候选版（RC）/ 测试版（Beta）/ 开发预览版（Alpha）** 四级通道，采用标准 SemVer 预发布版本号，预览用户可在正式版发布后无缝转正。
-- **GitCode 国内镜像源**：新增 **GitCode Releases** 国内直连更新源，历史配置了 Gitee 源的用户会自动平滑迁移。
-- **原生卡片化更新日志与更稳的升级**：更新提示改为卡片化原生结构化渲染并内置版本切换面板；安装程序升级前会检测运行中实例，升级完成后自动清理旧版本部署目录。
+- **WebDAV 云端备份与跨设备恢复**：桌面端内置 WebDAV 备份与恢复能力，支持凭据保护、归档校验与异常回滚。
+- **四级更新通道**：支持**正式版 / 候选版（RC）/ 测试版（Beta）/ 开发预览版（Alpha）**自由切换，预览用户在正式版发布后可无缝转正。
+- **GitCode 国内镜像源**：新增 **GitCode Releases** 国内直连更新源。
+- **原生卡片化更新日志**：更新提示采用结构化卡片排版，并内置版本切换面板。
 
 ### 设置、天气与提醒特效
 
-- **设置项全局搜索**：设置窗口输入即搜，命中设置项标题、描述、页面名与页面 ID，点击结果直接跳转并定位到目标控件。
-- **多天气源与用量保护**：除内置的小米天气外，新增 **OpenWeather** 与 **和风天气（QWeather）**；支持多源请求失败自动回退（回退不计入原源配额），并提供 API 用量限制与直观进度条（默认开启）。
-- **时间服务器多源回退**：预置多个时间源下拉选择，同步失败时自动切换备用源重试，全部不可用时才报错。
-- **原生提醒特效整合**：将 **FancyAnima 涟漪特效**与 **PixelFlow 像素流动主题**原生整合进主程序，精简多余内置插件封装层，并支持提醒行动单独覆盖全局特效风格。
+- **设置项全局搜索**：设置窗口输入即搜，命中标题、描述与页面名称，点击即可跳转并定位到对应选项。
+- **多天气源与用量保护**：除内置的小米天气外，新增 **OpenWeather** 与 **和风天气（QWeather）**，支持多源失败自动回退与 API 用量限制保护。
+- **时间服务器多源回退**：预置多个时间服务器供选择，同步失败时自动切换备用源重试。
+- **原生提醒特效整合**：内置 **FancyAnima 涟漪特效**与 **PixelFlow 像素流动主题**，并支持为单条提醒单独覆盖全局特效。
 
-### 体验打磨与生态兼容
+### 体验打磨与文档生态
 
-- **现代化首次启动向导（OOBE）**：全新翻新迎新流程，支持实时切换语言、原生矢量动效，并一站式集成数据迁移、备份恢复与加入集控入口。
-- **插件市场详情页与诊断升级**：重构插件详情页，支持 README 安全清洗渲染、SVG 图片与媒体轮播；插件加载失败时给出通俗易懂的诊断结论，并提供「复制诊断信息」按钮；严格校验插件/主题包清单 ID 并修复主题启用/排序后不即时重载的问题。
-- **大屏稳定性与系统集成**：根治教室大屏长时间运行后拖拽调整设置窗口严重滞后的问题；支持**以管理员身份开机自启动**；临时目录运行警告新增明确的「我就要运行」风险确认按钮；移除开发者预览提示弹窗与倒卖警告横幅。
-- **全新关于页与专属文档站**：响应式重做关于页（贡献者名单改为多镜像源自动顺序回退）；应用内全部帮助入口统一接入 [ClassFabric 官方文档站](https://cf.ansoukin.top/docs/)。
+- **现代化首次启动向导（OOBE）**：支持实时切换语言与原生矢量动效，一站式集成数据迁移、备份恢复与加入集控流程。
+- **插件市场详情页升级**：重新设计插件详情页，支持说明文档排版、SVG 图片与媒体轮播（当前暂不支持安装社区插件）。
+- **系统集成与界面细节**：支持以管理员身份开机自启动，重做响应式关于页。
+- **专属文档站**：应用内帮助入口统一接入 [ClassFabric 官方文档站](https://cf.ansoukin.top/docs/)。
 
 > **规划中**：更多云端能力（远程提醒、云端集中管理等）正在规划中，欢迎在 [GitHub Discussions](https://github.com/Ansoukin/ClassFabric/discussions) 交流想法。
 
@@ -78,9 +78,9 @@
 <summary><strong>升级与迁移须知（从旧版 ClassFabric 或 ClassIsland 切换前必读）</strong></summary>
 
 - **旧数据目录迁移窗口**：自 `2.1.1.4` 起，首次启动会自动将旧版 `%APPDATA%\ClassFabric` 迁至标准目录 `%APPDATA%\ClassIsland`（旧目录保留不删除）。该自动迁移机制将在 **`2.1.1.7`** 移除，仍在使用 `2.1.1.4` 以下版本的用户请尽快升级。
-- **SystemTools 插件冲突提醒**：由于「系统工具」已原生内置进主程序且沿用原 ID，此前单独安装过 `SystemTools` 插件的用户请**先卸载该插件再升级**，未安装过的用户不受影响。
+- **SystemTools 插件冲突提醒**：由于「系统工具」已原生内置进主程序，若此前迁移的旧目录中存在 `SystemTools` 插件，请**先移除该插件**。
 - **旧自动化 ID 处理**：从极早期版本升级后，若自动化列表出现 `classfabric.xxx` 之类无法识别的条目，删除重建即可，或在 `%APPDATA%\ClassIsland\Config\Automations\` 的 JSON 文件中将 `classfabric.` 替换为 `classisland.`。
-- **旧更新源平滑迁移**：此前选择 Gitee 镜像更新源的用户，升级后会自动迁移至 **GitCode Releases**；若选择 ClassIsland 分发中心源，则会弹出明确警告（更新将转为上游 ClassIsland）。
+- **旧更新源平滑迁移**：此前选择 Gitee 镜像更新源的用户，升级后会自动迁移至 **GitCode Releases**；若切至 ClassIsland 分发中心源，将会提示更新会转为上游版本。
 
 </details>
 
@@ -89,7 +89,7 @@
 ## 基础功能一览
 
 > [!TIP]
-> 以下基础功能与上游保持一致，日常使用可查阅 [ClassFabric 官方文档](https://cf.ansoukin.top/docs/) 或上游 [ClassIsland 文档](https://docs.classisland.tech)。
+> 可查阅 [ClassFabric 官方文档](https://cf.ansoukin.top/docs/) 或上游 [ClassIsland 文档](https://docs.classisland.tech) 了解详细用法。
 
 - **课表显示与提醒**
   - 清晰展示当天课表与当前正在进行的课程信息。
@@ -101,7 +101,7 @@
   - 支持单日或跨天临时换课、提前预定需要临时启用的课表。
 - **个性化与扩展**
   - 通过 [组件](https://docs.classisland.tech/app/basic#组件)（日期、时间、天气简报、倒计日等）自由编排显示内容，支持多行显示、轮播与滚动。
-  - 支持插件扩展与主题定制，按班级喜好打造专属外观。
+  - 支持主题定制，按班级喜好打造专属外观；目前暂不支持安装社区插件。
 - **实用工具与体验**
   - 通过 [自动化](https://cf.ansoukin.top/docs/app/automation.html) 在指定时间或事件发生时自动执行操作（发送提醒、打开应用/文件/网页等）。
   - 内置[天气](https://docs.classisland.tech/app/advanced#天气)信息、降水提示、6 小时 / 3 天预报与极端天气预警。
@@ -175,14 +175,12 @@
 
 ### 2. 下载 ClassFabric
 
-请根据网络环境选择以下**官方下载渠道**（在对应版本的 Assets 中获取安装包）：
+从以下渠道的 Release Assets 中获取安装包：
 
 - [**GitHub Releases（推荐）**](https://github.com/Ansoukin/ClassFabric/releases/)
 - [**GitCode Releases（国内镜像）**](https://gitcode.com/Ansoukin/ClassFabric/releases)
 
-首次安装后，可在软件内按需选择**正式版 / RC / Beta / Alpha** 更新通道并自动接收更新。详细安装步骤亦可参考上游的 [安装指南](https://docs.classisland.tech/app/setup)。
-
-> 提示：上游 [ClassIsland 官网下载页](https://classisland.tech/download) 提供的是 ClassIsland 本体，并非 ClassFabric。
+安装后可在软件内切换**正式版 / RC / Beta / Alpha** 更新通道。详细安装步骤可参考上游 [安装指南](https://docs.classisland.tech/app/setup)。
 
 ---
 
@@ -190,18 +188,16 @@
 
 遇到使用问题时，建议先查阅文档：
 
-- **[ClassFabric 官方文档](https://cf.ansoukin.top/docs/)**（应用内帮助默认入口）
-- [ClassIsland 上游文档](https://docs.classisland.tech/app)（基础功能说明同样适用）
+- **[ClassFabric 官方文档](https://cf.ansoukin.top/docs/)**
+- [ClassIsland 上游文档](https://docs.classisland.tech/app)
 
-需要反馈 Bug、提出建议或与大家交流，欢迎前往以下渠道（QQ 频道与群组为上游 ClassIsland 社区）：
+需要[提交 Issue](https://github.com/Ansoukin/ClassFabric/issues/new/choose)、参与讨论或交流，欢迎前往以下渠道（QQ 频道与群组为上游 ClassIsland 社区）：
 
 [![GitHub Issues](https://img.shields.io/github/issues-search/Ansoukin/ClassFabric?query=is%3Aopen&style=flat-square&logo=github&label=Issues&color=%233fb950)](https://github.com/Ansoukin/ClassFabric/issues)
 [![GitHub Discussions](https://img.shields.io/github/discussions/Ansoukin/ClassFabric?style=flat-square&logo=Github&label=Discussions)](https://github.com/Ansoukin/ClassFabric/discussions)
 [![加入 QQ 频道](https://img.shields.io/badge/ClassIsland_QQ_%E9%A2%91%E9%81%93-classisland-%230066cc?style=flat-square&logo=TencentQQ)](https://pd.qq.com/s/grr6qwqwj)
 [![加入 QQ 群](https://img.shields.io/badge/ClassIsland_QQ_%E7%BE%A4_1-958840932-%230066cc?style=flat-square&logo=TencentQQ)](https://qm.qq.com/q/4NsDQKiAuQ)
 [![加入 QQ 群](https://img.shields.io/badge/ClassIsland_QQ_%E7%BE%A4_2-769582982-%230066cc?style=flat-square&logo=TencentQQ)](https://qm.qq.com/q/MhWCvrk7mu)
-
-如果确定遇到的是 **Bug** 或想提**新功能建议**，可以直接[提交 Issue](https://github.com/Ansoukin/ClassFabric/issues/new/choose)。
 
 ---
 
@@ -228,11 +224,11 @@ ClassFabric 的界面本地化通过 [Weblate](https://hosted.weblate.org/engage
 **主要分支**
 
 - [`master`](https://github.com/Ansoukin/ClassFabric/tree/master) — 发布分支，保存当前稳定版本。 [![Build](https://github.com/Ansoukin/ClassFabric/actions/workflows/build_release.yml/badge.svg?branch=master)](https://github.com/Ansoukin/ClassFabric/actions/workflows/build_release.yml)
-- [`V2.2-Mikhail`](https://github.com/Ansoukin/ClassFabric/tree/V2.2-Mikhail) — 当前活跃开发分支（推进 2.2 · Mikhail 系列与 `2.1.1.6` 正式版）。 [![Build](https://github.com/Ansoukin/ClassFabric/actions/workflows/build_release.yml/badge.svg?branch=V2.2-Mikhail)](https://github.com/Ansoukin/ClassFabric/actions/workflows/build_release.yml)
+- [`V2.2-Mikhail`](https://github.com/Ansoukin/ClassFabric/tree/V2.2-Mikhail) — 当前活跃开发分支（2.2 · Mikhail 系列）。 [![Build](https://github.com/Ansoukin/ClassFabric/actions/workflows/build_release.yml/badge.svg?branch=V2.2-Mikhail)](https://github.com/Ansoukin/ClassFabric/actions/workflows/build_release.yml)
 
 **参与方式**
 
-- **贡献指南**：提 Issue、改文案或发起 PR 前请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md)（包含分支与四级发布流程、品牌边界与本地构建说明）。
+- **贡献指南**：提 Issue、改文案或发起 PR 前请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。
 - **本地构建**：可配合上游文档[配置开发环境](https://docs.classisland.tech/dev/get-started/development.html)，提交 PR 至 [Ansoukin/ClassFabric](https://github.com/Ansoukin/ClassFabric/pulls)。对上游同样有价值的改动，我们也会择机整理后反馈给上游。
 - **结构导览**：可通过 DeepWiki 快速了解仓库结构：[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/Ansoukin/ClassFabric)
 

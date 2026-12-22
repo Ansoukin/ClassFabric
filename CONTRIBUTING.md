@@ -19,7 +19,7 @@
 
 - 提交的功能在当前最新测试版 [![最新的版本号](https://img.shields.io/github/v/release/Ansoukin/ClassFabric?include_prereleases&style=flat-square&label=)](https://github.com/Ansoukin/ClassFabric/releases/) 和 [`V2.2-Mikhail` 最新提交](https://github.com/Ansoukin/ClassFabric/commits/V2.2-Mikhail/) 中尚未实现。
 - 没有与此功能请求重复或相似的 [Issues](https://github.com/Ansoukin/ClassFabric/issues)。
-- 提交的功能是用户广泛需要的、插件不能替代的，且符合 ClassFabric 作为**班级课表信息工具**的定位。
+- 提交的功能是用户广泛需要的，且符合 ClassFabric 作为**班级课表信息工具**的定位。
 
 功能请求通常会按以下流程处理：
 
@@ -29,7 +29,7 @@ flowchart LR
     Check -->|"采纳"| Dev["在开发分支实现"]
     Dev --> Preview["随 Alpha / Beta / RC 发布"]
     Preview --> Done["合入正式版并关闭"]
-    Check -->|"重复 / 偏离定位 / 适合插件实现"| Close["说明原因后关闭"]
+    Check -->|"重复 / 偏离定位 / 过于小众"| Close["说明原因后关闭"]
 ```
 
 受限于时间和精力，**并不是所有功能请求都能立即排期处理**，还请谅解。如果您有能力，欢迎直接为本项目贡献代码。如想为上游 ClassIsland 生态的通用功能投票，也可前往上游的 [投票页面](https://github.com/ClassIsland/voting/discussions/categories/classisland)。
@@ -48,8 +48,8 @@ flowchart LR
 
 下面是一些有用的资源：
 
-- [ClassIsland 上游开发文档](https://docs.classisland.tech/dev/get-started/development.html)（工程结构与插件开发基础同样适用）
-- [ClassFabric 官方文档站](https://cf.ansoukin.top/docs/)（独立文档工程维护）
+- [ClassIsland 上游开发文档](https://docs.classisland.tech/dev/get-started/development.html)（工程结构同样适用）
+- [ClassFabric 官方文档站](https://cf.ansoukin.top/docs/)
 - [DeepWiki 仓库结构导览](https://deepwiki.com/Ansoukin/ClassFabric)
 
 ### 贡献准则
@@ -57,7 +57,7 @@ flowchart LR
 **您为 ClassFabric 贡献的功能须遵循以下准则：**
 
 - **稳定：** 您贡献的功能需要能尽可能稳定工作，不影响正常授课。
-- **具有泛用性：** 优先考虑面向大部分用户的功能。如果需求较为专用，可以考虑以 **ClassIsland 插件** 的形式提供。
+- **具有泛用性：** 优先考虑面向大部分用户的功能。如果需求较为专用，建议先在 Discussions 中讨论是否适合纳入主程序（注：ClassFabric 当前暂不支持安装社区插件）。
 - **如果您贡献的功能比较激进，请添加功能开关，并默认禁用此功能。** 激进的功能一般指会对正常授课产生较大影响的功能。
 - **能用：** 在提交补丁前，请在本地测试您实现的功能是否能正常使用。
 - **遵守品牌与兼容约定：** 用户可见文案统一使用 `ClassFabric`，但项目目录、命名空间、`avares://`、`classisland://` 协议、数据目录（`%APPDATA%\ClassIsland\Data`）、上游链接和版权声明必须保留 `ClassIsland` 原名。`ClassIsland.Core.*` 为插件可见 API，**请勿为已有构造函数添加可选参数**（会导致已编译插件抛出 `MissingMethodException`），如需扩展请新增重载。
@@ -79,7 +79,7 @@ flowchart LR
 
 ClassFabric 采用**双分支与四级更新通道**，与上游早期的分支方案不同：
 
-- [`V2.2-Mikhail`](https://github.com/Ansoukin/ClassFabric/tree/V2.2-Mikhail)：当前主要开发分支（推进 2.2 · Mikhail 系列与 `2.1.1.6` 正式版）。新功能、重构、文档修改及当前周期的 Bug 修复，**默认均基于此分支**。
+- [`V2.2-Mikhail`](https://github.com/Ansoukin/ClassFabric/tree/V2.2-Mikhail)：当前主要开发分支（2.2 · Mikhail 系列）。新功能、重构、文档修改及当前周期的 Bug 修复，**默认均基于此分支**。
 - [`master`](https://github.com/Ansoukin/ClassFabric/tree/master)：发布分支，保存当前已发布的稳定版本。
 
 版本发布按 **Alpha（开发预览版）→ Beta（测试版）→ RC（候选验收版）→ 正式版** 的顺序推进，预览通道用户在正式版发布后可无缝转正：
