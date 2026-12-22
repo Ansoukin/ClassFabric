@@ -346,6 +346,11 @@ ClassFabric 的界面本地化通过 [Weblate](https://hosted.weblate.org/engage
   &nbsp;由 <a href="https://qvps.top">qvps.top</a> 为本项目提供云服务器支持。
 </p>
 
+<p>
+  <a href="https://sentry.io/"><img alt="Sentry" src="https://cdn.simpleicons.org/sentry/7553FF" width="28" align="absmiddle" /></a>
+  &nbsp;&nbsp;由 <a href="https://sentry.io/">Sentry</a> 提供 Sponsored Business 开源赞助的错误监控与性能追踪支持。
+</p>
+
 ---
 
 ## 隐私政策与许可证
