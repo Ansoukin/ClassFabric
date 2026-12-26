@@ -54,6 +54,10 @@ public partial class WeatherSettingsViewModel : ObservableRecipient
     // 小米源自身就是回退目标，"失败时回退到小米天气"开关在小米源下没有意义，一并隐藏。
     public bool IsFallbackVisible => SelectedWeatherProvider != 0;
 
+    // 选用“纯文本”图标包时本身就只显示文字，“同时显示天气文字”开关无需再生效。
+    public bool IsShowWeatherTextOptionEnabled =>
+        _settingsService.Settings.WeatherIconId != "classisland.weatherIcons.simpleText";
+
     [ObservableProperty] private int _openWeatherDailyUsage;
     [ObservableProperty] private int _qWeatherMonthlyUsage;
 
@@ -152,6 +156,7 @@ public partial class WeatherSettingsViewModel : ObservableRecipient
 
         _isActivated = true;
         _settingsService.Settings.PropertyChanged += SettingsOnPropertyChanged;
+        OnPropertyChanged(nameof(IsShowWeatherTextOptionEnabled));
         RefreshUsage();
         _usageRefreshTimer.Start();
     }
@@ -186,6 +191,10 @@ public partial class WeatherSettingsViewModel : ObservableRecipient
                 "qweather" => 2,
                 _ => 0
             };
+        }
+        else if (e.PropertyName == nameof(SettingsService.Settings.WeatherIconId))
+        {
+            OnPropertyChanged(nameof(IsShowWeatherTextOptionEnabled));
         }
     }
 

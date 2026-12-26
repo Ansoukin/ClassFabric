@@ -2106,6 +2106,7 @@ public partial class Settings : ObservableRecipient, ILessonControlSettings, INo
     private string _selectedSpeechProvider = "classisland.speech.edgeTts";
     private bool _isThemeWarningVisible = true;
     private string _weatherIconId = "classisland.weatherIcons.lucide";
+    private bool _showWeatherTextWithIcon = false;
     private bool _isRollingComponentWarningVisible = true;
     private int _animationLevel = 1;
     private bool _isIslandSeperated = false;
@@ -2374,6 +2375,17 @@ public partial class Settings : ObservableRecipient, ILessonControlSettings, INo
         {
             if (value == _weatherIconId) return;
             _weatherIconId = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public bool ShowWeatherTextWithIcon
+    {
+        get => _showWeatherTextWithIcon;
+        set
+        {
+            if (value == _showWeatherTextWithIcon) return;
+            _showWeatherTextWithIcon = value;
             OnPropertyChanged();
         }
     }

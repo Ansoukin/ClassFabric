@@ -33,7 +33,7 @@
                         <StackPanel Orientation="Horizontal"
                                     Classes="items-valign-center"
                                     Spacing="4">
-                            <controls:WeatherPackIconControl Code="{Binding Code}"/>
+                            <controls:WeatherPackIconControl Code="{Binding Code}" AllowShowText="False"/>
                             <TextBlock Text="{Binding Weather}"/>
                         </StackPanel>
                     </DataTemplate>

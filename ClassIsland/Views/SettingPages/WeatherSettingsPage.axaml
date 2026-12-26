@@ -74,7 +74,8 @@
                 <StackPanel Spacing="16">
                     <Grid ColumnDefinitions="Auto, *, Auto">
                         <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="14">
-                            <controls2:WeatherPackIconControl MinWidth="52" MaxWidth="120" Height="52"
+                            <controls2:WeatherPackIconControl MinWidth="52" MaxWidth="240" Height="52"
+                                                              FontSize="20" FontWeight="Medium"
                                                               Code="{Binding ViewModel.SettingsService.Settings.LastWeatherInfo.Current.Weather}"
                                                               VerticalAlignment="Center" />
                             <StackPanel VerticalAlignment="Center" Spacing="2">
@@ -377,7 +378,8 @@
             <!-- 天气图标包 -->
             <controls3:FASettingsExpander IconSource="{ci:FluentIconSource Icon=IconsRegular}"
                                         Header="{x:Static locWth:Localization.WeatherIconPack}"
-                                        Description="{x:Static locWth:Localization.WeatherIconPackDescription}">
+                                        Description="{x:Static locWth:Localization.WeatherIconPackDescription}"
+                                        IsExpanded="True">
 
                 <controls3:FASettingsExpander.Footer>
                     <ComboBox ItemsSource="{x:Static services:IWeatherService.RegisteredTemplates}"
@@ -392,6 +394,15 @@
                         </ComboBox.ItemTemplate>
                     </ComboBox>
                 </controls3:FASettingsExpander.Footer>
+                <controls3:FASettingsExpanderItem IconSource="{ci:FluentIconSource Icon=TextFontRegular}"
+                                                Content="{x:Static locWth:Localization.ShowWeatherTextWithIcon}"
+                                                Description="{x:Static locWth:Localization.ShowWeatherTextWithIconDescription}"
+                                                IsEnabled="{Binding ViewModel.IsShowWeatherTextOptionEnabled}">
+                    <controls3:FASettingsExpanderItem.Footer>
+                        <ToggleSwitch IsChecked="{Binding ViewModel.SettingsService.Settings.ShowWeatherTextWithIcon, Mode=TwoWay}"
+                                      IsEnabled="{Binding ViewModel.IsShowWeatherTextOptionEnabled}" />
+                    </controls3:FASettingsExpanderItem.Footer>
+                </controls3:FASettingsExpanderItem>
             </controls3:FASettingsExpander>
 
             <!-- 排除预警 -->

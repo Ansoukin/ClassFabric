@@ -11,9 +11,18 @@
         <Style Selector="local|WeatherPackIconControl:rainy ContentPresenter#MainContentPresenter">
             <Setter Property="TextElement.Foreground" Value="{DynamicResource RainyColorBrush}"/>
         </Style>
+        <Style Selector="local|WeatherPackIconControl:rainy TextBlock#WeatherTextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource RainyColorBrush}"/>
+        </Style>
     </UserControl.Styles>
-    <Grid>
-        <Viewbox Stretch="Uniform" StretchDirection="Both">
+    <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0"
+                   x:Name="RangeSeparator"
+                   Text="~"
+                   Margin="4 0 4 0"
+                   VerticalAlignment="Center"
+                   IsVisible="{Binding ShowRangeSeparator, RelativeSource={RelativeSource AncestorType=local:WeatherPackIconControl}}" />
+        <Viewbox Grid.Column="1" Stretch="Uniform" StretchDirection="Both">
             <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
                               ContentTemplate="{Binding WeatherService.SelectedWeatherIconTemplate, RelativeSource={RelativeSource AncestorType=local:WeatherPackIconControl}}"
                               Content="{Binding Code, RelativeSource={RelativeSource AncestorType=local:WeatherPackIconControl}}"
@@ -22,5 +31,11 @@
                               x:Name="MainContentPresenter">
             </ContentPresenter>
         </Viewbox>
+        <TextBlock Grid.Column="2"
+                   x:Name="WeatherTextBlock"
+                   Text="{Binding WeatherName, RelativeSource={RelativeSource AncestorType=local:WeatherPackIconControl}}"
+                   Margin="4 0 2 0"
+                   VerticalAlignment="Center"
+                   IsVisible="{Binding ShowWeatherText, RelativeSource={RelativeSource AncestorType=local:WeatherPackIconControl}}" />
     </Grid>
 </UserControl>

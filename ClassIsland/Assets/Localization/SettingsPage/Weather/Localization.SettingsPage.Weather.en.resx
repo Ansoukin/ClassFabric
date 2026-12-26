@@ -369,4 +369,12 @@
     <value>Tracks weather data requests. When the free quota is reached, requests pause and fall back to Xiaomi Weather until the quota period resets.</value>
     <comment>Settings item description: weather API usage limit</comment>
   </data>
+  <data name="ShowWeatherTextWithIcon" xml:space="preserve">
+    <value>Show weather text alongside icon</value>
+    <comment>Weather icon pack: toggle to show text next to icon</comment>
+  </data>
+  <data name="ShowWeatherTextWithIconDescription" xml:space="preserve">
+    <value>Display the weather condition label next to the icon for easier recognition. Has no effect when using the Plain text pack.</value>
+    <comment>Weather icon pack: description for showing text next to icon</comment>
+  </data>
 </root>

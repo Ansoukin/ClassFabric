@@ -626,5 +626,23 @@ namespace ClassIsland.Assets.Localization.SettingsPage.Weather {
                 return ResourceManager.GetString("WeatherUsageQWeatherThisMonth", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   查找类似 同时显示天气文字 的本地化字符串。
+        /// </summary>
+        public static string ShowWeatherTextWithIcon {
+            get {
+                return ResourceManager.GetString("ShowWeatherTextWithIcon", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 在天气图标旁同时显示对应的文字说明，便于快速辨认天气状况。使用“纯文本”图标包时此选项不生效。 的本地化字符串。
+        /// </summary>
+        public static string ShowWeatherTextWithIconDescription {
+            get {
+                return ResourceManager.GetString("ShowWeatherTextWithIconDescription", resourceCulture);
+            }
+        }
     }
 }

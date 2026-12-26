@@ -283,6 +283,7 @@
                             <DataTemplate>
                                 <StackPanel Orientation="Horizontal">
                                     <controls:WeatherPackIconControl Code="{Binding Code}"
+                                                                     AllowShowText="False"
                                                                      Width="24" Height="24"/>
                                     <TextBlock Text="{Binding Weather}" VerticalAlignment="Center"/>
 

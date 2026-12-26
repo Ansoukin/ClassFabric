@@ -369,4 +369,12 @@
     <value>跟踪天气数据请求次数，达到服务免费额度上限后暂停请求，自动改用小米天气，额度周期重置后恢复。</value>
     <comment>设置项说明：天气 API 用量限制</comment>
   </data>
+  <data name="ShowWeatherTextWithIcon" xml:space="preserve">
+    <value>同时显示天气文字</value>
+    <comment>天气图标包-"同时显示天气文字"开关</comment>
+  </data>
+  <data name="ShowWeatherTextWithIconDescription" xml:space="preserve">
+    <value>在天气图标旁同时显示对应的文字说明，便于快速辨认天气状况。使用“纯文本”图标包时此选项不生效。</value>
+    <comment>同时显示天气文字-描述</comment>
+  </data>
 </root>
