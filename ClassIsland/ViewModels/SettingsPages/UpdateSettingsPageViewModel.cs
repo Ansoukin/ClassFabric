@@ -55,6 +55,6 @@ public partial class UpdateSettingsPageViewModel(ILogger<UpdateSettingsPage> log
     /// <summary>结构化更新日志面板的当前版本文档（ChangelogParser 产物）。</summary>
     [ObservableProperty] private ChangeLogDocument? _changelogPanelDocument;
 
-    /// <summary>面板版本列表（ChangeLogs/index.json 反序列化，按新到旧排序）。</summary>
+    /// <summary>面板版本列表（从在线更新源 Releases 拉取，按新到旧排序）。</summary>
     [ObservableProperty] private List<ChangelogVersionInfo> _changelogVersions = [];
 }

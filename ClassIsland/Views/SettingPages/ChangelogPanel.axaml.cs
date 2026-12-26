@@ -82,6 +82,11 @@ public partial class ChangelogPanel : UserControl
         {
             ApplyLayoutMode();
         }
+        else if (change.Property == VersionsProperty && !IsInlineMode && VersionRail != null
+                 && VersionRail.SelectedItem == null && Versions is { Count: > 0 })
+        {
+            VersionRail.SelectedIndex = 0;
+        }
     }
 
     private void ApplyLayoutMode()

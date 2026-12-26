@@ -51,6 +51,16 @@ public class ChangeLogDocument
             }
         ]
     };
+
+    /// <summary>加载失败或离线无缓存时的占位文档：给出清晰的普通用户提示，不暴露技术细节。</summary>
+    public static ChangeLogDocument CreateUnavailable(string title, string message) => new()
+    {
+        Version = title,
+        Notices =
+        [
+            new ChangeLogNotice { Kind = ChangeLogNoticeKind.Warning, Text = message }
+        ]
+    };
 }
 
 /// <summary>
@@ -433,28 +443,31 @@ public static partial class ChangeLogParser
 }
 
 /// <summary>
-/// 版本列表条目，对应 Assets/Documents/ChangeLogs/index.json 的一条索引记录。
+/// 历史版本列表条目，来源于远端更新源（GitHub / GitCode Releases）发行记录。
 /// </summary>
 public class ChangelogVersionInfo
 {
     public string Version { get; set; } = "";
     public string Tag { get; set; } = "";
     public string Date { get; set; } = "";
+
+    /// <summary>版本唯一标识（对应远端 Release 的 tag_name），供面板切换选中回调。</summary>
     public string File { get; set; } = "";
+
     public string Lead { get; set; } = "";
 
-    /// <summary>发布者（GitHub release author，如 github-actions[bot]），文档头日期右侧展示。</summary>
+    /// <summary>发布者（如 GitHub / GitCode release author），文档头日期右侧展示。</summary>
     public string Author { get; set; } = "";
 
-    /// <summary>侧栏「当前版本」徽章：宿主加载索引时按 AppBase.AppVersion 回填。</summary>
+    /// <summary>对应远端 Release 的原始 tag 名称，用于页脚跳转完整发布说明。</summary>
+    [JsonIgnore]
+    public string ReleaseTag { get; set; } = "";
+
+    /// <summary>远端 Release 的原始 Markdown 正文，切换版本时直接本地解析，无需二次请求。</summary>
+    [JsonIgnore]
+    public string Body { get; set; } = "";
+
+    /// <summary>侧栏「当前版本」徽章：宿主加载列表时按 AppBase.AppVersion 回填。</summary>
     [JsonIgnore]
     public bool IsCurrent { get; set; }
-}
-
-/// <summary>
-/// index.json 顶层对象；用对象而非裸数组，便于将来追加 schemaVersion 等元数据字段。
-/// </summary>
-public class ChangelogIndex
-{
-    public List<ChangelogVersionInfo> Entries { get; set; } = [];
 }

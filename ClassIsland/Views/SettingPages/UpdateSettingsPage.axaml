@@ -159,6 +159,11 @@
                               Message="{Binding ViewModel.UpdateService.DeployErrorException.Message, FallbackValue=''}"
                               IsOpen="{Binding ViewModel.UpdateService.DeployErrorException, Converter={x:Static ObjectConverters.IsNotNull}, Mode=OneWay}"
                               CloseButtonClick="InfoBarDeployError_OnCloseButtonClick"/>
+            <controls:FAInfoBar Severity="Informational"
+                              Title="{x:Static locUpd:Localization.InstallBlockedDuringClassTitle}"
+                              Message="{x:Static locUpd:Localization.InstallBlockedDuringClassMessage}"
+                              IsOpen="{Binding ViewModel.UpdateService.IsInstallBlockedDuringClass, Mode=OneWay}"
+                              CloseButtonClick="InfoBarClassBlocked_OnCloseButtonClick"/>
             <controls:FAInfoBar Severity="Informational" Title="{x:Static locUpd:Localization.RestartToApplyInfoBarTitle}" Message="{x:Static locUpd:Localization.RestartToApplyInfoBarMessage}">
                 <controls:FAInfoBar.IsOpen>
                     <Binding Path="ViewModel.SettingsService.Settings.LastUpdateStatus"

@@ -22,6 +22,7 @@ using Microsoft.Extensions.Logging;
 using ClassIsland.Shared.Enums;
 using ClassIsland.ViewModels.SettingsPages;
 using ClassIsland.Assets.Localization.SettingsPage.Update;
+using UpdateServiceLocalization = ClassIsland.Assets.Localization.Services.Update.Localization;
 using DynamicData.Binding;
 using FluentAvalonia.UI.Controls;
 using ReactiveUI;
@@ -169,8 +170,6 @@ public partial class UpdateSettingsPage : SettingsPageBase
         UpdateChannelInfo();
         AlignSelectedUpdateChannel();
         UpdateNewVersionChangeLog();
-        // 后台预热更新日志索引与最新版正文，打开抽屉即可直达内容（骨架屏只兜首次极端情况）
-        _ = EnsureChangelogIndexLoadedAsync();
         _updateSettingsObserver ??= ViewModel.SettingsService.Settings
             .ObservableForProperty(x => x.SelectedUpdateChannelV3)
             .Subscribe(_ => UpdateChannelInfo());
@@ -219,6 +218,11 @@ public partial class UpdateSettingsPage : SettingsPageBase
         ViewModel.UpdateService.DeployErrorException = null;
     }
 
+    private void InfoBarClassBlocked_OnCloseButtonClick(FAInfoBar sender, EventArgs args)
+    {
+        ViewModel.UpdateService.ClearInstallBlockedDuringClass();
+    }
+
     private void ButtonRestart_OnClick(object? sender, RoutedEventArgs e)
     {
         AppBase.Current.Restart(["-m"], true);
@@ -241,91 +245,132 @@ public partial class UpdateSettingsPage : SettingsPageBase
 
     private async Task OpenChangelogDrawerAsync()
     {
-        // 页面 Loaded 已预热索引（Control_OnLoaded），此处正文通常秒就绪；
-        // 极端情况（冷启动直点）兜底骨架屏：先开抽屉再异步补正文。
-        if (ViewModel.ChangelogPanelDocument == null)
+        var currentSourceId = UpdateSourceIds.Normalize(ViewModel.SettingsService.Settings.UpdateSourceId);
+        var needsLoad = ViewModel.ChangelogVersions.Count == 0 ||
+                        !string.Equals(_loadedChangelogSourceId, currentSourceId, StringComparison.OrdinalIgnoreCase);
+
+        if (needsLoad)
         {
             ViewModel.ChangelogPanelDocument = ChangeLogDocument.Skeleton;
+            ViewModel.ChangelogVersions = [];
+            _currentLoadedChangelogFile = null;
         }
+
         OpenDrawer("ChangeLogDrawer");
-        if (ViewModel.ChangelogPanelDocument == ChangeLogDocument.Skeleton)
+
+        if (needsLoad)
         {
-            await EnsureChangelogIndexLoadedAsync();
+            await EnsureChangelogIndexLoadedAsync(currentSourceId);
         }
     }
 
     private string? _currentLoadedChangelogFile;
+    private string? _loadedChangelogSourceId;
+    private bool _isLoadingChangelogHistory;
 
     /// <summary>
-    /// 读 ChangeLogs 版本索引（首次），并预载最新版本正文。
-    /// 各版本正文按需加载：打开面板只载当前版本，切版本再读对应文件。
+    /// 从当前配置的在线更新源拉取历史版本更新日志（复用更新源缓存与 ETag，离线时回退本地缓存）。
     /// </summary>
-    private async Task EnsureChangelogIndexLoadedAsync()
+    private async Task EnsureChangelogIndexLoadedAsync(string sourceId)
     {
-        if (ViewModel.ChangelogVersions.Count > 0)
+        if (_isLoadingChangelogHistory)
         {
             return;
         }
 
-        var indexJson = await AssetLoader.ReadAllTextAsync(
-            new Uri("avares://ClassIsland/Assets/Documents/ChangeLogs/index.json"));
-        var options = new JsonSerializerOptions
+        _isLoadingChangelogHistory = true;
+        try
         {
-            PropertyNameCaseInsensitive = true,
-            ReadCommentHandling = JsonCommentHandling.Skip
-        };
-        ViewModel.ChangelogVersions =
-            JsonSerializer.Deserialize<ChangelogIndex>(indexJson, options)?.Entries ?? [];
-        // 「当前版本」徽章：与运行时版本号一致的条目高亮（AppVersion=2.1.1.4 这类四段号直接对上）
-        var runningVersion = AppBase.AppVersion;
-        foreach (var entry in ViewModel.ChangelogVersions)
-        {
-            entry.IsCurrent = entry.Version == runningVersion;
+            var entries = (await ViewModel.UpdateService.GetReleaseHistoryAsync()).ToList();
+            if (entries.Count == 0)
+            {
+                _loadedChangelogSourceId = null;
+                ViewModel.ChangelogVersions = [];
+                ViewModel.ChangelogPanelDocument = ChangeLogDocument.CreateUnavailable(
+                    UpdateServiceLocalization.ChangeLogLoadFailedTitle,
+                    UpdateServiceLocalization.ChangeLogEmptyMessage);
+                return;
+            }
+
+            // 「当前版本」徽章：与运行时版本号一致的条目高亮（兼容带/不带 v 前缀的 tag）
+            var runningVersion = AppBase.AppVersion.Trim().TrimStart('v', 'V');
+            foreach (var entry in entries)
+            {
+                entry.IsCurrent = string.Equals(entry.Version, runningVersion, StringComparison.OrdinalIgnoreCase);
+            }
+
+            _loadedChangelogSourceId = sourceId;
+            ViewModel.ChangelogVersions = entries;
+            LoadChangelogVersion(entries[0].File);
         }
-        await LoadChangelogVersionAsync(ViewModel.ChangelogVersions.FirstOrDefault()?.File ?? "");
+        catch (Exception ex)
+        {
+            ViewModel.Logger.LogWarning(ex, "在线获取历史更新日志失败");
+            _loadedChangelogSourceId = null;
+            ViewModel.ChangelogVersions = [];
+            ViewModel.ChangelogPanelDocument = ChangeLogDocument.CreateUnavailable(
+                UpdateServiceLocalization.ChangeLogLoadFailedTitle,
+                UpdateServiceLocalization.ChangeLogLoadFailedMessage);
+        }
+        finally
+        {
+            _isLoadingChangelogHistory = false;
+        }
     }
 
-    private async void ChangelogPanel_OnVersionSelected(object? sender, string file)
+    private void ChangelogPanel_OnVersionSelected(object? sender, string file)
     {
         if (file == _currentLoadedChangelogFile)
         {
             return;
         }
 
-        await LoadChangelogVersionAsync(file);
+        LoadChangelogVersion(file);
     }
 
-    private async Task LoadChangelogVersionAsync(string file)
+    private void LoadChangelogVersion(string file)
     {
         if (string.IsNullOrWhiteSpace(file))
         {
             return;
         }
 
+        var entry = ViewModel.ChangelogVersions.FirstOrDefault(v => v.File == file);
+        if (entry == null)
+        {
+            return;
+        }
+
         try
         {
-            var raw = await AssetLoader.ReadAllTextAsync(
-                new Uri($"avares://ClassIsland/Assets/Documents/ChangeLogs/{file}"));
-            var doc = ChangeLogParser.Parse(raw);
-            // 正源 Markdown 不携带发布日期与发布者，从索引条目回填版本头展示所需字段
-            var entry = ViewModel.ChangelogVersions.FirstOrDefault(v => v.File == file);
-            if (entry != null)
+            var doc = ChangeLogParser.Parse(entry.Body);
+            doc.ReleaseTag = !string.IsNullOrWhiteSpace(entry.ReleaseTag) ? entry.ReleaseTag : entry.Version;
+            if (string.IsNullOrWhiteSpace(doc.Version))
+            {
+                doc.Version = entry.Version;
+            }
+            if (string.IsNullOrWhiteSpace(doc.Tag) && !string.IsNullOrWhiteSpace(entry.Tag))
             {
                 doc.Tag = entry.Tag;
-                doc.ReleaseTag = entry.Version;
-                doc.Lead = doc.Lead.Length > 0 ? doc.Lead : entry.Lead;
+            }
+            if (string.IsNullOrWhiteSpace(doc.Lead) && !string.IsNullOrWhiteSpace(entry.Lead))
+            {
+                doc.Lead = entry.Lead;
+            }
+            if (string.IsNullOrWhiteSpace(doc.Author) && !string.IsNullOrWhiteSpace(entry.Author))
+            {
                 doc.Author = entry.Author;
-                if (DateTime.TryParse(entry.Date, out var parsedDate))
-                {
-                    doc.Date = parsedDate;
-                }
+            }
+            if (doc.Date == null && DateTime.TryParse(entry.Date, out var parsedDate))
+            {
+                doc.Date = parsedDate;
             }
             ViewModel.ChangelogPanelDocument = doc;
             _currentLoadedChangelogFile = file;
         }
         catch (Exception ex)
         {
-            ViewModel.Logger.LogError(ex, "加载更新日志版本 {File} 失败", file);
+            ViewModel.Logger.LogError(ex, "解析更新日志版本 {File} 失败", file);
         }
     }
 

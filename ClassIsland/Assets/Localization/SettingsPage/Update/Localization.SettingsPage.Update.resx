@@ -325,4 +325,12 @@
     <value>上游</value>
     <comment>更新日志面板-上游变更徽章</comment>
   </data>
+  <data name="InstallBlockedDuringClassTitle" xml:space="preserve">
+    <value>当前正在上课，已暂缓安装更新</value>
+    <comment>InfoBar 标题：上课时强制禁止安装更新包</comment>
+  </data>
+  <data name="InstallBlockedDuringClassMessage" xml:space="preserve">
+    <value>为避免影响课堂教学，上课时禁止安装更新包。更新文件已保留，请在下课后继续安装；若已开启自动安装，将在课间自动完成。</value>
+    <comment>InfoBar 内容：上课时强制禁止安装更新包</comment>
+  </data>
 </root>

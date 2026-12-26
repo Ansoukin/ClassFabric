@@ -252,4 +252,16 @@
   <data name="ChannelAlphaDescFmt" xml:space="preserve">
     <value>包含 {0} 上的所有預覽建置（Alpha / Beta / RC 及正式版），更新最頻繁，可能不穩定，請勿用於關鍵場合。</value>
   </data>
+  <data name="SilentInstallerLaunchFailed" xml:space="preserve">
+    <value>無法啟動靜默更新安裝程式，請稍後重試。</value>
+  </data>
+  <data name="ChangeLogLoadFailedTitle" xml:space="preserve">
+    <value>暫時無法載入更新日誌</value>
+  </data>
+  <data name="ChangeLogLoadFailedMessage" xml:space="preserve">
+    <value>無法從網路取得更新日誌，請檢查網路連線或在更新設定中切換更新來源後重試。</value>
+  </data>
+  <data name="ChangeLogEmptyMessage" xml:space="preserve">
+    <value>目前更新來源暫未取得可顯示的版本日誌，請稍後重試或點擊下方按鈕在瀏覽器中檢視。</value>
+  </data>
 </root>

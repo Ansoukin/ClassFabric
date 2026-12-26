@@ -527,5 +527,23 @@ namespace ClassIsland.Assets.Localization.SettingsPage.Update {
                 return ResourceManager.GetString("ChangelogUpstreamBadge", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   查找类似 当前正在上课，已暂缓安装更新 的本地化字符串。
+        /// </summary>
+        public static string InstallBlockedDuringClassTitle {
+            get {
+                return ResourceManager.GetString("InstallBlockedDuringClassTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   查找类似 为避免影响课堂教学，上课时禁止安装更新包。更新文件已保留，请在下课后继续安装；若已开启自动安装，将在课间自动完成。 的本地化字符串。
+        /// </summary>
+        public static string InstallBlockedDuringClassMessage {
+            get {
+                return ResourceManager.GetString("InstallBlockedDuringClassMessage", resourceCulture);
+            }
+        }
     }
 }

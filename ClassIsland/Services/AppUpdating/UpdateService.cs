@@ -27,6 +27,7 @@ using ClassIsland.Enums.AppUpdating;
 using ClassIsland.Helpers;
 using ClassIsland.Models;
 using ClassIsland.Models.AppUpdating;
+using ClassIsland.Models.Update;
 using ClassIsland.Platforms.Abstraction;
 using ClassIsland.Services.AppUpdating.Sources;
 using ClassIsland.Shared;
@@ -84,6 +85,11 @@ public class UpdateService : IHostedService, INotifyPropertyChanged
     // 等待在途下载任务收敛的超时上限。下载器的 BlockTimeout 长达 60s，不设上限会让「停止下载」按钮长时间挂起。
     private static readonly TimeSpan StopDownloadingWaitTimeout = TimeSpan.FromSeconds(5);
 
+    // 静默更新传入 Inno Setup 的参数：全程隐藏窗口、不弹提示框、自动关闭占用并在更新后按原用户拉起新版。
+    private const string SilentInstallerArguments =
+        "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /CLOSEAPPLICATIONS /LAUNCHAFTERUPDATE";
+    private static readonly TimeSpan WaitLessonsReadyTimeout = TimeSpan.FromSeconds(15);
+
     // 删除下载临时目录的重试参数。Windows 上文件句柄的释放不是瞬时的。
     private const int RemoveTempDirectoryRetryCount = 3;
     private static readonly TimeSpan RemoveTempDirectoryRetryDelay = TimeSpan.FromMilliseconds(200);
@@ -94,6 +100,11 @@ public class UpdateService : IHostedService, INotifyPropertyChanged
     private int _downloadingCountTotal = 0;
     private bool _isDownloadingProgressIndeterminate = false;
     private Exception? _deployErrorException;
+    private bool _isInstallBlockedDuringClass;
+    private bool _hasDeferredAutoInstall;
+    private int _deferredInstallInProgress;
+    private ILessonsService? _lessonsService;
+    private readonly TaskCompletionSource _lessonsStateReadyTcs = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
     public ObservableCollection<DownloadTaskInfo> DownloadTasks { get; } = [];
 
@@ -209,6 +220,38 @@ public class UpdateService : IHostedService, INotifyPropertyChanged
         set => SetField(ref _deployErrorException, value);
     }
 
+    /// <summary>
+    /// 最近一次安装更新是否因正在上课而被强制暂缓，供设置页展示提示信息。
+    /// </summary>
+    public bool IsInstallBlockedDuringClass
+    {
+        get => _isInstallBlockedDuringClass;
+        private set => SetField(ref _isInstallBlockedDuringClass, value);
+    }
+
+    public void ClearInstallBlockedDuringClass()
+    {
+        SetInstallBlockedDuringClass(false);
+    }
+
+    public bool IsCurrentlyOnClass()
+    {
+        var lessonsService = _lessonsService ?? IAppHost.TryGetService<ILessonsService>();
+        return lessonsService?.CurrentState == TimeState.OnClass;
+    }
+
+    private void SetInstallBlockedDuringClass(bool value)
+    {
+        if (Dispatcher.UIThread.CheckAccess())
+        {
+            IsInstallBlockedDuringClass = value;
+        }
+        else
+        {
+            Dispatcher.UIThread.Post(() => IsInstallBlockedDuringClass = value);
+        }
+    }
+
     public async Task<bool> AppStartup()
     {
         _ = AppStartupBackground();
@@ -253,7 +296,8 @@ public class UpdateService : IHostedService, INotifyPropertyChanged
 
         if (Settings.LastUpdateStatus == UpdateStatus.UpdateDownloaded)
         {
-            await ExtractUpdateAsync();
+            await WaitForLessonsStateReadyAsync();
+            await ExtractUpdateAsync(isAutoUpdate: true);
         }
     }
 
@@ -294,6 +338,8 @@ public class UpdateService : IHostedService, INotifyPropertyChanged
         {
             NetworkErrorException = null;
             DeployErrorException = null;
+            SetInstallBlockedDuringClass(false);
+            _hasDeferredAutoInstall = false;
         }
         try
         {
@@ -430,6 +476,20 @@ public class UpdateService : IHostedService, INotifyPropertyChanged
     }
 
     private PhainonUpdateSource CreatePhainonUpdateSource() => new(RequestHelper);
+
+    /// <summary>
+    /// 从当前配置的在线更新源拉取历史版本更新日志列表（分发中心源下仍使用 ClassFabric 的 GitHub Releases）。
+    /// </summary>
+    internal Task<IReadOnlyList<ChangelogVersionInfo>> GetReleaseHistoryAsync(
+        bool forceRefresh = false,
+        CancellationToken cancellationToken = default)
+    {
+        var sourceId = UpdateSourceIds.Normalize(Settings.UpdateSourceId);
+        var source = sourceId == UpdateSourceIds.GitCode
+            ? GetGitCodeUpdateSource()
+            : GetGitHubUpdateSource();
+        return source.GetReleaseHistoryAsync(forceRefresh, cancellationToken);
+    }
 
     private GitCodeUpdateSource GetGitCodeUpdateSource()
     {
@@ -1071,6 +1131,8 @@ public class UpdateService : IHostedService, INotifyPropertyChanged
 
         Settings.LastUpdateStatus = UpdateStatus.UpToDate;
         CurrentWorkingStatus = UpdateWorkingStatus.Idle;
+        SetInstallBlockedDuringClass(false);
+        _hasDeferredAutoInstall = false;
         await RemoveDownloadedFiles(true);
     }
 
@@ -1111,13 +1173,30 @@ public class UpdateService : IHostedService, INotifyPropertyChanged
     }
     
 
-    public async Task ExtractUpdateAsync()
+    public Task ExtractUpdateAsync() => ExtractUpdateAsync(isAutoUpdate: false);
+
+    internal async Task ExtractUpdateAsync(bool isAutoUpdate)
     {
         DeployErrorException = null;
         if (!AllowedPackageTypes.Contains(AppBase.Current.PackagingType))
         {
             return;
         }
+
+        // 强制规则：正在上课时禁止执行更新包安装/部署（仅限制安装，不影响检查与下载）。
+        if (IsCurrentlyOnClass())
+        {
+            Logger.LogInformation("当前正在上课，已按强制规则暂缓安装更新包（已保留下载文件）。");
+            SetInstallBlockedDuringClass(true);
+            if (isAutoUpdate)
+            {
+                _hasDeferredAutoInstall = true;
+            }
+            return;
+        }
+
+        SetInstallBlockedDuringClass(false);
+        _hasDeferredAutoInstall = false;
         CurrentWorkingStatus = UpdateWorkingStatus.ExtractingUpdates;
         try
         {
@@ -1476,14 +1555,97 @@ public class UpdateService : IHostedService, INotifyPropertyChanged
         }
     }
 
-    public async Task StartAsync(CancellationToken cancellationToken)
+    public Task StartAsync(CancellationToken cancellationToken)
     {
-        return;
+        var lessonsService = IAppHost.TryGetService<ILessonsService>();
+        if (lessonsService != null)
+        {
+            _lessonsService = lessonsService;
+            lessonsService.CurrentTimeStateChanged += LessonsServiceOnCurrentTimeStateChanged;
+            lessonsService.PostMainTimerTicked += LessonsServiceOnPostMainTimerTicked;
+            if (lessonsService.CurrentState != TimeState.None)
+            {
+                _lessonsStateReadyTcs.TrySetResult();
+            }
+        }
+        else
+        {
+            _lessonsStateReadyTcs.TrySetResult();
+        }
+        return Task.CompletedTask;
     }
 
-    public async Task StopAsync(CancellationToken cancellationToken)
+    public Task StopAsync(CancellationToken cancellationToken)
     {
-        return;
+        if (_lessonsService != null)
+        {
+            _lessonsService.CurrentTimeStateChanged -= LessonsServiceOnCurrentTimeStateChanged;
+            _lessonsService.PostMainTimerTicked -= LessonsServiceOnPostMainTimerTicked;
+            _lessonsService = null;
+        }
+        return Task.CompletedTask;
+    }
+
+    private void LessonsServiceOnPostMainTimerTicked(object? sender, EventArgs e)
+    {
+        if (sender is ILessonsService lessonsService)
+        {
+            lessonsService.PostMainTimerTicked -= LessonsServiceOnPostMainTimerTicked;
+        }
+        _lessonsStateReadyTcs.TrySetResult();
+    }
+
+    private void LessonsServiceOnCurrentTimeStateChanged(object? sender, EventArgs e)
+    {
+        if (IsCurrentlyOnClass())
+        {
+            return;
+        }
+
+        SetInstallBlockedDuringClass(false);
+        if (!_hasDeferredAutoInstall ||
+            Settings.UpdateMode < 3 ||
+            Settings.LastUpdateStatus != UpdateStatus.UpdateDownloaded ||
+            CurrentWorkingStatus != UpdateWorkingStatus.Idle)
+        {
+            return;
+        }
+
+        if (Interlocked.CompareExchange(ref _deferredInstallInProgress, 1, 0) != 0)
+        {
+            return;
+        }
+
+        _ = RunDeferredAutoInstallAsync();
+    }
+
+    private async Task RunDeferredAutoInstallAsync()
+    {
+        try
+        {
+            Logger.LogInformation("当前已离开上课状态，正在自动补装此前暂缓的更新包。");
+            await ExtractUpdateAsync(isAutoUpdate: true);
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "下课后自动补装更新失败。");
+        }
+        finally
+        {
+            Interlocked.Exchange(ref _deferredInstallInProgress, 0);
+        }
+    }
+
+    private async Task WaitForLessonsStateReadyAsync()
+    {
+        try
+        {
+            await _lessonsStateReadyTcs.Task.WaitAsync(WaitLessonsReadyTimeout);
+        }
+        catch (TimeoutException)
+        {
+            Logger.LogDebug("等待课表状态初始化超时，按当前课表状态继续评估更新安装。");
+        }
     }
 
 
@@ -1575,10 +1737,35 @@ public class UpdateService : IHostedService, INotifyPropertyChanged
 
         if (descriptor.PackagingType == "installer")
         {
-            Logger.LogInformation("正在启动更新安装程序：{}", packagePath);
-            Process.Start(new ProcessStartInfo(packagePath) { UseShellExecute = true });
+            Logger.LogInformation("正在静默启动更新安装程序：{}", packagePath);
+            var startInfo = new ProcessStartInfo(packagePath)
+            {
+                Arguments = SilentInstallerArguments,
+                UseShellExecute = true,
+                WindowStyle = ProcessWindowStyle.Hidden
+            };
+            Process? process;
+            try
+            {
+                process = Process.Start(startInfo);
+            }
+            catch (Win32Exception ex) when (ex.NativeErrorCode == 1223)
+            {
+                // ERROR_CANCELLED：用户在 UAC 提示中点了取消，保留已下载的安装包供稍后重试。
+                Logger.LogInformation("用户取消了更新安装程序权限确认，已保留已下载的更新包。");
+                return;
+            }
+
+            if (process == null)
+            {
+                throw new InvalidOperationException(Localization.SilentInstallerLaunchFailed);
+            }
+
             Settings.LastUpdateStatus = UpdateStatus.UpdateDeployed;
             ClearPendingUpdate();
+            SettingsService.SaveSettings("静默更新安装前保存状态");
+            // 立即优雅退场释放 Global\ClassIsland.Lock，使静默安装程序无缝覆盖并在完成后自动拉起新版。
+            AppBase.Current.Stop();
             return;
         }
 

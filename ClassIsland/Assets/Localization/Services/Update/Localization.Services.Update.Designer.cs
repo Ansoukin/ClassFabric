@@ -314,5 +314,29 @@ namespace ClassIsland.Assets.Localization.Services.Update {
                 return ResourceManager.GetString("ChannelAlphaDescFmt", resourceCulture);
             }
         }
+
+        public static string SilentInstallerLaunchFailed {
+            get {
+                return ResourceManager.GetString("SilentInstallerLaunchFailed", resourceCulture);
+            }
+        }
+
+        public static string ChangeLogLoadFailedTitle {
+            get {
+                return ResourceManager.GetString("ChangeLogLoadFailedTitle", resourceCulture);
+            }
+        }
+
+        public static string ChangeLogLoadFailedMessage {
+            get {
+                return ResourceManager.GetString("ChangeLogLoadFailedMessage", resourceCulture);
+            }
+        }
+
+        public static string ChangeLogEmptyMessage {
+            get {
+                return ResourceManager.GetString("ChangeLogEmptyMessage", resourceCulture);
+            }
+        }
     }
 }

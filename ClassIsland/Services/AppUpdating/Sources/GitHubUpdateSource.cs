@@ -11,6 +11,7 @@ using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
 using ClassIsland.Assets.Localization.Services.Update;
+using ClassIsland.Models.Update;
 using Microsoft.Extensions.Logging;
 
 namespace ClassIsland.Services.AppUpdating.Sources;
@@ -309,7 +310,48 @@ internal class GitHubUpdateSource : IUpdateSource, IDisposable
     private static AppVersionNumber? ParseVersion(string tagName) =>
         AppVersionNumber.TryParse(tagName, out var version) ? version : null;
 
-    private async Task<GitHubRelease[]> GetReleasesAsync(bool forceRefresh, CancellationToken cancellationToken)
+    /// <summary>
+    /// 从远端 Releases 获取历史更新日志列表（复用 10 分钟缓存与 ETag；网络不可用时优先回退本地磁盘缓存）。
+    /// </summary>
+    public async Task<IReadOnlyList<ChangelogVersionInfo>> GetReleaseHistoryAsync(
+        bool forceRefresh = false,
+        CancellationToken cancellationToken = default)
+    {
+        var releases = await GetReleasesAsync(forceRefresh, cancellationToken, fallbackToCacheOnNetworkError: true);
+        return releases
+            .Where(x => !x.Draft && !string.IsNullOrWhiteSpace(x.TagName))
+            .Select(x => (Release: x, Version: ParseVersion(x.TagName)))
+            .OrderByDescending(x => x.Version.HasValue)
+            .ThenByDescending(x => x.Version ?? AppVersionNumber.Zero)
+            .ThenByDescending(x => x.Release.EffectivePublishedAt ?? DateTimeOffset.MinValue)
+            .Select(x =>
+            {
+                var rawTag = x.Release.TagName.Trim();
+                var normalized = NormalizeTag(rawTag);
+                var releaseName = x.Release.Name?.Trim() ?? "";
+                var displayTag = !string.IsNullOrWhiteSpace(releaseName)
+                                 && !string.Equals(releaseName, rawTag, StringComparison.OrdinalIgnoreCase)
+                                 && !string.Equals(releaseName, normalized, StringComparison.OrdinalIgnoreCase)
+                    ? releaseName
+                    : "";
+                return new ChangelogVersionInfo
+                {
+                    Version = normalized,
+                    Tag = displayTag,
+                    Date = x.Release.EffectivePublishedAt?.ToLocalTime().ToString("yyyy-MM-dd") ?? "",
+                    File = rawTag,
+                    ReleaseTag = rawTag,
+                    Author = x.Release.Author?.Login?.Trim() ?? "",
+                    Body = x.Release.Body ?? ""
+                };
+            })
+            .ToList();
+    }
+
+    private async Task<GitHubRelease[]> GetReleasesAsync(
+        bool forceRefresh,
+        CancellationToken cancellationToken,
+        bool fallbackToCacheOnNetworkError = false)
     {
         var cachedJson = await ReadCacheAsync(cancellationToken);
         if (!forceRefresh && cachedJson != null && !IsCacheExpired())
@@ -349,6 +391,11 @@ internal class GitHubUpdateSource : IUpdateSource, IDisposable
         catch (Exception ex)
         {
             Logger?.LogWarning(ex, "获取 {HostLabel} 发行信息失败。", HostLabel);
+            if (fallbackToCacheOnNetworkError && cachedJson != null)
+            {
+                Logger?.LogInformation("{HostLabel} 网络不可用，已回退本地缓存的发行日志。", HostLabel);
+                return DeserializeReleases(cachedJson);
+            }
             throw new InvalidOperationException(string.Format(Localization.UpdateSourceConnectFailedFmt, HostLabel), ex);
         }
 
@@ -378,6 +425,11 @@ internal class GitHubUpdateSource : IUpdateSource, IDisposable
                 var message = response.StatusCode == HttpStatusCode.NotFound
                     ? string.Format(Localization.UpdateSourceRepoNotFoundFmt, HostLabel, Repository)
                     : string.Format(Localization.UpdateSourceUnexpectedHttpFmt, HostLabel, (int)response.StatusCode, response.ReasonPhrase);
+                if (fallbackToCacheOnNetworkError && cachedJson != null)
+                {
+                    Logger?.LogWarning("{Message} 已回退本地缓存的发行日志。", message);
+                    return DeserializeReleases(cachedJson);
+                }
                 throw new InvalidOperationException(message);
             }
 
@@ -519,15 +571,19 @@ internal class GitHubUpdateSource : IUpdateSource, IDisposable
 
     private sealed record GitHubRelease(
         [property: JsonPropertyName("tag_name")] string TagName,
+        [property: JsonPropertyName("name")] string? Name,
         string? Body,
         bool Draft,
         bool Prerelease,
         [property: JsonPropertyName("published_at")] DateTimeOffset? PublishedAt,
         [property: JsonPropertyName("created_at")] DateTimeOffset? CreatedAt,
+        [property: JsonPropertyName("author")] GitHubReleaseAuthor? Author,
         GitHubAsset[] Assets)
     {
         public DateTimeOffset? EffectivePublishedAt => PublishedAt ?? CreatedAt;
     }
+
+    private sealed record GitHubReleaseAuthor(string? Login);
 
     private sealed record GitHubAsset(
         string Name,

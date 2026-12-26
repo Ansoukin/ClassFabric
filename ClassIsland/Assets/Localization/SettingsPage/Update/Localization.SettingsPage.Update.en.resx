@@ -325,4 +325,12 @@
     <value>Upstream</value>
     <comment>更新日志面板-上游变更徽章</comment>
   </data>
+  <data name="InstallBlockedDuringClassTitle" xml:space="preserve">
+    <value>Update installation paused during class</value>
+    <comment>InfoBar title: installing updates is blocked while class is in session</comment>
+  </data>
+  <data name="InstallBlockedDuringClassMessage" xml:space="preserve">
+    <value>To avoid interrupting class, installing updates is blocked while class is in session. Your downloaded update has been kept—install it after class, or it will complete automatically during break if auto-install is enabled.</value>
+    <comment>InfoBar message: installing updates is blocked while class is in session</comment>
+  </data>
 </root>
