@@ -1,6 +1,8 @@
 using System;
 using System.IO;
+using System.Runtime.Versioning;
 using ClassIsland.Helpers;
+using WindowsShortcutFactory;
 
 namespace ClassIsland.Services;
 
@@ -26,7 +28,10 @@ public static class LegacyBrandDataMigrator
         {
             MigrateRoot(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData));
             MigrateRoot(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData));
-            MigrateAutostartShortcut();
+            if (OperatingSystem.IsWindows())
+            {
+                NormalizeLeakedShortcutsWindows();
+            }
             EnsureDualUriScheme();
             RewriteLegacyAutomationIds();
         }
@@ -101,19 +106,70 @@ public static class LegacyBrandDataMigrator
         return File.Exists(settings) ? File.GetLastWriteTime(settings) : DateTime.MinValue;
     }
 
-    private static void MigrateAutostartShortcut()
+    /// <summary>
+    /// 2.1.1.4–2.1.1.6 RC1 曾把开机自启、开始菜单与桌面快捷方式写成 ClassIsland.lnk，
+    /// 导致 Windows 开始菜单的“最近添加”出现名为 ClassIsland 的条目。
+    /// 启动时仅对指向 ClassFabric 可执行文件的 ClassIsland.lnk 进行回收改名或去重，绝不触碰官方 ClassIsland 的快捷方式。
+    /// </summary>
+    [SupportedOSPlatform("windows")]
+    private static void NormalizeLeakedShortcutsWindows()
     {
-        if (!OperatingSystem.IsWindows())
+        NormalizeShortcutInDirectory(Environment.GetFolderPath(Environment.SpecialFolder.Startup), false);
+        NormalizeShortcutInDirectory(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), false);
+
+        var hasInstallerStartMenuShortcut =
+            File.Exists(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "ClassFabric.lnk")) ||
+            File.Exists(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonPrograms), "ClassFabric.lnk"));
+        NormalizeShortcutInDirectory(
+            Environment.GetFolderPath(Environment.SpecialFolder.StartMenu),
+            hasInstallerStartMenuShortcut);
+    }
+
+    [SupportedOSPlatform("windows")]
+    private static void NormalizeShortcutInDirectory(string directory, bool preferDeleteIfDuplicateExists)
+    {
+        if (string.IsNullOrWhiteSpace(directory) || !Directory.Exists(directory))
         {
             return;
         }
-        var startup = Environment.GetFolderPath(Environment.SpecialFolder.Startup);
-        var legacy = Path.Combine(startup, "ClassFabric.lnk");
-        var current = Path.Combine(startup, "ClassIsland.lnk");
-        // 自启状态按 Startup 目录下的快捷方式文件名探测，改名才能保住老用户的开机自启设置。
-        if (File.Exists(legacy) && !File.Exists(current))
+
+        var leaked = Path.Combine(directory, "ClassIsland.lnk");
+        if (!File.Exists(leaked) || !IsClassFabricShortcut(leaked))
         {
-            File.Move(legacy, current);
+            return;
+        }
+
+        var branded = Path.Combine(directory, "ClassFabric.lnk");
+        try
+        {
+            if (File.Exists(branded) || preferDeleteIfDuplicateExists)
+            {
+                File.Delete(leaked);
+            }
+            else
+            {
+                File.Move(leaked, branded);
+            }
+        }
+        catch
+        {
+            // 快捷方式自愈失败不阻塞启动。
+        }
+    }
+
+    [SupportedOSPlatform("windows")]
+    private static bool IsClassFabricShortcut(string shortcutPath)
+    {
+        try
+        {
+            using var shortcut = WindowsShortcut.Load(shortcutPath);
+            var targetFileName = Path.GetFileName(shortcut.Path);
+            return string.Equals(targetFileName, "ClassFabric.exe", StringComparison.OrdinalIgnoreCase)
+                   || string.Equals(targetFileName, "ClassFabric.Desktop.exe", StringComparison.OrdinalIgnoreCase);
+        }
+        catch
+        {
+            return false;
         }
     }
 

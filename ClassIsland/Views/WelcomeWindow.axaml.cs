@@ -304,9 +304,9 @@ public partial class WelcomeWindow : ViewBase, IFANavigationPageFactory
     [SupportedOSPlatform("windows")]
     private async Task CreateShortcutsWindows()
     {
-        var startupPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Startup), "ClassIsland.lnk");
-        var startMenuPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.StartMenu), "ClassIsland.lnk");
-        var desktopPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "ClassIsland.lnk");
+        var startupPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Startup), "ClassFabric.lnk");
+        var startMenuPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.StartMenu), "ClassFabric.lnk");
+        var desktopPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "ClassFabric.lnk");
         using var shortcut = new WindowsShortcut();
         shortcut.Path = AppBase.ExecutingEntrance;
         shortcut.WorkingDirectory = Path.GetDirectoryName(AppBase.ExecutingEntrance);
@@ -328,7 +328,7 @@ public partial class WelcomeWindow : ViewBase, IFANavigationPageFactory
             ".config/autostart/cn.classfabric.app.desktop");
         var startMenuPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
             ".local/share/applications/cn.classfabric.app.desktop");
-        var desktopPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "ClassIsland.desktop");
+        var desktopPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "ClassFabric.desktop");
 
         if (ViewModel.CreateStartupShortcut)
             await ShortcutHelpers.CreateFreedesktopShortcutAsync(startupPath);

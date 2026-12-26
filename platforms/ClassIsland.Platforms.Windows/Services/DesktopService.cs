@@ -13,19 +13,40 @@ namespace ClassIsland.Platform.Windows.Services;
 public class DesktopService : IDesktopService, INotifyPropertyChanged
 {
     const string AdminStartupTaskName = "ClassIsland.AdminStartup";
+    const string StartupShortcutFileName = "ClassFabric.lnk";
+    const string LegacyStartupShortcutFileName = "ClassIsland.lnk";
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
     void Raise([CallerMemberName] string? propertyName = null) =>
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 
+    static bool IsClassFabricShortcut(string shortcutPath)
+    {
+        try
+        {
+            if (!File.Exists(shortcutPath))
+                return false;
+            using var shortcut = WindowsShortcut.Load(shortcutPath);
+            var targetFileName = Path.GetFileName(shortcut.Path);
+            return string.Equals(targetFileName, "ClassFabric.exe", StringComparison.OrdinalIgnoreCase)
+                   || string.Equals(targetFileName, "ClassFabric.Desktop.exe", StringComparison.OrdinalIgnoreCase);
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
     public bool IsAutoStartEnabled
     {
         get => File.Exists(
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Startup), "ClassIsland.lnk"));
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Startup), StartupShortcutFileName));
         set
         {
-            var path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Startup), "ClassIsland.lnk");
+            var startupDir = Environment.GetFolderPath(Environment.SpecialFolder.Startup);
+            var path = Path.Combine(startupDir, StartupShortcutFileName);
+            var legacyPath = Path.Combine(startupDir, LegacyStartupShortcutFileName);
             if (value)
             {
                 using var shortcut = new WindowsShortcut();
@@ -33,12 +54,23 @@ public class DesktopService : IDesktopService, INotifyPropertyChanged
                 shortcut.Arguments = "--autostartup";
                 shortcut.WorkingDirectory = Path.GetDirectoryName(AppBase.ExecutingEntrance);
                 shortcut.Save(path);
+                if (IsClassFabricShortcut(legacyPath))
+                {
+                    File.Delete(legacyPath);
+                }
                 // 与管理员自启（计划任务）互斥：两者并存会在登录时拉起两个实例。
                 DeleteAdminStartupTask();
             }
             else
             {
-                File.Delete(path);
+                if (File.Exists(path))
+                {
+                    File.Delete(path);
+                }
+                if (IsClassFabricShortcut(legacyPath))
+                {
+                    File.Delete(legacyPath);
+                }
             }
 
             Raise();
