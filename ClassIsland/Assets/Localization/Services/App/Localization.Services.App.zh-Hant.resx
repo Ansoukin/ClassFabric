@@ -306,4 +306,16 @@
   <data name="DiagnosticPluginCauseHint" xml:space="preserve">
     <value>此問題可能由以下外掛程式引起，請在向 ClassFabric 開發者回報問題前先向以下外掛程式的開發者回報此問題：</value>
   </data>
+  <data name="NotifProviderSuiteName" xml:space="preserve">
+    <value>拓展應用提醒</value>
+  </data>
+  <data name="NotifProviderSuiteDesc" xml:space="preserve">
+    <value>顯示已連接的受支援外部拓展應用發出的提醒。</value>
+  </data>
+  <data name="NotifChannelSuiteName" xml:space="preserve">
+    <value>拓展應用</value>
+  </data>
+  <data name="NotifChannelSuiteDesc" xml:space="preserve">
+    <value>已連接的拓展應用通用提醒通道</value>
+  </data>
 </root>

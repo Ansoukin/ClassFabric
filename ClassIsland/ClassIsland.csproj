@@ -308,6 +308,12 @@
 		<ProjectReference Include="..\ClassIsland.Shared\ClassIsland.Shared.csproj">
 			<GlobalPropertiesToRemove>$(GlobalPropertiesToRemove);ClassIslandReferencedByAndroid</GlobalPropertiesToRemove>
 		</ProjectReference>
+		<ProjectReference Include="..\ClassIsland.Suite.Protocol\ClassIsland.Suite.Protocol.csproj">
+			<GlobalPropertiesToRemove>$(GlobalPropertiesToRemove);ClassIslandReferencedByAndroid</GlobalPropertiesToRemove>
+		</ProjectReference>
+		<ProjectReference Include="..\ClassIsland.Suite.Ui\ClassIsland.Suite.Ui.csproj">
+			<GlobalPropertiesToRemove>$(GlobalPropertiesToRemove);ClassIslandReferencedByAndroid</GlobalPropertiesToRemove>
+		</ProjectReference>
 		<ProjectReference Include="..\vendors\EdgeTtsSharp\Edge_tts_sharp\Edge_tts_sharp.csproj">
 			<GlobalPropertiesToRemove>$(GlobalPropertiesToRemove);ClassIslandReferencedByAndroid</GlobalPropertiesToRemove>
 		</ProjectReference>

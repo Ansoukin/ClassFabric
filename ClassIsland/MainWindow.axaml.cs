@@ -222,6 +222,7 @@ public partial class MainWindow : Window, ITopmostEffectPlayer
         WindowRuleService = windowRuleService;
         ManagementService = managementService;
         TopmostEffectWindow = topmostEffectWindow;
+        TopmostEffectWindow.VisibilityStateChanged += (_, _) => NotifySuiteHostWindowState();
         XamlThemeService = xamlThemeService;
         TutorialService = tutorialService;
         
@@ -862,6 +863,7 @@ public partial class MainWindow : Window, ITopmostEffectPlayer
             PlatformServices.WindowPlatformService.SetWindowFeature(this, WindowFeatures.Bottommost, false);
         }
         PlatformServices.WindowPlatformService.SetWindowFeature(this, WindowFeatures.Topmost, Topmost);
+        NotifySuiteHostWindowState();
     }
 
     private void OldWindowPosUpdateImpl(bool updateEffectWindow, bool useRequestedHeight = false)
@@ -1013,6 +1015,27 @@ public partial class MainWindow : Window, ITopmostEffectPlayer
         {
             OldWindowPosUpdateImpl(updateEffectWindow, useRequestedHeight);
         }
+
+        NotifySuiteHostWindowState();
+    }
+
+    internal void NotifySuiteHostWindowState()
+    {
+        var suiteBus = IAppHost.TryGetService<ClassIsland.Services.Suite.ISuiteBusHostService>();
+        if (suiteBus == null)
+        {
+            return;
+        }
+
+        var islandHwnd = TryGetPlatformHandle()?.Handle ?? nint.Zero;
+        var effectHwnd = TopmostEffectWindow.TryGetPlatformHandle()?.Handle ?? nint.Zero;
+        suiteBus.NotifyHostWindowStateChanged(
+            islandHwnd,
+            IsVisible,
+            Topmost,
+            ViewModel.IsNotificationWindowExplicitShowed,
+            effectHwnd,
+            TopmostEffectWindow.IsShowed);
     }
     
     public void GetCurrentDpi(out double dpiX, out double dpiY, Visual? visual=null)

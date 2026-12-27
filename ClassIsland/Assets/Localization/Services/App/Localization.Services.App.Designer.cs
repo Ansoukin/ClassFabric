@@ -632,5 +632,29 @@ namespace ClassIsland.Assets.Localization.Services.App {
                 return ResourceManager.GetString("DiagnosticPluginCauseHint", resourceCulture);
             }
         }
+
+        public static string NotifProviderSuiteName {
+            get {
+                return ResourceManager.GetString("NotifProviderSuiteName", resourceCulture);
+            }
+        }
+
+        public static string NotifProviderSuiteDesc {
+            get {
+                return ResourceManager.GetString("NotifProviderSuiteDesc", resourceCulture);
+            }
+        }
+
+        public static string NotifChannelSuiteName {
+            get {
+                return ResourceManager.GetString("NotifChannelSuiteName", resourceCulture);
+            }
+        }
+
+        public static string NotifChannelSuiteDesc {
+            get {
+                return ResourceManager.GetString("NotifChannelSuiteDesc", resourceCulture);
+            }
+        }
     }
 }

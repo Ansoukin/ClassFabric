@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <PackageTags>classisland;suite;avalonia;ui</PackageTags>
+    <Description>Shared Avalonia 12 and FluentAvalonia 3.0 UI primitives for ClassIsland official suites.</Description>
+    <Configurations>Debug;Release;Debug_MSIX;Release_MSIX</Configurations>
+    <FluentIconMappingFile>FluentSystemIcons-Resizable.json</FluentIconMappingFile>
+    <IconMappingNamespace>ClassIsland.Suite.Ui.Icons</IconMappingNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <CompilerVisibleProperty Include="FluentIconMappingFile" />
+    <CompilerVisibleProperty Include="IconMappingNamespace" />
+    <AdditionalFiles Include="..\ClassIsland.Core\Assets\Fonts\FluentSystemIcons-Resizable.json" Link="Assets\Fonts\FluentSystemIcons-Resizable.json" />
+    <AvaloniaResource Include="..\ClassIsland.Core\Assets\Fonts\FluentSystemIcons-Resizable.ttf" Link="Assets\Fonts\FluentSystemIcons-Resizable.ttf" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ClassIsland.Suite.Protocol\ClassIsland.Suite.Protocol.csproj" />
+    <ProjectReference Include="..\roslyn\IconsMappingGenerator\IconsMappingGenerator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Controls.ColorPicker" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="FluentAvaloniaUI" Version="3.0.0" />
+  </ItemGroup>
+
+  <Import Project="..\Global.props" />
+  <Import Project="..\AvaloniaShared.props" />
+</Project>

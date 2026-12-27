@@ -128,7 +128,7 @@ public abstract class AppBase : Application, IAppHost
     /// 应用版本代号
     /// </summary>
     // ReSharper disable StringLiteralTypo
-    public static string AppCodeName => "Mikhail";
+    public static string AppCodeName => "SoulGlad";
     // ReSharper restore StringLiteralTypo
 
     /// <summary>

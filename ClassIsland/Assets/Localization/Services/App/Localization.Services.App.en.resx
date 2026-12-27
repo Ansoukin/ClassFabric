@@ -306,4 +306,16 @@
   <data name="DiagnosticPluginCauseHint" xml:space="preserve">
     <value>This issue may be caused by the following plugin(s). Please report it to their developer(s) before contacting ClassFabric developers:</value>
   </data>
+  <data name="NotifProviderSuiteName" xml:space="preserve">
+    <value>Extension App Notifications</value>
+  </data>
+  <data name="NotifProviderSuiteDesc" xml:space="preserve">
+    <value>Shows notifications from connected supported external extension apps.</value>
+  </data>
+  <data name="NotifChannelSuiteName" xml:space="preserve">
+    <value>Extension Apps</value>
+  </data>
+  <data name="NotifChannelSuiteDesc" xml:space="preserve">
+    <value>General notification channel for connected extension apps</value>
+  </data>
 </root>

@@ -6,6 +6,7 @@
         xmlns:views="clr-namespace:ClassIsland.Views"
         xmlns:asyncImageLoader="clr-namespace:AsyncImageLoader;assembly=AsyncImageLoader.Avalonia"
         xmlns:controls="clr-namespace:ClassIsland.Controls"
+        xmlns:devPortal="clr-namespace:ClassIsland.Controls.DevPortal"
         xmlns:avaloniaEdit="https://github.com/avaloniaui/avaloniaedit"
         xmlns:mdxaml="https://github.com/whistyun/Markdown.Avalonia"
         xmlns:helpers="clr-namespace:ClassIsland.Core.Helpers;assembly=ClassIsland.Core"
@@ -66,6 +67,9 @@
                     
                     <Button Click="ButtonTestMve_OnClick">Test MVE</Button>
                 </StackPanel>
+            </TabItem>
+            <TabItem Header="Fabric Bus">
+                <devPortal:FabricBusDiagnosticView/>
             </TabItem>
             <TabItem Header="控件">
                 <ScrollViewer>

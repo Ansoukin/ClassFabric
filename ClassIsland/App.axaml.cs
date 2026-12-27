@@ -1216,8 +1216,12 @@ public partial class App : AppBase, IAppHost
             });
         }
         AppStarted?.Invoke(this, EventArgs.Empty);
-        GetService<IIpcService>().IpcProvider.StartServer();
-        GetService<IIpcService>().JsonRoutedProvider.StartServer();
+        // 由 Fabric Bus 统一托管现代套件通道与上游兼容 IPC 通道的启动。
+        GetService<ClassIsland.Services.Suite.ISuiteBusHostService>().StartBus();
+        if (MainWindow is MainWindow mainWindow)
+        {
+            mainWindow.NotifySuiteHostWindowState();
+        }
         spanLoadMainWindow.Finish();
         transaction.Finish();
         SentrySdk.ConfigureScope(s => s.Transaction = null);

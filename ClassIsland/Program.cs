@@ -140,11 +140,24 @@ public static class Program
     }
 
     /// <summary>
-    /// 用于在发现另一个实例正在运行时，将启动 URI 通过 IPC 发送给已运行实例并退出当前进程。
-    /// 此方法在启动参数包含 URI 时被调用以支持单实例的 URI 导航。
+    /// 用于在发现另一个实例正在运行时，将启动 URI 优先经 Fabric Bus 发送给已运行实例并退出当前进程；
+    /// 若目标宿主尚未支持现代通道，则自动回退至兼容 IPC 通道。
     /// </summary>
     private static async Task ProcessUriNavigationAsync()
     {
+        try
+        {
+            if (await ClassIsland.Services.Suite.SuiteBusHostService.TryForwardUriToRunningHostAsync(App.ApplicationCommand.Uri))
+            {
+                Environment.Exit(0);
+                return;
+            }
+        }
+        catch
+        {
+            // 忽略现代通道探测异常，继续尝试兼容通道。
+        }
+
         try
         {
             var client = new IpcClient();

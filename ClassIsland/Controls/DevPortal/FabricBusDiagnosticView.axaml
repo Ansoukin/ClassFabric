@@ -1,0 +1,367 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:ci="http://classisland.tech/schemas/xaml/core"
+             xmlns:icons="clr-namespace:ClassIsland.Core.Icons;assembly=ClassIsland.Core"
+             xmlns:vm="clr-namespace:ClassIsland.ViewModels.DevPortal"
+             mc:Ignorable="d" d:DesignWidth="1120" d:DesignHeight="640"
+             x:Class="ClassIsland.Controls.DevPortal.FabricBusDiagnosticView"
+             x:DataType="vm:FabricBusDiagnosticViewModel">
+    <UserControl.Styles>
+        <Style Selector="Border.kpi-card">
+            <Setter Property="Padding" Value="12 10"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style Selector="Border.status-pill">
+            <Setter Property="Padding" Value="6 2"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Grid x:Name="RootGrid" Margin="16" RowDefinitions="Auto, Auto, *" RowSpacing="12">
+        <!-- 顶部 KPI 概览卡片与主操作栏 -->
+        <StackPanel Grid.Row="0" Spacing="10">
+            <Grid ColumnDefinitions="Auto, *, Auto, Auto" ColumnSpacing="10">
+                <!-- 运行态 -->
+                <Border Grid.Column="0" Classes="kpi-card" MinWidth="136">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="总线状态" FontSize="11.5" Opacity="0.65"/>
+                        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                            <Ellipse Width="9" Height="9" VerticalAlignment="Center"
+                                     Fill="#FF28C840"
+                                     IsVisible="{Binding IsRunning}"/>
+                            <Ellipse Width="9" Height="9" VerticalAlignment="Center"
+                                     Fill="#FF8A8A8A"
+                                     IsVisible="{Binding !IsRunning}"/>
+                            <TextBlock Text="{Binding RunningStatusText}" FontSize="15" FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- 监听端点 -->
+                <Border Grid.Column="1" Classes="kpi-card">
+                    <Grid ColumnDefinitions="*, Auto" ColumnSpacing="8">
+                        <StackPanel Grid.Column="0" Spacing="4">
+                            <TextBlock Text="Named Pipe 监听端点" FontSize="11.5" Opacity="0.65"/>
+                            <TextBlock Text="{Binding EndpointName}"
+                                       FontFamily="Consolas, monospace"
+                                       FontSize="12.5"
+                                       TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+                        <Button Grid.Column="1"
+                                ToolTip.Tip="复制端点名"
+                                Click="CopyEndpointButton_OnClick"
+                                VerticalAlignment="Center"
+                                Padding="8 6">
+                            <TextBlock FontFamily="{StaticResource FluentIcons}"
+                                       Text="{x:Static icons:FluentIcons.CopyRegular}"
+                                       FontSize="14"/>
+                        </Button>
+                    </Grid>
+                </Border>
+
+                <!-- 主岛条锚点 -->
+                <Border Grid.Column="2" Classes="kpi-card" MinWidth="240">
+                    <StackPanel Spacing="4">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <TextBlock Text="宿主岛条锚点" FontSize="11.5" Opacity="0.65"/>
+                            <TextBlock Text="{Binding UiAccessText}" FontSize="11" Opacity="0.75"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding IslandBoundsText}"
+                                   FontFamily="Consolas, monospace"
+                                   FontSize="12"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- 现场层叠策略切换 -->
+                <Border Grid.Column="3" Classes="kpi-card" MinWidth="196">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Z-Order 层叠策略" FontSize="11.5" Opacity="0.65"/>
+                        <ComboBox SelectedIndex="{Binding SelectedOverlayPolicyIndex}"
+                                  HorizontalAlignment="Stretch"
+                                  FontSize="12"
+                                  Padding="8 3"
+                                  MinHeight="26">
+                            <ComboBoxItem Content="AlwaysOnTop（默认置顶）"/>
+                            <ComboBoxItem Content="AboveAnnotationOnly"/>
+                            <ComboBoxItem Content="BelowCanvas"/>
+                        </ComboBox>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- 工具条与环回自检结果 -->
+            <Border Classes="kpi-card">
+                <Grid ColumnDefinitions="*, Auto" ColumnSpacing="12">
+                    <StackPanel Grid.Column="0" Spacing="6">
+                        <WrapPanel ItemSpacing="8" LineSpacing="6">
+                            <Button Command="{Binding RefreshCommand}" Padding="10 6">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <TextBlock FontFamily="{StaticResource FluentIcons}"
+                                               Text="{x:Static icons:FluentIcons.ArrowSyncRegular}"
+                                               FontSize="14" VerticalAlignment="Center"/>
+                                    <TextBlock Text="刷新" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Command="{Binding RunSelfTestCommand}"
+                                    IsEnabled="{Binding !IsSelfTestRunning}"
+                                    Classes="accent"
+                                    Padding="12 6">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <TextBlock FontFamily="{StaticResource FluentIcons}"
+                                               Text="{x:Static icons:FluentIcons.PlayRegular}"
+                                               FontSize="14" VerticalAlignment="Center"/>
+                                    <TextBlock Text="本地环回自检（含提醒与 -32002 拦截）" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Click="CopyTracesButton_OnClick" Padding="10 6">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <TextBlock FontFamily="{StaticResource FluentIcons}"
+                                               Text="{x:Static icons:FluentIcons.CopyRegular}"
+                                               FontSize="14" VerticalAlignment="Center"/>
+                                    <TextBlock Text="复制日志" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Command="{Binding ClearTracesCommand}" Padding="10 6">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <TextBlock FontFamily="{StaticResource FluentIcons}"
+                                               Text="{x:Static icons:FluentIcons.DeleteRegular}"
+                                               FontSize="14" VerticalAlignment="Center"/>
+                                    <TextBlock Text="清空日志" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </WrapPanel>
+                        <TextBlock Text="{Binding SelfTestStatus}"
+                                   FontSize="12"
+                                   Opacity="0.82"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <TextBlock Text="自动刷新 (1s)" FontSize="12.5" VerticalAlignment="Center" Opacity="0.8"/>
+                        <ToggleSwitch IsChecked="{Binding AutoRefreshEnabled}" OnContent="" OffContent=""/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </StackPanel>
+
+        <!-- 中部：对端连接态 + 交互网关调试台 -->
+        <Grid Grid.Row="1" ColumnDefinitions="*, 1.25*" ColumnSpacing="12">
+            <!-- 左右通道对端 -->
+            <Grid Grid.Column="0" RowDefinitions="*, *" RowSpacing="10">
+                <Border Grid.Row="0" Classes="kpi-card">
+                    <StackPanel Spacing="6">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <TextBlock FontFamily="{StaticResource FluentIcons}"
+                                       Text="{x:Static icons:FluentIcons.PlugConnectedRegular}"
+                                       FontSize="14" VerticalAlignment="Center"/>
+                            <TextBlock Text="现代套件通道（Suite v1）" FontWeight="SemiBold" FontSize="13"/>
+                        </StackPanel>
+                        <TextBlock Text="暂无已注册或在线的拓展应用（接入 InkGlide 后将实时显示）"
+                                   IsVisible="{Binding !HasModernPeers}"
+                                   FontSize="12"
+                                   Opacity="0.6"
+                                   TextWrapping="Wrap"
+                                   Margin="0 4"/>
+                        <ItemsControl ItemsSource="{Binding ModernPeers}" IsVisible="{Binding HasModernPeers}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:FabricBusPeerDisplayItem">
+                                    <Border Padding="8 6" Margin="0 2" CornerRadius="4"
+                                            Background="{DynamicResource SubtleFillColorSecondaryBrush}">
+                                        <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="8">
+                                            <Border Grid.Column="0" Classes="status-pill" Background="#2828C840" IsVisible="{Binding IsOnline}">
+                                                <TextBlock Text="{Binding StatusText}" FontSize="11" Foreground="#FF3CD058"/>
+                                            </Border>
+                                            <Border Grid.Column="0" Classes="status-pill" Background="#288A8A8A" IsVisible="{Binding !IsOnline}">
+                                                <TextBlock Text="{Binding StatusText}" FontSize="11" Opacity="0.8"/>
+                                            </Border>
+                                            <StackPanel Grid.Column="1" Spacing="1">
+                                                <TextBlock Text="{Binding DisplayName}" FontSize="12.5" FontWeight="SemiBold"/>
+                                                <TextBlock Text="{Binding DetailText}" FontSize="11" Opacity="0.72"/>
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="2" Text="{Binding AppId}"
+                                                       FontFamily="Consolas, monospace" FontSize="11" Opacity="0.65"
+                                                       VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="1" Classes="kpi-card">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="上游兼容通道（Legacy IPC v2）" FontWeight="SemiBold" FontSize="13"/>
+                        <TextBlock Text="暂无连接的旧版 ClassIsland.IPC.v2.Server 客户端"
+                                   IsVisible="{Binding !HasLegacyPeers}"
+                                   FontSize="12"
+                                   Opacity="0.6"
+                                   Margin="0 4"/>
+                        <ItemsControl ItemsSource="{Binding LegacyPeers}" IsVisible="{Binding HasLegacyPeers}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="x:String">
+                                    <TextBlock Text="{Binding}" FontFamily="Consolas, monospace" FontSize="12" Margin="0 2"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- 网关交互调试台 (RPC Playground) -->
+            <Border Grid.Column="1" Classes="kpi-card">
+                <Grid RowDefinitions="Auto, Auto, *" RowSpacing="8">
+                    <Grid Grid.Row="0" ColumnDefinitions="*, Auto" ColumnSpacing="8">
+                        <TextBlock Grid.Column="0" Text="网关交互调试台（RPC Playground）" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="1" Text="{Binding PlaygroundElapsedText}"
+                                   FontFamily="Consolas, monospace" FontSize="11.5" Opacity="0.75" VerticalAlignment="Center"/>
+                    </Grid>
+
+                    <Grid Grid.Row="1" ColumnDefinitions="*, Auto" ColumnSpacing="8">
+                        <ComboBox Grid.Column="0"
+                                  ItemsSource="{Binding PlaygroundPresets}"
+                                  SelectedItem="{Binding SelectedPreset}"
+                                  HorizontalAlignment="Stretch"
+                                  FontSize="12">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="vm:FabricBusPlaygroundPreset">
+                                    <TextBlock Text="{Binding Label}"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <Button Grid.Column="1"
+                                Command="{Binding SendPlaygroundRequestCommand}"
+                                IsEnabled="{Binding !IsPlaygroundRunning}"
+                                Classes="accent"
+                                Padding="12 6">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBlock FontFamily="{StaticResource FluentIcons}"
+                                           Text="{x:Static icons:FluentIcons.SendRegular}"
+                                           FontSize="13" VerticalAlignment="Center"/>
+                                <TextBlock Text="发送调用" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+
+                    <Grid Grid.Row="2" ColumnDefinitions="0.85*, 1.15*" ColumnSpacing="8">
+                        <TextBox Grid.Column="0"
+                                 Text="{Binding PlaygroundParamsJson}"
+                                 PlaceholderText="JSON 参数（如 {}）"
+                                 AcceptsReturn="True"
+                                 TextWrapping="Wrap"
+                                 FontFamily="Consolas, monospace"
+                                 FontSize="11.5"
+                                 MinHeight="92"
+                                 MaxHeight="130"/>
+                        <TextBox Grid.Column="1"
+                                 Text="{Binding PlaygroundResultJson}"
+                                 IsReadOnly="True"
+                                 AcceptsReturn="True"
+                                 TextWrapping="Wrap"
+                                 FontFamily="Consolas, monospace"
+                                 FontSize="11.5"
+                                 MinHeight="92"
+                                 MaxHeight="130"/>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- 底部：通信记录（带方向/错误彩色徽标、实时筛选与点击即复制） -->
+        <Border Grid.Row="2" Classes="kpi-card">
+            <Grid RowDefinitions="Auto, *" RowSpacing="8">
+                <Grid Grid.Row="0" ColumnDefinitions="Auto, *, Auto, Auto" ColumnSpacing="10">
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <TextBlock Text="通信记录" FontWeight="SemiBold" FontSize="13.5"/>
+                        <TextBlock Text="{Binding TraceCountText}" FontSize="12" Opacity="0.65" VerticalAlignment="Center"/>
+                        <Border Classes="status-pill" Background="#2828C840"
+                                IsVisible="{Binding CopyFeedbackText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                            <TextBlock Text="{Binding CopyFeedbackText}" FontSize="11" Foreground="#FF3CD058"/>
+                        </Border>
+                    </StackPanel>
+
+                    <TextBox Grid.Column="1"
+                             Text="{Binding TraceFilterText}"
+                             PlaceholderText="按方法名、对端 AppId、错误码或摘要筛选..."
+                             FontSize="12"
+                             MaxWidth="360"
+                             HorizontalAlignment="Right"/>
+
+                    <CheckBox Grid.Column="2"
+                              Content="仅看错误"
+                              IsChecked="{Binding ShowErrorsOnly}"
+                              VerticalAlignment="Center"/>
+                </Grid>
+
+                <Panel Grid.Row="1">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="6"
+                                IsVisible="{Binding !HasFilteredTraces}"
+                                Opacity="0.6">
+                        <TextBlock FontFamily="{StaticResource FluentIcons}"
+                                   Text="{x:Static icons:FluentIcons.SearchRegular}"
+                                   FontSize="24"
+                                   HorizontalAlignment="Center"/>
+                        <TextBlock Text="暂无匹配的通信记录" FontSize="13" HorizontalAlignment="Center"/>
+                        <TextBlock Text="点击上方「本地环回自检」或在右侧调试台发送调用即可实时查看"
+                                   FontSize="11.5" HorizontalAlignment="Center"/>
+                    </StackPanel>
+
+                    <ListBox ItemsSource="{Binding FilteredTraces}"
+                             IsVisible="{Binding HasFilteredTraces}"
+                             Background="Transparent">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:FabricBusWireTraceDisplayItem">
+                                <Grid ColumnDefinitions="82, 42, 56, 130, 176, 174, *" ColumnSpacing="8" Margin="0 1"
+                                      Background="Transparent"
+                                      Cursor="Hand"
+                                      PointerPressed="TraceRow_OnPointerPressed"
+                                      ToolTip.Tip="点击复制该条记录">
+                                    <TextBlock Grid.Column="0" Text="{Binding TimeText}"
+                                               FontFamily="Consolas, monospace" FontSize="11.5" Opacity="0.7"
+                                               VerticalAlignment="Center"/>
+
+                                    <!-- 方向/错误彩色徽标 -->
+                                    <Border Grid.Column="1" Classes="status-pill" Background="#30E81123"
+                                            IsVisible="{Binding IsError}" HorizontalAlignment="Center">
+                                        <TextBlock Text="ERR" FontSize="10.5" FontWeight="Bold" Foreground="#FFFF6B6B"/>
+                                    </Border>
+                                    <Border Grid.Column="1" Classes="status-pill" Background="#2800A4EF"
+                                            IsVisible="{Binding ShowInboundPill}" HorizontalAlignment="Center">
+                                        <TextBlock Text="IN" FontSize="10.5" FontWeight="SemiBold" Foreground="#FF4CC2FF"/>
+                                    </Border>
+                                    <Border Grid.Column="1" Classes="status-pill" Background="#2828C840"
+                                            IsVisible="{Binding ShowOutboundPill}" HorizontalAlignment="Center">
+                                        <TextBlock Text="OUT" FontSize="10.5" FontWeight="SemiBold" Foreground="#FF4CD964"/>
+                                    </Border>
+
+                                    <TextBlock Grid.Column="2" Text="{Binding KindText}"
+                                               FontFamily="Consolas, monospace" FontSize="11.5" Opacity="0.75"
+                                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Grid.Column="3" Text="{Binding PeerText}"
+                                               FontFamily="Consolas, monospace" FontSize="11.5" Opacity="0.82"
+                                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Grid.Column="4" Text="{Binding MethodText}"
+                                               FontFamily="Consolas, monospace" FontSize="11.5" FontWeight="SemiBold"
+                                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Grid.Column="5" Text="{Binding MetaText}"
+                                               FontFamily="Consolas, monospace" FontSize="11" Opacity="0.72"
+                                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Grid.Column="6" Text="{Binding SummaryText}"
+                                               FontFamily="Consolas, monospace" FontSize="11" Opacity="0.78"
+                                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                               ToolTip.Tip="{Binding CopyLine}"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Panel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

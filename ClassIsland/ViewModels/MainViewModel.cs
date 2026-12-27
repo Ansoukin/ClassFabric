@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Diagnostics;
 using Avalonia;
 using Avalonia.Controls;
@@ -49,6 +50,11 @@ public partial class MainViewModel : ObservableRecipient
     private EditModeView? _editModeView = null;
 
 
+    public MainViewModel()
+    {
+        _settings.PropertyChanged += OnSettingsPropertyChanged;
+    }
+
     public Profile Profile
     {
         get => _profile;
@@ -66,8 +72,29 @@ public partial class MainViewModel : ObservableRecipient
         set
         {
             if (Equals(value, _settings)) return;
+            _settings.PropertyChanged -= OnSettingsPropertyChanged;
             _settings = value;
+            _settings.PropertyChanged += OnSettingsPropertyChanged;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(IsDebugMenuVisible));
+        }
+    }
+
+    /// <summary>
+    /// 托盘调试菜单可见性：Debug 构建下始终显示以便本地排错，Release 构建下遵循 <see cref="Models.Settings.IsDebugEnabled"/>。
+    /// </summary>
+    public bool IsDebugMenuVisible =>
+#if DEBUG
+        true;
+#else
+        Settings.IsDebugEnabled;
+#endif
+
+    private void OnSettingsPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(Models.Settings.IsDebugEnabled))
+        {
+            OnPropertyChanged(nameof(IsDebugMenuVisible));
         }
     }
 

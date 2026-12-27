@@ -116,8 +116,8 @@
                              ci:NativeMenuItemAssist.IconSource="{ci:FluentIconSource &#xE0BD;}"/>
             <NativeMenuItem  Header="{x:Static locT:Localization.Quit_string}" Click="MenuItemExitApp_OnClick"
                              ci:NativeMenuItemAssist.IconSource="{ci:FluentIconSource &#xE0DF;}"/>
-            <NativeMenuItemSeparator IsVisible="{Binding ViewModel.Settings.IsDebugEnabled}"/>
-            <NativeMenuItem Header="dev__Debug" IsVisible="{Binding ViewModel.Settings.IsDebugEnabled}"
+            <NativeMenuItemSeparator IsVisible="{Binding ViewModel.IsDebugMenuVisible}"/>
+            <NativeMenuItem Header="dev__Debug" IsVisible="{Binding ViewModel.IsDebugMenuVisible}"
                             ci:NativeMenuItemAssist.IconSource="{ci:FluentIconSource &#xE2C8;}">
                 <NativeMenu>
                     <NativeMenuItem Header="DevTools" Click="NativeMenuItemDebugDevTools_OnClick"/>

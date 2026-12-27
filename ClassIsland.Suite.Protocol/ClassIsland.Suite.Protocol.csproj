@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <PackageTags>classisland;suite;ipc;jsonrpc</PackageTags>
+    <Description>ClassIsland suite local bus transport, contracts, storage locks and client library.</Description>
+    <Configurations>Debug;Release;Debug_MSIX;Release_MSIX</Configurations>
+  </PropertyGroup>
+
+  <Import Project="..\Global.props" />
+</Project>

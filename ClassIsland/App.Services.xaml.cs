@@ -138,6 +138,11 @@ public partial class App
         //services.AddSingleton(typeof(ApplicationCommand), ApplicationCommand);
         services.AddSingleton<IProfileAnalyzeService, ProfileAnalyzeService>();
         services.AddSingleton<IIpcService, IpcService>();
+        services.AddSingleton<ClassIsland.Services.Suite.SuiteBusHostService>();
+        services.AddSingleton<ClassIsland.Services.Suite.ISuiteBusHostService>(provider =>
+            provider.GetRequiredService<ClassIsland.Services.Suite.SuiteBusHostService>());
+        services.AddHostedService(provider =>
+            provider.GetRequiredService<ClassIsland.Services.Suite.SuiteBusHostService>());
         services.AddSingleton<IAuthorizeService, AuthorizeService>();
         services.AddSingleton<UriTriggerHandlerService>();
         services.AddSingleton<SignalTriggerHandlerService>();
@@ -157,6 +162,7 @@ public partial class App
         // ViewModels
         services.AddTransient<ProfileSettingsViewModel>();
         services.AddTransient<DevPortalViewModel>();
+        services.AddTransient<ClassIsland.ViewModels.DevPortal.FabricBusDiagnosticViewModel>();
         services.AddTransient<AppLogsViewModel>();
         services.AddTransient<WelcomeViewModel>();
         services.AddTransient<ClassChangingViewModel>();
@@ -318,6 +324,7 @@ public partial class App
         services.AddNotificationProvider<ManagementNotificationProvider>();
         services.AddNotificationProvider<ActionNotificationProvider>();
         services.AddNotificationProvider<SystemToolsNotificationProvider>();
+        services.AddNotificationProvider<SuiteNotificationProvider>();
         LocalizeRegisteredNotificationProviders();
         // // Transients
         // services.AddTransient<ExcelImportWindow>();
@@ -797,6 +804,9 @@ public partial class App
                 "7E9A3D5C-1B8F-4E2A-9C6D-0F5E8B1A4D7C" => (
                     Assets.Localization.Services.App.Localization.NotifProviderSystemToolsName,
                     Assets.Localization.Services.App.Localization.NotifProviderSystemToolsDesc),
+                "2C7F4D81-6A9B-4F0E-8B12-9A5E3C1D7F40" => (
+                    Assets.Localization.Services.App.Localization.NotifProviderSuiteName,
+                    Assets.Localization.Services.App.Localization.NotifProviderSuiteDesc),
                 _ => ((string?)null, (string?)null)
             };
             if (!string.IsNullOrEmpty(name)) provider.Name = name;
@@ -818,6 +828,9 @@ public partial class App
                     "6F8C2B4A-9D1E-5F3B-8A7C-1E4D9F6B3A8C" => (
                         (string?)null,
                         Assets.Localization.Services.App.Localization.NotifChannelSystemToolsDesc),
+                    "A8E31C54-9D2B-47A1-B6E0-4F2C8D1A3B9E" => (
+                        Assets.Localization.Services.App.Localization.NotifChannelSuiteName,
+                        Assets.Localization.Services.App.Localization.NotifChannelSuiteDesc),
                     _ => ((string?)null, (string?)null)
                 };
                 if (!string.IsNullOrEmpty(chName)) ch.Name = chName;

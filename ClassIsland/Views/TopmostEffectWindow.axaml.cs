@@ -30,6 +30,8 @@ public partial class TopmostEffectWindow : Window, ITopmostEffectPlayer
 
     public bool IsShowed { get; set; } = false;
 
+    internal event EventHandler? VisibilityStateChanged;
+
     private ILogger<TopmostEffectWindow> Logger { get; }
 
     public SettingsService SettingsService { get; }
@@ -55,6 +57,7 @@ public partial class TopmostEffectWindow : Window, ITopmostEffectPlayer
             if (IsShowed) return;
             Show();
             IsShowed = true;
+            VisibilityStateChanged?.Invoke(this, EventArgs.Empty);
             Logger.LogDebug("显示顶层效果窗口。");
         }
         else
@@ -62,6 +65,7 @@ public partial class TopmostEffectWindow : Window, ITopmostEffectPlayer
             if (!IsShowed) return;
             Hide();
             IsShowed = false;
+            VisibilityStateChanged?.Invoke(this, EventArgs.Empty);
             Logger.LogDebug("隐藏顶层效果窗口。");
         }
     }

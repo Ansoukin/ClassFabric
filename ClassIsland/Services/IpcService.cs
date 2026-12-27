@@ -1,4 +1,6 @@
-﻿using System.Collections.ObjectModel;
+﻿using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
 using System.Threading.Tasks;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Models.Ipc;
@@ -57,5 +59,13 @@ public class IpcService : IIpcService
             if (i?.JsonPeerProxy != null) 
                 await i.JsonPeerProxy.NotifyAsync(id, obj);
         }
+    }
+
+    internal IReadOnlyList<string> GetConnectedPeerNames()
+    {
+        return ConnectedPeers
+            .Where(p => p?.PeerProxy != null)
+            .Select(p => p!.PeerProxy.PeerName)
+            .ToList();
     }
 }
