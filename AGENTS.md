@@ -13,7 +13,7 @@ ClassFabric is a **surface-only brand** on top of the ClassIsland codebase, reve
 - Runtime app entrypoint: `ClassIsland.Desktop/Program.cs`; Avalonia app/library: `ClassIsland/`; shared UI/services: `ClassIsland.Core/`.
 - Android entry project: `ClassIsland.Android/`; it targets `net10.0-android` and shares the Avalonia application code from `ClassIsland/`.
 - Platform services: `platforms/ClassIsland.Platforms.{Windows,Linux,MacOs}`, wired by `CrossPlatformProps.props`.
-- `ClassIsland.Shared` and `ClassIsland.Shared.IPC` target `net10.0;net472` on Windows and `net10.0` elsewhere; avoid APIs unavailable on `net472` in shared code.
+- `ClassIsland.Shared`, `ClassIsland.Shared.IPC`, `ClassIsland.Suite.Protocol`, and `ClassIsland.Suite.Ui` target `net10.0` (Windows 10+ / modern .NET 10 only; legacy `net472` multi-targeting has been dropped).
 - Most app projects target `net10.0`; `ClassIsland.Launcher` intentionally remains on `net9.0`.
 - Upstream-market plugins load directly against the `ClassIsland.*` assemblies; there is no compatibility shim layer anymore.
 
