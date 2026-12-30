@@ -255,6 +255,23 @@ public class ActionService : IActionService
             new ActionMenuTreeItem("classisland.app.restart", Localization.ActionAppRestart, "\ue0bd")
         ));
 
+        if (!OperatingSystem.IsAndroid())
+        {
+            ActionMenuTree.Add(
+                new ActionMenuTreeGroup("拓展应用", FluentIcons.PlugConnectedRegular,
+                SuiteItem("保存批注并清屏", FluentIcons.DeleteRegular, "inkglide.canvas.saveAndClear", "", false),
+                SuiteItem("切换白板 / 批注模式", FluentIcons.EditRegular, "inkglide.toolbar.setMode", """{"mode":"Whiteboard"}""", true),
+                SuiteItem("收纳 / 展开桌面悬浮条", FluentIcons.PanelSeparateWindowRegular, "inkglide.toolbar.setFolded", """{"folded":true}""", false),
+                SuiteItem("一键开关视频展台", FluentIcons.ScreenshotRegular, "inkglide.booth.toggle", "", true),
+                SuiteItem("执行课堂点名", FluentIcons.PeopleRegular, "inkglide.frandom.pick", """{"count":1}""", true),
+                SuiteItem("执行奖池抽奖", FluentIcons.SparkleRegular, "inkglide.frandom.lottery", "", true),
+                SuiteItem("切换点名名单 / 方案", FluentIcons.ArrowSwapRegular, "inkglide.frandom.switchProfile", """{"profile":""}""", false),
+                SuiteItem("启动课堂倒计时", FluentIcons.TimerRegular, "inkglide.timer.start", """{"seconds":300}""", true),
+                SuiteItem("打开手掌擦面积校准", FluentIcons.WandRegular, "inkglide.palm.calibrate", "", true),
+                SuiteItem("执行自定义拓展应用操作...", FluentIcons.PlugConnectedRegular, "", "", true)
+            ));
+        }
+
         // 系统工具行动子树。这些行动都依赖 Windows 能力（模拟输入/系统命令/注册表），非 Windows 平台挂出来也无法执行，整棵跳过。
         // 条目名与图标沿用社区插件 SystemTools 的菜单结构，用过插件版的用户可以无缝对上。
         if (OperatingSystem.IsWindows())
@@ -313,6 +330,20 @@ public class ActionService : IActionService
 
         static ActionMenuTreeItem<ModifyAppSettingsActionSettings> SettingItem(string displayName, string icon, string name) =>
             new("classisland.settings", displayName, icon, s => s.Name = name);
+
+        static ActionMenuTreeItem<SuiteInvokeActionSettings> SuiteItem(
+            string displayName,
+            string icon,
+            string actionId,
+            string defaultArgsJson,
+            bool allowColdLaunch) =>
+            new("classisland.suite.invoke", displayName, icon, s =>
+            {
+                s.AppId = "inkglide";
+                s.ActionId = actionId;
+                s.ArgsJson = defaultArgsJson;
+                s.AllowColdLaunch = allowColdLaunch;
+            });
     }
 
     [Obsolete("注意！行动 v2 注册方法已过时，请参阅 ClassFabric 开发文档进行迁移。")]

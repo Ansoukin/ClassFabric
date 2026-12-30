@@ -35,6 +35,9 @@ public class WebDavBackupConfig
     /// <summary>本机设备远端自动备份保留天数；0 表示不按天数限制。</summary>
     public int RemoteAutoBackupMaxAgeDays { get; set; } = 60;
 
+    /// <summary>备份与恢复时是否一并包含已接入拓展应用的轻量配置与名单（不包含板书与临时照片）。</summary>
+    public bool IncludeExtensionApps { get; set; } = true;
+
     public DateTime? LastAutoUploadTime { get; set; }
 
     public DateTime? LastManualUploadTime { get; set; }
@@ -120,7 +123,18 @@ public class PendingBackupRestoreRequest
 
     /// <summary>恢复成功后是否自动清理暂存的源备份包（如 Backups/WebDav_*.zip）。</summary>
     public bool DeleteSourceZipAfterRestore { get; set; }
+
+    /// <summary>是否同时恢复归档中包含的拓展应用轻量配置与名单。</summary>
+    public bool RestoreExtensionApps { get; set; } = true;
 }
+
+/// <summary>
+/// 参与联合备份的拓展应用源目录与轻量白名单规则。
+/// </summary>
+public sealed record SuiteBackupSource(
+    string AppId,
+    string DataDir,
+    System.Collections.Generic.IReadOnlyList<string> IncludePatterns);
 
 /// <summary>
 /// 冷恢复执行结果，供主程序进入界面后向用户展示结果提示。

@@ -22,7 +22,9 @@
 
 	<Target Name="GenerateClassFabricVersion" BeforeTargets="CoreCompile;BeforeCompile" Condition="'$(NIX)' != 'true'">
 		<PropertyGroup>
+			<!-- SoulGlad 开发分支本地默认版本号；正式发版时由 CI 传入 ClassFabricAppVersion 覆盖，不触碰共享 git tag。 -->
 			<_CfRawVersion>$(ClassFabricAppVersion)</_CfRawVersion>
+			<_CfRawVersion Condition="'$(_CfRawVersion)' == ''">2.1.1.7</_CfRawVersion>
 		</PropertyGroup>
 		<Exec Command="git describe --tags --abbrev=0"
 			  WorkingDirectory="$(MSBuildThisFileDirectory)"

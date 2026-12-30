@@ -39,6 +39,7 @@ public partial class StorageSettingsViewModel(
     [ObservableProperty] private int _webDavAutoUploadIntervalDays = 3;
     [ObservableProperty] private int _webDavRemoteAutoBackupLimit = 10;
     [ObservableProperty] private int _webDavRemoteAutoBackupMaxAgeDays = 60;
+    [ObservableProperty] private bool _webDavIncludeExtensionApps = true;
     [ObservableProperty] private string _webDavLastAutoUploadTimeText = Localization.WebDavNeverUploaded;
     [ObservableProperty] private string _webDavLastManualUploadTimeText = Localization.WebDavNeverUploaded;
     [ObservableProperty] private string _webDavLastErrorMessage = "";
@@ -80,6 +81,7 @@ public partial class StorageSettingsViewModel(
         WebDavAutoUploadIntervalDays = Math.Max(1, config.AutoUploadIntervalDays);
         WebDavRemoteAutoBackupLimit = Math.Max(0, config.RemoteAutoBackupLimit);
         WebDavRemoteAutoBackupMaxAgeDays = Math.Max(0, config.RemoteAutoBackupMaxAgeDays);
+        WebDavIncludeExtensionApps = config.IncludeExtensionApps;
         ApplyStatusFromConfig(config);
         return !loadResult.IsLoadFailed;
     }
@@ -116,6 +118,7 @@ public partial class StorageSettingsViewModel(
             AutoUploadIntervalDays = Math.Max(1, WebDavAutoUploadIntervalDays),
             RemoteAutoBackupLimit = Math.Max(0, WebDavRemoteAutoBackupLimit),
             RemoteAutoBackupMaxAgeDays = Math.Max(0, WebDavRemoteAutoBackupMaxAgeDays),
+            IncludeExtensionApps = WebDavIncludeExtensionApps,
             LastAutoUploadTime = _lastAutoUploadTime,
             LastManualUploadTime = _lastManualUploadTime,
             LastErrorMessage = WebDavLastErrorMessage

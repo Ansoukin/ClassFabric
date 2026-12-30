@@ -199,6 +199,18 @@
                         </ComboBox>
                     </controls1:FASettingsExpanderItem.Footer>
                 </controls1:FASettingsExpanderItem>
+                <controls1:FASettingsExpanderItem IconSource="{ci:FluentIconSource {ci:FI LayerRegular}}"
+                                                Content="与拓展应用的层叠关系"
+                                                Description="控制开启白板、桌面批注或视频展台时，课表主窗口是否保持置顶。">
+                    <controls1:FASettingsExpanderItem.Footer>
+                        <ComboBox SelectedIndex="{Binding ViewModel.SettingsService.Settings.SuiteIslandOverlayPolicy, Mode=TwoWay}"
+                                  Foreground="{DynamicResource MaterialDesignBody}">
+                            <ComboBoxItem Content="课表岛条始终置顶（推荐）" />
+                            <ComboBoxItem Content="仅桌面批注时课表置顶" />
+                            <ComboBoxItem Content="白板与批注优先居顶" />
+                        </ComboBox>
+                    </controls1:FASettingsExpanderItem.Footer>
+                </controls1:FASettingsExpanderItem>
             </controls1:FASettingsExpander>
 
             <!-- 自定义背景效果-->

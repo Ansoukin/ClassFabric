@@ -1,12 +1,18 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.IO.Compression;
+using System.Linq;
 using System.Text;
 using System.Text.Json;
+using System.Text.RegularExpressions;
+using System.Threading;
 using ClassIsland.Core;
 using ClassIsland.Core.Helpers;
 using ClassIsland.Models.WebDav;
+using ClassIsland.Suite.Protocol.Models;
+using ClassIsland.Suite.Protocol.Storage;
 
 namespace ClassIsland.Services.WebDav;
 
@@ -42,11 +48,23 @@ public static class PendingBackupRestoreHelper
 
     public static void ClearOutcome() => LastOutcome = null;
 
+    /// <summary>拓展应用纳入联合备份的单文件体积上限（32 MB），防止误打包大型板书或媒体缓存。</summary>
+    private const long MaxSuiteSingleFileBytes = 32L * 1024 * 1024;
+
     /// <summary>
     /// 使用跨平台正斜杠（/）创建标准备份 zip（包含 Settings.json、Config/**、Profiles/**），
     /// 明确不打包 LocalSecrets/、Backups/、Cache/、Logs/、Plugins/。
     /// </summary>
-    public static void CreatePortableBackupZip(string rootPath, string destinationZipPath)
+    public static void CreatePortableBackupZip(string rootPath, string destinationZipPath) =>
+        CreatePortableBackupZip(rootPath, destinationZipPath, suiteSources: null);
+
+    /// <summary>
+    /// 创建包含主程序与可选已接入拓展应用轻量白名单（Suites/{appId}/**）的标准备份 zip。
+    /// </summary>
+    public static void CreatePortableBackupZip(
+        string rootPath,
+        string destinationZipPath,
+        IReadOnlyList<SuiteBackupSource>? suiteSources)
     {
         var fullRoot = Path.GetFullPath(rootPath);
         var destDir = Path.GetDirectoryName(destinationZipPath);
@@ -82,6 +100,11 @@ public static class PendingBackupRestoreHelper
                         archive.CreateEntryFromFile(file, relative, CompressionLevel.Optimal);
                     }
                 }
+
+                if (suiteSources is { Count: > 0 })
+                {
+                    PackSuiteSources(archive, suiteSources);
+                }
             }
 
             File.Move(tempZipPath, destinationZipPath, overwrite: true);
@@ -94,6 +117,37 @@ public static class PendingBackupRestoreHelper
             }
             throw;
         }
+    }
+
+    /// <summary>
+    /// 扫描备份归档中包含的拓展应用标识列表（来自 Suites/{appId}/**）。
+    /// </summary>
+    public static IReadOnlyList<string> GetIncludedSuiteAppIds(string zipPath)
+    {
+        var result = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        if (string.IsNullOrWhiteSpace(zipPath) || !File.Exists(zipPath))
+        {
+            return [];
+        }
+
+        try
+        {
+            using var archive = ZipFile.OpenRead(zipPath);
+            foreach (var entry in archive.Entries)
+            {
+                var normalized = entry.FullName.Replace('\\', '/').TrimStart('/');
+                if (TryParseSuiteEntryPath(normalized, out var appId, out _))
+                {
+                    result.Add(appId);
+                }
+            }
+        }
+        catch
+        {
+            return [];
+        }
+
+        return result.OrderBy(x => x, StringComparer.OrdinalIgnoreCase).ToList();
     }
 
     /// <summary>
@@ -281,20 +335,24 @@ public static class PendingBackupRestoreHelper
 
         var rootPath = Path.GetFullPath(CommonDirectories.AppRootFolderPath);
         string? snapshotPath = null;
+        var suiteTargets = request.RestoreExtensionApps
+            ? ResolveLocalSuiteTargetsForZip(request.BackupZipPath)
+            : new Dictionary<string, SuiteBackupSource>(StringComparer.OrdinalIgnoreCase);
+
         try
         {
             var backupsDir = Path.Combine(rootPath, "Backups");
             Directory.CreateDirectory(backupsDir);
             var timestamp = DateTime.UtcNow.ToString("yyyyMMddTHHmmssZ", CultureInfo.InvariantCulture);
             snapshotPath = Path.Combine(backupsDir, $"PreRestore_{timestamp}.zip");
-            CreatePortableBackupZip(rootPath, snapshotPath);
+            CreatePortableBackupZip(rootPath, snapshotPath, suiteTargets.Values.ToList());
 
             if (request.RestoreMode == 1)
             {
                 ClearRestoreDomains(rootPath);
             }
 
-            ExtractBackupZipSafely(request.BackupZipPath, rootPath);
+            ExtractBackupZipSafely(request.BackupZipPath, rootPath, suiteTargets, clearSuitesBeforeExtract: request.RestoreMode == 1);
 
             if (request.DeleteSourceZipAfterRestore)
             {
@@ -311,7 +369,7 @@ public static class PendingBackupRestoreHelper
                 try
                 {
                     ClearRestoreDomains(rootPath);
-                    ExtractBackupZipSafely(snapshotPath, rootPath);
+                    ExtractBackupZipSafely(snapshotPath, rootPath, suiteTargets, clearSuitesBeforeExtract: true);
                     rolledBack = true;
                 }
                 catch
@@ -327,7 +385,8 @@ public static class PendingBackupRestoreHelper
     private static bool IsAllowedRestoreEntry(string normalized) =>
         normalized.Equals("Settings.json", StringComparison.OrdinalIgnoreCase) ||
         normalized.StartsWith("Config/", StringComparison.OrdinalIgnoreCase) ||
-        normalized.StartsWith("Profiles/", StringComparison.OrdinalIgnoreCase);
+        normalized.StartsWith("Profiles/", StringComparison.OrdinalIgnoreCase) ||
+        TryParseSuiteEntryPath(normalized, out _, out _);
 
     private static void ClearRestoreDomains(string rootPath)
     {
@@ -337,56 +396,322 @@ public static class PendingBackupRestoreHelper
         TryDeleteDirectory(Path.Combine(rootPath, "Profiles"));
     }
 
-    private static void ExtractBackupZipSafely(string zipPath, string rootPath)
+    private static void ExtractBackupZipSafely(
+        string zipPath,
+        string rootPath,
+        IReadOnlyDictionary<string, SuiteBackupSource> suiteTargets,
+        bool clearSuitesBeforeExtract)
     {
         var fullRoot = Path.GetFullPath(rootPath);
         using var archive = ZipFile.OpenRead(zipPath);
         long totalWritten = 0;
         var buffer = new byte[65536];
 
-        foreach (var entry in archive.Entries)
+        // 持各受影响拓展应用排他锁，确保冷恢复期间不与后台残留进程并发写入同一数据目录。
+        var acquiredLocks = new Dictionary<string, SuiteFileLock>(StringComparer.OrdinalIgnoreCase);
+        try
         {
-            var normalized = entry.FullName.Replace('\\', '/').TrimStart('/');
-            if (string.IsNullOrWhiteSpace(normalized) || normalized.EndsWith('/'))
+            foreach (var (appId, target) in suiteTargets)
             {
-                continue;
-            }
-
-            // 仅恢复白名单域，绝不覆盖 LocalSecrets/（保留本机 WebDAV 配置与凭据）或无关目录。
-            if (!IsAllowedRestoreEntry(normalized))
-            {
-                continue;
-            }
-
-            var relativeOsPath = normalized.Replace('/', Path.DirectorySeparatorChar);
-            var destPath = Path.GetFullPath(Path.Combine(fullRoot, relativeOsPath));
-            if (!PathHelpers.IsSafePath(fullRoot, destPath))
-            {
-                continue;
-            }
-
-            var destDir = Path.GetDirectoryName(destPath);
-            if (!string.IsNullOrEmpty(destDir))
-            {
-                Directory.CreateDirectory(destDir);
-            }
-
-            long entryWritten = 0;
-            using var entryStream = entry.Open();
-            using var fileStream = new FileStream(destPath, FileMode.Create, FileAccess.Write, FileShare.None);
-            int read;
-            while ((read = entryStream.Read(buffer, 0, buffer.Length)) > 0)
-            {
-                entryWritten += read;
-                totalWritten += read;
-                if (entryWritten > MaxSingleEntryBytes || totalWritten > MaxUncompressedBytes)
+                if (string.IsNullOrWhiteSpace(target.DataDir))
                 {
-                    throw new InvalidDataException($"Backup archive exceeds maximum uncompressed size limit at '{normalized}'.");
+                    continue;
                 }
 
-                fileStream.Write(buffer, 0, read);
+                Directory.CreateDirectory(target.DataDir);
+                var fileLock = AcquireSuiteLockBlocking(target.DataDir, TimeSpan.FromSeconds(3));
+                if (fileLock is not null)
+                {
+                    acquiredLocks[appId] = fileLock;
+                }
+
+                if (clearSuitesBeforeExtract)
+                {
+                    ClearSuiteBackupWhitelistFiles(target);
+                }
+            }
+
+            foreach (var entry in archive.Entries)
+            {
+                var normalized = entry.FullName.Replace('\\', '/').TrimStart('/');
+                if (string.IsNullOrWhiteSpace(normalized) || normalized.EndsWith('/'))
+                {
+                    continue;
+                }
+
+                // 仅恢复白名单域，绝不覆盖 LocalSecrets/（保留本机 WebDAV 配置与凭据）或无关目录。
+                if (!IsAllowedRestoreEntry(normalized))
+                {
+                    continue;
+                }
+
+                string destBaseDir;
+                string relativeOsPath;
+                if (TryParseSuiteEntryPath(normalized, out var appId, out var suiteRelPosix))
+                {
+                    if (!suiteTargets.TryGetValue(appId, out var suiteTarget) ||
+                        string.IsNullOrWhiteSpace(suiteTarget.DataDir))
+                    {
+                        continue;
+                    }
+
+                    destBaseDir = Path.GetFullPath(suiteTarget.DataDir);
+                    relativeOsPath = suiteRelPosix.Replace('/', Path.DirectorySeparatorChar);
+                }
+                else
+                {
+                    destBaseDir = fullRoot;
+                    relativeOsPath = normalized.Replace('/', Path.DirectorySeparatorChar);
+                }
+
+                var destPath = Path.GetFullPath(Path.Combine(destBaseDir, relativeOsPath));
+                if (!PathHelpers.IsSafePath(destBaseDir, destPath))
+                {
+                    continue;
+                }
+
+                var destDir = Path.GetDirectoryName(destPath);
+                if (!string.IsNullOrEmpty(destDir))
+                {
+                    Directory.CreateDirectory(destDir);
+                }
+
+                long entryWritten = 0;
+                using var entryStream = entry.Open();
+                using var fileStream = new FileStream(destPath, FileMode.Create, FileAccess.Write, FileShare.None);
+                int read;
+                while ((read = entryStream.Read(buffer, 0, buffer.Length)) > 0)
+                {
+                    entryWritten += read;
+                    totalWritten += read;
+                    if (entryWritten > MaxSingleEntryBytes || totalWritten > MaxUncompressedBytes)
+                    {
+                        throw new InvalidDataException($"Backup archive exceeds maximum uncompressed size limit at '{normalized}'.");
+                    }
+
+                    fileStream.Write(buffer, 0, read);
+                }
             }
         }
+        finally
+        {
+            foreach (var fileLock in acquiredLocks.Values)
+            {
+                fileLock.Dispose();
+            }
+        }
+    }
+
+    private static void PackSuiteSources(ZipArchive archive, IReadOnlyList<SuiteBackupSource> suiteSources)
+    {
+        foreach (var source in suiteSources)
+        {
+            if (!IsSafeSuiteAppId(source.AppId) ||
+                string.IsNullOrWhiteSpace(source.DataDir) ||
+                !Directory.Exists(source.DataDir) ||
+                source.IncludePatterns is null ||
+                source.IncludePatterns.Count == 0)
+            {
+                continue;
+            }
+
+            var fullDataDir = Path.GetFullPath(source.DataDir);
+            using var fileLock = AcquireSuiteLockBlocking(fullDataDir, TimeSpan.FromMilliseconds(1500));
+            var matchers = CompileIncludePatterns(source.IncludePatterns);
+            if (matchers.Count == 0)
+            {
+                continue;
+            }
+
+            foreach (var file in Directory.EnumerateFiles(fullDataDir, "*", SearchOption.AllDirectories))
+            {
+                var relPosix = Path.GetRelativePath(fullDataDir, file).Replace('\\', '/');
+                if (IsExcludedSuiteFile(relPosix) || !MatchesAnyPattern(relPosix, matchers))
+                {
+                    continue;
+                }
+
+                var info = new FileInfo(file);
+                if (!info.Exists || info.Length > MaxSuiteSingleFileBytes)
+                {
+                    continue;
+                }
+
+                var entryName = $"Suites/{source.AppId}/{relPosix}";
+                archive.CreateEntryFromFile(file, entryName, CompressionLevel.Optimal);
+            }
+        }
+    }
+
+    private static Dictionary<string, SuiteBackupSource> ResolveLocalSuiteTargetsForZip(string zipPath)
+    {
+        var result = new Dictionary<string, SuiteBackupSource>(StringComparer.OrdinalIgnoreCase);
+        var appIds = GetIncludedSuiteAppIds(zipPath);
+        if (appIds.Count == 0)
+        {
+            return result;
+        }
+
+        SuiteRegistryDocument? registry = null;
+        try
+        {
+            var store = new SuiteRegistryStore();
+            registry = store.LoadAsync().GetAwaiter().GetResult();
+        }
+        catch
+        {
+            return result;
+        }
+
+        foreach (var appId in appIds)
+        {
+            if (registry.Suites.TryGetValue(appId, out var entry) &&
+                !string.IsNullOrWhiteSpace(entry.DataDir))
+            {
+                var patterns = entry.BackupInclude is { Count: > 0 }
+                    ? entry.BackupInclude
+                    : ["settings.json", "toolbar-layout.json", "rosters/**"];
+                result[appId] = new SuiteBackupSource(entry.AppId, Path.GetFullPath(entry.DataDir), patterns);
+            }
+        }
+
+        return result;
+    }
+
+    private static void ClearSuiteBackupWhitelistFiles(SuiteBackupSource source)
+    {
+        if (!Directory.Exists(source.DataDir) || source.IncludePatterns is null || source.IncludePatterns.Count == 0)
+        {
+            return;
+        }
+
+        var fullDataDir = Path.GetFullPath(source.DataDir);
+        var matchers = CompileIncludePatterns(source.IncludePatterns);
+        if (matchers.Count == 0)
+        {
+            return;
+        }
+
+        // 清空模式仅清理白名单内的轻量配置与名册，绝不删除板书 (.uink) 与临时照片。
+        foreach (var file in Directory.EnumerateFiles(fullDataDir, "*", SearchOption.AllDirectories))
+        {
+            var relPosix = Path.GetRelativePath(fullDataDir, file).Replace('\\', '/');
+            if (IsExcludedSuiteFile(relPosix) || !MatchesAnyPattern(relPosix, matchers))
+            {
+                continue;
+            }
+
+            TryDeleteFile(file);
+        }
+    }
+
+    private static SuiteFileLock? AcquireSuiteLockBlocking(string dataDir, TimeSpan timeout)
+    {
+        var deadline = DateTime.UtcNow + timeout;
+        while (true)
+        {
+            var fileLock = SuiteFileLock.TryAcquire(dataDir);
+            if (fileLock is not null)
+            {
+                return fileLock;
+            }
+
+            if (DateTime.UtcNow >= deadline)
+            {
+                return null;
+            }
+
+            Thread.Sleep(40);
+        }
+    }
+
+    private static bool TryParseSuiteEntryPath(string normalized, out string appId, out string relativePosix)
+    {
+        appId = string.Empty;
+        relativePosix = string.Empty;
+
+        const string prefix = "Suites/";
+        if (!normalized.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        var remainder = normalized[prefix.Length..];
+        var slashIdx = remainder.IndexOf('/');
+        if (slashIdx <= 0 || slashIdx >= remainder.Length - 1)
+        {
+            return false;
+        }
+
+        var candidateAppId = remainder[..slashIdx];
+        var candidateRel = remainder[(slashIdx + 1)..];
+        if (!IsSafeSuiteAppId(candidateAppId) || IsExcludedSuiteFile(candidateRel))
+        {
+            return false;
+        }
+
+        if (candidateRel.Split('/').Any(seg => seg is "" or "." or ".."))
+        {
+            return false;
+        }
+
+        appId = candidateAppId;
+        relativePosix = candidateRel;
+        return true;
+    }
+
+    private static bool IsSafeSuiteAppId(string appId) =>
+        !string.IsNullOrWhiteSpace(appId) &&
+        appId.Length <= 64 &&
+        appId.All(c => char.IsLetterOrDigit(c) || c is '.' or '-' or '_');
+
+    private static bool IsExcludedSuiteFile(string relPosix)
+    {
+        var fileName = Path.GetFileName(relPosix);
+        if (string.IsNullOrWhiteSpace(fileName))
+        {
+            return true;
+        }
+
+        return fileName.Equals(SuiteFileLock.LockFileName, StringComparison.OrdinalIgnoreCase) ||
+               fileName.EndsWith(".tmp", StringComparison.OrdinalIgnoreCase) ||
+               fileName.EndsWith(".bak", StringComparison.OrdinalIgnoreCase) ||
+               fileName.EndsWith(".uink", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static List<Regex> CompileIncludePatterns(IReadOnlyList<string> patterns)
+    {
+        var list = new List<Regex>();
+        foreach (var raw in patterns)
+        {
+            var p = raw?.Trim().Replace('\\', '/').TrimStart('/');
+            if (string.IsNullOrWhiteSpace(p) || p.Contains("..", StringComparison.Ordinal))
+            {
+                continue;
+            }
+
+            var escaped = Regex.Escape(p)
+                .Replace(@"\*\*/", "(.+/)?")
+                .Replace(@"\*\*", ".*")
+                .Replace(@"\*", "[^/]*")
+                .Replace(@"\?", "[^/]");
+            list.Add(new Regex($"^{escaped}$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant));
+        }
+
+        return list;
+    }
+
+    private static bool MatchesAnyPattern(string relPosix, List<Regex> matchers)
+    {
+        foreach (var regex in matchers)
+        {
+            if (regex.IsMatch(relPosix))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private static readonly uint[] Crc32Table = CreateCrc32Table();

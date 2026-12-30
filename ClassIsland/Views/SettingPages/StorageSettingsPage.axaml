@@ -358,6 +358,14 @@
                         </controls:FASettingsExpanderItem.Footer>
                     </controls:FASettingsExpanderItem>
 
+                    <controls:FASettingsExpanderItem Content="包含拓展应用配置与名单"
+                                                     IconSource="{ci:FluentIconSource {x:Static icons:FluentIcons.AppsAddInRegular}}"
+                                                     Description="备份与恢复时自动同步 InkGlide 等已接入拓展应用的设置、班级名册与抽选记录（不包含大型板书与展台照片）。">
+                        <controls:FASettingsExpanderItem.Footer>
+                            <ToggleSwitch IsChecked="{Binding ViewModel.WebDavIncludeExtensionApps, Mode=TwoWay}"/>
+                        </controls:FASettingsExpanderItem.Footer>
+                    </controls:FASettingsExpanderItem>
+
                     <controls:FASettingsExpanderItem>
                         <controls:FASettingsExpanderItem.Footer>
                             <Grid ColumnDefinitions="Auto,Auto,Auto" ColumnSpacing="8">

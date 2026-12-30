@@ -14,6 +14,7 @@ using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.Abstractions.Services.Management;
 using ClassIsland.Core.Abstractions.Services.SpeechService;
 using ClassIsland.Core.Models.Theming;
+using ClassIsland.Models.Rules;
 using ClassIsland.Services.Automation.Triggers;
 using ClassIsland.Services.Suite.Gateways;
 using ClassIsland.Suite.Protocol;
@@ -136,6 +137,7 @@ public sealed class SuiteBusHostService : IHostedService, ISuiteBusHostService, 
         ZOrderCoordinator = new WindowZOrderCoordinator(
             zOrderLogger,
             connId => _sessionsByConnectionId.TryGetValue(connId, out var session) ? session.Connection : null);
+        ZOrderCoordinator.OverlayPolicy = MapOverlayPolicy(_settingsService.Settings.SuiteIslandOverlayPolicy);
 
         _lessonsGateway = new LessonsGatewayModule(_lessonsService, _profileService, _exactTimeService);
         _timeAndWeatherGateway = new TimeAndWeatherGatewayModule(_exactTimeService, _weatherService, _themeService, _settingsService);
@@ -159,6 +161,8 @@ public sealed class SuiteBusHostService : IHostedService, ISuiteBusHostService, 
             ZOrderCoordinator,
             _managementService,
             _settingsService));
+
+        _rulesetService.RegisterRuleHandler("classisland.suite.state", EvaluateSuiteStateRule);
     }
 
     public Task StartAsync(CancellationToken cancellationToken)
@@ -192,6 +196,7 @@ public sealed class SuiteBusHostService : IHostedService, ISuiteBusHostService, 
         try
         {
             _transport = SuiteTransportFactory.CreateServer();
+            ZOrderCoordinator.OverlayPolicy = MapOverlayPolicy(_settingsService.Settings.SuiteIslandOverlayPolicy);
             ZOrderCoordinator.Initialize(_transport.HostHasUIAccess);
             SubscribeHostSignals();
             _ = RefreshRegistryCacheAsync();
@@ -274,6 +279,127 @@ public sealed class SuiteBusHostService : IHostedService, ISuiteBusHostService, 
         }
 
         return result.Values.OrderBy(p => p.AppId, StringComparer.OrdinalIgnoreCase).ToList();
+    }
+
+    public IReadOnlyList<SuiteRegistryEntry> GetRegistryEntriesSnapshot()
+    {
+        return _cachedRegistry.Suites.Values
+            .OrderBy(e => e.AppId, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+    }
+
+    public async Task<IReadOnlyList<SuiteRegistryEntry>> RefreshRegistryEntriesAsync(CancellationToken cancellationToken = default)
+    {
+        await RefreshRegistryCacheAsync(cancellationToken).ConfigureAwait(false);
+        return GetRegistryEntriesSnapshot();
+    }
+
+    public bool TryGetRegistryEntry(string appId, out SuiteRegistryEntry? entry)
+    {
+        if (string.IsNullOrWhiteSpace(appId))
+        {
+            entry = null;
+            return false;
+        }
+
+        return _cachedRegistry.Suites.TryGetValue(appId, out entry);
+    }
+
+    public IReadOnlyList<SuiteCapabilityDescriptor> GetPeerCapabilities(string appId)
+    {
+        if (_sessionsByAppId.TryGetValue(appId, out var session) && session.Connection.IsConnected)
+        {
+            return session.Capabilities;
+        }
+
+        if (_cachedRegistry.Suites.TryGetValue(appId, out var entry))
+        {
+            return entry.ProvidedCapabilities
+                .Select(id => new SuiteCapabilityDescriptor(
+                    Id: id,
+                    Kind: "action",
+                    Risk: SuiteCapabilityRisk.InvokeUi,
+                    SupportsRevert: false,
+                    SupportsColdLaunch: entry.QuickLaunchArgs?.ContainsKey(id) == true,
+                    LocalizedTitle: new Dictionary<string, string> { ["zh-Hans"] = id }))
+                .ToList();
+        }
+
+        return [];
+    }
+
+    public async Task<bool> LaunchPeerAsync(
+        string appId,
+        string? arguments = null,
+        CancellationToken cancellationToken = default)
+    {
+        await RefreshRegistryCacheAsync(cancellationToken).ConfigureAwait(false);
+        if (!_cachedRegistry.Suites.TryGetValue(appId, out var entry))
+        {
+            return false;
+        }
+
+        if (string.IsNullOrWhiteSpace(entry.ExecutablePath) || !File.Exists(entry.ExecutablePath))
+        {
+            return false;
+        }
+
+        try
+        {
+            var workingDir = !string.IsNullOrWhiteSpace(entry.InstallDir) && Directory.Exists(entry.InstallDir)
+                ? entry.InstallDir
+                : Path.GetDirectoryName(entry.ExecutablePath) ?? string.Empty;
+            Process.Start(new ProcessStartInfo
+            {
+                FileName = entry.ExecutablePath,
+                Arguments = arguments ?? string.Empty,
+                UseShellExecute = true,
+                WorkingDirectory = workingDir
+            });
+            return true;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "启动拓展应用 {AppId} 失败。", appId);
+            return false;
+        }
+    }
+
+    public async Task<SuiteActionInvokeResponse> InvokePeerActionOrLaunchAsync(
+        string appId,
+        SuiteActionInvokeRequest request,
+        bool allowColdLaunch,
+        CancellationToken cancellationToken = default)
+    {
+        if (_sessionsByAppId.TryGetValue(appId, out var session) && session.Connection.IsConnected)
+        {
+            return await InvokePeerActionAsync(appId, request, cancellationToken).ConfigureAwait(false);
+        }
+
+        if (!allowColdLaunch)
+        {
+            return new SuiteActionInvokeResponse(false, Error: $"拓展应用 '{appId}' 当前未运行。");
+        }
+
+        await RefreshRegistryCacheAsync(cancellationToken).ConfigureAwait(false);
+        if (!_cachedRegistry.Suites.TryGetValue(appId, out var entry) ||
+            string.IsNullOrWhiteSpace(entry.ExecutablePath) ||
+            !File.Exists(entry.ExecutablePath))
+        {
+            return new SuiteActionInvokeResponse(false, Error: $"未找到已安装的拓展应用 '{appId}'。");
+        }
+
+        var args = string.Empty;
+        if (entry.QuickLaunchArgs is not null &&
+            entry.QuickLaunchArgs.TryGetValue(request.ActionId, out var template))
+        {
+            args = ExpandQuickLaunchArgs(template, request.ArgsJson);
+        }
+
+        var launched = await LaunchPeerAsync(appId, args, cancellationToken).ConfigureAwait(false);
+        return launched
+            ? new SuiteActionInvokeResponse(true)
+            : new SuiteActionInvokeResponse(false, Error: $"无法启动拓展应用 '{appId}'。");
     }
 
     public IReadOnlyList<string> GetLegacyIpcPeerNames()
@@ -887,9 +1013,91 @@ public sealed class SuiteBusHostService : IHostedService, ISuiteBusHostService, 
         {
             BroadcastAppearanceSnapshot();
         }
+        else if (e.PropertyName == nameof(Models.Settings.SuiteIslandOverlayPolicy))
+        {
+            ZOrderCoordinator.OverlayPolicy = MapOverlayPolicy(_settingsService.Settings.SuiteIslandOverlayPolicy);
+        }
+    }
+
+    private static SuiteIslandOverlayPolicy MapOverlayPolicy(int value) => value switch
+    {
+        1 => SuiteIslandOverlayPolicy.AboveAnnotationOnly,
+        2 => SuiteIslandOverlayPolicy.BelowCanvas,
+        _ => SuiteIslandOverlayPolicy.AlwaysOnTop
+    };
+
+    private static string ExpandQuickLaunchArgs(string template, string? argsJson)
+    {
+        if (string.IsNullOrWhiteSpace(template) || string.IsNullOrWhiteSpace(argsJson))
+        {
+            return template;
+        }
+
+        try
+        {
+            using var doc = JsonDocument.Parse(argsJson);
+            if (doc.RootElement.ValueKind != JsonValueKind.Object)
+            {
+                return template;
+            }
+
+            var expanded = template;
+            foreach (var prop in doc.RootElement.EnumerateObject())
+            {
+                var placeholder = "{" + prop.Name + "}";
+                if (!expanded.Contains(placeholder, StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                var rawVal = prop.Value.ValueKind == JsonValueKind.String
+                    ? prop.Value.GetString() ?? string.Empty
+                    : prop.Value.GetRawText();
+                // 仅保留安全的简单参数字符，防止命令行注入。
+                var safeVal = new string(rawVal.Where(c => char.IsLetterOrDigit(c) || c is '-' or '_' or '.').ToArray());
+                expanded = expanded.Replace(placeholder, safeVal, StringComparison.OrdinalIgnoreCase);
+            }
+
+            return expanded;
+        }
+        catch
+        {
+            return template;
+        }
     }
 
     private void OnLessonsChanged(object? sender, EventArgs e) => BroadcastLessonsSnapshot();
+
+    private bool EvaluateSuiteStateRule(object? rawSettings)
+    {
+        if (rawSettings is not SuiteStateRuleSettings settings)
+        {
+            return false;
+        }
+
+        var appId = settings.AppId?.Trim();
+        var stateKey = settings.StateKey?.Trim();
+        if (string.IsNullOrWhiteSpace(appId) || string.IsNullOrWhiteSpace(stateKey))
+        {
+            return false;
+        }
+
+        var expected = settings.ExpectedValue?.Trim() ?? string.Empty;
+        string? actual;
+        if (string.Equals(stateKey, SuiteAutomationCatalog.OnlineStateKey, StringComparison.OrdinalIgnoreCase))
+        {
+            var isOnline = _sessionsByAppId.TryGetValue(appId, out var session) && session.Connection.IsConnected;
+            actual = isOnline ? "true" : "false";
+        }
+        else if (!TryGetPeerState(appId, stateKey, out actual))
+        {
+            // 对端离线或尚未上报该状态键时，仅在期望值为空或明确判断“不等于”非空值时放行。
+            actual = string.Empty;
+        }
+
+        var equals = string.Equals(actual ?? string.Empty, expected, StringComparison.OrdinalIgnoreCase);
+        return settings.MatchMode == 1 ? !equals : equals;
+    }
 
     private static void EnsureHelloCompleted(ConnectedPeerSession session)
     {

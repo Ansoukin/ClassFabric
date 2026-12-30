@@ -1,0 +1,32 @@
+<ci:RuleSettingsControlBase x:Class="ClassIsland.Controls.RuleSettingsControls.SuiteStateRuleSettingsControl"
+                            x:TypeArguments="rules:SuiteStateRuleSettings"
+                            xmlns="https://github.com/avaloniaui"
+                            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                            xmlns:ci="http://classisland.tech/schemas/xaml/core"
+                            xmlns:rules="clr-namespace:ClassIsland.Models.Rules">
+    <StackPanel Spacing="4">
+        <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <ComboBox x:Name="AppComboBox" MinWidth="104" Margin="0 0 4 4" VerticalAlignment="Center" />
+            <ComboBox x:Name="StatePresetComboBox" MinWidth="128" Margin="0 0 4 4" VerticalAlignment="Center" />
+            <ComboBox x:Name="MatchModeComboBox" MinWidth="74" Margin="0 0 4 4" VerticalAlignment="Center">
+                <ComboBoxItem Content="等于" />
+                <ComboBoxItem Content="不等于" />
+            </ComboBox>
+            <ComboBox x:Name="ValuePresetComboBox" MinWidth="110" Margin="0 0 4 4" VerticalAlignment="Center" />
+        </WrapPanel>
+
+        <WrapPanel x:Name="CustomInputPanel" Orientation="Horizontal" IsVisible="False">
+            <TextBox x:Name="StateKeyBox"
+                     MinWidth="150"
+                     Margin="0 0 4 4"
+                     FontFamily="Consolas"
+                     PlaceholderText="自定义状态键（如 inkglide.mode）"
+                     VerticalAlignment="Center" />
+            <TextBox x:Name="ExpectedValueBox"
+                     MinWidth="120"
+                     Margin="0 0 4 4"
+                     PlaceholderText="期望状态值"
+                     VerticalAlignment="Center" />
+        </WrapPanel>
+    </StackPanel>
+</ci:RuleSettingsControlBase>

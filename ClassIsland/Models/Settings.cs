@@ -53,6 +53,7 @@ public partial class Settings : ObservableRecipient, ILessonControlSettings, INo
     private int _windowDockingOffsetY = 0;
     private int _windowDockingMonitorIndex = 0;
     private int _windowLayer = 1;
+    private int _suiteIslandOverlayPolicy = 0;
     private bool _isMouseClickingEnabled = false;
     private bool _hideOnFullscreen = false;
     private bool _isClassOffNotificationEnabled = true;
@@ -2238,6 +2239,22 @@ public partial class Settings : ObservableRecipient, ILessonControlSettings, INo
         {
             if (value == _windowLayer) return;
             _windowLayer = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// 与拓展应用（白板、批注、展台）的窗口层叠策略：
+    /// 0 = 课表岛条始终置顶；1 = 仅透明批注时置顶、全屏白板与展台时退让；2 = 白板与批注优先居顶。
+    /// </summary>
+    public int SuiteIslandOverlayPolicy
+    {
+        get => _suiteIslandOverlayPolicy;
+        set
+        {
+            var clamped = Math.Clamp(value, 0, 2);
+            if (clamped == _suiteIslandOverlayPolicy) return;
+            _suiteIslandOverlayPolicy = clamped;
             OnPropertyChanged();
         }
     }

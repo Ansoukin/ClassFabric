@@ -216,15 +216,22 @@ public sealed class SuiteBusClient : IAsyncDisposable
     {
         var backoffMs = 500;
         var rapidReconnectAttempts = 0;
+        var hasReportedInitialConnect = false;
 
         while (!_stopCts.IsCancellationRequested)
         {
             SuiteJsonRpcConnection? current = null;
             try
             {
-                SetState(rapidReconnectAttempts > 0
-                    ? SuiteClientConnectionState.Reconnecting
-                    : SuiteClientConnectionState.Connecting);
+                if (rapidReconnectAttempts > 0)
+                {
+                    SetState(SuiteClientConnectionState.Reconnecting);
+                }
+                else if (!hasReportedInitialConnect)
+                {
+                    hasReportedInitialConnect = true;
+                    SetState(SuiteClientConnectionState.Connecting);
+                }
 
                 var stream = await _transport.ConnectAsync(TimeSpan.FromSeconds(2), _stopCts.Token).ConfigureAwait(false);
                 var disconnectTcs = new TaskCompletionSource<Exception?>(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -281,7 +288,7 @@ public sealed class SuiteBusClient : IAsyncDisposable
                         break;
                     }
 
-                    backoffMs = Math.Min(backoffMs * 2, 5000);
+                    backoffMs = Math.Min(backoffMs * 2, 30000);
                 }
             }
             finally

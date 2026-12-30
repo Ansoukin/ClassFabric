@@ -1,0 +1,67 @@
+<ci:TriggerEditorBase x:Class="ClassIsland.Controls.TriggerSettingsControls.SuiteEventTriggerSettingsControl"
+                      x:TypeArguments="triggers:SuiteEventTriggerSettings"
+                      xmlns="https://github.com/avaloniaui"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                      xmlns:ci="http://classisland.tech/schemas/xaml/core"
+                      xmlns:triggers="clr-namespace:ClassIsland.Models.Automation.Triggers">
+    <!--  拓展应用事件触发器：采用第四代卡片布局，常用事件以胶囊一键选择，自定义标识收进二级模式。  -->
+    <StackPanel Classes="card-stack">
+        <ci:EchoBlock x:Name="Echo" />
+
+        <ci:ModeStrip x:Name="ModeTabs" SelectedIndex="0">
+            <TabStripItem>
+                <ci:AnimatedIconButton Glyph="{ci:FI FlashRegular}"
+                                       Text="常用事件"
+                                       Classes="display-role"
+                                       IsKeepingExpanded="True" />
+            </TabStripItem>
+            <TabStripItem>
+                <ci:AnimatedIconButton Glyph="{ci:FI OptionsRegular}"
+                                       Text="自定义事件"
+                                       Classes="display-role"
+                                       IsKeepingExpanded="True" />
+            </TabStripItem>
+        </ci:ModeStrip>
+
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+            <TextBlock Grid.Column="0" Text="来源应用" VerticalAlignment="Center" />
+            <ComboBox x:Name="AppComboBox"
+                      Grid.Column="1"
+                      HorizontalAlignment="Stretch"
+                      VerticalAlignment="Center" />
+        </Grid>
+
+        <StackPanel x:Name="PresetPanel" Spacing="4">
+            <TextBlock Classes="card-caption" Text="选择要监听的事件" />
+            <ci:ChipGroup x:Name="EventChips" />
+        </StackPanel>
+
+        <StackPanel x:Name="CustomPanel" Spacing="4" IsVisible="False">
+            <TextBlock Classes="card-caption" Text="事件标识" />
+            <TextBox x:Name="EventIdBox"
+                     FontFamily="Consolas"
+                     PlaceholderText="例如 inkglide.ppt.slideshow.entered" />
+        </StackPanel>
+
+        <ci:NoticeBox x:Name="AppNotice"
+                      Level="Warning"
+                      IsVisible="False" />
+
+        <ci:InlineNote x:Name="Note" />
+
+        <ci:CardFooter x:Name="Footer">
+            <ci:CardFooter.Leading>
+                <TextBlock x:Name="StatusHint" Classes="card-hint" />
+            </ci:CardFooter.Leading>
+            <ci:CardFooter.Trailing>
+                <TextBlock x:Name="EventIdPreview"
+                           FontFamily="Consolas"
+                           FontSize="12"
+                           Opacity="0.6"
+                           MaxWidth="220"
+                           TextTrimming="CharacterEllipsis"
+                           VerticalAlignment="Center" />
+            </ci:CardFooter.Trailing>
+        </ci:CardFooter>
+    </StackPanel>
+</ci:TriggerEditorBase>

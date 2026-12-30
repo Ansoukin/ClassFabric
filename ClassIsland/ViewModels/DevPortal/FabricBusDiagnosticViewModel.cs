@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
+using ClassIsland.Services;
 using ClassIsland.Services.Suite;
 using ClassIsland.Suite.Protocol;
 using ClassIsland.Suite.Protocol.Client;
@@ -59,6 +60,7 @@ public partial class FabricBusDiagnosticViewModel : ObservableObject
     };
 
     private readonly ISuiteBusHostService _suiteBusHostService;
+    private readonly SettingsService _settingsService;
     private bool _syncingPolicyIndex;
     private long _lastTraceVersion = -1;
     private string _lastTraceFilterKey = string.Empty;
@@ -124,9 +126,12 @@ public partial class FabricBusDiagnosticViewModel : ObservableObject
     [ObservableProperty] private ObservableCollection<FabricBusWireTraceDisplayItem> _filteredTraces = [];
     [ObservableProperty] private bool _hasFilteredTraces;
 
-    public FabricBusDiagnosticViewModel(ISuiteBusHostService suiteBusHostService)
+    public FabricBusDiagnosticViewModel(
+        ISuiteBusHostService suiteBusHostService,
+        SettingsService settingsService)
     {
         _suiteBusHostService = suiteBusHostService;
+        _settingsService = settingsService;
         SelectedPreset = PlaygroundPresets[0];
         Refresh();
     }
@@ -146,6 +151,7 @@ public partial class FabricBusDiagnosticViewModel : ObservableObject
             return;
         }
 
+        _settingsService.Settings.SuiteIslandOverlayPolicy = Math.Clamp(value, 0, 2);
         var policy = value switch
         {
             1 => SuiteIslandOverlayPolicy.AboveAnnotationOnly,

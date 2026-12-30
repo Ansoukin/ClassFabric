@@ -81,7 +81,8 @@
     <Style Selector="auto|AutomationStepRow">
         <Setter Property="Template">
             <ControlTemplate>
-                <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,Auto,Auto,*,Auto">
+                <!--  摘要列使用 * + HorizontalAlignment=Left，保证窄屏时由 TextTrimming 省略而不是把文字与箭头硬裁掉  -->
+                <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,Auto,*,Auto">
                     <ContentPresenter Grid.Row="0" Grid.Column="0"
                                       VerticalAlignment="Top"
                                       Content="{TemplateBinding Leading}" />
@@ -92,36 +93,43 @@
                     <Button x:Name="PART_Summary"
                             Grid.Row="0" Grid.Column="2"
                             Margin="4 0 0 0"
+                            HorizontalAlignment="Left"
                             VerticalAlignment="Center"
                             Theme="{StaticResource TransparentButton}"
                             IsVisible="{TemplateBinding HasCard}"
                             AutomationProperties.Name="{TemplateBinding Summary}">
-                        <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Grid ColumnDefinitions="Auto,*,Auto">
                             <ci:FluentIcon x:Name="PART_Glyph"
+                                           Grid.Column="0"
                                            Glyph="{TemplateBinding Glyph}"
                                            FontSize="16"
+                                           Margin="0 0 8 0"
                                            VerticalAlignment="Center"
                                            IsVisible="{Binding Glyph, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
                             <ContentPresenter x:Name="PART_HeaderContent"
+                                              Grid.Column="1"
                                               Content="{TemplateBinding HeaderContent}"
                                               IsVisible="{TemplateBinding HasHeaderContent}"
                                               VerticalAlignment="Center" />
                             <TextBlock x:Name="PART_SummaryText"
+                                       Grid.Column="1"
                                        Text="{TemplateBinding Summary}"
                                        IsVisible="{TemplateBinding ShowSummaryText}"
                                        VerticalAlignment="Center"
                                        TextTrimming="CharacterEllipsis" />
-                            <ci:FluentIcon Glyph="{TemplateBinding ChevronGlyph}"
+                            <ci:FluentIcon Grid.Column="2"
+                                           Glyph="{TemplateBinding ChevronGlyph}"
                                            FontSize="12"
+                                           Margin="8 0 0 0"
                                            VerticalAlignment="Center"
                                            Opacity="0.7" />
-                        </StackPanel>
+                        </Grid>
                     </Button>
-                    <ContentPresenter Grid.Row="0" Grid.Column="4"
+                    <ContentPresenter Grid.Row="0" Grid.Column="3"
                                       VerticalAlignment="Center"
                                       Content="{TemplateBinding Status}" />
                     <Border Classes="body-host"
-                            Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="4"
+                            Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3"
                             Padding="{TemplateBinding BodyPadding}"
                             IsVisible="{TemplateBinding IsBodyVisible}">
                         <Border x:Name="PART_Body">
@@ -159,7 +167,7 @@
          主体与头部图标列对齐。模板 Body 默认 Column=1，卡片态拉回 0。 -->
     <Style Selector="auto|AutomationStepRow:card /template/ Border.body-host">
         <Setter Property="Grid.Column" Value="0" />
-        <Setter Property="Grid.ColumnSpan" Value="5" />
+        <Setter Property="Grid.ColumnSpan" Value="4" />
     </Style>
 
     <!-- ===== CardKit：卡片内容的通用写法。编辑器只组合它们，不自己写 Border/按钮布局/颜色 ===== -->

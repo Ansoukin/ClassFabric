@@ -1,0 +1,130 @@
+<ci:ActionEditorBase x:Class="ClassIsland.Controls.ActionSettingsControls.SuiteInvokeActionSettingsControl"
+                     x:TypeArguments="actions:SuiteInvokeActionSettings"
+                     xmlns="https://github.com/avaloniaui"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                     xmlns:ci="http://classisland.tech/schemas/xaml/core"
+                     xmlns:actions="clr-namespace:ClassIsland.Models.Actions">
+    <!--  执行拓展应用操作：采用第四代卡片布局，为常用操作提供语义化参数控件，自定义标识与 JSON 收进二级模式。  -->
+    <StackPanel Classes="card-stack">
+        <ci:EchoBlock x:Name="Echo" />
+
+        <ci:ModeStrip x:Name="ModeTabs" SelectedIndex="0">
+            <TabStripItem>
+                <ci:AnimatedIconButton Glyph="{ci:FI FlashRegular}"
+                                       Text="常用操作"
+                                       Classes="display-role"
+                                       IsKeepingExpanded="True" />
+            </TabStripItem>
+            <TabStripItem>
+                <ci:AnimatedIconButton Glyph="{ci:FI OptionsRegular}"
+                                       Text="自定义标识"
+                                       Classes="display-role"
+                                       IsKeepingExpanded="True" />
+            </TabStripItem>
+        </ci:ModeStrip>
+
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+            <TextBlock Grid.Column="0" Text="目标应用" VerticalAlignment="Center" />
+            <ComboBox x:Name="AppComboBox"
+                      Grid.Column="1"
+                      HorizontalAlignment="Stretch"
+                      VerticalAlignment="Center" />
+        </Grid>
+
+        <!--  常用操作模式：胶囊选操作 + 语义化参数面板  -->
+        <StackPanel x:Name="PresetPanel" Spacing="8">
+            <StackPanel Spacing="4">
+                <TextBlock Classes="card-caption" Text="选择要执行的操作" />
+                <ci:ChipGroup x:Name="ActionChips" />
+            </StackPanel>
+
+            <!--  倒计时参数  -->
+            <StackPanel x:Name="TimerParamPanel" Spacing="4" IsVisible="False">
+                <TextBlock Classes="card-caption" Text="倒计时时长" />
+                <ci:DurationBox x:Name="TimerDurationBox"
+                                BaseUnit="Seconds"
+                                HorizontalAlignment="Left" />
+            </StackPanel>
+
+            <!--  课堂点名人数参数  -->
+            <StackPanel x:Name="PickCountParamPanel" Spacing="6" IsVisible="False">
+                <TextBlock Classes="card-caption" Text="抽选人数" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <NumericUpDown x:Name="PickCountInput"
+                                   Width="120"
+                                   Minimum="1"
+                                   Maximum="20"
+                                   Increment="1"
+                                   FormatString="0"
+                                   VerticalAlignment="Center" />
+                    <TextBlock Text="名同学" VerticalAlignment="Center" />
+                </StackPanel>
+                <ci:ChipGroup x:Name="PickCountChips" />
+            </StackPanel>
+
+            <!--  工作模式 / 主栏形态参数  -->
+            <StackPanel x:Name="ModeParamPanel" Spacing="4" IsVisible="False">
+                <TextBlock Classes="card-caption" Text="切换为" />
+                <ci:ChipGroup x:Name="ToolbarModeChips" />
+            </StackPanel>
+
+            <!--  悬浮条收纳状态参数  -->
+            <StackPanel x:Name="FoldedParamPanel" Spacing="4" IsVisible="False">
+                <TextBlock Classes="card-caption" Text="桌面悬浮条状态" />
+                <ci:ChipGroup x:Name="FoldedChips" />
+            </StackPanel>
+
+            <!--  切换点名方案参数  -->
+            <StackPanel x:Name="ProfileParamPanel" Spacing="4" IsVisible="False">
+                <TextBlock Classes="card-caption" Text="名册或方案名称" />
+                <TextBox x:Name="ProfileNameBox"
+                         PlaceholderText="输入班级名册或课堂编排方案名" />
+            </StackPanel>
+        </StackPanel>
+
+        <!--  自定义标识模式：面向高级用户或第三方拓展应用  -->
+        <StackPanel x:Name="CustomPanel" Spacing="8" IsVisible="False">
+            <StackPanel Spacing="4">
+                <TextBlock Classes="card-caption" Text="操作标识" />
+                <TextBox x:Name="ActionIdBox"
+                         FontFamily="Consolas"
+                         PlaceholderText="例如 inkglide.canvas.saveAndClear" />
+            </StackPanel>
+
+            <StackPanel Spacing="4">
+                <TextBlock Classes="card-caption" Text="附加参数（可选 JSON）" />
+                <TextBox x:Name="ArgsJsonBox"
+                         FontFamily="Consolas"
+                         AcceptsReturn="True"
+                         MinHeight="64"
+                         MaxHeight="120"
+                         TextWrapping="Wrap"
+                         PlaceholderText="留空使用默认行为，例如 {&quot;seconds&quot;:300}" />
+            </StackPanel>
+        </StackPanel>
+
+        <CheckBox x:Name="ColdLaunchCheckBox"
+                  Content="拓展应用未运行时自动启动并执行" />
+
+        <ci:NoticeBox x:Name="AppNotice"
+                      Level="Warning"
+                      IsVisible="False" />
+
+        <ci:InlineNote x:Name="Note" />
+
+        <ci:CardFooter>
+            <ci:CardFooter.Leading>
+                <TextBlock x:Name="RevertHint" Classes="card-hint" />
+            </ci:CardFooter.Leading>
+            <ci:CardFooter.Trailing>
+                <TextBlock x:Name="CommandPreview"
+                           FontFamily="Consolas"
+                           FontSize="12"
+                           Opacity="0.6"
+                           MaxWidth="240"
+                           TextTrimming="CharacterEllipsis"
+                           VerticalAlignment="Center" />
+            </ci:CardFooter.Trailing>
+        </ci:CardFooter>
+    </StackPanel>
+</ci:ActionEditorBase>

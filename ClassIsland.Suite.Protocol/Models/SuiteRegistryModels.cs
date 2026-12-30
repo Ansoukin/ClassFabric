@@ -20,4 +20,5 @@ public sealed record SuiteRegistryEntry(
     IReadOnlyList<string> ProvidedCapabilities,
     IReadOnlyDictionary<string, string>? QuickLaunchArgs,
     IReadOnlyList<string>? BackupInclude,
-    DateTimeOffset UpdatedAtUtc);
+    DateTimeOffset UpdatedAtUtc,
+    string? IconPath = null);

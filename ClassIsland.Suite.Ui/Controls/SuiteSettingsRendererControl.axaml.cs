@@ -4,6 +4,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Avalonia.Threading;
 using ClassIsland.Suite.Protocol.Models;
 using ClassIsland.Suite.Ui.Icons;
 using FluentAvalonia.UI.Controls;
@@ -30,7 +31,48 @@ public partial class SuiteSettingsRendererControl : UserControl
     private SuiteSettingsSchema? _schema;
     private Dictionary<string, JsonElement> _values = new(StringComparer.Ordinal);
     private string _languageCode = SuiteUiResources.DefaultLanguageCode;
+    private IReadOnlySet<string>? _hiddenKeys;
+    private bool _useTabbedSections;
+    private string? _selectedSectionId;
     private bool _isSuppressingEvents;
+    private readonly List<DispatcherTimer> _activeDebounceTimers = [];
+
+    /// <summary>
+    /// 供宿主隐藏由宿主统一接管的配置键（例如窗口层叠策略），避免同一设置页出现重复控件。
+    /// </summary>
+    public IReadOnlySet<string>? HiddenKeys
+    {
+        get => _hiddenKeys;
+        set
+        {
+            _hiddenKeys = value;
+            if (_schema is not null)
+            {
+                Rebuild();
+            }
+        }
+    }
+
+    /// <summary>
+    /// 启用分组标签页模式：多个分组时在顶部展示切换栏，避免长表单把设置页拉得过长。
+    /// </summary>
+    public bool UseTabbedSections
+    {
+        get => _useTabbedSections;
+        set
+        {
+            if (_useTabbedSections == value)
+            {
+                return;
+            }
+
+            _useTabbedSections = value;
+            if (_schema is not null)
+            {
+                Rebuild();
+            }
+        }
+    }
 
     public event EventHandler<SuiteSettingChangedEventArgs>? SettingValueChanged;
     public event EventHandler<SuiteActionInvokedEventArgs>? ActionInvoked;
@@ -77,6 +119,7 @@ public partial class SuiteSettingsRendererControl : UserControl
 
     private void Rebuild()
     {
+        StopDebounceTimers();
         _isSuppressingEvents = true;
         try
         {
@@ -86,9 +129,37 @@ public partial class SuiteSettingsRendererControl : UserControl
                 return;
             }
 
-            foreach (var section in _schema.Sections)
+            var visibleSections = _schema.Sections
+                .Select(s => (Section: s, Items: FilterVisibleItems(s)))
+                .Where(pair => pair.Items.Count > 0)
+                .ToList();
+
+            if (visibleSections.Count == 0)
             {
-                RootPanel.Children.Add(BuildSection(section));
+                return;
+            }
+
+            if (_useTabbedSections && visibleSections.Count > 1)
+            {
+                RootPanel.Spacing = 12;
+                var activeIndex = visibleSections.FindIndex(pair =>
+                    string.Equals(pair.Section.Id, _selectedSectionId, StringComparison.Ordinal));
+                if (activeIndex < 0)
+                {
+                    activeIndex = 0;
+                    _selectedSectionId = visibleSections[0].Section.Id;
+                }
+
+                RootPanel.Children.Add(BuildSectionTabStrip(visibleSections, activeIndex));
+                var active = visibleSections[activeIndex];
+                RootPanel.Children.Add(BuildSectionContent(active.Section, active.Items, showSectionTitle: false));
+                return;
+            }
+
+            RootPanel.Spacing = 16;
+            foreach (var (section, items) in visibleSections)
+            {
+                RootPanel.Children.Add(BuildSectionContent(section, items, showSectionTitle: true));
             }
         }
         finally
@@ -97,17 +168,103 @@ public partial class SuiteSettingsRendererControl : UserControl
         }
     }
 
-    private Control BuildSection(SuiteSettingsSection section)
+    private void StopDebounceTimers()
     {
-        var container = new StackPanel { Spacing = 8 };
-        var title = SuiteUiResources.ResolveLocalizedText(section.Title, _languageCode, section.Id);
-        container.Children.Add(new TextBlock
+        foreach (var timer in _activeDebounceTimers)
         {
-            Text = title,
-            FontSize = 15,
-            FontWeight = FontWeight.SemiBold,
-            Margin = new Thickness(2, 0, 0, 2)
-        });
+            timer.Stop();
+        }
+        _activeDebounceTimers.Clear();
+    }
+
+    private List<SuiteSettingsItem> FilterVisibleItems(SuiteSettingsSection section) =>
+        _hiddenKeys is { Count: > 0 }
+            ? section.Items.Where(i => !_hiddenKeys.Contains(i.Key)).ToList()
+            : section.Items.ToList();
+
+    private Control BuildSectionTabStrip(
+        IReadOnlyList<(SuiteSettingsSection Section, List<SuiteSettingsItem> Items)> visibleSections,
+        int activeIndex)
+    {
+        var wrap = new WrapPanel
+        {
+            Orientation = Orientation.Horizontal
+        };
+
+        for (var i = 0; i < visibleSections.Count; i++)
+        {
+            var section = visibleSections[i].Section;
+            var isSelected = i == activeIndex;
+            var label = SuiteUiResources.ResolveLocalizedText(section.Title, _languageCode, section.Id);
+
+            var button = new Button
+            {
+                Content = label,
+                Padding = new Thickness(14, 6),
+                MinHeight = 32,
+                Margin = new Thickness(0, 0, 4, 0),
+                CornerRadius = new CornerRadius(5),
+                FontSize = 13,
+                FontWeight = isSelected ? FontWeight.SemiBold : FontWeight.Normal,
+                BorderThickness = new Thickness(isSelected ? 1 : 0),
+                Opacity = isSelected ? 1.0 : 0.78
+            };
+
+            if (isSelected)
+            {
+                button.Bind(Button.BackgroundProperty, button.GetResourceObservable("CardBackgroundFillColorDefaultBrush"));
+                button.Bind(Button.BorderBrushProperty, button.GetResourceObservable("CardStrokeColorDefaultBrush"));
+            }
+            else
+            {
+                button.Background = Brushes.Transparent;
+                button.BorderBrush = Brushes.Transparent;
+            }
+
+            var targetId = section.Id;
+            button.Click += (_, _) =>
+            {
+                if (string.Equals(_selectedSectionId, targetId, StringComparison.Ordinal))
+                {
+                    return;
+                }
+
+                _selectedSectionId = targetId;
+                Rebuild();
+            };
+
+            wrap.Children.Add(button);
+        }
+
+        var stripHost = new Border
+        {
+            Padding = new Thickness(4),
+            CornerRadius = new CornerRadius(8),
+            BorderThickness = new Thickness(1),
+            Child = wrap
+        };
+        stripHost.Bind(Border.BackgroundProperty, stripHost.GetResourceObservable("ControlFillColorSecondaryBrush"));
+        stripHost.Bind(Border.BorderBrushProperty, stripHost.GetResourceObservable("CardStrokeColorDefaultBrush"));
+        return stripHost;
+    }
+
+    private Control BuildSectionContent(
+        SuiteSettingsSection section,
+        IReadOnlyList<SuiteSettingsItem> visibleItems,
+        bool showSectionTitle)
+    {
+        var container = new StackPanel { Spacing = 6 };
+        if (showSectionTitle)
+        {
+            var title = SuiteUiResources.ResolveLocalizedText(section.Title, _languageCode, section.Id);
+            container.Children.Add(new TextBlock
+            {
+                Text = title,
+                FontSize = 15,
+                FontWeight = FontWeight.SemiBold,
+                Margin = new Thickness(2, 0, 0, 2)
+            });
+        }
 
         var description = SuiteUiResources.ResolveLocalizedText(section.Description, _languageCode);
         if (!string.IsNullOrWhiteSpace(description))
@@ -122,7 +279,7 @@ public partial class SuiteSettingsRendererControl : UserControl
             });
         }
 
-        foreach (var item in section.Items)
+        foreach (var item in visibleItems)
         {
             container.Children.Add(BuildItem(item));
         }
@@ -134,6 +291,14 @@ public partial class SuiteSettingsRendererControl : UserControl
     {
         var title = SuiteUiResources.ResolveLocalizedText(item.Title, _languageCode, item.Key);
         var description = SuiteUiResources.ResolveLocalizedText(item.Description, _languageCode);
+        if (!item.HotApply && !string.IsNullOrWhiteSpace(description))
+        {
+            var restartHint = ResolveBuiltinLabel("restartHint");
+            if (!description.Contains(restartHint, StringComparison.OrdinalIgnoreCase))
+            {
+                description = $"{description} {restartHint}";
+            }
+        }
 
         return item.Type.ToLowerInvariant() switch
         {
@@ -189,12 +354,23 @@ public partial class SuiteSettingsRendererControl : UserControl
             Width = 180,
             VerticalAlignment = VerticalAlignment.Center
         };
+        // 防抖推送避免连续拖动产生高频跨进程配置写入风暴，同时保持数值文本实时跟随。
+        var debounceTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(180) };
+        debounceTimer.Tick += (_, _) =>
+        {
+            debounceTimer.Stop();
+            if (_isSuppressingEvents) return;
+            EmitValue(item.Key, JsonSerializer.SerializeToElement(Math.Round(slider.Value, 4)));
+        };
+        _activeDebounceTimers.Add(debounceTimer);
+
         slider.PropertyChanged += (_, args) =>
         {
             if (args.Property != Slider.ValueProperty) return;
             readout.Text = slider.Value.ToString("0.##", CultureInfo.InvariantCulture);
             if (_isSuppressingEvents) return;
-            EmitValue(item.Key, JsonSerializer.SerializeToElement(slider.Value));
+            debounceTimer.Stop();
+            debounceTimer.Start();
         };
 
         var right = new StackPanel
@@ -279,8 +455,8 @@ public partial class SuiteSettingsRendererControl : UserControl
             Text = GetStringValue(item),
             AcceptsReturn = true,
             TextWrapping = TextWrapping.Wrap,
-            MinHeight = 110,
-            MaxHeight = 260
+            MinHeight = 96,
+            MaxHeight = 200
         };
 
         var saveButton = new Button
@@ -363,11 +539,15 @@ public partial class SuiteSettingsRendererControl : UserControl
         headerRow.Children.Add(BuildTitleHeader(title, description));
         root.Children.Add(headerRow);
 
+        var hasChildren = item.Children is { Count: > 0 };
+        var isSelfToggleAlreadyEnabled = !hasChildren && GetBoolValue(item);
+
         var warningBar = new FAInfoBar
         {
             Severity = FAInfoBarSeverity.Warning,
             IsOpen = true,
             IsClosable = false,
+            IsVisible = !isSelfToggleAlreadyEnabled,
             Message = SuiteUiResources.ResolveLocalizedText(confirmPrompts[0], _languageCode)
         };
         root.Children.Add(warningBar);
@@ -375,14 +555,45 @@ public partial class SuiteSettingsRendererControl : UserControl
         var childrenPanel = new StackPanel
         {
             Spacing = 8,
-            IsVisible = false
+            IsVisible = isSelfToggleAlreadyEnabled
         };
-        if (item.Children is { Count: > 0 })
+        if (hasChildren)
         {
-            foreach (var child in item.Children)
+            foreach (var child in item.Children!)
             {
                 childrenPanel.Children.Add(BuildItem(child));
             }
+        }
+        else
+        {
+            var selfToggle = new ToggleSwitch
+            {
+                IsChecked = GetBoolValue(item),
+                VerticalAlignment = VerticalAlignment.Center
+            };
+            selfToggle.IsCheckedChanged += (_, _) =>
+            {
+                if (_isSuppressingEvents) return;
+                EmitValue(item.Key, JsonSerializer.SerializeToElement(selfToggle.IsChecked == true));
+            };
+
+            var toggleRow = new Grid
+            {
+                ColumnDefinitions = new ColumnDefinitions("*, Auto"),
+                ColumnSpacing = 16
+            };
+            var toggleLabel = new TextBlock
+            {
+                Text = ResolveBuiltinLabel("gatedToggleLabel"),
+                FontSize = 13.5,
+                VerticalAlignment = VerticalAlignment.Center,
+                TextWrapping = TextWrapping.Wrap
+            };
+            Grid.SetColumn(toggleLabel, 0);
+            Grid.SetColumn(selfToggle, 1);
+            toggleRow.Children.Add(toggleLabel);
+            toggleRow.Children.Add(selfToggle);
+            childrenPanel.Children.Add(toggleRow);
         }
 
         var unlockButton = new Button
@@ -390,7 +601,8 @@ public partial class SuiteSettingsRendererControl : UserControl
             Content = ResolveBuiltinLabel("confirmStep", 1, confirmPrompts.Count),
             Padding = new Thickness(14, 7),
             MinHeight = 34,
-            HorizontalAlignment = HorizontalAlignment.Left
+            HorizontalAlignment = HorizontalAlignment.Left,
+            IsVisible = !isSelfToggleAlreadyEnabled
         };
         unlockButton.Click += (_, _) =>
         {
@@ -469,7 +681,7 @@ public partial class SuiteSettingsRendererControl : UserControl
     {
         var border = new Border
         {
-            Padding = new Thickness(16, 12),
+            Padding = new Thickness(14, 10),
             CornerRadius = new CornerRadius(6),
             BorderThickness = new Thickness(1),
             Child = content
@@ -546,6 +758,12 @@ public partial class SuiteSettingsRendererControl : UserControl
         ("confirmStep", "en") => $"Confirm ({step}/{total})",
         ("confirmStep", "zh-Hant") => $"確認繼續（{step}/{total}）",
         ("confirmStep", _) => $"确认继续（{step}/{total}）",
+        ("gatedToggleLabel", "en") => "Enable this option",
+        ("gatedToggleLabel", "zh-Hant") => "啟用此進階開關",
+        ("gatedToggleLabel", _) => "启用此高级开关",
+        ("restartHint", "en") => "(Takes effect after restarting the app)",
+        ("restartHint", "zh-Hant") => "（重新啟動該應用後生效）",
+        ("restartHint", _) => "（重启对应应用后生效）",
         _ => id
     };
 }

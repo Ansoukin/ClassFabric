@@ -29,8 +29,23 @@ public interface ISuiteBusHostService
     event EventHandler<IReadOnlyList<SuitePeerAvailability>>? PeersChanged;
 
     IReadOnlyList<SuitePeerAvailability> GetPeersSnapshot();
+    IReadOnlyList<SuiteRegistryEntry> GetRegistryEntriesSnapshot();
+    Task<IReadOnlyList<SuiteRegistryEntry>> RefreshRegistryEntriesAsync(CancellationToken cancellationToken = default);
+    bool TryGetRegistryEntry(string appId, out SuiteRegistryEntry? entry);
+    IReadOnlyList<SuiteCapabilityDescriptor> GetPeerCapabilities(string appId);
     IReadOnlyList<string> GetLegacyIpcPeerNames();
     bool TryGetPeerState(string appId, string stateKey, out string? value);
+
+    Task<bool> LaunchPeerAsync(
+        string appId,
+        string? arguments = null,
+        CancellationToken cancellationToken = default);
+
+    Task<SuiteActionInvokeResponse> InvokePeerActionOrLaunchAsync(
+        string appId,
+        SuiteActionInvokeRequest request,
+        bool allowColdLaunch,
+        CancellationToken cancellationToken = default);
 
     Task<SuiteConfigSnapshot?> GetPeerConfigSnapshotAsync(
         string appId,

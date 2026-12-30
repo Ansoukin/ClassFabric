@@ -189,6 +189,7 @@ public partial class App
         services.AddTransient<StorageSettingsViewModel>();
         services.AddTransient<ErrorSettingsViewModel>();
         services.AddTransient<ThemesSettingsViewModel>();
+        services.AddTransient<ExtensionAppsSettingsViewModel>();
         services.AddTransient<UpdateSettingsPageViewModel>();
         services.AddTransient<DebugPageViewModel>();
         services.AddTransient<RefreshingSettingsViewModel>();
@@ -252,6 +253,10 @@ public partial class App
         }
         services.AddSettingsPage<PluginsSettingsPage>();
         services.AddSettingsPage<ThemesSettingsPage>();
+        if (!System.OperatingSystem.IsAndroid())
+        {
+            services.AddSettingsPage<ExtensionAppsSettingsPage>();
+        }
         services.AddSettingsPage<TestSettingsPage>();
         services.AddSettingsPage<DebugPage>();
         // services.AddSettingsPage<DebugBrushesSettingsPage>();
@@ -464,6 +469,10 @@ public partial class App
         services.AddTrigger<OnAfterSchoolTrigger>();
         services.AddTrigger<CurrentTimeStateChangedTrigger>();
         services.AddTrigger<PreTimePointTrigger, PreTimePointTriggerSettingsControl>();
+        if (!System.OperatingSystem.IsAndroid())
+        {
+            services.AddTrigger<SuiteEventTrigger, SuiteEventTriggerSettingsControl>();
+        }
 
         // SystemTools 系统工具触发器，依赖 Windows 能力（全局热键/WMI/输入空闲查询），仅在 Windows 上注册。
         // 触发器 ID 沿用社区插件 SystemTools 原值，插件版用户的自动化配置可无缝迁移。
@@ -482,6 +491,7 @@ public partial class App
             services.AddRule<StringMatchingSettings, RulesetStringMatchingSettingsControl>("classisland.windows.text", Assets.Localization.Services.Automation.Localization.RuleWindowTitle, "\uF26B");
             services.AddRule<WindowStatusRuleSettings, WindowStatusRuleSettingsControl>("classisland.windows.status", Assets.Localization.Services.Automation.Localization.RuleWindowStatus, "\uEC83");
             services.AddRule<StringMatchingSettings, RulesetStringMatchingSettingsControl>("classisland.windows.processName", Assets.Localization.Services.Automation.Localization.RuleWindowProcess, "\uF488");
+            services.AddRule<SuiteStateRuleSettings, SuiteStateRuleSettingsControl>("classisland.suite.state", "拓展应用处于指定状态", ClassIsland.Core.Icons.FluentIcons.PlugConnectedRegular);
         }
         services.AddRule<CurrentSubjectRuleSettings, CurrentSubjectRuleSettingsControl>("classisland.lessons.currentSubject", Assets.Localization.Services.Automation.Localization.RuleCurrentSubject, "\uE215");
         services.AddRule<CurrentSubjectRuleSettings, CurrentSubjectRuleSettingsControl>("classisland.lessons.nextSubject", Assets.Localization.Services.Automation.Localization.RuleNextSubject, "\uE217");
@@ -501,6 +511,10 @@ public partial class App
         services.AddAction<WeatherNotificationAction, WeatherNotificationActionSettingControl>();
         services.AddAction<AppQuitAction>();
         services.AddAction<AppRestartAction, AppRestartActionSettingsControl>();
+        if (!System.OperatingSystem.IsAndroid())
+        {
+            services.AddAction<SuiteInvokeAction, SuiteInvokeActionSettingsControl>();
+        }
 
         // SystemTools 系统工具行动，全部依赖 Windows 能力（模拟输入/系统命令/注册表），仅在 Windows 上注册。
         // 行动 ID 沿用社区插件 SystemTools 原值，插件版用户的自动化配置可无缝迁移；启用原生版后须卸载插件版，避免 ID 重复注册。

@@ -1,0 +1,312 @@
+<ci:SettingsPageBase x:Class="ClassIsland.Views.SettingPages.ExtensionAppsSettingsPage"
+                     xmlns="https://github.com/avaloniaui"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                     xmlns:local="clr-namespace:ClassIsland.Views.SettingPages"
+                     xmlns:ci="http://classisland.tech/schemas/xaml/core"
+                     xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+                     xmlns:icons="clr-namespace:ClassIsland.Core.Icons;assembly=ClassIsland.Core"
+                     xmlns:suiteUi="clr-namespace:ClassIsland.Suite.Ui.Controls;assembly=ClassIsland.Suite.Ui"
+                     mc:Ignorable="d"
+                     d:DesignHeight="720"
+                     d:DesignWidth="840"
+                     d:DataContext="{d:DesignInstance local:ExtensionAppsSettingsPage}"
+                     Loaded="OnLoaded"
+                     Unloaded="OnUnloaded">
+
+    <ScrollViewer>
+        <StackPanel Classes="settings-container animated-intro" Spacing="10">
+
+            <!-- 精简说明行与刷新操作（页头大标题由设置窗口统一渲染） -->
+            <Grid ColumnDefinitions="*,Auto" Margin="0 0 0 2">
+                <TextBlock Grid.Column="0"
+                           Text="统一管理与 ClassFabric 协同运行的教学拓展应用，协调窗口层叠与常用设置。"
+                           FontSize="13"
+                           Opacity="0.72"
+                           VerticalAlignment="Center"
+                           TextWrapping="Wrap" />
+                <Button Grid.Column="1"
+                        VerticalAlignment="Center"
+                        Margin="12 0 0 0"
+                        Click="ButtonRefresh_OnClick"
+                        IsEnabled="{Binding !ViewModel.IsRefreshing}"
+                        ToolTip.Tip="刷新已接入的拓展应用状态">
+                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                        <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.ArrowClockwiseRegular}" FontSize="15" />
+                        <TextBlock Text="刷新" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+            <!-- 宿主级协同与窗口层叠策略（默认收起子项以保持页面紧凑） -->
+            <controls:FASettingsExpander IconSource="{ci:FluentIconSource {ci:FI LayerRegular}}"
+                                         Header="课表岛条与拓展应用层叠策略"
+                                         Description="{Binding ViewModel.OverlayPolicyDescription}"
+                                         IsExpanded="False">
+                <controls:FASettingsExpander.Footer>
+                    <ComboBox MinWidth="205"
+                              SelectedIndex="{Binding ViewModel.SettingsService.Settings.SuiteIslandOverlayPolicy, Mode=TwoWay}"
+                              Foreground="{DynamicResource MaterialDesignBody}">
+                        <ComboBoxItem Content="课表岛条始终置顶（推荐）" />
+                        <ComboBoxItem Content="仅桌面批注时课表置顶" />
+                        <ComboBoxItem Content="白板与批注优先居顶" />
+                    </ComboBox>
+                </controls:FASettingsExpander.Footer>
+
+                <controls:FASettingsExpanderItem IconSource="{ci:FluentIconSource {ci:FI AlertRegular}}"
+                                                 Content="拓展应用提醒通道"
+                                                 Description="管理已连接拓展应用在课表顶部展示点名、计时或板书提醒的样式与播报策略。">
+                    <controls:FASettingsExpanderItem.Footer>
+                        <Button Click="ButtonOpenNotificationSettings_OnClick">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBlock Text="前往提醒设置" VerticalAlignment="Center" />
+                                <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.OpenRegular}" FontSize="14" />
+                            </StackPanel>
+                        </Button>
+                    </controls:FASettingsExpanderItem.Footer>
+                </controls:FASettingsExpanderItem>
+            </controls:FASettingsExpander>
+
+            <!-- 未检测到已安装拓展应用的友好引导 -->
+            <Border Padding="28 30"
+                    CornerRadius="8"
+                    BorderThickness="1"
+                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                    IsVisible="{Binding !ViewModel.HasApps}">
+                <StackPanel HorizontalAlignment="Center" Spacing="10" MaxWidth="460">
+                    <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.AppsAddInRegular}"
+                                   FontSize="34"
+                                   Opacity="0.72"
+                                   HorizontalAlignment="Center" />
+                    <TextBlock Text="尚未检测到已接入的拓展应用"
+                               FontSize="15.5"
+                               FontWeight="SemiBold"
+                               HorizontalAlignment="Center" />
+                    <TextBlock Text="安装并运行一次 InkGlide 等受支持的教学拓展应用后，它会自动完成接入并显示在这里。如果您使用的是便携版，也可以点击下方按钮定位程序并启动一次。"
+                               FontSize="13"
+                               Opacity="0.72"
+                               TextAlignment="Center"
+                               TextWrapping="Wrap" />
+                    <StackPanel Orientation="Horizontal"
+                                HorizontalAlignment="Center"
+                                Spacing="10"
+                                Margin="0 4 0 0">
+                        <Button Classes="accent"
+                                Click="ButtonLocateAppExecutable_OnClick">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.FolderOpenRegular}" FontSize="15" />
+                                <TextBlock Text="定位并启动拓展应用" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button Click="ButtonRefresh_OnClick">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.ArrowClockwiseRegular}" FontSize="15" />
+                                <TextBlock Text="重新检测" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- 多拓展应用切换栏 -->
+            <ListBox ItemsSource="{Binding ViewModel.Apps}"
+                     SelectedItem="{Binding ViewModel.SelectedApp, Mode=TwoWay}"
+                     IsVisible="{Binding ViewModel.HasMultipleApps}"
+                     Background="Transparent"
+                     BorderThickness="0"
+                     Padding="0">
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" Spacing="7" Margin="4 2">
+                            <Border Width="18" Height="18" CornerRadius="4" ClipToBounds="True"
+                                    IsVisible="{Binding HasAppIcon}">
+                                <Image Source="{Binding AppIcon}" Stretch="UniformToFill" />
+                            </Border>
+                            <Ellipse Width="7" Height="7" VerticalAlignment="Center"
+                                     Fill="#10B981"
+                                     IsVisible="{Binding IsOnline}" />
+                            <Ellipse Width="7" Height="7" VerticalAlignment="Center"
+                                     Fill="{DynamicResource TextFillColorTertiaryBrush}"
+                                     IsVisible="{Binding !IsOnline}" />
+                            <TextBlock Text="{Binding DisplayName}" FontWeight="Medium" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding VersionText}" FontSize="12" Opacity="0.65" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <!-- 当前选中拓展应用状态与快捷操作主卡片 -->
+            <Border Padding="16 14"
+                    CornerRadius="8"
+                    BorderThickness="1"
+                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                    IsVisible="{Binding ViewModel.HasApps}">
+                <StackPanel Spacing="12">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                        <!-- 应用真实图标（有图标时直接贴合呈现，无图标时退回占位底框） -->
+                        <Panel Grid.Column="0"
+                               Width="42" Height="42"
+                               VerticalAlignment="Center">
+                            <Border CornerRadius="8"
+                                    ClipToBounds="True"
+                                    IsVisible="{Binding ViewModel.SelectedApp.HasAppIcon}">
+                                <Image Source="{Binding ViewModel.SelectedApp.AppIcon}"
+                                       Stretch="Uniform" />
+                            </Border>
+                            <Border CornerRadius="8"
+                                    Background="{DynamicResource ControlFillColorSecondaryBrush}"
+                                    BorderThickness="1"
+                                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                                    IsVisible="{Binding !ViewModel.SelectedApp.HasAppIcon}">
+                                <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.PlugConnectedFilled}"
+                                               FontSize="20"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center" />
+                            </Border>
+                        </Panel>
+
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
+                            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding ViewModel.SelectedApp.DisplayName}"
+                                           FontSize="15.5"
+                                           FontWeight="SemiBold"
+                                           VerticalAlignment="Center" />
+                                <Border Padding="6 1"
+                                        CornerRadius="4"
+                                        Background="{DynamicResource ControlFillColorSecondaryBrush}"
+                                        IsVisible="{Binding ViewModel.SelectedApp.VersionText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                                    <TextBlock Text="{Binding ViewModel.SelectedApp.VersionText}"
+                                               FontSize="11.5"
+                                               Opacity="0.82" />
+                                </Border>
+                                <Border Padding="7 1"
+                                        CornerRadius="10"
+                                        Background="{DynamicResource ControlFillColorSecondaryBrush}">
+                                    <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                                        <Ellipse Width="7" Height="7"
+                                                 Fill="#10B981"
+                                                 IsVisible="{Binding ViewModel.SelectedApp.IsOnline}" />
+                                        <Ellipse Width="7" Height="7"
+                                                 Fill="#F59E0B"
+                                                 IsVisible="{Binding ViewModel.SelectedApp.IsExecutableMissing}" />
+                                        <Ellipse Width="7" Height="7"
+                                                 Fill="{DynamicResource TextFillColorTertiaryBrush}">
+                                            <Ellipse.IsVisible>
+                                                <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                                    <Binding Path="!ViewModel.SelectedApp.IsOnline" />
+                                                    <Binding Path="!ViewModel.SelectedApp.IsExecutableMissing" />
+                                                </MultiBinding>
+                                            </Ellipse.IsVisible>
+                                        </Ellipse>
+                                        <TextBlock Text="{Binding ViewModel.SelectedApp.StatusText}"
+                                                   FontSize="11.5" />
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+
+                            <TextBlock Text="{Binding ViewModel.ConfigSyncBannerText}"
+                                       FontSize="12"
+                                       Opacity="0.72"
+                                       TextWrapping="Wrap"
+                                       IsVisible="{Binding ViewModel.ConfigSyncBannerText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2"
+                                    Orientation="Horizontal"
+                                    Spacing="8"
+                                    VerticalAlignment="Center">
+                            <Button Classes="accent"
+                                    Click="ButtonLaunchSelectedApp_OnClick"
+                                    IsVisible="{Binding ViewModel.SelectedApp.ShowLaunchButton}">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.PlayRegular}" FontSize="15" />
+                                    <TextBlock Text="启动应用" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+
+                            <Button Click="ButtonOpenFullSettings_OnClick"
+                                    IsEnabled="{Binding ViewModel.SelectedApp.CanLaunch}">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.SettingsRegular}" FontSize="15" />
+                                    <TextBlock Text="完整设置" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+
+                            <Button Click="ButtonOpenDataDirectory_OnClick"
+                                    Padding="8 6"
+                                    ToolTip.Tip="{Binding ViewModel.SelectedApp.PathToolTip}">
+                                <ci:FluentIcon Glyph="{x:Static icons:FluentIcons.FolderOpenRegular}" FontSize="15" />
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- 程序路径失效警告 -->
+                    <controls:FAInfoBar Severity="Warning"
+                                        IsClosable="False"
+                                        IsOpen="{Binding ViewModel.SelectedApp.IsExecutableMissing}"
+                                        IsVisible="{Binding ViewModel.SelectedApp.IsExecutableMissing}"
+                                        Message="未在原安装目录找到该拓展应用的可执行文件。如果已移动或重新安装，请先手动运行一次应用以刷新位置。" />
+
+                    <!-- 常用快捷操作区 -->
+                    <ItemsControl ItemsSource="{Binding ViewModel.SelectedApp.QuickActions}"
+                                  IsVisible="{Binding ViewModel.SelectedApp.HasQuickActions}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Margin="0 0 8 0"
+                                        Padding="11 6"
+                                        Tag="{Binding}"
+                                        Click="ButtonQuickAction_OnClick">
+                                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                        <ci:FluentIcon Glyph="{Binding IconGlyph}" FontSize="14" />
+                                        <TextBlock Text="{Binding Label}" FontSize="13" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- 高频设置集中控制区（分组标签页模式，紧凑呈现） -->
+            <StackPanel Spacing="10"
+                        IsVisible="{Binding ViewModel.HasApps}">
+
+                <StackPanel Orientation="Horizontal"
+                            Spacing="8"
+                            HorizontalAlignment="Center"
+                            Margin="0 10"
+                            IsVisible="{Binding ViewModel.IsLoadingConfig}">
+                    <controls:FAProgressRing IsIndeterminate="True" Width="20" Height="20" />
+                    <TextBlock Text="正在读取拓展应用配置..."
+                               VerticalAlignment="Center"
+                               Opacity="0.72" />
+                </StackPanel>
+
+                <controls:FAInfoBar Severity="Warning"
+                                    IsClosable="False"
+                                    IsOpen="{Binding ViewModel.ConfigWarningMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                    IsVisible="{Binding ViewModel.ConfigWarningMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                    Message="{Binding ViewModel.ConfigWarningMessage}" />
+
+                <suiteUi:SuiteSettingsRendererControl x:Name="SettingsRenderer"
+                                                      IsVisible="{Binding ViewModel.HasLoadedSchema}"
+                                                      SettingValueChanged="SettingsRenderer_OnSettingValueChanged"
+                                                      ActionInvoked="SettingsRenderer_OnActionInvoked" />
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</ci:SettingsPageBase>

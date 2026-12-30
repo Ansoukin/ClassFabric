@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using ClassIsland.Assets.Localization.SettingsPage.Storage;
 using ClassIsland.Core;
 using ClassIsland.Models.WebDav;
+using ClassIsland.Services.Suite;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
@@ -23,6 +24,7 @@ namespace ClassIsland.Services.WebDav;
 public sealed partial class WebDavBackupService(
     WebDavCredentialStore credentialStore,
     WebDavClient webDavClient,
+    ISuiteBusHostService suiteBusHostService,
     ILogger<WebDavBackupService> logger) : IHostedService, IDisposable
 {
     private static readonly TimeSpan InitialAutoCheckDelay = TimeSpan.FromMinutes(2);
@@ -114,8 +116,15 @@ public sealed partial class WebDavBackupService(
             var tempZipPath = Path.Combine(CommonDirectories.AppTempFolderPath, "WebDav", remoteFileName);
             try
             {
+                var suiteSources = config.IncludeExtensionApps
+                    ? await CollectSuiteBackupSourcesAsync(ct)
+                    : [];
+
                 await Task.Run(() =>
-                    PendingBackupRestoreHelper.CreatePortableBackupZip(CommonDirectories.AppRootFolderPath, tempZipPath), ct);
+                    PendingBackupRestoreHelper.CreatePortableBackupZip(
+                        CommonDirectories.AppRootFolderPath,
+                        tempZipPath,
+                        suiteSources), ct);
 
                 var uploadResult = await webDavClient.UploadFileAsync(config, remoteFileName, tempZipPath, ct);
                 if (!uploadResult.Success)
@@ -238,13 +247,23 @@ public sealed partial class WebDavBackupService(
                 return WebDavOperationResult.Fail(Localization.WebDavErrorInvalidArchive, reason);
             }
 
+            if (config.IncludeExtensionApps)
+            {
+                var includedSuites = PendingBackupRestoreHelper.GetIncludedSuiteAppIds(localZipPath);
+                if (includedSuites.Count > 0)
+                {
+                    await NotifySuitesPrepareRestoreAsync(includedSuites, ct);
+                }
+            }
+
             PendingBackupRestoreHelper.WritePendingRestore(new PendingBackupRestoreRequest
             {
                 BackupZipPath = localZipPath,
                 RestoreMode = restoreMode,
                 SourceLabel = safeFileName,
                 CreatedAtUtc = DateTime.UtcNow,
-                DeleteSourceZipAfterRestore = true
+                DeleteSourceZipAfterRestore = true,
+                RestoreExtensionApps = config.IncludeExtensionApps
             });
 
             return WebDavOperationResult.Ok(Localization.WebDavRestoreStagedSuccess);
@@ -257,6 +276,81 @@ public sealed partial class WebDavBackupService(
         finally
         {
             _operationGate.Release();
+        }
+    }
+
+    private async Task<List<SuiteBackupSource>> CollectSuiteBackupSourcesAsync(CancellationToken ct)
+    {
+        var sources = new List<SuiteBackupSource>();
+        try
+        {
+            var entries = await suiteBusHostService.RefreshRegistryEntriesAsync(ct);
+            foreach (var entry in entries)
+            {
+                if (string.IsNullOrWhiteSpace(entry.DataDir) || !Directory.Exists(entry.DataDir))
+                {
+                    continue;
+                }
+
+                IReadOnlyList<string>? includePatterns = entry.BackupInclude;
+                try
+                {
+                    using var prepareCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                    prepareCts.CancelAfter(TimeSpan.FromSeconds(3));
+                    var prepared = await suiteBusHostService.PreparePeerBackupAsync(entry.AppId, prepareCts.Token);
+                    if (prepared is { Ready: true, IncludePatterns.Count: > 0 })
+                    {
+                        includePatterns = prepared.IncludePatterns;
+                    }
+                }
+                catch (Exception ex) when (ex is not OperationCanceledException || !ct.IsCancellationRequested)
+                {
+                    // 单一拓展应用未响应时降级使用其注册表白名单，绝不阻断主程序备份。
+                    logger.LogDebug(ex, "向拓展应用 {AppId} 请求备份刷盘未成功，将按注册表白名单继续打包。", entry.AppId);
+                }
+
+                if (includePatterns is { Count: > 0 })
+                {
+                    sources.Add(new SuiteBackupSource(entry.AppId, entry.DataDir, includePatterns));
+                }
+            }
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException || !ct.IsCancellationRequested)
+        {
+            logger.LogWarning(ex, "收集拓展应用备份清单失败，本次仅备份主程序数据。");
+        }
+
+        return sources;
+    }
+
+    private async Task NotifySuitesPrepareRestoreAsync(IReadOnlyList<string> appIds, CancellationToken ct)
+    {
+        var notifiedAny = false;
+        foreach (var appId in appIds)
+        {
+            try
+            {
+                using var prepareCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                prepareCts.CancelAfter(TimeSpan.FromSeconds(4));
+                var resp = await suiteBusHostService.PreparePeerRestoreAsync(
+                    appId,
+                    "ClassFabric WebDAV backup restore",
+                    prepareCts.Token);
+                if (resp is not null)
+                {
+                    notifiedAny = true;
+                }
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException || !ct.IsCancellationRequested)
+            {
+                logger.LogDebug(ex, "通知拓展应用 {AppId} 准备冷恢复失败或超时，冷恢复阶段将由排他文件锁保护。", appId);
+            }
+        }
+
+        if (notifiedAny)
+        {
+            // 留出短暂窗口让拓展应用完成正常退出并释放目录句柄。
+            try { await Task.Delay(500, ct); } catch { /* ignored */ }
         }
     }
 
